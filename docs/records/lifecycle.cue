@@ -202,8 +202,8 @@ lifecycle: "GRN-LR-17": {
 	"requested-state": "PROPOSED"
 	"recorded-state": "PROPOSED"
 	"deciding-actor-refs": ["ARCHITECT"]
-	"decision-source-refs": ["GRN-IN-47", "GRN-IN-50", "GRN-IN-64", "GRN-IN-65", "GRN-IN-71", "GRN-IN-72", "GRN-IN-73", "GRN-IN-75", "GRN-IN-76", "GRN-IN-77"]
+	"decision-source-refs": ["GRN-IN-47", "GRN-IN-50", "GRN-IN-64", "GRN-IN-65", "GRN-IN-71", "GRN-IN-72", "GRN-IN-73", "GRN-IN-75", "GRN-IN-76", "GRN-IN-77", "GRN-IN-79"]
 	"evidence-refs": ["trace.json#grn_patch131_records", "trace.json#grn_patch131_checks"]
 	"recorded-at": "2026-12-01T14:05:00Z"
-	"reason": "Patch 1.3.1: the GRAIN total follows the GRID sum, a press on the field with a menu open only closes it, the Rule menu by cell capacity, an in-place language switch, and one drop control above the dock and one palette control in it. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+	"reason": "Patch 1.3.1: the GRAIN total follows the GRID sum, a press on the field with a menu open only closes it, the Rule menu by cell capacity with Directed renamed Lightning, an in-place language switch, and one drop control above the dock and one palette control in it. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }

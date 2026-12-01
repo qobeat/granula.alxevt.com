@@ -78,6 +78,8 @@ Tag: GRN-T-52
   state: in progress
 Tag: GRN-T-53
   state: null
+Tag: GRN-T-54
+  state: in progress
 
 SECTION 05: ASSIGNMENTS
 Tag: GRN-T-07
@@ -223,6 +225,12 @@ Tag: GRN-T-52
   pr: "-"
   type: DESIGN
   who-work: "PM: GRN-T-52/work-1"
+  thread: Opus-High - TH-2 - patch-1-3-1, gm-governance
+  wait-time: UNKNOWN
+Tag: GRN-T-54
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "DEV-LEAD: GRN-T-49/work-1"
   thread: Opus-High - TH-2 - patch-1-3-1, gm-governance
   wait-time: UNKNOWN
 Tag: GRN-T-53

@@ -412,7 +412,7 @@ Tag: GRN-T-48
 Tag: GRN-T-49
   endtime: ""
   state: in progress
-  directive: Release patch 1.3.1 on top of production: GRN-T-44, GRN-T-45, GRN-T-46, GRN-T-48, GRN-T-50 and GRN-T-51, verified on the changed
+  directive: Release patch 1.3.1 on top of production: GRN-T-44 to GRN-T-46, GRN-T-48, GRN-T-50, GRN-T-51 and GRN-T-54, verified on the changed
     criteria, through staging (THREAD TH-2).
   actual-outcome: ""
   FailStatusInfo: ""
@@ -443,6 +443,14 @@ Tag: GRN-T-52
   FailStatusInfo: ""
   activity-id: ACT-06
   intent-id: GRN-IN-78
+Tag: GRN-T-54
+  endtime: ""
+  state: in progress
+  directive: Rename the Directed rule to Молния / Lightning in the Rule menu, the dock label and its balloon.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-79
 Tag: GRN-T-53
   endtime: ""
   state: null

@@ -85,7 +85,7 @@ criteria: "GRN-AC-08": {
 	"expected-result": "PASS when that check run concluded success. FAIL otherwise."
 }
 criteria: "GRN-AC-09": {
-	"owner-ref": "GRN-REQ-09", "source-refs": ["GRN-REQ-09", "GRN-IN-72", "GRN-IN-73"]
+	"owner-ref": "GRN-REQ-09", "source-refs": ["GRN-REQ-09", "GRN-IN-72", "GRN-IN-73", "GRN-IN-79"]
 	inputs: ["Rule menu items 1, 2, 3, 0", "language English"]
 	action:            "Open the Rule menu; read the data-id order and the description of each item. Click each item in turn, opening the Rule menu before each click; read state().ruleId and the dock label."
 	"expected-result": "PASS when the items are ids 2, 3, 0, 1 with descriptions starting Cell capacity: 1 grain, Cell capacity: 1 grain, Cell capacity: 3 grains, Cell capacity: 5 grains, each click sets ruleId to the item and the 4 labels differ. FAIL otherwise."

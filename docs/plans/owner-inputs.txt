@@ -153,3 +153,4 @@ GRN-IN-76 2026-12-01T13:46:36Z "thanks . also menu placement change".
 GRN-IN-77 2026-12-01T13:47:33Z "drop menu up, pattern / palette menu down , both combined as they have now two endpoints".
 GRN-IN-78 2026-12-01T13:49:22Z "you have two threads. you can split work between them the TH1 must work on release TH2 on patch , set the goals and
   tasks accordingly. maintain threads ledger in the docs/plan".
+GRN-IN-79 2026-12-01T14:11:00Z, to the proposal to rename the Directed rule, "yes rename to разряд или молния".

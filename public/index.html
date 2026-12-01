@@ -1499,7 +1499,7 @@
         { id: 0, short: 'BTW 4', name: T('Абелева куча (BTW 4)', 'Abelian sandpile (BTW 4)'), desc: T('Вместимость клетки: 3 зерна · классика из видео', 'Cell capacity: 3 grains · the classic') },
         { id: 1, short: T('BTW Гекс', 'BTW Hex'), name: T('Гексагональная (6)', 'Hexagonal (6)'), desc: T('Вместимость клетки: 5 зёрен · шестиугольные соты', 'Cell capacity: 5 grains · honeycomb') },
         { id: 2, short: T('Манна', 'Manna'), name: T('Стохастическая (Манна)', 'Stochastic (Manna)'), desc: T('Вместимость клетки: 1 зерно · случайный сброс', 'Cell capacity: 1 grain · random toppling') },
-        { id: 3, short: T('Лавина', 'Directed'), name: T('Направленная лавина', 'Directed avalanche'), desc: T('Вместимость клетки: 1 зерно · каскад вниз и вправо', 'Cell capacity: 1 grain · cascades down and right') }
+        { id: 3, short: T('Молния', 'Lightning'), name: T('Молния · направленный каскад', 'Lightning · directed cascade'), desc: T('Вместимость клетки: 1 зерно · каскад вниз и вправо', 'Cell capacity: 1 grain · cascades down and right') }
       ];
       localize(RULES);
       // The Rule menu lists rules by cell capacity (GRAINS a CELL holds without toppling), smallest first (OWNER GRN-IN-72, GRN-IN-73)
@@ -3819,7 +3819,7 @@
         '#recenter-btn': [T('Вернуть всё поле в центр (клавиши 0 или Home).', 'Bring the whole field back to the centre (0 or Home key).'), 'GRN-AC-18'],
         '#lang-toggle-btn': [T('Переключить язык интерфейса.', 'Switch the interface language.'), 'GRN-AC-06'],
         '#sound-toggle-btn': [T('Звук зёрен и лавин: вкл или выкл.', 'Sound of grains and avalanches: on or off.'), 'GRN-AC-24'],
-        '#btn-rule': [T('Правило обрушения клетки: BTW 4 отдаёт по зерну 4 соседям, Гекс — 6, Манна — 2 случайным, Направленная — вниз и вправо.', 'How a full cell topples: BTW 4 gives a grain to each of 4 neighbours, Hex to 6, Manna to 2 random ones, Directed down and right.'), 'GRN-AC-09'],
+        '#btn-rule': [T('Правило обрушения клетки: BTW 4 отдаёт по зерну 4 соседям, Гекс — 6, Манна — 2 случайным, Молния — вниз и вправо.', 'How a full cell topples: BTW 4 gives a grain to each of 4 neighbours, Hex to 6, Manna to 2 random ones, Lightning down and right.'), 'GRN-AC-09'],
         '#btn-material': [T('Палитра: 5 цветовых схем, клавиша C — следующая. Чем светлее клетка, тем больше в ней зёрен.', 'Palette: 5 colour schemes, the C key picks the next. The lighter a cell, the more grains it holds.'), 'GRN-AC-19'],
         '#btn-drop': [T('Сколько зёрен падает за тап: 1–128 одним нажатием, точное число до 1 000 000, а также зёрна для ведения и удержания. Клавиша G перебирает 1–128.', 'Grains per tap: 1 to 128 in one click, an exact number up to 1,000,000, and the grains for drag and hold. The G key cycles 1 to 128.'), 'GRN-AC-11, GRN-AC-12, GRN-AC-13, GRN-AC-14'],
         '#btn-preset': [T('Пресеты: заполнить поле классическим узором или очистить его.', 'Presets: fill the field with a classic pattern or clear it.'), 'GRN-AC-20']

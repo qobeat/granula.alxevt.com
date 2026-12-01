@@ -148,7 +148,7 @@ requirements: "GRN-REQ-06": {
 }
 requirements: "GRN-REQ-09": {
 	slug: "rule-menu", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: choose rule. Must: The Rule menu lists the 4 TOPPLE RULES by cell capacity (GRAINS a CELL holds without toppling, threshold - 1), smallest first: Manna, Directed, BTW 4, Hex; each item reads Cell capacity: N grains with N 1, 1, 3, 5 (OWNER GRN-IN-72, GRN-IN-73); choosing one applies it to the next simulation step and shows its short name on the dock button."
+	statement:                "Type: Function. Gist: choose rule. Must: The Rule menu lists the 4 TOPPLE RULES by cell capacity (GRAINS a CELL holds without toppling, threshold - 1), smallest first: Manna, Lightning (the directed rule), BTW 4, Hex; each item reads Cell capacity: N grains with N 1, 1, 3, 5 (OWNER GRN-IN-72, GRN-IN-73, GRN-IN-79); choosing one applies it to the next simulation step and shows its short name on the dock button."
 	"goal-rationale":         "Comparing TOPPLE RULES is part of exploring the sandpile; capacity says in plain words how full a CELL gets."
 	"iso-rationale":          "ISO/IEC 25010 functional completeness and appropriateness recognizability."
 	revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-17"

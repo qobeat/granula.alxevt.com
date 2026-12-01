@@ -31,4 +31,4 @@ SECTION 03: GOALS
 | TH-2-G1 | owner-releases | TH-2 | Each OWNER change outside gameplay reaches production through staging | CLOSE | GRN-T-23 | GRN-IN-78 split it into TH-2-G4 and TH-1-G3 |
 | TH-2-G2 | gm-governance | TH-2 | The governance FILES follow gm and match the current scope | OPEN | GRN-T-25; GRN-T-31; GRN-T-40; GRN-T-41; GRN-T-47; GRN-T-52 | GRN-IN-60, GRN-IN-67 |
 | TH-2-G3 | biology-rules | TH-2 | The sandbox offers biology rules with meaningful presets | CLOSE | none | GRN-IN-78 moved its TASKS to TH-1-G3 |
-| TH-2-G4 | patch-1-3-1 | TH-2 | Patch 1.3.1 (bounded fixes, in-place language switch, one-control layout) reaches production | OPEN | GRN-T-07; GRN-T-44 to GRN-T-46; GRN-T-48 to GRN-T-51 | GRN-IN-75, GRN-IN-76, GRN-IN-77 |
+| TH-2-G4 | patch-1-3-1 | TH-2 | Patch 1.3.1 (bounded fixes, in-place language, one-control layout) reaches production | OPEN | GRN-T-07; GRN-T-44 to GRN-T-46; GRN-T-48 to GRN-T-51; GRN-T-54 | GRN-IN-75 to GRN-IN-77, GRN-IN-79 |

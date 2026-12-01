@@ -22,10 +22,10 @@ Tag: GRN-PLAN-01
   target-ref: product-contract.txt SECTION 02 PROJECT target
   phase-refs: GRN-PH-1 to GRN-PH-9
   milestone-refs: GRN-M-1 to GRN-M-8
-  allocation-refs: GRN-PA-01 to GRN-PA-53
+  allocation-refs: GRN-PA-01 to GRN-PA-54
   dependency-refs: GRN-PD-01 to GRN-PD-05
   source-refs: OWNER GRN-IN-01 to GRN-IN-03, GRN-IN-07, GRN-IN-08, GRN-IN-19, GRN-IN-20, GRN-IN-22, GRN-IN-23, GRN-IN-33 to GRN-IN-36,
-    GRN-IN-40 to GRN-IN-55, GRN-IN-60 to GRN-IN-78
+    GRN-IN-40 to GRN-IN-55, GRN-IN-60 to GRN-IN-79
 
 SECTION 03: PHASES
 Common: plan-ref GRN-PLAN-01. task-refs is derived from ALLOCATIONS and milestone-refs from MILESTONES.
@@ -105,7 +105,7 @@ Tag: GRN-PH-9
     records of the 2026-12-01 requests, through staging (THREAD TH-2; OWNER GRN-IN-75 to GRN-IN-78).
   entry-criteria-refs: GRN-M-5
   exit-criteria-refs: GRN-M-8
-  task-refs: GRN-T-25; GRN-T-31; GRN-T-40; GRN-T-41; GRN-T-44; GRN-T-45; GRN-T-46; GRN-T-48; GRN-T-49; GRN-T-50; GRN-T-51; GRN-T-52
+  task-refs: GRN-T-25; GRN-T-31; GRN-T-40; GRN-T-41; GRN-T-44; GRN-T-45; GRN-T-46; GRN-T-48; GRN-T-49; GRN-T-50; GRN-T-51; GRN-T-52; GRN-T-54
   milestone-refs: GRN-M-8
 
 SECTION 04: ALLOCATIONS
@@ -155,6 +155,7 @@ Common: plan-ref GRN-PLAN-01; resource-refs []; source-ref: the intent-id of the
 | GRN-PA-50 | GRN-T-50 | GRN-PH-9 | DEVELOPER |
 | GRN-PA-51 | GRN-T-51 | GRN-PH-9 | DEVELOPER |
 | GRN-PA-52 | GRN-T-52 | GRN-PH-9 | PM |
+| GRN-PA-54 | GRN-T-54 | GRN-PH-9 | DEVELOPER |
 | GRN-PA-53 | GRN-T-53 | GRN-PH-6 | DEV-LEAD |
 | GRN-PA-32 | GRN-T-32 | GRN-PH-7 | DEVELOPER |
 | GRN-PA-33 | GRN-T-33 | GRN-PH-7 | DEVELOPER |
