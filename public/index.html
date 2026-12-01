@@ -1180,7 +1180,206 @@
       opacity: 0;
     }
 
+    /* LABS (GRN-REQ-40): the LAB bar, dock and card replace the SANDBOX controls while a LAB is open */
+    .lab-top,
+    .lab-dock,
+    .lab-card {
+      display: none;
+    }
+    .lab-top {
+      position: fixed;
+      top: calc(14px + var(--safe-top));
+      left: 14px;
+      right: 14px;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 20;
+    }
+    body.lab-mode .hud-top,
+    body.lab-mode .dock:not(.lab-dock),
+    body.lab-mode .quick-bar,
+    body.lab-mode .game-panel,
+    body.lab-mode .game-toast,
+    body.lab-mode .hint-toast {
+      display: none;
+    }
+    body.lab-mode .lab-top {
+      display: flex;
+    }
+    body.lab-mode .lab-dock {
+      display: inline-flex;
+    }
+    .lab-bar {
+      max-width: calc(100vw - 28px);
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 6px;
+      border-radius: 18px;
+    }
+    #lab-title {
+      font-weight: 600;
+    }
+    #lab-chart {
+      width: 96px;
+      height: 24px;
+    }
+    .lab-dock {
+      flex-wrap: wrap;
+      justify-content: center;
+      border-radius: 24px;
+    }
+    .lab-btn-dock b {
+      font-variant-numeric: tabular-nums;
+    }
+    .lab-btn-dock.selected,
+    .lab-btn-dock.active {
+      background: var(--accent-soft);
+      color: #ffd7b5;
+    }
+    .lab-btn-dock.primary {
+      background: var(--accent);
+      color: #1a1209;
+      font-weight: 600;
+    }
+    .lab-btn-dock.lab-exit {
+      color: var(--text-secondary);
+    }
+    .lab-levels {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3px;
+      padding: 0 4px;
+    }
+    .lab-levels .mini-chip:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    .lab-card {
+      position: fixed;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      top: calc(70px + var(--safe-top));
+      z-index: 35;
+      width: min(440px, calc(100vw - 32px));
+      max-height: calc(100vh - 210px - var(--safe-top) - var(--safe-bottom));
+      overflow-y: auto;
+      padding: 16px 18px 14px;
+      border-radius: 22px;
+      background: rgba(18, 20, 25, 0.94);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.45;
+      animation: popIn 0.16s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    .lab-card.open {
+      display: block;
+    }
+    .lab-card-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+    .lab-card-title {
+      font-size: 19px;
+      font-weight: 650;
+      margin: 3px 0 8px;
+    }
+    .lab-card-body p {
+      margin: 0 0 9px;
+    }
+    .lab-card-body .lab-howto,
+    .lab-card-body .lab-bet-line {
+      color: var(--text-secondary);
+    }
+    .lab-card-body a {
+      color: #f8c7a0;
+    }
+    .lab-stars {
+      font-size: 26px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .lab-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .lab-btn {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .lab-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .lab-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #1a1209;
+      font-weight: 600;
+    }
+    .lab-menu-head {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 11px 2px;
+    }
+    .lab-menu-stars {
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+    .lab-menu-stars[data-stars="0"] {
+      color: var(--text-secondary);
+      opacity: 0.6;
+    }
+    .pop-item.lab-soon {
+      opacity: 0.5;
+      cursor: default;
+    }
+    .pop-item.lab-soon:hover {
+      background: transparent;
+    }
+    .lab-param {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    .lab-param input {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
     @media (max-width: 560px) {
+      .lab-card {
+        top: calc(96px + var(--safe-top));
+        max-height: calc(100vh - 250px - var(--safe-top) - var(--safe-bottom));
+        font-size: 13.5px;
+      }
+      #lab-chart {
+        width: 72px;
+      }
       .dock {
         gap: 2px;
         padding: 4px;
@@ -1243,6 +1442,18 @@
         <span class="game-xp-track"><span id="game-xp-fill" class="game-xp-fill"></span></span>
         <span id="game-combo-badge" class="game-combo-badge">×1</span>
       </button>
+    </div>
+  </div>
+
+  <div id="lab-top" class="lab-top">
+    <!-- The LAB bar takes the place of the top bar while a LAB is open (GRN-REQ-46) -->
+    <div class="hud-pill lab-bar">
+      <span id="lab-title" class="hud-stat"></span>
+      <span class="hud-sep"></span>
+      <span id="lab-day" class="hud-sub"></span>
+      <span class="hud-sep"></span>
+      <span id="lab-stat" class="hud-stat"></span>
+      <canvas id="lab-chart" width="96" height="24"></canvas>
     </div>
   </div>
 
@@ -1351,8 +1562,20 @@
         </svg>
         <span class="btn-label-hide-xs">Пресеты</span>
       </button>
+
+      <button id="btn-labs" class="dock-btn lab-entry" data-menu="labs" title="Лаборатории: реальные задачи">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/>
+          <path d="M7.5 15h9"/>
+        </svg>
+        <span class="btn-label-hide-xs">Лаборатории</span>
+      </button>
     </div>
+
+    <div id="lab-dock" class="dock lab-dock" role="toolbar"></div>
   </div>
+
+  <div id="lab-card" class="lab-card" role="dialog" aria-hidden="true"></div>
 
   <script>
     (function () {
@@ -1598,6 +1821,8 @@
         dropRippleStart: -10.0,
         hoverCell: null
       };
+      // LAB runtime (GRN-REQ-40): filled by the LABS section below; declared here because the pointer and menu code reads it
+      const labRuntime = { open: false };
 
       function formatDropShort(n) {
         if (n >= 1000000) return '+' + (n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1) + 'M';
@@ -2463,6 +2688,10 @@
       }
 
       function resetCamera() {
+        if (labRuntime.open && labRuntime.region) {
+          labFitCamera();
+          return;
+        }
         state.camX = 0.5;
         state.camY = 0.5;
         state.zoom = 1.05;
@@ -2490,6 +2719,11 @@
 
       function commitTouchPourStart(clientX, clientY) {
         const nowMs = performance.now();
+        if (labRuntime.open) {
+          state.pouring = true;
+          labPointer(clientX, clientY, 'down');
+          return;
+        }
         state.pouring = true;
         state.pourNormX = clientX;
         state.pourNormY = clientY;
@@ -2620,6 +2854,8 @@
           } else if (pendingTouch && pendingTouch.pointerId === e.pointerId) {
             pendingTouch.curX = e.clientX;
             pendingTouch.curY = e.clientY;
+          } else if (state.pouring && labRuntime.open) {
+            labPointer(e.clientX, e.clientY, 'move');
           } else if (state.pouring) {
             state.pourNormX = e.clientX;
             state.pourNormY = e.clientY;
@@ -2631,7 +2867,7 @@
               }
             }
           }
-        } else if (e.pointerType === 'mouse' && state.zoom >= 2.0) {
+        } else if (e.pointerType === 'mouse' && state.zoom >= 2.0 && !labRuntime.open) {
           inspectAt(e.clientX, e.clientY);
         }
       });
@@ -2647,8 +2883,12 @@
           const pt = pendingTouch;
           cancelPendingTouch();
           if (!isCancel && !wasPinchGesture && !state.panMode && activePointers.size === 0) {
-            const { cx, cy } = screenToGrid(pt.curX, pt.curY);
-            dropGrainsAt(cx, cy, tapAmount(), true, 'tap');
+            if (labRuntime.open) {
+              labPointer(pt.curX, pt.curY, 'down');
+            } else {
+              const { cx, cy } = screenToGrid(pt.curX, pt.curY);
+              dropGrainsAt(cx, cy, tapAmount(), true, 'tap');
+            }
           }
         }
         if (activePointers.size === 0) {
@@ -2695,13 +2935,14 @@
       const btnMaterial = document.getElementById('btn-material');
       const btnDrop = document.getElementById('btn-drop');
       const btnPreset = document.getElementById('btn-preset');
+      const btnLabs = document.getElementById('btn-labs');
       const modeToggleBtn = document.getElementById('mode-toggle-btn');
 
       function closeMenu() {
         state.openMenu = null;
         popover.classList.remove('open');
         popover.setAttribute('aria-hidden', 'true');
-        [btnRule, btnMaterial, btnDrop, btnPreset].forEach((b) => b.classList.remove('open'));
+        [btnRule, btnMaterial, btnDrop, btnPreset, btnLabs].forEach((b) => b.classList.remove('open'));
       }
 
       const SUB_TOUCH_OPTIONS = [
@@ -2809,7 +3050,7 @@
           return;
         }
         state.openMenu = type;
-        [btnRule, btnMaterial, btnDrop, btnPreset].forEach((b) => b.classList.toggle('open', b.dataset.menu === type));
+        [btnRule, btnMaterial, btnDrop, btnPreset, btnLabs].forEach((b) => b.classList.toggle('open', b.dataset.menu === type));
 
         let html = '';
         if (type === 'rule') {
@@ -2838,6 +3079,8 @@
           });
         } else if (type === 'drop') {
           html = renderDropMenuHTML();
+        } else if (type === 'labs') {
+          html = renderLabsMenuHTML();
         } else if (type === 'preset') {
           html = `<div class="pop-title">${L('Пресеты и сброс', 'Presets and reset')}</div>`;
           PRESETS.forEach((pr) => {
@@ -2902,7 +3145,7 @@
         }
 
         const item = e.target.closest('.pop-item');
-        if (!item) return;
+        if (!item || item.classList.contains('lab-soon')) return;
         const action = item.dataset.action;
         const id = item.dataset.id;
 
@@ -2914,6 +3157,10 @@
           applyPalette(parseInt(id, 10));
         } else if (action === 'preset') {
           applyPreset(id);
+        } else if (action === 'lab-scenario') {
+          openScenario(id);
+        } else if (action === 'lab-sandbox') {
+          openLabSandbox();
         }
         closeMenu();
       });
@@ -3659,11 +3906,900 @@
       });
 
       // ------------------------------------------------------------
+      // LABS: real-life problems as MODELS on the GRID (OWNER GRN-IN-36, GRN-IN-40; system.cue GRN-ADR-10).
+      // A LAB saves the SANDBOX field, runs its own step, count and display shaders on the same GRID textures
+      // and restores the field when it closes. SCENARIOS are data (OUTBREAK_SCENARIOS); progress is GRN-DC-04.
+      // ------------------------------------------------------------
+      // HOUSEHOLD states of the Outbreak LAB (GRN-REQ-42): bits 0..3 state, bits 8..15 age (I) or days left (Q)
+      const EPI = { S: 0, I: 1, R: 2, V: 3, Q: 4, X: 5 };
+      const EPI_QUARANTINE_DAYS = 14;
+      const EPI_SIM_FS = `#version 300 es
+        precision highp float;
+        precision highp int;
+        precision highp usampler2D;
+        uniform usampler2D u_state;
+        uniform usampler2D u_odo;
+        uniform int u_gridSize;
+        uniform uint u_seed;
+        uniform float u_beta;
+        uniform uint u_days;
+        in vec2 v_uv;
+        layout(location = 0) out uvec4 outColor;
+        // Odometer: how many times each HOUSEHOLD was infected
+        layout(location = 1) out uvec4 outOdo;
+        uint getV(ivec2 p) {
+          if (p.x < 0 || p.y < 0 || p.x >= u_gridSize || p.y >= u_gridSize) return 5u;
+          return texelFetch(u_state, p, 0).r;
+        }
+        uint hash(ivec2 p, uint s) {
+          uint h = uint(p.x) * 374761393u + uint(p.y) * 668265263u + s * 1442695041u;
+          h = (h ^ (h >> 13u)) * 1274126177u;
+          return h ^ (h >> 16u);
+        }
+        float rnd(ivec2 p, uint s) { return float(hash(p, s) >> 8u) / 16777216.0; }
+        void main() {
+          ivec2 p = ivec2(gl_FragCoord.xy);
+          uint v = getV(p);
+          uint s = v & 15u;
+          uint age = v >> 8u;
+          uint nv = v;
+          uint inf = 0u;
+          if (s == 0u) {
+            // Each infected neighbour passes the infection on with probability u_beta, independently
+            bool got = false;
+            if ((getV(p + ivec2(0, 1)) & 15u) == 1u && rnd(p, u_seed) < u_beta) got = true;
+            if ((getV(p + ivec2(0, -1)) & 15u) == 1u && rnd(p, u_seed + 0x9E3779B9u) < u_beta) got = true;
+            if ((getV(p + ivec2(1, 0)) & 15u) == 1u && rnd(p, u_seed + 0x3C6EF372u) < u_beta) got = true;
+            if ((getV(p + ivec2(-1, 0)) & 15u) == 1u && rnd(p, u_seed + 0xDAA66D2Bu) < u_beta) got = true;
+            if (got) { nv = 1u; inf = 1u; }
+          } else if (s == 1u) {
+            uint a = age + 1u;
+            nv = a >= u_days ? 2u : (1u | (a << 8u));
+          } else if (s == 4u) {
+            nv = age <= 1u ? 0u : (4u | ((age - 1u) << 8u));
+          }
+          outColor = uvec4(nv, 0u, 0u, 1u);
+          outOdo = uvec4(texelFetch(u_odo, p, 0).r + inf, 0u, 0u, 1u);
+        }
+      `;
+      // Counts per 32x32 block: r = S | I << 16, g = R | V << 16, b = Q | X << 16, a = infections
+      const EPI_REDUCE_FS = `#version 300 es
+        precision highp float;
+        precision highp int;
+        precision highp usampler2D;
+        uniform usampler2D u_state;
+        uniform usampler2D u_odo;
+        out uvec4 outColor;
+        void main() {
+          ivec2 b = ivec2(gl_FragCoord.xy) * ${RED_BLOCK};
+          uint c[6] = uint[6](0u, 0u, 0u, 0u, 0u, 0u);
+          uint odo = 0u;
+          for (int y = 0; y < ${RED_BLOCK}; y++) {
+            for (int x = 0; x < ${RED_BLOCK}; x++) {
+              ivec2 q = b + ivec2(x, y);
+              uint s = min(texelFetch(u_state, q, 0).r & 15u, 5u);
+              c[s] += 1u;
+              odo += texelFetch(u_odo, q, 0).r;
+            }
+          }
+          outColor = uvec4(c[0] | (c[1] << 16u), c[2] | (c[3] << 16u), c[4] | (c[5] << 16u), odo);
+        }
+      `;
+      const EPI_DISPLAY_FS = `#version 300 es
+        precision highp float;
+        precision highp int;
+        precision highp usampler2D;
+        uniform usampler2D u_state;
+        uniform int u_gridSize;
+        uniform vec2 u_resolution;
+        uniform vec2 u_cam;
+        uniform float u_zoom;
+        uniform float u_time;
+        uniform vec3 u_col[6];
+        uniform vec3 u_bg;
+        in vec2 v_uv;
+        out vec4 fragColor;
+        void main() {
+          vec2 aspect = vec2(u_resolution.x / min(u_resolution.x, u_resolution.y),
+                             u_resolution.y / min(u_resolution.x, u_resolution.y));
+          vec2 gridUV = u_cam + (v_uv - 0.5) * aspect / u_zoom;
+          if (gridUV.x < 0.0 || gridUV.y < 0.0 || gridUV.x >= 1.0 || gridUV.y >= 1.0) {
+            fragColor = vec4(u_bg * 0.55, 1.0);
+            return;
+          }
+          float gridF = float(u_gridSize);
+          float cellPx = (min(u_resolution.x, u_resolution.y) * u_zoom) / gridF;
+          vec2 cf = gridUV * gridF;
+          ivec2 c = clamp(ivec2(floor(cf)), ivec2(0), ivec2(u_gridSize - 1));
+          vec2 l = fract(cf);
+          uint s = min(texelFetch(u_state, c, 0).r & 15u, 5u);
+          if (s == 5u) {
+            fragColor = vec4(u_bg * 0.8, 1.0);
+            return;
+          }
+          vec3 col = u_col[int(s)];
+          vec2 d = abs(l - 0.5);
+          if (s == 1u) col *= 0.82 + 0.3 * (0.5 + 0.5 * sin(u_time * 6.0 + float(c.x + c.y) * 0.7));
+          if (s == 4u) col *= 0.72 + 0.4 * step(0.5, fract((l.x + l.y) * 2.0));
+          if (s == 3u && cellPx > 10.0) {
+            bool plus = (d.x < 0.07 && d.y < 0.27) || (d.y < 0.07 && d.x < 0.27);
+            col = mix(col, vec3(1.0), plus ? 0.65 : 0.0);
+          }
+          // A gap of about one pixel between HOUSEHOLDS once a cell is 9 px wide; none below that, so no moire
+          float gap = cellPx >= 9.0 ? min(0.1, 0.6 / cellPx) : 0.0;
+          float inside = step(max(d.x, d.y), 0.5 - gap);
+          fragColor = vec4(mix(u_bg, col, inside), 1.0);
+        }
+      `;
+      const epiSimProg = createProgram(QUAD_VS, EPI_SIM_FS);
+      const epiReduceProg = createProgram(QUAD_VS, EPI_REDUCE_FS);
+      const epiDispProg = createProgram(QUAD_VS, EPI_DISPLAY_FS);
+      // Healthy, infected, recovered, vaccinated, quarantined, no household
+      const EPI_COLORS = ['#3d8b6e', '#ff5b4f', '#5d6472', '#4aa3ff', '#f2b441', '#0d1117'];
+      const epiColRgb = new Float32Array([].concat(...EPI_COLORS.map(hexToRgb01)));
+      const epiReduceBuf = new Uint32Array(RED_SIZE * RED_SIZE * 4);
+
+      const LAB_STORAGE_KEY = 'granula_labs_v1';
+      let labProgress = { v: 1, stars: {}, best: {} };
+      try {
+        const raw = JSON.parse(localStorage.getItem(LAB_STORAGE_KEY) || 'null');
+        if (raw && raw.v === 1 && raw.stars && raw.best) labProgress = raw;
+      } catch (_) {}
+      function saveLabProgress() {
+        try { localStorage.setItem(LAB_STORAGE_KEY, JSON.stringify(labProgress)); } catch (_) {}
+      }
+
+      const LAB_SOURCES = {
+        firefighter: { title: 'Feldheim, Hod. 3/2 Firefighters are not enough. arXiv:1005.1694', url: 'https://arxiv.org/abs/1005.1694' },
+        lattice: { title: 'Epidemic models on lattices. Wikipedia', url: 'https://en.wikipedia.org/wiki/Epidemic_models_on_lattices' },
+        placement: { title: 'Barnett et al. COVID on trees and infinite grids. arXiv:2409.14303', url: 'https://arxiv.org/abs/2409.14303' },
+        whn: { title: 'Salathé, Case. What Happens Next? COVID-19 Futures, Explained With Playable Simulations', url: 'https://ncase.me/covid-19/' }
+      };
+
+      // The four SCENARIOS of the Outbreak LAB (GRN-REQ-44). Coordinates are local to the region; the region is centred on the GRID.
+      // Numbers were tuned on a replica of EPI_SIM_FS (trace.json grn_labs_tuning).
+      const OUTBREAK_SCENARIOS = [
+        {
+          id: 'ob1', w: 41, h: 41, seed: 1, beta: 1, days: 1, mode: 'turn', dosesPerDay: 2, sparks: [[20, 20]],
+          name: L('Одна искра', 'One spark'),
+          short: L('2 дозы в день против одной искры', '2 doses a day against one spark'),
+          brief: L('Вы — санитарный врач посёлка из 1 681 дома. В центре заболел один дом. Каждый день вы прививаете 2 дома, затем болезнь переходит на всех незащищённых соседей больных домов, а больные выздоравливают. Остановите вспышку, пока она не дошла до края посёлка.',
+            'You are the health officer of a town of 1,681 households. One household in the centre is infected. Each day you vaccinate 2 households; then the infection passes to every unprotected neighbour of an infected household, and the infected recover. Stop the outbreak before it reaches the edge of the town.'),
+          howto: L('Нажимайте на зелёные дома, чтобы привить их. После второй дозы наступает следующий день.', 'Tap green households to vaccinate them. After the second dose the next day starts.'),
+          bet: { q: L('Хватит ли 2 доз в день, чтобы остановить одну искру?', 'Are 2 doses a day enough to stop one spark?'), options: [L('Да', 'Yes'), L('Нет', 'No')], answer: 0 },
+          why: L('За день вспышка продвигается только на один дом. Две дозы в день позволяют строить стену быстрее, чем растёт фронт; одной дозы в день не хватает.',
+            'Each day the outbreak moves only one household further. Two doses a day build a wall faster than the front grows; one dose a day does not.'),
+          real: L('Это задача о пожарных из теории графов, её применяют и к вакцинации: на бесконечной квадратной сетке 2 защиты за ход сдерживают один очаг, а 1 — нет.',
+            'This is the firefighter problem of graph theory, also used for vaccination: on an endless square grid 2 protections a turn can contain a single source and 1 cannot.'),
+          limits: L('В жизни заражение при контакте не гарантировано, а люди встречают не только 4 соседей.', 'Real infection is not certain on every contact, and people meet more than their 4 neighbours.'),
+          source: 'firefighter'
+        },
+        {
+          id: 'ob2', w: 96, h: 96, seed: 7, beta: 0.2, days: 5, mode: 'level', rate: 16, sparks: [[44, 50], [52, 45], [47, 40], [55, 53], [40, 47]],
+          name: L('Порог', 'Threshold'),
+          short: L('Сколько дистанцирования достаточно', 'How much distancing is enough'),
+          brief: L('В городе из 9 216 домов пять заражённых домов. Больной дом заражает каждого здорового соседа с шансом 20 % в день и болеет 5 дней. До начала вспышки выберите уровень дистанцирования: он снижает этот шанс. Каждые 10 % дистанцирования стоят 4 очка.',
+            'A town of 9,216 households has five infected households. An infected household infects each healthy neighbour with a 20 % chance a day and stays infected for 5 days. Before the outbreak runs, choose a level of distancing, which lowers that chance. Each 10 % of distancing costs 4 points.'),
+          howto: L('Выберите уровень внизу и нажмите «Запуск».', 'Choose a level below and press Run.'),
+          bet: { q: L('Какой наименьший уровень дистанцирования спасёт большинство домов?', 'What is the least distancing that saves most households?'), options: ['20 %', '50 %', '80 %'], answer: 1 },
+          why: L('Каждый больной дом передаёт болезнь с некоторым шансом. Ниже критического значения цепочки затухают сами, выше — соединяются и пересекают город. Около порога малое изменение решает всё, а сверх порога дистанцирование почти ничего не добавляет.',
+            'Each infected household passes the infection on with some chance. Below a critical value the chains die out on their own; above it they join up and cross the town. Near the threshold a small change decides everything, and distancing beyond it adds almost nothing.'),
+          real: L('Модели эпидемий на решётке показывают этот порог; это тот же переход, что и перколяция.', 'Epidemic models on lattices show this threshold; it is the same transition as percolation.'),
+          limits: L('Здесь у дома 4 контакта; у реальных людей есть дальние связи, и болезнь распространяется легче.', 'Here a household has 4 contacts; real people also have long-range contacts, which make spread easier.'),
+          source: 'lattice'
+        },
+        {
+          id: 'ob3', w: 96, h: 64, seed: 5, beta: 0.2, days: 5, mode: 'place', rate: 10, doses: 8, sparks: [], runSparks: [[12, 20], [30, 52], [22, 34]],
+          river: { x0: 46, x1: 50, bridges: [[14, 17], [46, 49]] },
+          name: L('Мало доз', 'Too few doses'),
+          short: L('8 доз до вспышки', '8 doses before the outbreak'),
+          brief: L('Город разделён рекой на два района, их соединяют два моста. Скоро болезнь придёт в западный район, неизвестно куда. У вас 8 доз; привейте 8 домов до начала вспышки.',
+            'A river splits the town into two districts joined by two bridges. Soon the infection will arrive somewhere in the western district. You have 8 doses; vaccinate 8 households before the outbreak starts.'),
+          howto: L('Нажмите на дома, чтобы привить их, затем «Запуск». «Наугад» раздаст оставшиеся дозы случайно.', 'Tap households to vaccinate them, then press Run. Scatter gives the remaining doses at random.'),
+          bet: { q: L('Где 8 доз защитят больше домов?', 'Where do 8 doses protect more households?'), options: [L('Разбросать по городу', 'Spread across the town'), L('Там, где районы соединяются', 'Where the districts meet')], answer: 1 },
+          why: L('Районы соприкасаются только на мостах. Привитые дома на обоих мостах перекрывают все пути, и болезнь не переходит реку; дозы, разбросанные по городу, оставляют пути открытыми. Стена с одной дырой — не стена.',
+            'The districts touch only at the bridges. Vaccinated households across both bridges cut every path, so the outbreak cannot cross; doses spread across the town leave the paths open. A wall with one gap is no wall.'),
+          real: L('Куда поставить защиту, чтобы остановить распространение, изучают как задачу вакцинации и пожарных на графах и сетках.', 'Where to place protection so that spread stops is studied as vaccination and firefighting on graphs and grids.'),
+          limits: L('Реальные города редко делятся так чисто, и люди перемещаются мимо любой преграды.', 'Real towns are rarely split this cleanly, and people travel past any single barrier.'),
+          source: 'placement'
+        },
+        {
+          id: 'ob4', w: 96, h: 96, seed: 3, beta: 0.2, days: 5, mode: 'timing', rate: 3, budget: 20, factor: 0.1, sparks: [[30, 35], [60, 28], [45, 62], [68, 66]],
+          name: L('Действуй рано', 'Act early'),
+          short: L('20 дней сильного дистанцирования', '20 days of strong distancing'),
+          brief: L('В городе четыре заражённых дома. У вас 20 дней сильного дистанцирования: оно снижает передачу в 10 раз, пока включено. Каждый день стоит пол-очка. Когда больных не останется, вспышка закончится.',
+            'A town has four infected households. You have 20 days of strong distancing, which cuts transmission tenfold while it is on. Each day used costs half a point. The outbreak ends when no infected household remains.'),
+          howto: L('Нажмите «Запуск». Кнопка «Дистанцирование» включает и выключает меры; бюджет расходуется, пока они включены.', 'Press Run. The Distancing button switches the measure on and off; the budget drains while it is on.'),
+          bet: { q: L('Когда лучше начать 20 дней дистанцирования?', 'When should the 20 days of distancing start?'), options: [L('Сразу', 'At once'), L('Когда рост станет заметен', 'When cases clearly rise'), L('На пике', 'At the peak')], answer: 0 },
+          why: L('Дистанцирование работает, обрывая цепочки заражений. Включённое рано, оно за несколько дней обрывает несколько цепочек; включённое поздно, должно оборвать многие, длится дольше, и часть цепочек уходит. Выключенное, пока остались больные, оно даёт вспышке вернуться.',
+            'Distancing works by breaking chains of infection. Started early it breaks a few chains in a few days; started late it must break many, takes longer, and some escape. Switched off while infected households remain, it lets the outbreak return.'),
+          real: L('Интерактивное объяснение «What Happens Next?» показывает те же механизмы на стандартной модели эпидемии.', 'The playable explanation What Happens Next? shows the same mechanisms with a standard epidemic model.'),
+          limits: L('Здесь дистанцирование идеально и стоит одинаково каждый день; реальные меры протекают, а их цена растёт.', 'Here distancing is perfect and costs the same every day; real measures leak and their costs grow.'),
+          source: 'whn'
+        }
+      ];
+      const OUTBREAK_SANDBOX = { id: 'sandbox', w: 128, h: 128, seed: 9, beta: 0.2, days: 5, mode: 'sandbox', rate: 10, sparks: [[64, 64]] };
+      const LAB_LIST = [
+        { id: 'outbreak', ready: true, name: L('Эпидемия', 'Outbreak'), desc: L('Контроль эпидемии: прививки, карантин, дистанцирование', 'Epidemic control: vaccines, quarantine, distancing') },
+        { id: 'blackout', ready: false, name: L('Блэкаут', 'Blackout'), desc: L('Каскадные отказы в сети — скоро', 'Cascading failures in a network: coming next') },
+        { id: 'swarm', ready: false, name: L('Рой', 'Swarm'), desc: L('Управление роем без лидера — скоро', 'Steering a swarm with no leader: coming') },
+        { id: 'wildfire', ready: false, name: L('Пожар', 'Wildfire'), desc: L('Профилактика против тушения — скоро', 'Prevention against suppression: coming') }
+      ];
+
+      Object.assign(labRuntime, {
+        open: false, labId: null, sc: null, scenarioId: null, phase: null, running: false, snapshot: null,
+        region: null, step: 0, day: 0, acc: 0, lastTs: 0, tool: 'vaccinate', bet: null, result: null,
+        dosesToday: 0, dosesLeft: 0, level: 0, distOn: false, distLeft: 0, distUsed: 0, distStart: -1,
+        counts: { S: 0, I: 0, R: 0, V: 0, Q: 0, X: 0 }, infections: 0, sparked: 0, households: 0, escaped: false,
+        history: [], lastCell: -1, advancing: false,
+        params: { beta: 0.2, days: 5, dist: 0 }
+      });
+
+      const labTop = document.getElementById('lab-top');
+      const labDock = document.getElementById('lab-dock');
+      const labCard = document.getElementById('lab-card');
+      const labChart = document.getElementById('lab-chart');
+      btnLabs.querySelector('span').textContent = L('Лаборатории', 'Labs');
+      labDock.setAttribute('aria-label', L('Управление лабораторией', 'Lab controls'));
+      labCard.setAttribute('aria-label', L('Сценарий', 'Scenario'));
+
+      function labCellWrite(x, y, v) {
+        const one = new Uint32Array([v >>> 0]);
+        gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, x, y, 1, 1, gl.RED_INTEGER, gl.UNSIGNED_INT, one);
+      }
+      function labCellRead(x, y) {
+        const one = new Uint32Array(1);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
+        gl.readPixels(x, y, 1, 1, gl.RED_INTEGER, gl.UNSIGNED_INT, one);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        return one[0];
+      }
+      function labInRegion(x, y) {
+        const r = labRuntime.region;
+        return r && x >= r.x0 && y >= r.y0 && x < r.x0 + r.w && y < r.y0 + r.h;
+      }
+
+      // Build the world of a SCENARIO: X outside the region, S inside, the river with its bridges, then the sparks
+      function labBuildWorld(sc) {
+        const G = GRID_SIZE;
+        const x0 = (G >> 1) - (sc.w >> 1);
+        const y0 = (G >> 1) - (sc.h >> 1);
+        const arr = new Uint32Array(G * G).fill(EPI.X);
+        for (let y = 0; y < sc.h; y++) arr.fill(EPI.S, (y0 + y) * G + x0, (y0 + y) * G + x0 + sc.w);
+        if (sc.river) {
+          for (let y = 0; y < sc.h; y++) {
+            const onBridge = sc.river.bridges.some(([a, b]) => y >= a && y < b);
+            if (!onBridge) for (let x = sc.river.x0; x < sc.river.x1; x++) arr[(y0 + y) * G + x0 + x] = EPI.X;
+          }
+        }
+        labRuntime.sparked = 0;
+        sc.sparks.forEach(([x, y]) => {
+          const i = (y0 + y) * G + x0 + x;
+          if (arr[i] === EPI.S) { arr[i] = EPI.I; labRuntime.sparked++; }
+        });
+        labRuntime.region = { x0, y0, w: sc.w, h: sc.h };
+        uploadGrid(arr);
+        clearOdometer();
+      }
+
+      function labFitCamera() {
+        const r = labRuntime.region;
+        if (!r) return;
+        state.camX = (r.x0 + r.w / 2) / GRID_SIZE;
+        state.camY = (r.y0 + r.h / 2) / GRID_SIZE;
+        state.zoom = Math.min(state.maxZoom, (0.74 * GRID_SIZE) / Math.max(r.w, r.h));
+        clampCamera();
+      }
+
+      function labMeasure() {
+        gl.useProgram(epiReduceProg);
+        gl.bindVertexArray(vao);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, reduceFbo);
+        gl.viewport(0, 0, RED_SIZE, RED_SIZE);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, odoTextures[curIdx]);
+        gl.uniform1i(gl.getUniformLocation(epiReduceProg, 'u_state'), 0);
+        gl.uniform1i(gl.getUniformLocation(epiReduceProg, 'u_odo'), 1);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        gl.readPixels(0, 0, RED_SIZE, RED_SIZE, gl.RGBA_INTEGER, gl.UNSIGNED_INT, epiReduceBuf);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.activeTexture(gl.TEXTURE0);
+        const c = { S: 0, I: 0, R: 0, V: 0, Q: 0, X: 0 };
+        let inf = 0;
+        for (let i = 0; i < RED_SIZE * RED_SIZE; i++) {
+          const r = epiReduceBuf[i * 4], g = epiReduceBuf[i * 4 + 1], b = epiReduceBuf[i * 4 + 2];
+          c.S += r & 0xffff; c.I += r >>> 16; c.R += g & 0xffff; c.V += g >>> 16; c.Q += b & 0xffff; c.X += b >>> 16;
+          inf += epiReduceBuf[i * 4 + 3];
+        }
+        labRuntime.counts = c;
+        labRuntime.households = GRID_SIZE * GRID_SIZE - c.X;
+        labRuntime.infections = inf + labRuntime.sparked;
+        return c;
+      }
+
+      function labBeta() {
+        const sc = labRuntime.sc;
+        if (sc.mode === 'sandbox') return labRuntime.params.beta * (1 - labRuntime.params.dist / 100);
+        if (sc.mode === 'level') return sc.beta * (1 - labRuntime.level / 100);
+        if (sc.mode === 'timing' && labRuntime.distOn) return sc.beta * sc.factor;
+        return sc.beta;
+      }
+
+      // One day of the OUTBREAK RULE (GRN-REQ-42); the distancing budget drains while distancing is on (GRN-REQ-43)
+      function labStepDay() {
+        const sc = labRuntime.sc;
+        if (sc.mode === 'timing' && labRuntime.distOn) {
+          if (labRuntime.distLeft <= 0) labRuntime.distOn = false;
+          else {
+            labRuntime.distLeft--;
+            labRuntime.distUsed++;
+            if (labRuntime.distStart < 0) labRuntime.distStart = labRuntime.day;
+          }
+        }
+        const beta = labBeta();
+        if (sc.mode === 'timing' && labRuntime.distLeft <= 0 && labRuntime.distOn) labRuntime.distOn = false;
+        gl.useProgram(epiSimProg);
+        gl.bindVertexArray(vao);
+        gl.viewport(0, 0, GRID_SIZE, GRID_SIZE);
+        gl.uniform1i(gl.getUniformLocation(epiSimProg, 'u_gridSize'), GRID_SIZE);
+        gl.uniform1f(gl.getUniformLocation(epiSimProg, 'u_beta'), beta);
+        gl.uniform1ui(gl.getUniformLocation(epiSimProg, 'u_days'), sc.mode === 'sandbox' ? labRuntime.params.days : sc.days);
+        gl.uniform1ui(gl.getUniformLocation(epiSimProg, 'u_seed'), (Math.imul(sc.seed, 2654435761) + Math.imul(labRuntime.step, 40503)) >>> 0);
+        const nextIdx = 1 - curIdx;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[nextIdx]);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, odoTextures[curIdx]);
+        gl.uniform1i(gl.getUniformLocation(epiSimProg, 'u_odo'), 1);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+        gl.uniform1i(gl.getUniformLocation(epiSimProg, 'u_state'), 0);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        curIdx = nextIdx;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        labRuntime.step++;
+        labRuntime.day++;
+      }
+
+      function labRecordDay() {
+        const c = labRuntime.counts;
+        labRuntime.history.push([labRuntime.day, c.I, labRuntime.infections]);
+        if (labRuntime.history.length > 2000) labRuntime.history.shift();
+      }
+
+      function labBorderInfected() {
+        const r = labRuntime.region;
+        const buf = new Uint32Array(r.w * r.h);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
+        gl.readPixels(r.x0, r.y0, r.w, r.h, gl.RED_INTEGER, gl.UNSIGNED_INT, buf);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        for (let x = 0; x < r.w; x++) {
+          if ((buf[x] & 15) === EPI.I || (buf[(r.h - 1) * r.w + x] & 15) === EPI.I) return true;
+        }
+        for (let y = 0; y < r.h; y++) {
+          if ((buf[y * r.w] & 15) === EPI.I || (buf[y * r.w + r.w - 1] & 15) === EPI.I) return true;
+        }
+        return false;
+      }
+
+      // Turn mode (One spark): the day advances after the doses of the day or Skip day
+      function labAdvanceTurn() {
+        if (!labRuntime.open || !labRuntime.running) return;
+        labStepDay();
+        labMeasure();
+        labRecordDay();
+        if (labBorderInfected()) labRuntime.escaped = true;
+        labRuntime.dosesToday = labRuntime.sc.dosesPerDay;
+        if (labRuntime.counts.I === 0 || labRuntime.escaped || labRuntime.day >= 80) labFinish();
+        else renderLabDock();
+        updateLabTop();
+      }
+
+      function labStars(sc, v) {
+        if (sc.id === 'ob1') return v.escaped || v.I > 0 ? 0 : v.lost <= 24 ? 3 : v.lost <= 50 ? 2 : 1;
+        if (sc.id === 'ob2') return v.score >= 78 ? 3 : v.score >= 70 ? 2 : v.score >= 50 ? 1 : 0;
+        if (sc.id === 'ob3') return v.saved >= 0.5 ? 3 : v.saved >= 0.25 ? 2 : v.saved >= 0.05 ? 1 : 0;
+        return v.score >= 96 ? 3 : v.score >= 90 ? 2 : v.score >= 50 ? 1 : 0;
+      }
+
+      // Score of a finished SCENARIO (GRN-REQ-44): the outcome of the MODEL, never activity
+      function labFinish() {
+        const sc = labRuntime.sc;
+        labRuntime.running = false;
+        const c = labMeasure();
+        const hh = labRuntime.households;
+        const v = { I: c.I, escaped: labRuntime.escaped, lost: hh - c.S - c.V - c.Q, saved: (c.S + c.V + c.Q) / hh, days: labRuntime.day };
+        if (sc.id === 'ob1') v.score = v.lost;
+        else if (sc.id === 'ob2') v.score = Math.round(100 * v.saved - 0.4 * labRuntime.level);
+        else if (sc.id === 'ob3') v.score = Math.round(1000 * v.saved) / 10;
+        else v.score = Math.round(100 * v.saved - labRuntime.distUsed / 2);
+        v.stars = labStars(sc, v);
+        v.betRight = labRuntime.bet === sc.bet.answer;
+        labRuntime.result = v;
+        if (v.stars > (labProgress.stars[sc.id] || 0)) labProgress.stars[sc.id] = v.stars;
+        const better = sc.id === 'ob1' ? (labProgress.best[sc.id] === undefined || (v.stars > 0 && v.score < labProgress.best[sc.id])) : (labProgress.best[sc.id] === undefined || v.score > labProgress.best[sc.id]);
+        if (better && (sc.id !== 'ob1' || v.stars > 0)) labProgress.best[sc.id] = v.score;
+        saveLabProgress();
+        labSetPhase('result');
+      }
+
+      function pct(x) { return (Math.round(x * 1000) / 10).toLocaleString(uiLocale()) + ' %'; }
+      function starText(n) { return '★'.repeat(n) + '☆'.repeat(3 - n); }
+
+      function labResultLines() {
+        const sc = labRuntime.sc, v = labRuntime.result;
+        if (sc.id === 'ob1') {
+          if (v.escaped) return [L(`Вспышка дошла до края посёлка на ${v.days}-й день.`, `The outbreak reached the edge of the town on day ${v.days}.`)];
+          return [L(`Вспышка остановлена на ${v.days}-й день. Потеряно домов: ${v.lost}.`, `Outbreak stopped on day ${v.days}. Households lost: ${v.lost}.`),
+            L('3 звезды: не больше 24 потерь; 2 звезды: не больше 50.', '3 stars: at most 24 lost; 2 stars: at most 50.')];
+        }
+        if (sc.id === 'ob2') return [L(`Дистанцирование ${labRuntime.level} %: никогда не болели ${pct(v.saved)} домов за ${v.days} дн.`, `Distancing ${labRuntime.level} %: ${pct(v.saved)} of households were never infected, in ${v.days} days.`),
+          L(`Очки: ${Math.round(100 * v.saved)} за спасённых минус ${Math.round(0.4 * labRuntime.level)} за дистанцирование = ${v.score}.`, `Score: ${Math.round(100 * v.saved)} for households saved minus ${Math.round(0.4 * labRuntime.level)} for distancing = ${v.score}.`)];
+        if (sc.id === 'ob3') return [L(`Никогда не болели ${pct(v.saved)} домов.`, `${pct(v.saved)} of households were never infected.`),
+          L('3 звезды: не меньше 50 %.', '3 stars: at least 50 %.')];
+        const started = labRuntime.distStart < 0 ? L('не включалось', 'was never used') : L(`началось на ${labRuntime.distStart}-й день и длилось ${labRuntime.distUsed} дн.`, `started on day ${labRuntime.distStart} and lasted ${labRuntime.distUsed} days`);
+        return [L(`Дистанцирование ${started}. Никогда не болели ${pct(v.saved)} домов.`, `Distancing ${started}. ${pct(v.saved)} of households were never infected.`),
+          L(`Очки: ${Math.round(100 * v.saved)} минус ${labRuntime.distUsed / 2} за дни мер = ${v.score}.`, `Score: ${Math.round(100 * v.saved)} minus ${labRuntime.distUsed / 2} for the days used = ${v.score}.`)];
+      }
+
+      function esc(s) { return String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch])); }
+      function tipAttr(text, code) { return ` data-tip="${esc(text)}" data-tip-code="${code}"`; }
+
+      // Brief, bet, result and debrief cards (GRN-REQ-41)
+      function renderLabCard() {
+        const sc = labRuntime.sc;
+        const ph = labRuntime.phase;
+        const show = labRuntime.open && sc && sc.mode !== 'sandbox' && ['brief', 'bet', 'result', 'debrief'].includes(ph);
+        labCard.classList.toggle('open', !!show);
+        labCard.setAttribute('aria-hidden', show ? 'false' : 'true');
+        if (!show) return;
+        const idx = OUTBREAK_SCENARIOS.indexOf(sc) + 1;
+        let kicker = `${L('Эпидемия', 'Outbreak')} · ${idx}/4`;
+        let title = sc.name, body = '', actions = '';
+        if (ph === 'brief') {
+          body = `<p>${esc(sc.brief)}</p><p class="lab-howto">${esc(sc.howto)}</p>`;
+          actions = `<button id="lab-start" class="lab-btn primary" type="button">${L('Начать', 'Start')}</button>`;
+        } else if (ph === 'bet') {
+          kicker += ` · ${L('Ставка', 'Your bet')}`;
+          body = `<p>${esc(sc.bet.q)}</p>`;
+          actions = sc.bet.options.map((o, i) => `<button class="lab-btn lab-bet-option" data-i="${i}" type="button">${esc(o)}</button>`).join('');
+        } else if (ph === 'result') {
+          const v = labRuntime.result;
+          kicker += ` · ${L('Итог', 'Result')}`;
+          body = `<div class="lab-stars" aria-label="${v.stars} ${L('из 3', 'of 3')}">${starText(v.stars)}</div>` +
+            labResultLines().map((t) => `<p>${esc(t)}</p>`).join('') +
+            `<p class="lab-bet-line">${L('Ваша ставка', 'Your bet')}: ${esc(sc.bet.options[labRuntime.bet] || '—')} — ${v.betRight ? L('верно', 'right') : L('неверно', 'wrong')}.</p>`;
+          actions = `<button id="lab-debrief" class="lab-btn primary" type="button">${L('Разбор', 'Debrief')}</button>` +
+            `<button id="lab-replay" class="lab-btn" type="button">${L('Ещё раз', 'Replay')}</button>`;
+        } else if (ph === 'debrief') {
+          kicker += ` · ${L('Разбор', 'Debrief')}`;
+          const src = LAB_SOURCES[sc.source];
+          body = `<p><b>${L('Что произошло', 'What happened')}.</b> ${esc(labResultLines()[0])}</p>` +
+            `<p><b>${L('Почему', 'Why')}.</b> ${esc(sc.why)}</p>` +
+            `<p><b>${L('Где это в жизни', 'Where it is real')}.</b> ${esc(sc.real)} <a class="lab-source" href="${src.url}" target="_blank" rel="noopener noreferrer">${esc(src.title)}</a></p>` +
+            `<p><b>${L('Чего нет в модели', 'What the model leaves out')}.</b> ${esc(sc.limits)}</p>`;
+          const next = OUTBREAK_SCENARIOS[idx];
+          actions = `<button id="lab-replay" class="lab-btn" type="button">${L('Ещё раз', 'Replay')}</button>` +
+            `<button id="lab-next" class="lab-btn primary" type="button">${next ? L('Дальше: ', 'Next: ') + esc(next.name) : L('Песочница', 'Sandbox')}</button>`;
+        }
+        labCard.innerHTML = `<div class="lab-card-kicker">${esc(kicker)}</div><div class="lab-card-title">${esc(title)}</div>` +
+          `<div class="lab-card-body">${body}</div><div class="lab-card-actions">${actions}</div>`;
+      }
+
+      const LAB_TIP = {
+        exit: [L('Закрыть лабораторию и вернуть песчаное поле как было.', 'Close the Lab and return the sandpile field as it was.'), 'GRN-AC-40'],
+        menu: [L('Выбрать другой сценарий или песочницу.', 'Choose another scenario or the sandbox.'), 'GRN-AC-40'],
+        vaccinate: [L('Привить дом: нажмите на зелёный дом. Привитый дом не заболеет.', 'Vaccinate: tap a green household. A vaccinated household cannot be infected.'), 'GRN-AC-43'],
+        spark: [L('Заразить дом: нажмите на зелёный дом.', 'Infect: tap a green household.'), 'GRN-AC-45'],
+        quarantine: [L('Карантин: проведите по домам; 14 дней они не заражаются и не заражают.', 'Quarantine: drag over households; for 14 days they cannot be infected or infect.'), 'GRN-AC-43'],
+        skip: [L('Пропустить день без прививок.', 'Pass a day without doses.'), 'GRN-AC-43'],
+        run: [L('Запустить вспышку.', 'Run the outbreak.'), 'GRN-AC-44'],
+        scatter: [L('Раздать оставшиеся дозы наугад.', 'Give the remaining doses at random.'), 'GRN-AC-44'],
+        level: [L('Уровень дистанцирования: на сколько процентов снижается передача.', 'Distancing level: how many percent transmission drops.'), 'GRN-AC-44'],
+        dist: [L('Дистанцирование: вкл или выкл. Бюджет расходуется, пока оно включено.', 'Distancing: on or off. The budget drains while it is on.'), 'GRN-AC-43'],
+        settings: [L('Параметры модели: передача, дни болезни, дистанцирование.', 'Model settings: transmission, days infected, distancing.'), 'GRN-AC-45'],
+        reset: [L('Начать заново: все дома здоровы, один больной в центре.', 'Start again: every household healthy, one infected in the centre.'), 'GRN-AC-45']
+      };
+      const ICON = {
+        exit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+        menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+        vaccinate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
+        spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
+        quarantine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16"/></svg>'
+      };
+      function labBtn(id, cls, label, tip, extra) {
+        return `<button ${id ? `id="${id}" ` : ''}class="dock-btn lab-btn-dock ${cls || ''}" type="button"${tip ? tipAttr(tip[0], tip[1]) : ''}${extra || ''}>${label}</button>`;
+      }
+
+      // The LAB dock replaces the SANDBOX dock while a LAB is open (GRN-REQ-40, GRN-REQ-43)
+      function renderLabDock() {
+        if (!labRuntime.open) { labDock.innerHTML = ''; return; }
+        const sc = labRuntime.sc;
+        const ph = labRuntime.phase;
+        let html = '';
+        if (ph === 'play' || ph === 'sandbox') {
+          if (sc.mode === 'turn') {
+            html += labBtn('lab-tool-vaccinate', 'lab-tool selected', `${ICON.vaccinate}<span>${L('Привить', 'Vaccinate')} · <b id="lab-doses">${labRuntime.dosesToday}</b></span>`, LAB_TIP.vaccinate, ' data-tool="vaccinate"');
+            html += labBtn('lab-skip-day', '', L('Пропустить день', 'Skip day'), LAB_TIP.skip);
+          } else if (sc.mode === 'level') {
+            const chips = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90].map((lv) =>
+              `<button class="mini-chip lab-level${lv === labRuntime.level ? ' selected' : ''}" data-level="${lv}" type="button"${labRuntime.running || labRuntime.day > 0 ? ' disabled' : ''}${tipAttr(LAB_TIP.level[0], LAB_TIP.level[1])}>${lv}%</button>`).join('');
+            html += `<div class="lab-levels" role="group" aria-label="${L('Уровень дистанцирования', 'Distancing level')}">${chips}</div>`;
+            if (!labRuntime.running && labRuntime.day === 0) html += labBtn('lab-run', 'primary', L('Запуск', 'Run'), LAB_TIP.run);
+          } else if (sc.mode === 'place') {
+            html += labBtn('lab-tool-vaccinate', 'lab-tool selected', `${ICON.vaccinate}<span>${L('Привить', 'Vaccinate')} · <b id="lab-doses">${labRuntime.dosesLeft}</b></span>`, LAB_TIP.vaccinate, ' data-tool="vaccinate"');
+            if (!labRuntime.running && labRuntime.day === 0) {
+              html += labBtn('lab-scatter', '', L('Наугад', 'Scatter'), LAB_TIP.scatter);
+              html += labBtn('lab-run', 'primary', L('Запуск', 'Run'), LAB_TIP.run);
+            }
+          } else if (sc.mode === 'timing') {
+            html += labBtn('lab-distancing', labRuntime.distOn ? 'active' : '', `<span>${L('Дистанцирование', 'Distancing')}: <b>${labRuntime.distOn ? L('вкл', 'on') : L('выкл', 'off')}</b> · <b id="lab-dist-left">${labRuntime.distLeft}</b> ${L('дн.', 'd')}</span>`, LAB_TIP.dist);
+            if (!labRuntime.running && labRuntime.day === 0) html += labBtn('lab-run', 'primary', L('Запуск', 'Run'), LAB_TIP.run);
+          } else if (sc.mode === 'sandbox') {
+            ['spark', 'vaccinate', 'quarantine'].forEach((t) => {
+              const label = { spark: L('Заразить', 'Infect'), vaccinate: L('Привить', 'Vaccinate'), quarantine: L('Карантин', 'Quarantine') }[t];
+              html += labBtn(`lab-tool-${t}`, `lab-tool${labRuntime.tool === t ? ' selected' : ''}`, `${ICON[t]}<span class="btn-label-hide-xs">${label}</span>`, LAB_TIP[t], ` data-tool="${t}"`);
+            });
+            html += labBtn('lab-settings', '', L('Параметры', 'Settings'), LAB_TIP.settings);
+            html += labBtn('lab-reset', '', L('Заново', 'Reset'), LAB_TIP.reset);
+          }
+        }
+        html += labBtn('lab-menu', '', `${ICON.menu}<span class="btn-label-hide-xs">${L('Сценарии', 'Scenarios')}</span>`, LAB_TIP.menu, ' data-menu="labs"');
+        html += labBtn('lab-exit', 'lab-exit', `${ICON.exit}<span class="btn-label-hide-xs">${L('Выйти', 'Exit')}</span>`, LAB_TIP.exit);
+        labDock.innerHTML = html;
+      }
+
+      // The LAB bar takes the place of the top bar (GRN-REQ-28, GRN-REQ-46)
+      function updateLabTop() {
+        if (!labRuntime.open) return;
+        const sc = labRuntime.sc;
+        const c = labRuntime.counts;
+        const hh = Math.max(1, labRuntime.households);
+        document.getElementById('lab-title').textContent = `${L('Эпидемия', 'Outbreak')} · ${sc.mode === 'sandbox' ? L('Песочница', 'Sandbox') : sc.name}`;
+        document.getElementById('lab-day').textContent = `${L('День', 'Day')} ${labRuntime.day}`;
+        const lost = hh - c.S - c.V - c.Q;
+        document.getElementById('lab-stat').textContent =
+          `${L('Больны', 'Infected')} ${c.I.toLocaleString(uiLocale())} · ${L('Не болели', 'Never infected')} ${pct((hh - lost) / hh)}`;
+        drawLabChart();
+      }
+
+      function drawLabChart() {
+        const ctx = labChart.getContext('2d');
+        const W = labChart.width, H = labChart.height;
+        ctx.clearRect(0, 0, W, H);
+        const h = labRuntime.history;
+        if (!h.length) return;
+        const hh = Math.max(1, labRuntime.households);
+        const maxI = Math.max(1, ...h.map((p) => p[1]));
+        const n = h.length;
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(200, 205, 215, 0.55)';
+        ctx.beginPath();
+        h.forEach((p, i) => { const x = n === 1 ? 0 : (i / (n - 1)) * W; const y = H - (p[2] / hh) * (H - 2) - 1; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+        ctx.stroke();
+        ctx.strokeStyle = EPI_COLORS[1];
+        ctx.beginPath();
+        h.forEach((p, i) => { const x = n === 1 ? 0 : (i / (n - 1)) * W; const y = H - (p[1] / maxI) * (H - 2) - 1; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+        ctx.stroke();
+      }
+
+      function labSetPhase(ph) {
+        labRuntime.phase = ph;
+        renderLabCard();
+        renderLabDock();
+        updateLabTop();
+      }
+
+      function enterLab() {
+        if (!labRuntime.open) {
+          if (gameRuntime.blitzActive) stopBlitz(false);
+          if (gameRuntime.panelOpen) setGamePanelOpen(false);
+          labRuntime.snapshot = { grid: readGrid(), totalGrains: state.totalGrains, camX: state.camX, camY: state.camY, zoom: state.zoom };
+          state.pouring = false;
+          labRuntime.open = true;
+          document.body.classList.add('lab-mode');
+        }
+        closeMenu();
+      }
+
+      function exitLab() {
+        if (!labRuntime.open) return;
+        const s = labRuntime.snapshot;
+        uploadGrid(s.grid);
+        clearOdometer();
+        state.totalGrains = s.totalGrains;
+        state.camX = s.camX;
+        state.camY = s.camY;
+        state.zoom = s.zoom;
+        gameRuntime.pendingDrop = null;
+        gameRuntime.aval = null;
+        Object.assign(labRuntime, { open: false, sc: null, scenarioId: null, labId: null, phase: null, running: false, snapshot: null, region: null, history: [] });
+        document.body.classList.remove('lab-mode');
+        closeMenu();
+        renderLabCard();
+        renderLabDock();
+        clampCamera();
+        updateHUD();
+      }
+
+      function labReset(sc) {
+        Object.assign(labRuntime, {
+          labId: 'outbreak', sc, scenarioId: sc.id, running: false, step: 0, day: 0, acc: 0, lastTs: 0, result: null,
+          dosesToday: sc.dosesPerDay || 0, dosesLeft: sc.doses || 0, level: 0, distOn: false, distLeft: sc.budget || 0,
+          distUsed: 0, distStart: -1, escaped: false, history: [], lastCell: -1, advancing: false,
+          tool: sc.mode === 'sandbox' ? (labRuntime.tool || 'spark') : 'vaccinate'
+        });
+        labBuildWorld(sc);
+        labMeasure();
+        labRecordDay();
+      }
+
+      function openScenario(id) {
+        const sc = OUTBREAK_SCENARIOS.find((s) => s.id === id);
+        if (!sc) return;
+        enterLab();
+        labRuntime.bet = null;
+        labReset(sc);
+        labFitCamera();
+        labSetPhase('brief');
+      }
+
+      function openLabSandbox() {
+        enterLab();
+        labRuntime.tool = 'spark';
+        labReset(OUTBREAK_SANDBOX);
+        labRuntime.running = true;
+        labFitCamera();
+        labSetPhase('sandbox');
+      }
+
+      function labStartPlay() {
+        const sc = labRuntime.sc;
+        labSetPhase('play');
+        if (sc.mode === 'turn') labRuntime.running = true;
+      }
+
+      function labRun() {
+        const sc = labRuntime.sc;
+        if (labRuntime.running || labRuntime.day > 0) return;
+        if (sc.runSparks) {
+          const r = labRuntime.region;
+          sc.runSparks.forEach(([x, y]) => {
+            if ((labCellRead(r.x0 + x, r.y0 + y) & 15) === EPI.S) { labCellWrite(r.x0 + x, r.y0 + y, EPI.I); labRuntime.sparked++; }
+          });
+          labMeasure();
+        }
+        labRuntime.running = true;
+        labRuntime.lastTs = 0;
+        renderLabDock();
+      }
+
+      function labScatter() {
+        const r = labRuntime.region;
+        let guard = 0;
+        while (labRuntime.dosesLeft > 0 && guard++ < 5000) {
+          const x = r.x0 + Math.floor(Math.random() * r.w), y = r.y0 + Math.floor(Math.random() * r.h);
+          if ((labCellRead(x, y) & 15) === EPI.S) { labCellWrite(x, y, EPI.V); labRuntime.dosesLeft--; }
+        }
+        labMeasure();
+        renderLabDock();
+        updateLabTop();
+      }
+
+      // A tap or drag on the field applies the selected tool to one HOUSEHOLD (GRN-REQ-43, GRN-REQ-45)
+      function labPointer(clientX, clientY, kind) {
+        const sc = labRuntime.sc;
+        const ph = labRuntime.phase;
+        if (!sc || (ph !== 'play' && ph !== 'sandbox')) return;
+        if (kind === 'move' && sc.mode !== 'sandbox') return;
+        const { cx, cy } = screenToGrid(clientX, clientY);
+        if (!labInRegion(cx, cy)) return;
+        const key = cy * GRID_SIZE + cx;
+        if (kind === 'move' && key === labRuntime.lastCell) return;
+        labRuntime.lastCell = key;
+        const v = labCellRead(cx, cy);
+        if ((v & 15) !== EPI.S) return;
+        const tool = sc.mode === 'sandbox' ? labRuntime.tool : 'vaccinate';
+        if (sc.mode === 'turn') {
+          if (!labRuntime.running || labRuntime.dosesToday <= 0 || labRuntime.advancing) return;
+          labCellWrite(cx, cy, EPI.V);
+          labRuntime.dosesToday--;
+          if (labRuntime.dosesToday === 0) {
+            labRuntime.advancing = true;
+            setTimeout(() => { labRuntime.advancing = false; labAdvanceTurn(); }, 220);
+          }
+        } else if (sc.mode === 'place') {
+          if (labRuntime.running || labRuntime.day > 0 || labRuntime.dosesLeft <= 0) return;
+          labCellWrite(cx, cy, EPI.V);
+          labRuntime.dosesLeft--;
+        } else if (sc.mode === 'sandbox') {
+          if (tool === 'spark') { if (kind === 'move') return; labCellWrite(cx, cy, EPI.I); labRuntime.sparked++; }
+          else if (tool === 'vaccinate') labCellWrite(cx, cy, EPI.V);
+          else labCellWrite(cx, cy, EPI.Q | (EPI_QUARANTINE_DAYS << 8));
+        } else {
+          return;
+        }
+        labMeasure();
+        const d = document.getElementById('lab-doses');
+        if (d) d.textContent = sc.mode === 'turn' ? labRuntime.dosesToday : labRuntime.dosesLeft;
+        updateLabTop();
+      }
+
+      // Continuous modes advance at the SCENARIO rate in days per second
+      function labFrame(now) {
+        const sc = labRuntime.sc;
+        if (!sc || !labRuntime.running || sc.mode === 'turn') { labRuntime.lastTs = now; return; }
+        const dt = labRuntime.lastTs ? Math.min(0.25, (now - labRuntime.lastTs) / 1000) : 0;
+        labRuntime.lastTs = now;
+        labRuntime.acc += dt * (sc.rate || 10);
+        let n = Math.min(12, Math.floor(labRuntime.acc));
+        labRuntime.acc -= n;
+        if (n <= 0) return;
+        while (n-- > 0) {
+          labStepDay();
+          if (sc.mode !== 'sandbox') { labMeasure(); labRecordDay(); if (labRuntime.counts.I === 0) break; }
+        }
+        if (sc.mode === 'sandbox') { labMeasure(); labRecordDay(); }
+        const dl = document.getElementById('lab-dist-left');
+        if (dl) dl.textContent = labRuntime.distLeft;
+        if (sc.mode === 'timing' && !labRuntime.distOn && labRuntime.phase === 'play') {
+          const btn = document.getElementById('lab-distancing');
+          if (btn && btn.classList.contains('active')) renderLabDock();
+        }
+        if (sc.mode !== 'sandbox' && (labRuntime.counts.I === 0 || labRuntime.day >= 1500)) labFinish();
+        else updateLabTop();
+      }
+
+      // Test hook helper: run a continuous SCENARIO to its end without waiting for frames
+      function labRunDays(maxDays) {
+        const sc = labRuntime.sc;
+        if (!sc) return -1;
+        let n = 0;
+        if (sc.mode === 'turn') {
+          while (labRuntime.running && n < maxDays) { labAdvanceTurn(); n++; }
+          return labRuntime.day;
+        }
+        while (labRuntime.running && n < maxDays) {
+          labStepDay();
+          labMeasure();
+          labRecordDay();
+          n++;
+          if (sc.mode !== 'sandbox' && labRuntime.counts.I === 0) { labFinish(); break; }
+        }
+        updateLabTop();
+        return labRuntime.day;
+      }
+
+      function drawLab(timeSec) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.useProgram(epiDispProg);
+        gl.bindVertexArray(vao);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+        gl.uniform1i(gl.getUniformLocation(epiDispProg, 'u_state'), 0);
+        gl.uniform1i(gl.getUniformLocation(epiDispProg, 'u_gridSize'), GRID_SIZE);
+        gl.uniform2f(gl.getUniformLocation(epiDispProg, 'u_resolution'), canvas.width, canvas.height);
+        gl.uniform2f(gl.getUniformLocation(epiDispProg, 'u_cam'), state.camX, state.camY);
+        gl.uniform1f(gl.getUniformLocation(epiDispProg, 'u_zoom'), state.zoom);
+        gl.uniform1f(gl.getUniformLocation(epiDispProg, 'u_time'), timeSec);
+        gl.uniform3fv(gl.getUniformLocation(epiDispProg, 'u_col'), epiColRgb);
+        const bg = PALETTES[state.paletteId].tierRgb;
+        gl.uniform3f(gl.getUniformLocation(epiDispProg, 'u_bg'), bg[0] * 0.7, bg[1] * 0.7, bg[2] * 0.7);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      function renderLabsMenuHTML() {
+        let html = `<div class="pop-title">${L('Лаборатории: реальные задачи', 'Labs: real-life problems')}</div>`;
+        LAB_LIST.forEach((lab) => {
+          if (!lab.ready) {
+            html += `<div class="pop-item lab-soon" aria-disabled="true"><div class="pop-item-main"><span class="pop-item-name">${esc(lab.name)}</span><span class="pop-item-desc">${esc(lab.desc)}</span></div></div>`;
+            return;
+          }
+          html += `<div class="lab-menu-head"><span class="pop-item-name">${esc(lab.name)}</span><span class="pop-item-desc">${esc(lab.desc)}</span></div>`;
+          OUTBREAK_SCENARIOS.forEach((sc, i) => {
+            const stars = labProgress.stars[sc.id] || 0;
+            html += `<button class="pop-item lab-scenario-item" data-action="lab-scenario" data-id="${sc.id}" type="button">
+              <div class="pop-item-main"><span class="pop-item-name">${i + 1}. ${esc(sc.name)}</span><span class="pop-item-desc">${esc(sc.short)}</span></div>
+              <span class="lab-menu-stars" data-stars="${stars}">${starText(stars)}</span></button>`;
+          });
+          html += `<button class="pop-item" data-action="lab-sandbox" data-id="outbreak" type="button"><div class="pop-item-main"><span class="pop-item-name">${L('Песочница', 'Sandbox')}</span><span class="pop-item-desc">${L('Все инструменты и параметры модели', 'Every tool and every model setting')}</span></div></button>`;
+        });
+        return html;
+      }
+
+      function openLabSettings() {
+        if (state.openMenu === 'lab-settings') { closeMenu(); return; }
+        state.openMenu = 'lab-settings';
+        const p = labRuntime.params;
+        popover.innerHTML = `<div class="pop-title">${L('Параметры модели', 'Model settings')}</div>
+          <label class="lab-param">${L('Передача за день', 'Transmission a day')} <b id="lab-beta-val">${Math.round(p.beta * 100)} %</b>
+            <input id="lab-beta" type="range" min="5" max="60" step="1" value="${Math.round(p.beta * 100)}"></label>
+          <label class="lab-param">${L('Дней болезни', 'Days infected')} <b id="lab-days-val">${p.days}</b>
+            <input id="lab-days" type="range" min="1" max="10" step="1" value="${p.days}"></label>
+          <label class="lab-param">${L('Дистанцирование', 'Distancing')} <b id="lab-dist-val">${p.dist} %</b>
+            <input id="lab-dist" type="range" min="0" max="90" step="10" value="${p.dist}"></label>`;
+        popover.classList.add('open');
+        popover.setAttribute('aria-hidden', 'false');
+      }
+      popover.addEventListener('input', (e) => {
+        const p = labRuntime.params;
+        if (e.target.id === 'lab-beta') { p.beta = parseInt(e.target.value, 10) / 100; document.getElementById('lab-beta-val').textContent = `${e.target.value} %`; }
+        if (e.target.id === 'lab-days') { p.days = parseInt(e.target.value, 10); document.getElementById('lab-days-val').textContent = e.target.value; }
+        if (e.target.id === 'lab-dist') { p.dist = parseInt(e.target.value, 10); document.getElementById('lab-dist-val').textContent = `${e.target.value} %`; }
+      });
+
+      labDock.addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b || !labRuntime.open) return;
+        const sc = labRuntime.sc;
+        if (b.id === 'lab-exit') { exitLab(); return; }
+        if (b.id === 'lab-menu') { openMenu('labs'); return; }
+        if (b.id === 'lab-skip-day') { if (!labRuntime.advancing) labAdvanceTurn(); return; }
+        if (b.id === 'lab-run') { labRun(); return; }
+        if (b.id === 'lab-scatter') { labScatter(); return; }
+        if (b.id === 'lab-settings') { openLabSettings(); return; }
+        if (b.id === 'lab-reset') { closeMenu(); labReset(sc); labRuntime.running = true; labSetPhase('sandbox'); return; }
+        if (b.id === 'lab-distancing') {
+          if (labRuntime.distLeft > 0) labRuntime.distOn = !labRuntime.distOn;
+          renderLabDock();
+          return;
+        }
+        if (b.classList.contains('lab-level')) {
+          if (labRuntime.running || labRuntime.day > 0) return;
+          labRuntime.level = parseInt(b.dataset.level, 10);
+          renderLabDock();
+          return;
+        }
+        if (b.dataset.tool) {
+          labRuntime.tool = b.dataset.tool;
+          renderLabDock();
+        }
+      });
+
+      labCard.addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        const sc = labRuntime.sc;
+        if (b.id === 'lab-start') labSetPhase('bet');
+        else if (b.classList.contains('lab-bet-option')) { labRuntime.bet = parseInt(b.dataset.i, 10); labStartPlay(); }
+        else if (b.id === 'lab-debrief') labSetPhase('debrief');
+        else if (b.id === 'lab-replay') { labReset(sc); labStartPlay(); }
+        else if (b.id === 'lab-next') {
+          const next = OUTBREAK_SCENARIOS[OUTBREAK_SCENARIOS.indexOf(sc) + 1];
+          if (next) openScenario(next.id); else openLabSandbox();
+        }
+      });
+
+      btnLabs.addEventListener('click', () => openMenu('labs'));
+
+      function labStateForTest() {
+        const r = labRuntime;
+        return {
+          open: r.open, labId: r.labId, scenarioId: r.scenarioId, phase: r.phase, running: r.running, day: r.day,
+          region: r.region, tool: r.tool, dosesToday: r.dosesToday, dosesLeft: r.dosesLeft, level: r.level,
+          distOn: r.distOn, distLeft: r.distLeft, distUsed: r.distUsed, distStart: r.distStart, counts: r.counts,
+          households: r.households, infections: r.infections, escaped: r.escaped, bet: r.bet, result: r.result,
+          historyLength: r.history.length, params: r.params, beta: r.sc ? labBeta() : null
+        };
+      }
+
+      // ------------------------------------------------------------
       // Main Render Loop
       // ------------------------------------------------------------
       function render(now) {
         resizeCanvas();
         state.frameCount++;
+
+        // An open LAB runs its MODEL instead of the sandpile; the SANDBOX field waits in the LAB snapshot (GRN-REQ-40)
+        if (labRuntime.open) {
+          labFrame(now);
+          drawLab(now * 0.001);
+          requestAnimationFrame(render);
+          return;
+        }
 
         // Continuous pour on long-press using configured holdDropAmount
         if (state.pouring && state.holdDropAmount > 0 && !wasPinchGesture && !gameRuntime.blitzActive) {
@@ -3731,7 +4867,8 @@
       const CARRY_KEY = 'granula_lang_carry';
       function saveLangCarry() {
         try {
-          const grid = readGrid();
+          const snap = labRuntime.open ? labRuntime.snapshot : null;
+          const grid = snap ? snap.grid : readGrid();
           const bytes = new Uint8Array(grid.length);
           const big = [];
           for (let i = 0; i < grid.length; i++) {
@@ -3743,7 +4880,9 @@
           sessionStorage.setItem(CARRY_KEY, JSON.stringify({
             grid: btoa(bin), big, ruleId: state.ruleId, paletteId: state.paletteId,
             dropAmount: chosenDropAmount(), dragDropAmount: state.dragDropAmount, holdDropAmount: state.holdDropAmount,
-            dropStats: state.dropStats, camX: state.camX, camY: state.camY, zoom: state.zoom
+            dropStats: state.dropStats, camX: snap ? snap.camX : state.camX, camY: snap ? snap.camY : state.camY,
+            zoom: snap ? snap.zoom : state.zoom,
+            lab: labRuntime.open && labRuntime.sc ? (labRuntime.sc.mode === 'sandbox' ? 'sandbox' : labRuntime.scenarioId) : null
           }));
         } catch (_) {}
       }
@@ -3778,6 +4917,7 @@
           state.totalGrains = sum;
           if (typeof onPresetApplied === 'function') onPresetApplied();
           updateHUD();
+          labRuntime.carry = typeof c.lab === 'string' ? c.lab : null;
           return true;
         } catch (_) {
           return false;
@@ -3792,6 +4932,11 @@
       if (!restoreLangCarry()) {
         applyPreset('center65k');
         runSimSteps(180);
+      }
+      if (labRuntime.carry) {
+        const carried = labRuntime.carry;
+        labRuntime.carry = null;
+        if (carried === 'sandbox') openLabSandbox(); else openScenario(carried);
       }
       requestAnimationFrame(render);
 
@@ -3814,7 +4959,8 @@
         '#btn-rule': [L('Правило обрушения клетки: BTW 4 отдаёт по зерну 4 соседям, Гекс — 6, Манна — 2 случайным, Направленная — вниз и вправо.', 'How a full cell topples: BTW 4 gives a grain to each of 4 neighbours, Hex to 6, Manna to 2 random ones, Directed down and right.'), 'GRN-AC-09'],
         '#btn-material': [L('Палитра: 5 цветовых схем. Чем светлее клетка, тем больше в ней зёрен.', 'Palette: 5 colour schemes. The lighter a cell, the more grains it holds.'), 'GRN-AC-19'],
         '#btn-drop': [L('Сколько зёрен падает за тап: 1–128 одним нажатием, точное число до 1 000 000, а также зёрна для ведения и удержания. Клавиша G перебирает 1–128.', 'Grains per tap: 1 to 128 in one click, an exact number up to 1,000,000, and the grains for drag and hold. The G key cycles 1 to 128.'), 'GRN-AC-11, GRN-AC-12, GRN-AC-13, GRN-AC-14'],
-        '#btn-preset': [L('Пресеты: заполнить поле классическим узором или очистить его.', 'Presets: fill the field with a classic pattern or clear it.'), 'GRN-AC-20']
+        '#btn-preset': [L('Пресеты: заполнить поле классическим узором или очистить его.', 'Presets: fill the field with a classic pattern or clear it.'), 'GRN-AC-20'],
+        '#btn-labs': [L('Лаборатории: реальные задачи на модели, например как остановить эпидемию.', 'Labs: real-life problems on a model, such as how to stop an outbreak.'), 'GRN-AC-40, GRN-AC-41']
       };
       (function initTips() {
         const balloon = document.getElementById('tip-balloon');
@@ -3951,6 +5097,26 @@
           },
           setBlitzEnd(msFromNow) {
             if (gameRuntime.blitzActive) gameRuntime.blitzEndsAt = performance.now() + msFromNow;
+          },
+          // LAB reads (GRN-AC-40 to GRN-AC-47): coordinates are local to the LAB region; labRun runs days without frames
+          lab() {
+            return JSON.parse(JSON.stringify(labStateForTest()));
+          },
+          labCell(x, y) {
+            const r = labRuntime.region;
+            if (!r) return null;
+            const v = labCellRead(r.x0 + x, r.y0 + y);
+            return { state: v & 15, age: v >>> 8 };
+          },
+          labCellToClient(x, y) {
+            const r = labRuntime.region;
+            return r ? gridToScreen((r.x0 + x + 0.5) / GRID_SIZE, (r.y0 + y + 0.5) / GRID_SIZE) : null;
+          },
+          labRun(maxDays) {
+            return labRunDays(maxDays || 2000);
+          },
+          labProgress() {
+            return JSON.parse(JSON.stringify(labProgress));
           }
         };
       }
