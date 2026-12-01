@@ -39,6 +39,7 @@ npx wrangler@4.123.0 dev        # serves public/ with the same _headers as produ
 | Hosting | Cloudflare Worker `granula`, static assets from `public/` ([wrangler.toml](wrangler.toml)) |
 | Deploy | Workers Builds trigger on push to `main`: `npx wrangler@4.123.0 deploy` |
 | Domain | `granula.alxevt.com` — Workers custom domain in zone `alxevt.com` |
+| Staging | Worker `granula-staging` (`[env.staging]`), deployed on push to branch `staging`, at <https://granula-stage.alxevt.com> |
 | Headers | [public/_headers](public/_headers) (CSP, nosniff, HSTS, Permissions-Policy) |
 
 Setup and rollback follow the Cloudflare deploy runbook named in [project-contract.txt](docs/contracts/project-contract.txt) DEPLOYMENT.
@@ -47,7 +48,7 @@ Setup and rollback follow the Cloudflare deploy runbook named in [project-contra
 
 1. Read [AGENTS.md](AGENTS.md) and [agent-core.txt](docs/contracts/agent-core.txt).
 2. Change a fact at its owner: requirements in product-contract.txt, design and decisions in system-contract.txt, components in system-components.txt.
-3. Branch from `main`, change `public/` or `wrangler.toml`, open a pull request.
+3. Branch from `main`, change `public/` or `wrangler.toml`, open a pull request; push the same commit to `staging` to try it at granula-stage.alxevt.com.
 4. Merge into `main` deploys production automatically.
 
 ## 04. Acceptance Criteria

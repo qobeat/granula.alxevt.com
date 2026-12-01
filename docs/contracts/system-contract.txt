@@ -65,3 +65,10 @@ Tag: GRN-ADR-03
     load gm templates and schemas through @gm/ instead of copying them (OWNER GRN-IN-05).
   rejected: The full GCM set: GRN has no AGENT MESSAGE channel, so those FILES would bind nothing.
   source-refs: OWNER GRN-IN-03, GRN-IN-05.
+Tag: GRN-ADR-04
+  title: STAGING environment
+  decision: Add [env.staging] Worker granula-staging, deployed on each push to BRANCH staging by its own Workers Builds trigger
+    and served at granula-stage.alxevt.com, as lichess.alxevt.com does with lichess-alxevt-staging and lich.alxevt.com.
+    A CHANGE reaches staging first; main deploys production.
+  rejected: Workers preview URLs per PULL REQUEST: the OWNER asked for the lich.alxevt.com pattern with a fixed hostname.
+  source-refs: OWNER GRN-IN-07; qobeat/lichess.alxevt.com wrangler.jsonc env.staging and Cloudflare trigger "Deploy STAGING from staging".

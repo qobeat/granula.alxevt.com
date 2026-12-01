@@ -19,7 +19,7 @@ Verification evaluates requirements; validation evaluates intended use. Acceptan
 |---|---|---|---|---|---|
 | P1 | Controller | OWNER request | Source available | Register TASK in project-tasks.txt | Admitted scope/P2 |
 | P2 | DEVELOPER | P1 | Requirements resolved | Change public/ or wrangler.toml on a BRANCH | Candidate commit/P3 |
-| P3 | DEV-LEAD | P2/PULL REQUEST | Browser available | Run GRN-C01 to GRN-C05 on the candidate | PASS/P4; FAIL/P2 |
+| P3 | DEV-LEAD | P2/PULL REQUEST | Browser available | Push the candidate to BRANCH staging; run GRN-C01 to GRN-C05 on granula-stage.alxevt.com | PASS/P4; FAIL/P2 |
 | P4 | OWNER | P3 PASS | Review done | Merge into main | Push event/P5 |
 | P5 | DEV-LEAD | Workers Builds build | Build stopped | Run GRN-C06, GRN-C07 | PASS/P6; FAIL/P2 |
 | P6 | OWNER | P5 PASS | Devices available | Run GRN-VAL-C01 | VALIDATION record |
