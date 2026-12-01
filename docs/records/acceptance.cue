@@ -366,9 +366,9 @@ acceptanceIndex: "GRN-ACC-02": {
 }
 acceptanceIndex: "GRN-ACC-03": {
 	"capability-ref": "delivery"
-	"check-refs": ["GRN-AC-07/run-1", "GRN-AC-08/run-5"]
+	"check-refs": ["GRN-AC-07/run-1", "GRN-AC-08/run-12"]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "GRN-AC-07 PASS on main 28a740f (run-1); GRN-AC-08 PASS on main 692690c, patch 1.3.1 (run-5); VALIDATION GRN-VAL-AC01 not run by the OWNER."
+	"readiness-basis":  "GRN-AC-07 PASS on main 28a740f (run-1); GRN-AC-08 PASS on main e7416d1, release 1.4.0+1.5.0 (run-12); VALIDATION GRN-VAL-AC01 not run by the OWNER."
 	"criteria-refs": [{"criterion-ref": "GRN-AC-07", "check-scope": "VERIFICATION"}, {"criterion-ref": "GRN-AC-08", "check-scope": "VERIFICATION"}]
 }
 acceptanceIndex: "GRN-ACC-04": {
