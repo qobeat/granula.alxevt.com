@@ -1,0 +1,228 @@
+package gmdefinitions
+
+// GRN SYSTEM records bound by system-contract.txt (DESIGN, ALLOCATION, ADR, ARCHETYPE, STANDARD_USE, PATTERN_USE)
+// and system-components.txt (COMPONENT, COMPONENT_SPEC, INTERFACE, DATA_CONTRACT).
+
+standards: [ID=string]: #STANDARD_USE & {"standard-id": ID}
+standards: "STD-29148": {
+	title: "Systems and software engineering - Life cycle processes - Requirements engineering", edition: "ISO/IEC/IEEE 29148:2018"
+	locator: "https://www.iso.org/standard/72089.html"
+	"applicable-content": "Requirement ownership, unique identification, source traceability and verification criteria."
+	"local-rule-refs": ["docs/records/requirements.cue", "docs/records/acceptance.cue"]
+	rationale:          "Each GRN REQUIREMENT is singular, identified and bound to one criterion."
+	"assessment-scope": "GRN REQUIREMENT and CRITERION records."
+	limits:             "A source citation does not establish implementation; no certification is claimed."
+}
+standards: "STD-42010": {
+	title: "Software, systems and enterprise - Architecture description", edition: "ISO/IEC/IEEE 42010:2022"
+	locator: "https://www.iso.org/standard/74393.html"
+	"applicable-content": "Stakeholders, concerns, views and architecture decisions."
+	"local-rule-refs": ["docs/contracts/system-contract.txt"]
+	rationale:          "The GRN design, allocation and ADRs form the architecture description."
+	"assessment-scope": "system-contract.txt and system-components.txt."
+	limits:             "It governs the description, not the correctness of the architecture."
+}
+standards: "STD-25010": {
+	title: "Systems and software engineering - Product quality model", edition: "ISO/IEC 25010:2023"
+	locator: "https://www.iso.org/standard/78176.html"
+	"applicable-content": "Functional suitability, interaction capability, compatibility, reliability, security and maintainability characteristics."
+	"local-rule-refs": ["docs/records/requirements.cue iso-rationale"]
+	rationale:          "Each GRN REQUIREMENT names the quality characteristic it serves."
+	"assessment-scope": "GRN-REQ-01 to GRN-REQ-26."
+	limits:             "No threshold beyond the GRN criteria; no conformity claim."
+}
+
+patterns: [ID=string]: #PATTERN_USE & {"pattern-id": ID}
+patterns: "AZ-DESPAT:static-content-hosting": {
+	name: "Static Content Hosting", locator: "https://learn.microsoft.com/en-us/azure/architecture/patterns/static-content-hosting"
+	problem:      "Serving a static page through application code costs compute and adds failure modes."
+	mechanism:    "The Cloudflare edge serves public/ as Workers static assets with no Worker script."
+	allocation:   "GRN-COMP-02 and GRN-COMP-03 (GRN-REQ-07, GRN-REQ-08)."
+	consequences: "No server logic is available; every push to main replaces the whole asset set."
+	alternative:  "A Worker script serving the page, rejected in GRN-ADR-01."
+	"check-refs": ["GRN-AC-07", "GRN-AC-08"]
+}
+patterns: "AZ-DESPAT:gatekeeper": {
+	name: "Gatekeeper", locator: "https://learn.microsoft.com/en-us/azure/architecture/patterns/gatekeeper"
+	problem:      "The page must reach browsers only with its security headers."
+	mechanism:    "The Cloudflare edge applies public/_headers to every response before it reaches the browser."
+	allocation:   "GRN-COMP-02 (GRN-REQ-07)."
+	consequences: "Header changes need a deploy; the page cannot load third-party RESOURCES under its CSP."
+	alternative:  "Meta-tag CSP only, which cannot set X-Content-Type-Options."
+	"check-refs": ["GRN-AC-07"]
+}
+
+design: "GRN-DESIGN-01": #SYSTEM_DESIGN & {
+	id: "GRN-DESIGN-01", revision: "0.0.2", "scope-ref": "GRN-SCOPE-SYSTEM"
+	purpose:          "Realize GRN-REQ-01 to GRN-REQ-26 as one static SITE behind one Cloudflare WORKER."
+	"design-summary": "public/index.html is one self-contained page: CSS, HTML and an IIFE script. The GRID lives in two R32UI textures ping-ponged by an integer fragment shader that also counts TOPPLES in an odometer texture; a reduce pass reads AVALANCHE activity back every 3 frames; a display shader draws tiers and toppling colours of the PALETTE. The GAME LAYER, i18n and the Web Audio synth run in the same script; GAME STATE persists in localStorage. The WORKER serves public/ without a script."
+	"model-refs": ["docs/contracts/product-model.txt"]
+	"archetype-ref": "GRN-ARCH-01"
+	"component-refs": ["GRN-COMP-01", "GRN-COMP-02", "GRN-COMP-03"]
+	"interface-refs": ["GRN-IF-01", "GRN-IF-02", "GRN-IF-03"]
+	"data-contract-refs": ["GRN-DC-01", "GRN-DC-02"]
+	"allocation-refs": [for k, _ in allocations {k}]
+	"adr-refs": ["GRN-ADR-01", "GRN-ADR-02", "GRN-ADR-03", "GRN-ADR-04"]
+	"implementation-refs": ["public/index.html", "public/_headers", "wrangler.toml"]
+	"source-refs": ["docs/contracts/product-contract.txt", "OWNER GRN-IN-01"]
+}
+
+archetypes: "GRN-ARCH-01": #ARCHETYPE_BINDING & {
+	id: "GRN-ARCH-01", revision: "0.0.1", "scope-ref": "GRN-SCOPE-SYSTEM", "design-ref": "GRN-DESIGN-01"
+	"pattern-ref":         "AZ-DESPAT:static-content-hosting"
+	"selection-rationale": "All behaviour runs in the browser; the server only hands out files."
+	"requirement-refs": ["GRN-REQ-07", "GRN-REQ-08"]
+	"design-rule-refs": ["GRN-ADR-01"]
+	"conformance-check-refs": ["GRN-AC-07"]
+	"source-refs": ["https://learn.microsoft.com/en-us/azure/architecture/patterns/static-content-hosting"]
+}
+
+let PAGE = ["01", "02", "03", "04", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26"]
+allocations: [ID=string]: #DESIGN_ALLOCATION & {id: ID, revision: "0.0.3", rationale: *"The page implements every visitor-facing behaviour (GRN-ADR-01)." | string}
+allocations: {
+	for n in PAGE {
+		"GRN-ALLOC-\(n)": {
+			"requirement-ref": "GRN-REQ-\(n)", "target-ref": "GRN-COMP-01", "target-file-type": "SYSTEM_COMPONENTS"
+			contribution: "public/index.html realizes the behaviour."
+			"criterion-refs": ["GRN-AC-\(n)"]
+			"source-refs": ["docs/records/requirements.cue GRN-REQ-\(n)"]
+		}
+	}
+	"GRN-ALLOC-07": {
+		"requirement-ref": "GRN-REQ-07", "target-ref": "GRN-COMP-02", "target-file-type": "SYSTEM_COMPONENTS"
+		contribution: "The asset set and its headers.", rationale: "Static content hosting (GRN-ADR-01)."
+		"criterion-refs": ["GRN-AC-07"], "source-refs": ["docs/records/requirements.cue GRN-REQ-07"]
+	}
+	"GRN-ALLOC-07B": {
+		"requirement-ref": "GRN-REQ-07", "target-ref": "GRN-COMP-03", "target-file-type": "SYSTEM_COMPONENTS"
+		contribution: "The WORKER and custom domain that serve the asset set.", rationale: "GRN-ADR-02."
+		"criterion-refs": ["GRN-AC-07"], "source-refs": ["docs/records/requirements.cue GRN-REQ-07"]
+	}
+	"GRN-ALLOC-08": {
+		"requirement-ref": "GRN-REQ-08", "target-ref": "GRN-COMP-03", "target-file-type": "SYSTEM_COMPONENTS"
+		contribution: "The Workers Builds trigger on main.", rationale: "GRN-ADR-02."
+		"criterion-refs": ["GRN-AC-08"], "source-refs": ["docs/records/requirements.cue GRN-REQ-08"]
+	}
+}
+
+adrs: [ID=string]: #ADR & {id: ID, revision: "0.0.1", "scope-ref": "GRN-SCOPE-SYSTEM", "lifecycle-state": "APPROVED", "neutral-consequences": [...]}
+adrs: "GRN-ADR-01": {
+	title: "Static assets only", context: "The OWNER's site pack is one self-contained HTML page."
+	decision:  "Serve the SITE as Workers static assets with no Worker script; keep the page self-contained with zero dependencies."
+	rationale: "Nothing in GRN-REQ-01 to GRN-REQ-26 needs server logic or bundling (MF-PRACTICE:bliki/Yagni)."
+	alternatives: ["A Worker script or a framework build step."]
+	"positive-consequences": ["No server code to fail or pay for."], "negative-consequences": ["No server-side storage for GAME STATE."]
+	"requirement-refs": ["GRN-REQ-07"], "component-refs": ["GRN-COMP-02", "GRN-COMP-03"]
+	"decided-at": "2026-12-01T01:23:07Z", "decided-by": "PO", "decision-evidence-ref": "PR #1 merge a3dafea"
+	"source-refs": ["INITIAL IMPLEMENTATION SOURCE", "MF-PRACTICE:bliki/Yagni"], "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-04"
+}
+adrs: "GRN-ADR-02": {
+	title: "Cloudflare Workers Builds instead of GitHub Pages", context: "The pack shipped a GitHub Pages workflow for qobeat/granula."
+	decision:  "Deploy with a Workers Builds trigger on main and a Workers custom domain, as for the other alxevt.com sites; drop the pack's GitHub Pages workflow, CNAME, .nojekyll and publish helpers."
+	rationale: "The OWNER asked for the Cloudflare route (OWNER GRN-IN-02); the repository name differs from qobeat/granula."
+	alternatives: ["GitHub Pages."]
+	"positive-consequences": ["One deploy route for all alxevt.com sites."], "negative-consequences": ["Cloudflare RESOURCES are GUARDED (AGENTS.md G2)."]
+	"requirement-refs": ["GRN-REQ-08"], "component-refs": ["GRN-COMP-03"]
+	"decided-at": "2026-12-01T01:23:07Z", "decided-by": "PO", "decision-evidence-ref": "PR #1 merge a3dafea"
+	"source-refs": ["OWNER GRN-IN-02", "anthropic-skills:cloudflare references/runbook.md"], "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-04"
+}
+adrs: "GRN-ADR-03": {
+	title: "Governance model of GCM without MESSAGES", context: "The OWNER asked to copy the GCM governance model without messages."
+	decision:  "Adopt the GCM document set without project-communications.txt, communications.cue, the MESSAGE REPOSITORY, LEDGER task links and inputs/ message bodies; load gm templates and schemas through @gm/ instead of copying them."
+	rationale: "GRN has no AGENT MESSAGE channel (OWNER GRN-IN-03, GRN-IN-05)."
+	alternatives: ["The full GCM set."]
+	"positive-consequences": ["One source of gm definitions."], "negative-consequences": ["Checks need a gm checkout at the GEMS MODEL REFERENCE."]
+	"requirement-refs": []
+	"decided-at": "2026-12-01T01:23:07Z", "decided-by": "PO", "decision-evidence-ref": "PR #1 merge a3dafea"
+	"source-refs": ["OWNER GRN-IN-03", "OWNER GRN-IN-05"], "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-04"
+}
+adrs: "GRN-ADR-04": {
+	title: "STAGING environment", context: "The OWNER asked for a staging environment like lich.alxevt.com."
+	decision:  "Add [env.staging] Worker granula-staging, deployed on each push to BRANCH staging by its own Workers Builds trigger and served at granula-stage.alxevt.com; a CHANGE reaches staging first, main deploys production."
+	rationale: "OWNER GRN-IN-07 named the lich.alxevt.com pattern with a fixed hostname."
+	alternatives: ["Workers preview URLs per PULL REQUEST."]
+	"positive-consequences": ["A CHANGE is checked on a real hostname before production."], "negative-consequences": ["A second WORKER and trigger to keep."]
+	"requirement-refs": ["GRN-REQ-08"], "component-refs": ["GRN-COMP-03"]
+	"decided-at": "2026-12-01T02:09:24Z", "decided-by": "OWNER", "decision-evidence-ref": "OWNER GRN-IN-07; PR #2 merge 40ac55f"
+	"source-refs": ["OWNER GRN-IN-07", "qobeat/lichess.alxevt.com wrangler.jsonc env.staging"], "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-04"
+}
+
+components: [ID=string]: #COMPONENT & {id: ID, revision: "0.0.2", "design-ref": "GRN-DESIGN-01"}
+components: "GRN-COMP-01": {
+	name: "Simulator page", purpose: "Simulate, render and gamify the sandpile in the browser."
+	responsibility: "GRID textures, simulation, odometer and reduce shaders; display shader with PALETTES; DROP, zoom and pan input; menus; PRESETS; GAME LAYER; i18n; Web Audio synth."
+	"spec-refs": ["GRN-SPEC-01"], "provided-interface-refs": ["GRN-IF-01", "GRN-IF-03"], "required-interface-refs": []
+	"data-contract-refs": ["GRN-DC-01", "GRN-DC-02"], "implementation-refs": ["public/index.html"], "source-refs": ["GRN-DESIGN-01"]
+}
+components: "GRN-COMP-02": {
+	name: "Static asset set", purpose: "Supply the edge with the FILES and headers of the SITE."
+	responsibility: "public/index.html, public/404.html, public/robots.txt, public/_headers."
+	"spec-refs": ["GRN-SPEC-02"], "provided-interface-refs": [], "required-interface-refs": ["GRN-IF-02"]
+	"implementation-refs": ["public/"], "source-refs": ["GRN-DESIGN-01"]
+}
+components: "GRN-COMP-03": {
+	name: "Worker and deployment", purpose: "Serve the asset set at the HOSTNAME and rebuild it on each push to main or staging."
+	responsibility: "wrangler.toml; Workers Builds triggers; custom domains granula.alxevt.com and granula-stage.alxevt.com."
+	"spec-refs": ["GRN-SPEC-03"], "provided-interface-refs": ["GRN-IF-02"], "required-interface-refs": []
+	"implementation-refs": ["wrangler.toml", "docs/contracts/project-contract.txt DEPLOYMENT"], "source-refs": ["GRN-DESIGN-01"]
+}
+
+specs: [ID=string]: #COMPONENT_SPEC & {id: ID, revision: "0.0.2", "behaviour-model-refs": ["docs/contracts/product-model.txt"], "operating-condition-refs": ["GRN-SCOPE-ACCEPTANCE environment"]}
+specs: "GRN-SPEC-01": {
+	"component-ref": "GRN-COMP-01", purpose: "Specify the page against its allocated requirements."
+	"requirement-refs": [for n in PAGE {"GRN-REQ-\(n)"}], "allocation-refs": [for n in PAGE {"GRN-ALLOC-\(n)"}]
+	"satisfaction-boundary": "Behaviour inside a WebGL2 browser tab; the GPU driver and the browser are outside."
+	"interface-refs": ["GRN-IF-01", "GRN-IF-03"], "data-contract-refs": ["GRN-DC-01", "GRN-DC-02"]
+	"verification-case-refs": [for n in PAGE {"GRN-AC-\(n)"}], "implementation-refs": ["public/index.html"], "source-refs": ["GRN-DESIGN-01"]
+}
+specs: "GRN-SPEC-02": {
+	"component-ref": "GRN-COMP-02", purpose: "Specify the asset set and headers."
+	"requirement-refs": ["GRN-REQ-07"], "allocation-refs": ["GRN-ALLOC-07"]
+	"satisfaction-boundary": "Files under public/ as served by the edge."
+	"verification-case-refs": ["GRN-AC-07"], "implementation-refs": ["public/"], "source-refs": ["GRN-DESIGN-01"]
+}
+specs: "GRN-SPEC-03": {
+	"component-ref": "GRN-COMP-03", purpose: "Specify the WORKERS and their triggers."
+	"requirement-refs": ["GRN-REQ-07", "GRN-REQ-08"], "allocation-refs": ["GRN-ALLOC-07B", "GRN-ALLOC-08"]
+	"satisfaction-boundary": "Cloudflare account RESOURCES named in project-contract.txt DEPLOYMENT."
+	"verification-case-refs": ["GRN-AC-07", "GRN-AC-08"], "implementation-refs": ["wrangler.toml"], "source-refs": ["GRN-ADR-02", "GRN-ADR-04"]
+}
+
+interfaces: [ID=string]: #INTERFACE & {id: ID, revision: "0.0.1", "compatibility-policy-ref": *"Breaking change needs a new REQUIREMENT revision approved by the PO." | string}
+interfaces: "GRN-IF-01": {
+	name: "Visitor controls", "owner-component-ref": "GRN-COMP-01", direction: "INBOUND"
+	purpose:   "Let a visitor drive the simulation."
+	operation: "Pointer, touch, wheel and keyboard events on the canvas, dock, quick bar, rail, HUD and game panel; URL query lang."
+	"input-contract-refs": ["docs/records/requirements.cue GRN-REQ-02, GRN-REQ-09 to GRN-REQ-26"], "output-contract-refs": ["rendered canvas and DOM"], "error-contract-refs": ["GRN-REQ-05 no-WebGL2 notice"]
+	"source-refs": ["GRN-DESIGN-01"]
+}
+interfaces: "GRN-IF-02": {
+	name: "Static HTTP delivery", "owner-component-ref": "GRN-COMP-03", direction: "OUTBOUND"
+	purpose:   "Deliver the asset set to browsers."
+	operation: "HTTPS GET of / and asset paths at the HOSTNAME and STAGING HOSTNAME."
+	"input-contract-refs": ["public/"], "output-contract-refs": ["public/_headers"], "error-contract-refs": ["public/404.html"]
+	"source-refs": ["GRN-ADR-01"]
+}
+interfaces: "GRN-IF-03": {
+	name: "Acceptance observation hook", "owner-component-ref": "GRN-COMP-01", direction: "OUTBOUND"
+	purpose:   "Expose state to criterion runs; settle() advances the simulation and setBlitzEnd() moves the Blitz end time, everything else only reads."
+	operation: "With ?test in the URL, window.__granulaTest offers cell, gridSum, unstable, settle, state, game, palettes, cellToClient and setBlitzEnd; without ?test it is absent."
+	"input-contract-refs": ["URL query test"], "output-contract-refs": ["docs/records/acceptance.cue criteria actions"], "error-contract-refs": []
+	"source-refs": ["OWNER GRN-IN-19"]
+}
+
+dataContracts: [ID=string]: #DATA_CONTRACT & {id: ID, revision: "0.0.1", "scope-ref": "GRN-SCOPE-SYSTEM", "owner-ref": "GRN-COMP-01", "schema-language": "JSON in localStorage", "compatibility-policy-ref": "A breaking change uses a new storage key."}
+dataContracts: "GRN-DC-01": {
+	name: "GAME STATE", purpose: "Keep XP, drops, missions, badges and records across visits."
+	"schema-ref": "public/index.html defaultGameState() under key granula_gamification_v2"
+	"record-type-refs": ["defaultGameState"], "semantic-rule-refs": ["GRN-REQ-25"]
+	"producer-refs": ["GRN-COMP-01 saveGameState"], "consumer-refs": ["GRN-COMP-01 loadGameState"]
+	"source-refs": ["GRN-REQ-25"]
+}
+dataContracts: "GRN-DC-02": {
+	name: "Language choice", purpose: "Remember the visitor's UI language."
+	"schema-ref": "public/index.html LANG_KEY granula_lang: ru or en"
+	"record-type-refs": ["LANG_KEY"], "semantic-rule-refs": ["GRN-REQ-06"]
+	"producer-refs": ["GRN-COMP-01 lang toggle"], "consumer-refs": ["GRN-COMP-01 language resolution"]
+	"source-refs": ["GRN-REQ-06"]
+}

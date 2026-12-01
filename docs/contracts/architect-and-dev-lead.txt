@@ -2,7 +2,7 @@
 # file-purpose: Bind the RULES whose only subject is an ACTION of the GRN ARCHITECT or DEV-LEAD ROLE.
 
 ## ARCHITECT
-GRN-ADL-01 Record each ARCHITECTURE DECISION as a GRN-ADR in system-contract.txt section 5 with its source-refs before the CHANGE that applies it.
+GRN-ADL-01 Record each ARCHITECTURE DECISION as a GRN-ADR in docs/records/system.cue (system-contract.txt SECTION 05) with its source-refs before the CHANGE that applies it.
 GRN-ADL-02 Keep the PRODUCT a static site of public/ served by one Cloudflare Worker; add a server-side COMPONENT only through a new GRN-ADR.
 RATIONALE-BASIS: FEASIBLE, NECESSARY (system-contract.txt GRN-ADR-01, GRN-ADR-02); MF-PRACTICE:bliki/ArchitectureDecisionRecord; ISO/IEC/IEEE 42010:2022.
 
@@ -14,5 +14,5 @@ Record neither VERIFICATION nor VALIDATION as an ATTEMPT.
 Report work state as a #DEV_LEAD_REPORT of docs/records/governance.cue in the WORK THREAD.
 GRN-ADL-03 Before a dispatch, write its IMMUTABLE DIRECTIVE: RECEIVER, REPOSITORY and write BOUNDARY, GOVERNANCE naming AGENTS.md and
   docs/contracts/agent-core.txt, SCOPE, EXCLUSIONS, CRITERIA, EXPECTED RESULT and RETURN ROUTE.
-GRN-ADL-04 Merge a PULL REQUEST into `main` only after its VERIFICATION criteria (product-acceptance.txt section 7) record PASS for its head commit.
+GRN-ADL-04 Merge a PULL REQUEST into `main` only after its VERIFICATION criteria (docs/records/acceptance.cue) record PASS in docs/records/checks.cue for its head commit.
 RATIONALE-BASIS: FEASIBLE, NECESSARY; SWEBOK:software-engineering-management; ISO/IEC 20246:2017; IEEE 1028-2008.

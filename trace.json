@@ -247,6 +247,148 @@
    "result": "25 @gm/ references and 3 qobeat/gm links resolve; records exit 0; plan records exit 0 after fixes (endtime with offset, single intent-id); appended GRN-LR-02 (APPROVED 0.0.1, PR #1 merge) and GRN-LR-03 (PROPOSED 0.0.2); trace times of PR #3 work replaced by commit times.",
    "status": "PASS",
    "fail-state-info": "cue v0.11.1 to v0.13.2 fail on gm references/schemas/directive-common.cue #REVIEW_ROUND (reviewer-ref != author-ref) even without GRN files; v0.14.1+ pass. Semantic rules of the schemas were checked by reading, not by tooling."
+  },
+  {
+   "id": "grn_merge_pr3",
+   "start": "2026-12-01T08:12:47Z",
+   "type": "OUTCOME",
+   "actor": "PO",
+   "action": "PR #3 merged into main as ad8ae5f under OWNER GRN-IN-17 (\"i approve all merges from all PRs\"); Workers Builds: granula built the merge commit.",
+   "result": "main = ad8ae5f; product version 1.1.0 in production; recorded as GRN-LR-05.",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "GitHub merged_at of PR #3"
+  },
+  {
+   "id": "grn_acceptance_rewrite",
+   "start": "2026-12-01T08:57:00Z",
+   "type": "CHANGE",
+   "actor": "ARCHITECT",
+   "action": "OWNER GRN-IN-19, GRN-IN-20: wrote docs/records/requirements.cue (NEED, 3 OBJECTIVES, 26 REQUIREMENTS, GRN-CRITICALITY, 3 capabilities) and docs/records/acceptance.cue (26 FIXTURE criteria, GRN-VAL-AC01, scope, index); fixed public/index.html (fd26d7b): a drop resumes a paused run, distinct toppling colours, Blitz amount label; added the ?test hook.",
+   "result": "cue vet -c of docs/records/ against qobeat/gm@890cb30 schemas exits 0 except the acceptance index rows that wait for check results.",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "start: first edit of this change in the session clock"
+  },
+  {
+   "id": "grn_line_audit",
+   "start": "2026-12-01T08:58:00Z",
+   "type": "CHECK",
+   "actor": "ARCHITECT",
+   "action": "LINE-AUDIT (OWNER GRN-IN-20) of project-contract, product-contract, product-acceptance, system-contract, system-components, product-model, project-model and README against qobeat/gm@890cb30 templates, schemas and invariants; one CYCLE per AXIS.",
+   "criterion": "Every gm template SECTION present; records vet with cue; lines <= 230 characters; NORMATIVE contracts <= 8000 bytes; no FINDING left OPEN in scope.",
+   "cycles": [
+    {
+     "axis": "RATIONALE-BASIS",
+     "rounds": 2,
+     "findings": [
+      "F-03"
+     ],
+     "root-causes": [
+      "requirements copied from the pack as bundles"
+     ],
+     "last-check-result": "PASS"
+    },
+    {
+     "axis": "DEDUPLICATION",
+     "rounds": 2,
+     "findings": [
+      "F-17"
+     ],
+     "root-causes": [
+      "records restated in several TXT sections"
+     ],
+     "last-check-result": "PASS"
+    },
+    {
+     "axis": "LEXICAL",
+     "rounds": 2,
+     "findings": [
+      "F-15"
+     ],
+     "root-causes": [
+      "GCM heading style instead of the gm templates"
+     ],
+     "last-check-result": "PASS"
+    },
+    {
+     "axis": "CONSISTENCY",
+     "rounds": 2,
+     "findings": [
+      "F-02",
+      "F-14",
+      "F-16"
+     ],
+     "root-causes": [
+      "no CRITICALITY_DOMAIN",
+      "lifecycle written only for requirements",
+      "MODEL rows not in CUE"
+     ],
+     "last-check-result": "FAIL: F-14 OPEN"
+    },
+    {
+     "axis": "COMPLETENESS",
+     "rounds": 2,
+     "findings": [
+      "F-01",
+      "F-04",
+      "F-06",
+      "F-07",
+      "F-08",
+      "F-09",
+      "F-10",
+      "F-11",
+      "F-12"
+     ],
+     "root-causes": [
+      "contracts written as Common-line summaries, not gm records",
+      "OWNER INPUTS not appended per message"
+     ],
+     "last-check-result": "PASS"
+    },
+    {
+     "axis": "FEASIBILITY",
+     "rounds": 2,
+     "findings": [
+      "F-05",
+      "F-13"
+     ],
+     "root-causes": [
+      "criteria not observable per control",
+      "size exception kept for plans"
+     ],
+     "last-check-result": "FAIL: F-13 OPEN"
+    }
+   ],
+   "result": "17 FINDINGS, 15 CLOSED, F-13 and F-14 OPEN; report /mnt/project-files/granula/line-audit-2026-12-01.md.",
+   "status": "FAIL",
+   "fail-state-info": "F-13 needs an OWNER decision on the plan-file size exception; F-14 (MODEL rows to CUE) is a follow-up TASK.",
+   "time-source": "session clock"
+  },
+  {
+   "id": "grn_acceptance_run",
+   "start": "2026-12-01T09:44:40Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "Executed the FIXTURE INSTRUCTIONS GRN-AC-01 to GRN-AC-26 except GRN-AC-07, GRN-AC-08 on candidate fd26d7b (public/index.html) in headless Chromium with SwiftShader WebGL2.",
+   "criterion": "docs/records/acceptance.cue GRN-AC-NN expected-result",
+   "inputs": "public/index.html?test&lang=en at fd26d7b",
+   "output": "AC-01 PASS; AC-02 PASS; AC-03 PASS; AC-04 PASS; AC-05 PASS; AC-06 PASS; AC-09 PASS; AC-10 PASS; AC-11 PASS; AC-12 PASS; AC-13 PASS; AC-14 PASS; AC-15 PASS; AC-16 PASS; AC-17 PASS; AC-18 PASS; AC-19 PASS; AC-20 PASS; AC-21 PASS; AC-22 PASS; AC-23 PASS; AC-24 PASS; AC-25 PASS; AC-26 PASS",
+   "result": "24 of 24 PASS; one #CHECK_RESULT each in docs/records/checks.cue (run-1). Earlier runs found and fixed: tap while paused, toppling colours, Blitz label; and 4 mistakes in the instructions (menu closing, endonym of the language control, hold delta, pointer position).",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "run start by the session clock; observed-at 2026-12-01T10:10:35.630Z"
+  },
+  {
+   "id": "grn_pr4",
+   "start": "2026-12-01T09:50:30Z",
+   "type": "CHANGE",
+   "actor": "DEV-LEAD",
+   "action": "Opened PR #4 (branch claude/project-thread-a7wl21) and pushed the candidate to staging; granula-stage.alxevt.com serves public/index.html with sha256 d86cd0f1, equal to the candidate.",
+   "result": "Workers Builds: granula-staging success on 113cbcd.",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "GitHub PR creation time"
   }
  ]
 }

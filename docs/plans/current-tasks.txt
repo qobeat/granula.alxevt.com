@@ -6,7 +6,7 @@ Writer: the PM. A derived view: change project-tasks.txt first, then regenerate 
 1. FILE METADATA
 Tag: GRN-CURRENT-TASKS
   file-id: GRN-CURRENT-TASKS
-  file-version: 0.0.2
+  file-version: 0.0.3
   project-id: GRN
   file-purpose: Show the GRN TASKS not yet done or failed, with their holder, blocker and wait time.
   file-type: CURRENT_TASKS
@@ -16,19 +16,21 @@ Tag: GRN-CURRENT-TASKS
 Tag: GRN-CURRENT-VIEW
   view-kind: CURRENT-TASKS
   scope: every project-tasks.txt TASK whose state is null or "in progress"
-  build-ref: product version 1.1.0 candidate (PR #3)
-  generated-at: 2026-12-01T02:50:00Z
+  build-ref: product version 1.2.0 candidate (branch claude/project-thread-a7wl21)
+  generated-at: 2026-12-01T09:48:58Z
 
 3. SOURCE REVISIONS
 Tag: GRN-CURRENT-SRC-01
   path: docs/plans/project-tasks.txt
-  revision: file-version 0.0.2
+  revision: file-version 0.0.3
 
 4. ROWS
 Common: FailStatusInfo "".
 Tag: GRN-T-07
   state: null
-Tag: GRN-T-09
+Tag: GRN-T-10
+  state: "in progress"
+Tag: GRN-T-11
   state: "in progress"
 
 5. ASSIGNMENTS
@@ -38,11 +40,18 @@ Tag: GRN-T-07
   who-work: "OWNER: not handed off"
   wait-time: UNKNOWN
   blocked-by: OWNER
-  question: Has the OWNER run GRN-VAL-C01 on granula.alxevt.com?
-Tag: GRN-T-09
-  pr: "#3"
+  question: Has the OWNER run GRN-VAL-AC01 on granula.alxevt.com?
+Tag: GRN-T-10
+  pr: "-"
   type: DELIVERY
-  who-work: "OWNER: review of granula-stage.alxevt.com and PR #3"
+  who-work: "DEV-LEAD: GRN-T-10/work-1, criterion run and staging"
+  wait-time: 00:00:00
+  blocked-by: "-"
+  question: "-"
+Tag: GRN-T-11
+  pr: "-"
+  type: VERIFICATION
+  who-work: "ARCHITECT: line audit; F-13 waits for the OWNER"
   wait-time: UNKNOWN
   blocked-by: OWNER
-  question: May PR #3 be merged into main (production deploy)?
+  question: Keep the size exception for project-plan.txt and project-tasks.txt (F-13)?

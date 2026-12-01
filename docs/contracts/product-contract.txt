@@ -1,177 +1,78 @@
 # PRODUCT CONTRACT
-Template: @gm/references/templates/product-contract.txt; records per @gm/references/schemas/product-contract.cue.
-Record convention: Tag is the record id. A Common line gives the mandatory field values shared by every record of its section.
-An omitted optional or conditional field does not apply. criticality is null until project-contract.txt binds a CRITICALITY_DOMAIN.
+Template: @gm/references/templates/product-contract.txt. Records: docs/records/requirements.cue, vetted with cue against @gm/references/schemas/.
+Each section below names its records; a record is defined once, in its CUE file, and this file indexes it (gm RECORD_INDEX_ENTRY).
 
-1. FILE METADATA
-Tag: GRN-PRODUCT-CONTRACT
+SECTION 01: FILE METADATA
   file-id: GRN-PRODUCT-CONTRACT
-  file-version: 0.0.2
+  file-version: 0.0.3
   project-id: GRN
-  file-purpose: Own the GRN NEED, objectives, product-level requirements, capabilities and criteria.
+  file-purpose: Own the GRN NEED, OBJECTIVES, REQUIREMENTS index, PRODUCT-CAPABILITIES and key VALIDATION CRITERIA.
   file-type: PRODUCT_CONTRACT
-  normative-sources: OWNER GRN-IN-01 to GRN-IN-03; project-contract.txt; AGENTS.md
+  normative-sources: OWNER GRN-IN-01 to GRN-IN-20; project-contract.txt; AGENTS.md
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-06
 
-2. PROJECT
-Tag: GRN
+SECTION 02: PROJECT
   project-id: GRN
-  current: 1.0.0
-  stable:
-  target: 1.0.0 served at https://granula.alxevt.com from main.
+  current: 1.2.0
+  stable: 1.1.0
+  target: 1.2.0 served at https://granula.alxevt.com from main.
   repo: qobeat/granula.alxevt.com
   path: .
   name: GRANULA
+Version 1.1.0 is main at ad8ae5f (project.cue baseline GRN-BL-1.1); 1.2.0 is the candidate of this revision.
 
-Version 1.0.0 is the first repository version of the uploaded site pack. Runtime acceptance is NOT-RUN until GRN-C06 and GRN-C07 run on the HOSTNAME.
+SECTION 03: NEED
+GRN-NEED-01 (requirements.cue need, revision 0.0.1, APPROVED): a public, zero-install page at granula.alxevt.com where a visitor
+explores the Abelian sandpile on desktop and phone, deployed from the repository of the same name.
 
-3. NEED
-Tag: GRN-NEED-01
-  need-id: GRN-NEED-01
-  revision: 0.0.1
-  project-id: GRN
-  parent-id: null
-  root-goal-id: null
-  tier-level: 1
-  superseded-by: null
-  verified-in-baseline: null
-  validated-in-baseline: null
-  lifecycle-state: PROPOSED
-  criticality: null
-  root-type: NEED
-  scope-type: CROSSCUTTING
-  statement: Description: The OWNER needs a public, zero-install web page at granula.alxevt.com where a visitor explores the Abelian sandpile:
-    drops GRAINS, watches AVALANCHES, switches RULES, PALETTES and PRESETS, and plays the GAME LAYER on desktop and phone.
-    The page must live in the repository of the same name and deploy from it without manual steps.
-  verification-directive: Criteria GRN-C01 to GRN-C07 (product-acceptance.txt section 7).
-  validation-directive: The OWNER opens https://granula.alxevt.com on a phone and a desktop, drops GRAINS and switches every control.
-  root-goal-part: null
-  goal-rationale: One static page keeps the product cheap to host and fast to load.
-  component-name: granula-site
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
+SECTION 04: OBJECTIVES
+requirements.cue objectives, revision 0.0.1, APPROVED; each is the root-goal of the REQUIREMENTS listed in SECTION 05.
+GRN-O1 interactive sandpile: Simulate and render the sandpile with DROP, RULE, PALETTE and PRESET controls.
+GRN-O2 game layer: Offer the GAME LAYER and keep GAME STATE across visits in the same browser.
+GRN-O3 hosted from the repository: Serve the SITE at the HOSTNAME and redeploy it on each push to main.
 
-4. OBJECTIVES
-GOAL: Serve the GRANULA simulator at the HOSTNAME from the repository, interactive on desktop and phone.
-The DEV-LEAD runs every verification-directive (VERIFICATION); the OWNER runs every validation-directive (VALIDATION).
+SECTION 05: REQUIREMENTS
+Records: requirements.cue requirements, one #REQUIREMENT each; criticality from GRN-CRITICALITY (project-contract.txt CRITICALITY_DOMAIN).
+Revision 0.0.3 makes each control its own singular REQUIREMENT (OWNER GRN-IN-19, GRN-IN-20); GRN-REQ-07 and GRN-REQ-08 stay at 0.0.1.
+| ID | SLUG | TYPE | PARENT | CRITICALITY | CRITERION |
+| GRN-REQ-01 | sandpile-simulation | PRODUCT | GRN-O1 | HIGH | GRN-AC-01 |
+| GRN-REQ-02 | tap-drop | PRODUCT | GRN-O1 | HIGH | GRN-AC-02 |
+| GRN-REQ-03 | palette-legibility | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-03 |
+| GRN-REQ-04 | avalanche-xp | PRODUCT | GRN-O2 | MEDIUM | GRN-AC-04 |
+| GRN-REQ-05 | device-support | PRODUCT | GRN-O1 | HIGH | GRN-AC-05 |
+| GRN-REQ-06 | bilingual-ui | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-06 |
+| GRN-REQ-07 | static-worker-site | SYSTEM | GRN-O3 | HIGH | GRN-AC-07 |
+| GRN-REQ-08 | push-to-deploy | SYSTEM | GRN-O3 | HIGH | GRN-AC-08 |
+| GRN-REQ-09 | rule-menu | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-09 |
+| GRN-REQ-10 | play-pause | PRODUCT | GRN-O1 | HIGH | GRN-AC-10 |
+| GRN-REQ-11 | quick-amounts | PRODUCT | GRN-O1 | HIGH | GRN-AC-11 |
+| GRN-REQ-12 | drop-menu-amount | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-12 |
+| GRN-REQ-13 | drag-pour | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-13 |
+| GRN-REQ-14 | hold-pour | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-14 |
+| GRN-REQ-15 | drop-counter | PRODUCT | GRN-O1 | LOW | GRN-AC-15 |
+| GRN-REQ-16 | zoom-controls | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-16 |
+| GRN-REQ-17 | pan-controls | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-17 |
+| GRN-REQ-18 | recentre | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-18 |
+| GRN-REQ-19 | palette-switch | PRODUCT | GRN-O1 | LOW | GRN-AC-19 |
+| GRN-REQ-20 | presets | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-20 |
+| GRN-REQ-21 | game-panel | PRODUCT | GRN-O2 | LOW | GRN-AC-21 |
+| GRN-REQ-22 | avalanche-blitz | PRODUCT | GRN-O2 | MEDIUM | GRN-AC-22 |
+| GRN-REQ-23 | reset-progress | PRODUCT | GRN-O2 | LOW | GRN-AC-23 |
+| GRN-REQ-24 | sound-toggle | PRODUCT | GRN-O2 | LOW | GRN-AC-24 |
+| GRN-REQ-25 | game-persistence | PRODUCT | GRN-O2 | MEDIUM | GRN-AC-25 |
+| GRN-REQ-26 | cell-inspector | PRODUCT | GRN-O1 | LOW | GRN-AC-26 |
 
-Common: revision 0.0.1; project-id GRN; parent-id null; tier-level 1; superseded-by null; verified-in-baseline null;
-validated-in-baseline null; lifecycle-state PROPOSED; criticality null; root-type OBJECTIVE; scope-type CROSSCUTTING; root-goal-part null; root-goal-id null.
-statement is PLANGUAGE: Type, Gist and Must for a function; Type, Gist, Scale, Meter, Goal and Fail for a quality.
-Tag: GRN-O1
-  statement: Type: Function. Gist: interactive sandpile. Must: Simulate and render the sandpile with DROP, RULE, PALETTE and PRESET controls.
-  verification-directive: Criteria GRN-C01, GRN-C02, GRN-C03.
-  validation-directive: GRN-NEED-01 validation-directive.
-  goal-rationale: The simulator is the PRODUCT.
-  component-name: simulation
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
-Tag: GRN-O2
-  statement: Type: Function. Gist: game layer. Must: Offer the GAME LAYER and keep GAME STATE across visits in the same browser.
-  verification-directive: Criterion GRN-C04.
-  validation-directive: GRN-NEED-01 validation-directive.
-  goal-rationale: Missions and badges invite exploration of every control.
-  component-name: game-layer
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
-Tag: GRN-O3
-  statement: Type: Function. Gist: hosted from the repository. Must: Serve the SITE at the HOSTNAME and redeploy it on each push to main.
-  verification-directive: Criteria GRN-C06, GRN-C07.
-  validation-directive: GRN-NEED-01 validation-directive.
-  goal-rationale: The OWNER changes the page only through the repository.
-  component-name: delivery
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
+SECTION 06: PRODUCT-CAPABILITIES
+Records: requirements.cue capabilities (gm #PRODUCT_CAPABILITY).
+simulation (GRN-O1, visitor): drop GRAINS, explore RULES, PALETTES, PRESETS and the view; realized by GRN-COMP-01.
+game-layer (GRN-O2, visitor): XP from AVALANCHES, Blitz, kept progress; realized by GRN-COMP-01.
+delivery (GRN-O3, OWNER): a merge to main is live at the HOSTNAME; realized by GRN-COMP-02 and GRN-COMP-03.
 
-5. REQUIREMENTS
-Common: revision 0.0.1; project-id GRN; tier-level 2; superseded-by null; verified-in-baseline null; validated-in-baseline null;
-lifecycle-state PROPOSED; criticality null; root-goal-part null; lifecycle-record-ref docs/records/lifecycle.cue GRN-LR-01.
-Tag: GRN-REQ-01
-  slug: sandpile-simulation
-  root-type: PRODUCT
-  parent-id: GRN-O1
-  statement: Type: Function. Gist: simulate. Must: Run the sandpile on a GRID of 512 x 512 CELLS on the GPU with WebGL2 under 4 RULES:
-    BTW 4, hexagonal 6, stochastic Manna, directed avalanche; play and pause on demand.
-  rationale: The OWNER's site pack defines the simulator this way (INITIAL IMPLEMENTATION SOURCE).
-  validation: Criterion GRN-C01.
-Tag: GRN-REQ-02
-  slug: drop-controls
-  root-type: PRODUCT
-  parent-id: GRN-O1
-  statement: Type: Function. Gist: drop grains. Must: Add the selected DROP AMOUNT (1, 4, 16, 32, 64 or 128) at the tapped CELL; keep adding while held; zoom and pan the view
-    (wheel or pinch zooms, horizontal or Shift wheel pans); keep the GRID centred along every axis on which it fits the viewport; recentre on demand (OWNER GRN-IN-12).
-  rationale: Quick toggles of the 6 amounts are named in the pack README.
-  validation: Criterion GRN-C02.
-Tag: GRN-REQ-03
-  slug: palettes-and-presets
-  root-type: PRODUCT
-  parent-id: GRN-O1
-  statement: Type: Function. Gist: look and start state. Must: Switch among 5 PALETTES and reset the GRID to each of 6 PRESETS.
-    In every PALETTE the 4 stable CELL tiers rise monotonically in lightness, tier 0 stays dark, and toppling CELLS use a colour distinct from all tiers;
-    at least 3 PALETTES end (tier 3) in a colour other than white (OWNER GRN-IN-08, GRN-IN-09).
-  rationale: The pack README names 5 colour schemas; the page defines 6 PRESETS. Monotonic lightness keeps the fractal legible at any zoom
-    and makes tier 3, one grain from toppling, the most salient target of play.
-  validation: Criterion GRN-C03.
-Tag: GRN-REQ-04
-  slug: game-layer
-  root-type: PRODUCT
-  parent-id: GRN-O2
-  statement: Type: Function. Gist: gamification. Must: Award XP and ranks, track 6 missions and 8 badges, play the Web Audio synth on demand,
-    run a 30 s Avalanche Blitz, and keep GAME STATE in localStorage; a storage failure must not stop the simulation.
-    Measure each AVALANCHE as its exact topple count; award XP from measured AVALANCHES on a log scale, not from DROP count, so that
-    holding or dragging for a minute does not raise more than 2 levels (OWNER GRN-IN-10). Blitz drops exactly 1 grain per tap on a near-critical
-    field and scores AVALANCHE size times combo; Pause and Space toggle the simulation reliably and a paused state is visible (OWNER GRN-IN-13).
-  rationale: The pack README names this Gamification Add-On.
-  validation: Criterion GRN-C04.
-Tag: GRN-REQ-05
-  slug: device-support
-  root-type: PRODUCT
-  parent-id: GRN-O1
-  statement: Type: Quality. Gist: desktop and phone. Scale: horizontal page overflow and uncaught page errors at viewports 1280x800 and 390x844.
-    Meter: GRN-C05 browser run. Goal: 0 overflow, 0 page errors. Fail: any. A browser without WebGL2 shows a notice in the UI language instead of a blank page.
-  rationale: Visitors arrive on phones; the page uses touch, pinch and safe-area insets.
-  validation: Criterion GRN-C05.
-Tag: GRN-REQ-06
-  slug: bilingual-ui
-  root-type: PRODUCT
-  parent-id: GRN-O1
-  statement: Type: Function. Gist: language. Must: Present every user interface text in Russian or English; default from the browser language,
-    switch with a RU/EN control or ?lang=ru|en, remember the choice, and set html lang accordingly (OWNER GRN-IN-11).
-  rationale: The pack ships a Russian UI; the OWNER asked for an English interface.
-  validation: Criterion GRN-C05 inspection.
-Tag: GRN-REQ-07
-  slug: static-worker-site
-  root-type: SYSTEM
-  parent-id: GRN-O3
-  statement: Type: Function. Gist: hosting. Must: Serve public/ as static assets of the WORKER at https://HOSTNAME with HTTP 200 for / and the
-    security headers of public/_headers; the page loads no third-party RESOURCE.
-  rationale: Static assets need no server code (system-contract.txt GRN-ADR-01; AZ-DESPAT:static-content-hosting).
-  validation: Criterion GRN-C06.
-Tag: GRN-REQ-08
-  slug: push-to-deploy
-  root-type: SYSTEM
-  parent-id: GRN-O3
-  statement: Type: Function. Gist: continuous deployment. Must: Build and deploy the WORKER on each push to main through the Workers Builds trigger.
-  rationale: The OWNER asked to deploy the same way as the other alxevt.com sites (OWNER GRN-IN-02; system-contract.txt GRN-ADR-02).
-  validation: Criterion GRN-C07.
+SECTION 07: KEY VALIDATION CRITERIA AND COMMON ARRANGEMENTS
+Key VALIDATION: GRN-VAL-AC01 (acceptance.cue), named in each validation-directive.
+Full VERIFICATION and VALIDATION CRITERIA: product-acceptance.txt, records in docs/records/acceptance.cue.
 
-6. PRODUCT-CAPABILITIES
-Common: actors visitor; surface https://granula.alxevt.com.
-Tag: GRN-CAP-01
-  name: simulation
-  requirement-refs: GRN-REQ-01, GRN-REQ-02, GRN-REQ-03, GRN-REQ-05, GRN-REQ-06
-  realization: GRN-COMP-01 (system-components.txt)
-Tag: GRN-CAP-02
-  name: game-layer
-  requirement-refs: GRN-REQ-04
-  realization: GRN-COMP-01 game module
-Tag: GRN-CAP-03
-  name: delivery
-  actors: OWNER
-  surface: qobeat/granula.alxevt.com main
-  requirement-refs: GRN-REQ-07, GRN-REQ-08
-  realization: GRN-COMP-02, GRN-COMP-03
-
-7. KEY VALIDATION CRITERIA AND COMMON ARRANGEMENTS
-Full VERIFICATION and VALIDATION CRITERIA GRN-C01 to GRN-C07: product-acceptance.txt section 7.
-
-8. GOVERNANCE REFERENCES
+SECTION 08: GOVERNANCE REFERENCES
 Manifest: project-contract.txt. Invariants: @gm/references/invariants.txt. Lifecycle carrier: docs/records/lifecycle.cue.
-Acceptance procedure: product-acceptance.txt; VALIDATION results: docs/records/validations.cue.
+Acceptance procedure: product-acceptance.txt. The PO approves a revision by merging its PULL REQUEST into main (project-model.txt).
