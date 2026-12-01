@@ -4,13 +4,13 @@ PROJECT MANIFEST. The OWNER's latest correction wins over earlier SOURCE CLAIMS;
 
 SECTION 01: FILE METADATA
   file-id: GRN-PROJECT-CONTRACT
-  file-version: 0.0.5
+  file-version: 0.0.6
   project-id: GRN
   file-purpose: Resolve GRN PRODUCT, MODEL, REQUIREMENT, IMPLEMENTATION and EVIDENCE owners in both directions.
   file-type: PROJECT_CONTRACT
-  normative-sources: OWNER GRN-IN-01 to GRN-IN-39 (docs/plans/owner-inputs.txt); @gm/references/invariants.txt
+  normative-sources: OWNER GRN-IN-01 to GRN-IN-39, GRN-IN-67 (docs/plans/owner-inputs.txt); @gm/references/invariants.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-13
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-16
 
 SECTION 02: PROJECT AND AUTHORITY
 PROJECT: product-contract.txt SECTION 02 (project-id GRN).
@@ -35,6 +35,8 @@ Contracts and records: PROJECT-CONTRACT, PROJECT-RECORDS, PRODUCT-CONTRACT, REQU
 More records: VALIDATIONS, LIFECYCLE, SYSTEM-CONTRACT, SYSTEM-COMPONENTS, SYSTEM-RECORDS, GOVERNANCE-RECORDS.
 MODELS and TERMS: PRODUCT-MODEL, PROJECT-MODEL, TERMINOLOGY, INVARIANTS. Plans: OWNER-INPUTS, PROJECT-PLAN, PROJECT-TASKS, PROJECT-WORKS,
   CURRENT-TASKS. Other: TRACE, SITE, BUILD.
+TASKS: each OWNER request is a TASK of docs/plans/project-tasks.txt (PROJECT-TASKS), the one owner of TASK state (OWNER GRN-IN-67).
+  current-tasks.txt derives from it; a CHANGE records its TASK as change-contract.txt GRN-CC-12 states.
 REPORT: project.cue activityTaskReportBinding (gm #ACTIVITY_TASK_REPORT_BINDING) binds the activity-task report SOURCES.
 
 GM ADAPTATIONS (OWNER GRN-IN-21: gm is referenced through @gm/, never copied, and adapted with a stated reason):

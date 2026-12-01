@@ -597,6 +597,18 @@
    "status": "PASS",
    "fail-state-info": "First runs on fe5e29a: the Labs menu did not fit at 640x480 and the SCENARIO card covered the Scenarios menu; fixed in 3ba52de.",
    "time-source": "container clock"
+  },
+  {
+   "id": "grn_release15_merge",
+   "start": "2026-12-01T13:55:37Z",
+   "type": "CHANGE",
+   "actor": "DEV-LEAD",
+   "action": "Merged the 1.4.0 candidate 5b3404e (TH-2 handoff) into the LABS branch: LAB texts moved to T() and localize(), labRelabel() called from setLanguage(), area code Lab, the Labs button after the palette button in the dock; records GRN-LR-21, GRN-REQ-28 0.0.8, product-contract.txt and product-acceptance.txt 0.0.8, system-contract.txt 0.0.6.",
+   "criterion": "change-contract.txt GRN-CC-03, GRN-CC-06, GRN-CC-10",
+   "result": "cue vet -c result and the criteria runs are recorded in checks.cue after this entry.",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "container clock"
   }
  ]
 }

@@ -182,6 +182,46 @@ lifecycle: "GRN-LR-11": {
 	"reason": "GRN-LR-10 named the merge of its PULL REQUEST as the PO approval; the OWNER approved all merges in GRN-IN-17 and asked for production in GRN-IN-31."
 }
 
+lifecycle: "GRN-LR-12": {
+	"subject-ref": "requirements.cue GRN-REQ-11 to GRN-REQ-15, GRN-REQ-22 revision 0.0.6 and new GRN-REQ-29, GRN-REQ-30 0.0.6; acceptance.cue default condition FIX, GRN-AC-01, GRN-AC-11 to GRN-AC-15, GRN-AC-22, GRN-VAL-AC01 inputs and new GRN-AC-29, GRN-AC-30; system.cue GRN-ADR-05 0.0.1 and allocations GRN-ALLOC-29, GRN-ALLOC-30; product-contract.txt 0.0.6, product-acceptance.txt 0.0.6, system-contract.txt 0.0.5."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-11"
+	"previous-state": "APPROVED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-32", "GRN-IN-41", "GRN-IN-42", "GRN-IN-43", "GRN-IN-44", "GRN-IN-45", "GRN-IN-46"]
+	"evidence-refs": ["trace.json#grn_rules_drop_records", "trace.json#grn_rules_drop_checks"]
+	"recorded-at": "2026-12-01T12:02:04Z"
+	"reason": "Rule settings for Directed and Manna, and a drop menu of Tap, Drag and Hold rows with off by a second click, no + sign and no exact amount. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+}
+lifecycle: "GRN-LR-15": {
+	"subject-ref": "requirements.cue GRN-REQ-02, GRN-REQ-03, GRN-REQ-06, GRN-REQ-09, GRN-REQ-15, GRN-REQ-19, GRN-REQ-20, GRN-REQ-27, GRN-REQ-28 revision 0.0.7; acceptance.cue GRN-AC-02, GRN-AC-03, GRN-AC-06, GRN-AC-09, GRN-AC-15, GRN-AC-19, GRN-AC-20, GRN-AC-22, GRN-AC-27, GRN-AC-28; product-contract.txt 0.0.7, product-acceptance.txt 0.0.7."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-12"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-47", "GRN-IN-48", "GRN-IN-50", "GRN-IN-51", "GRN-IN-53"]
+	"evidence-refs": ["trace.json#grn_ui15_records", "trace.json#grn_ui15_checks"]
+	"recorded-at": "2026-12-01T12:43:31Z"
+	"reason": "Balanced palettes with 4 swatches, an in-place language switch, bold area codes in balloons and titles, one drop control above the dock and one palette control in it, and 11 presets that set their rule. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+}
+lifecycle: "GRN-LR-16": {
+	"subject-ref": "TXT: project-contract.txt 0.0.6 (TASKS line), change-contract.txt 0.0.2 (GRN-CC-12), docs/protocols/change.txt 0.0.2 (FR2)."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-13"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-67", "GRN-IN-68", "GRN-IN-70"]
+	"evidence-refs": ["trace.json#grn_tasks_records"]
+	"recorded-at": "2026-12-01T13:40:58Z"
+	"reason": "project-tasks.txt is the one owner of TASK state; the project contract, the change contract and the change protocol name it. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+}
+
 lifecycle: "GRN-LR-20": {
 	"subject-ref": "requirements.cue GRN-NEED-01 0.0.3, new GRN-O4 0.0.1, new GRN-REQ-40 to GRN-REQ-47 0.0.1, GRN-REQ-10 and GRN-REQ-28 0.0.6, new capability labs; acceptance.cue new GRN-AC-40 to GRN-AC-47 and GRN-ACC-04, GRN-VAL-AC01 inputs; system.cue new GRN-ADR-10, GRN-ALLOC-40 to GRN-ALLOC-47 and GRN-DC-04 0.0.1, GRN-COMP-01 and GRN-SPEC-01 0.0.4, GRN-IF-01 and GRN-IF-03 0.0.3; product-contract.txt 0.0.6, product-acceptance.txt 0.0.6, product-model.txt 0.0.5, system-contract.txt 0.0.5, system-components.txt 0.0.5, terminology.txt 0.0.3."
 	"subject-revision": "the revision named per subject in subject-ref"
@@ -194,4 +234,17 @@ lifecycle: "GRN-LR-20": {
 	"evidence-refs": ["trace.json#grn_labs_tuning", "trace.json#grn_labs_outbreak"]
 	"recorded-at": "2026-12-01T12:21:00Z"
 	"reason": "Step 1 of the approved LABS plan: the shared LAB foundation and the Outbreak LAB with 4 SCENARIOS and a LAB SANDBOX, shown on the STAGING HOSTNAME first. Production and approval only on the OWNER's OK (GRN-IN-36); the PO approves by merging its PULL REQUEST."
+}
+lifecycle: "GRN-LR-21": {
+	"subject-ref": "merge of the 1.4.0 candidate (GRN-LR-12, GRN-LR-15) with the LABS (GRN-LR-20): requirements.cue GRN-REQ-28 revision 0.0.8; acceptance.cue GRN-VAL-AC01 inputs; system.cue assessment scope, GRN-IF-01 inputs; product-contract.txt 0.0.8, product-acceptance.txt 0.0.8, system-contract.txt 0.0.6."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-20"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-40", "GRN-IN-50", "GRN-IN-51", "GRN-IN-55"]
+	"evidence-refs": ["trace.json#grn_release15_merge"]
+	"recorded-at": "2026-12-01T13:55:37Z"
+	"reason": "One tree holds rule settings, the drop menu, palettes, area codes, presets and the LABS; outside a LAB the dock holds Rule, Presets, the palette button and Labs. GRN-LR-15 and GRN-LR-20 both precede it. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }

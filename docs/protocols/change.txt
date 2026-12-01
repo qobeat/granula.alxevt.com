@@ -1,17 +1,17 @@
 # CHANGE PROTOCOL
 Templates: @gm/references/templates/protocol-instance.txt, protocol-logic.txt, protocol-continuation.txt. A CHANGE-PROTOCOL
 (@gm/references/terminology/change.txt). Rows are PROTOCOL records; GATE kind and IO direction follow the SECTION.
-Left out by their applies-when conditions: SECTIONS 04, 07 (ROLES: agent-core.txt), 11.
+Left out by applies-when: SECTIONS 04, 07 (ROLES: agent-core.txt), 11.
 
 SECTION 01: FILE METADATA
   file-id: GRN-CHANGE-PROTOCOL
-  file-version: 0.0.1
+  file-version: 0.0.2
   project-id: GRN
   file-purpose: Take one GRN CHANGE from OWNER INPUT to a validated release, or roll it back.
   file-type: PROTOCOL_DEFINITION
   normative-sources: change-contract.txt; agent-core.txt; OWNER GRN-IN-33, GRN-IN-34
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-13
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-16
 
 SECTION 02: PURPOSE
 PS1 One gated route from an OWNER INPUT to a merged, deployed, validated revision, and back to the BASELINE on a failed release.
@@ -90,7 +90,7 @@ Carriers: docs/plans/ (FR1, FR2), docs/records/ (FR3 to FR6). Schemas and templa
 | Tag | Record | Carrier | Schema | Writer | Steps | Update rule |
 |---|---|---|---|---|---|---|
 | FR1 | OWNER INPUT | owner-inputs.txt | INPUT_SOURCE, adapted in its header | PM | PE1 | append only |
-| FR2 | TASK, WORK | project-tasks.txt, project-works.txt | same-named templates | PM, DEV-LEAD | PE1, PE4 | status replaceable; rows append only |
+| FR2 | TASK, WORK | project-tasks.txt, project-works.txt | same-named templates | PM, DEV-LEAD | PE1, PE4, PE9 | state per GRN-CC-12; rows append only |
 | FR3 | REQUIREMENT, CRITERION | requirements.cue, acceptance.cue, system.cue | product-contract.cue, common.cue | ARCHITECT | PE2 | GRN-CC-06 |
 | FR4 | CHECK_RESULT | checks.cue | common.cue #CHECK_RESULT | DEV-LEAD | PE5, PE6, PE8 | append only |
 | FR5 | VALIDATION | validations.cue | common.cue #CHECK_RESULT | PO | PE9 | append only |

@@ -96,6 +96,56 @@ GRN-IN-38 2026-12-01T11:21:52Z "Finish other unfinished tasks in Fable thread
   List all tasks in each thread and show the number of subagents working on each tasks
   Create report template for this and use it to report project activity".
 GRN-IN-39 2026-12-01T11:23:11Z "do not send same task to both threadss".
+GRN-IN-41 2026-12-01T11:30:47Z, with a screenshot of the drop menu, "this is what i see .
+  Remame Drag to Drop (explain what does it mean drag if i am wrong)
+  Remove Off . Off should be implemented as click to active button.
+  Move grains selectors closer to the left
+  Exact amount - add margin between number and arrows
+  What the very top selector means? Lets remove it if it dups selector below".
+GRN-IN-42 2026-12-01T11:31:38Z "Ok
+  Then Hold is Drop?".
+GRN-IN-43 2026-12-01T11:32:02Z "ok then we need Separate Tap control/.".
+GRN-IN-44 2026-12-01T11:32:53Z "What exact amount controls ? we need to remove it".
+GRN-IN-45 2026-12-01T11:34:33Z "we need to remove + in drop/tap/hold buttons".
+GRN-IN-46 2026-12-01T11:35:43Z "i agree that tap may have more values, add second row for it with buttons of same size and bigger amount of drops".
+GRN-IN-47 2026-12-01T12:16:36Z, quoting the report line "пустые клетки окрашены в тон палитры, а не в чёрный;",
+  "add four colored square to the control. Change all blacks to make them lighter and change all lights (less for Minerals and
+  Monochromes ) to be a bit more darker so palette will be visually stable
+  langauage change caused big flash - looks like it does something in background but it must only change langauge which is very fast unless
+  there is a design problem which must be fixed
+  Baloons must have short codes like Game | Игра for gameplay rules. This codes must be in tiltels lole Игра.  Учебник.".
+GRN-IN-48 2026-12-01T12:17:06Z "short codes like Game must be in bold font".
+GRN-IN-49 2026-12-01T12:18:56Z "when i click the fling notification message is too big now"; withdrawn at 12:20:00Z "disregard: ...".
+GRN-IN-50 2026-12-01T12:22:04Z "we do not need duplication of controls in the bottom. move color selector down and drop size selector up".
+GRN-IN-51 2026-12-01T12:25:09Z "find out more presets and ensure that presets are meaningful showing some pattern or real life case. Presets
+  should also be linked to Rules and change Rules on selection. move Presets to the right on the right side from Rules".
+GRN-IN-52 2026-12-01T12:26:53Z "I am curios are there evolution presets + rules combod showing bacteria ,  virus or other  species behavior";
+  12:27:28Z, to the proposal of rock-paper-scissors strains and colony growth rules, "Yes. Please do.".
+GRN-IN-53 2026-12-01T12:28:41Z, with a screenshot of the top bar, "what Бездна means?  Add balloon to this area".
+GRN-IN-54 2026-12-01T12:29:58Z "what are your research findings on presets and what are plans
+  do you maintan project-plans.txt ? if not why?".
+GRN-IN-60 2026-12-01T13:00:53Z "give each thread id like TH-1 TH-2 and place it in the thread title after thread model <THREAD-MODEL> - <TH-ID> - THREAD SHORT TITLE
+  Define for each thread slngular GOALS per TERMINOLOGY and maintain STATE:OPEN|CLOSE for this GOALS".
+GRN-IN-61 2026-12-01T13:02:01Z "Thread title should contain list of thread goal slugs".
+GRN-IN-62 2026-12-01T13:23:17Z "Does it make sense to add control that changes the size of the area? But max boundaries should be defined to not cause
+  performance issues
+  Is granula spends my resources on cloudflare or it is client side app?".
+GRN-IN-63 2026-12-01T13:24:28Z "1. What is the current size?
+  2. We can add % calc to the control where grains are count".
+GRN-IN-64 2026-12-01T13:25:44Z, with a screenshot of the grain counter, "1. how it shows more than 262 144 now
+  2. I agree with two more sizes and rectangle for iphone".
+GRN-IN-65 2026-12-01T13:26:20Z "yes, but on the screenshot its 1 or 0 per squar".
+GRN-IN-66 2026-12-01T13:26:56Z, with a screenshot of the Manna field, "this screen shot shows rules w".
+GRN-IN-67 2026-12-01T13:29:22Z "make sure all tasks are recored in project-tasks.txt with proper state. also make sure project-tasks.txt  is
+  referenced in project-contract.txt".
+GRN-IN-68 2026-12-01T13:29:39Z "and in the "change" files".
+GRN-IN-69 2026-12-01T13:30:13Z, replying to the plan to record the tasks, "this is first prioritiy for you, we cant lose anything we discussed here".
+GRN-IN-70 2026-12-01T13:31:28Z "tasks must be normalized, not just a quote ... commit this project-tasks to the github".
+GRN-IN-71 2026-12-01T13:38:42Z "add bounded fix: when i click from open menu to the game area it must not cause drop, it must just close opened menu
+  like Lab or Drop, or Rule menu".
+GRN-IN-72 2026-12-01T13:39:15Z, edited 13:39:43Z, "Bounded fix: Place Manna to the top of the Rules menu, Rules menu should have rules ordered by the
+  number of grains per cell".
 OWNER INPUTS (source: the granula.alxevt.com project THREAD "Fable-Extra: New Gameplay"):
 GRN-IN-40 2026-12-01T11:53:16Z decision card "Утвердить четыре Labs и порядок: Outbreak, Blackout, Swarm, Wildfire?",
   answer "Утвердить все четыре" (the Claude Doc "Granula gameplay for real-life problems: research and mode proposal").
+GRN-IN-55 2026-12-01T13:21:43Z, in the project chat, to the question whether to ship Outbreak to production, "Labs переедут на prod".

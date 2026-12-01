@@ -5,13 +5,13 @@ This FILE authors no FILE_BINDING or CONFIGURATION_VALUE; project.cue owns them,
 
 SECTION 01: FILE METADATA
   file-id: GRN-CHANGE-CONTRACT
-  file-version: 0.0.1
+  file-version: 0.0.2
   project-id: GRN
   file-purpose: Commit every GRN change ROLE to the OBLIGATIONS and CONSTRAINTS of a CHANGE; the CHANGE-PROTOCOL gives its steps.
   file-type: PROJECT_CONTRACT
-  normative-sources: OWNER GRN-IN-33, GRN-IN-34; project-contract.txt; @gm/references/terminology/change.txt
+  normative-sources: OWNER GRN-IN-33, GRN-IN-34, GRN-IN-68; project-contract.txt; @gm/references/terminology/change.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-13
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-16
 
 SECTION 02: PROJECT AND AUTHORITY
 PROJECT: GRN (project-contract.txt SECTION 02). SCOPE: each CHANGE of a GRN REPOSITORY FILE, of BRANCH staging or main,
@@ -42,6 +42,8 @@ GRN-CC-08 Preserve external advancement and unrelated edits. Use one writer per 
 GRN-CC-09 Do not force-push main or staging, rewrite published history or discard existing DATA.
 GRN-CC-10 Before a push that changes a *.cue FILE, run `cue vet -c <gm checkout>/references/schemas/*.cue docs/records/*.cue`.
   Use the CUE VERSION and GEMS MODEL REFERENCE of project.cue; push only on exit 0, else record the CHECK as NOT-RUN.
+GRN-CC-12 Record each CHANGE as a TASK of docs/plans/project-tasks.txt before its first step; set it in progress then, done or failed at exit.
+  The PM writes the TASK; the DEV-LEAD updates its state and WORK rows (project-works.txt) at each gate (OWNER GRN-IN-67, GRN-IN-68).
 RATIONALE-BASIS: FEASIBLE, NECESSARY (OWNER GRN-IN-03 "copy governance model from gcm but without messages");
   SWEBOK:software-configuration-management; ISO/IEC/IEEE 828:2012; AZ-DESPAT:gatekeeper.
 
