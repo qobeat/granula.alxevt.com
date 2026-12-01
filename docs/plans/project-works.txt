@@ -21,3 +21,19 @@ Tag: GRN-T-04/work-1
   criteria: docs/contracts/product-acceptance.txt 0.0.1 GRN-C01 to GRN-C05
   status: PASS
   FailStatusInfo: ""
+Tag: GRN-T-06/work-1
+  work-id: GRN-T-06/work-1
+  task-id: GRN-T-06
+  execution-directive: docs/plans/project-tasks.txt GRN-T-06 directive
+  verification-directive: docs/contracts/product-acceptance.txt GRN-C06, GRN-C07
+  criteria: docs/contracts/product-acceptance.txt 0.0.1 GRN-C06, GRN-C07
+  status: PASS
+  FailStatusInfo: ""
+Tag: GRN-T-09/work-1
+  work-id: GRN-T-09/work-1
+  task-id: GRN-T-09
+  execution-directive: docs/plans/project-tasks.txt GRN-T-09 directive
+  verification-directive: docs/contracts/product-acceptance.txt GRN-C01 to GRN-C05
+  criteria: docs/contracts/product-acceptance.txt 0.0.2 GRN-C01 to GRN-C05
+  status: PASS
+  FailStatusInfo: ""

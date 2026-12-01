@@ -6,7 +6,7 @@ An omitted optional or conditional field does not apply. criticality is null unt
 1. FILE METADATA
 Tag: GRN-PRODUCT-CONTRACT
   file-id: GRN-PRODUCT-CONTRACT
-  file-version: 0.0.1
+  file-version: 0.0.2
   project-id: GRN
   file-purpose: Own the GRN NEED, objectives, product-level requirements, capabilities and criteria.
   file-type: PRODUCT_CONTRACT
@@ -95,7 +95,8 @@ Tag: GRN-REQ-02
   slug: drop-controls
   root-type: PRODUCT
   parent-id: GRN-O1
-  statement: Type: Function. Gist: drop grains. Must: Add the selected DROP AMOUNT (1, 4, 16, 32, 64 or 128) at the tapped CELL; keep adding while held; zoom and pan the view.
+  statement: Type: Function. Gist: drop grains. Must: Add the selected DROP AMOUNT (1, 4, 16, 32, 64 or 128) at the tapped CELL; keep adding while held; zoom and pan the view
+    (wheel or pinch zooms, horizontal or Shift wheel pans); keep the GRID centred along every axis on which it fits the viewport; recentre on demand (OWNER GRN-IN-12).
   rationale: Quick toggles of the 6 amounts are named in the pack README.
   validation: Criterion GRN-C02.
 Tag: GRN-REQ-03
@@ -103,7 +104,10 @@ Tag: GRN-REQ-03
   root-type: PRODUCT
   parent-id: GRN-O1
   statement: Type: Function. Gist: look and start state. Must: Switch among 5 PALETTES and reset the GRID to each of 6 PRESETS.
-  rationale: The pack README names 5 colour schemas; the page defines 6 PRESETS.
+    In every PALETTE the 4 stable CELL tiers rise monotonically in lightness, tier 0 stays dark, and toppling CELLS use a colour distinct from all tiers;
+    at least 3 PALETTES end (tier 3) in a colour other than white (OWNER GRN-IN-08, GRN-IN-09).
+  rationale: The pack README names 5 colour schemas; the page defines 6 PRESETS. Monotonic lightness keeps the fractal legible at any zoom
+    and makes tier 3, one grain from toppling, the most salient target of play.
   validation: Criterion GRN-C03.
 Tag: GRN-REQ-04
   slug: game-layer
@@ -111,6 +115,9 @@ Tag: GRN-REQ-04
   parent-id: GRN-O2
   statement: Type: Function. Gist: gamification. Must: Award XP and ranks, track 6 missions and 8 badges, play the Web Audio synth on demand,
     run a 30 s Avalanche Blitz, and keep GAME STATE in localStorage; a storage failure must not stop the simulation.
+    Measure each AVALANCHE as its exact topple count; award XP from measured AVALANCHES on a log scale, not from DROP count, so that
+    holding or dragging for a minute does not raise more than 2 levels (OWNER GRN-IN-10). Blitz drops exactly 1 grain per tap on a near-critical
+    field and scores AVALANCHE size times combo; Pause and Space toggle the simulation reliably and a paused state is visible (OWNER GRN-IN-13).
   rationale: The pack README names this Gamification Add-On.
   validation: Criterion GRN-C04.
 Tag: GRN-REQ-05
@@ -118,15 +125,16 @@ Tag: GRN-REQ-05
   root-type: PRODUCT
   parent-id: GRN-O1
   statement: Type: Quality. Gist: desktop and phone. Scale: horizontal page overflow and uncaught page errors at viewports 1280x800 and 390x844.
-    Meter: GRN-C05 browser run. Goal: 0 overflow, 0 page errors. Fail: any. A browser without WebGL2 shows a Russian notice instead of a blank page.
+    Meter: GRN-C05 browser run. Goal: 0 overflow, 0 page errors. Fail: any. A browser without WebGL2 shows a notice in the UI language instead of a blank page.
   rationale: Visitors arrive on phones; the page uses touch, pinch and safe-area insets.
   validation: Criterion GRN-C05.
 Tag: GRN-REQ-06
-  slug: russian-ui
+  slug: bilingual-ui
   root-type: PRODUCT
   parent-id: GRN-O1
-  statement: Type: Function. Gist: language. Must: Present every user interface text in Russian (html lang ru).
-  rationale: The pack ships a Russian UI.
+  statement: Type: Function. Gist: language. Must: Present every user interface text in Russian or English; default from the browser language,
+    switch with a RU/EN control or ?lang=ru|en, remember the choice, and set html lang accordingly (OWNER GRN-IN-11).
+  rationale: The pack ships a Russian UI; the OWNER asked for an English interface.
   validation: Criterion GRN-C05 inspection.
 Tag: GRN-REQ-07
   slug: static-worker-site

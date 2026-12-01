@@ -1,4 +1,4 @@
-# file-id: GRN-PROJECT-CONTRACT; file-version: 0.0.1; project-id: GRN
+# file-id: GRN-PROJECT-CONTRACT; file-version: 0.0.2; project-id: GRN
 # file-purpose: Resolve GRN PRODUCT, MODEL, REQUIREMENT, IMPLEMENTATION and EVIDENCE owners in both directions.
 
 # PROJECT MANIFEST
@@ -81,3 +81,10 @@ GRN-IN-04 2026-12-01T00:59:46Z decision "Give qob-claude write access" for pushi
 GRN-IN-05 2026-12-01T01:21:26Z "do not duplicate governance files from gm repo, load them via @".
 GRN-IN-06 2026-12-01T01:22:58Z "its fine, go ahead" (merge PR #1 and deploy).
 GRN-IN-07 2026-12-01T01:25:19Z "setup staging environment granula-stage.alxevt.com like it is done in lich.axlevt.com".
+OWNER INPUTS (source: the granula.alxevt.com project THREAD "Improve granula color scheme and gameplay"):
+GRN-IN-08 2026-12-01T01:32:54Z "use claude design to select the best colors schema and improve gameplay of my new qobeat granula.alxevt.com  repo".
+GRN-IN-09 2026-12-01T01:34:24Z "there should be schemas with final color different from white".
+GRN-IN-10 2026-12-01T01:36:15Z "the levels are going up too fast now if i just drop 68 for less than a minute I am al telvel 9".
+GRN-IN-11 2026-12-01T01:37:27Z "add English interface".
+GRN-IN-12 2026-12-01T01:41:32Z "visible problem: horizontal scrolling works strange now , when i played with zoom the drawing area move to right and i can't center it back".
+GRN-IN-13 2026-12-01T01:42:05Z "play button does not work, not sure why".

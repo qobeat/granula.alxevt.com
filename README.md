@@ -12,14 +12,15 @@ normative-sources: [docs/contracts/project-contract.txt, docs/contracts/product-
 -->
 # Granula (`granula.alxevt.com`)
 
-**Version:** 1.0.0 — runtime acceptance on the HOSTNAME is NOT-RUN until the first deploy (docs/contracts/product-acceptance.txt).
+**Version:** 1.1.0 — palettes, measured-avalanche game layer and English UI; runtime acceptance on the HOSTNAME follows the staging run (docs/contracts/product-acceptance.txt).
 
 ## 01. Purpose
 
 Granula is an interactive WebGL2 Abelian sandpile simulator served at <https://granula.alxevt.com>.
 A visitor drops grains (quick amounts 1, 4, 16, 32, 64, 128), watches avalanches on a 512 × 512 grid, switches 4 topple rules,
-5 procedural PBR palettes (including Cyber Jade & Plasma and Kintsugi) and 6 presets, and plays the game layer:
-XP, ranks, 6 missions, 8 badges, a procedural Web Audio synth and a 30-second Avalanche Blitz. The UI is in Russian.
+5 procedural PBR palettes (Clay & Teal, Minerals, Monochrome, Neon, Kintsugi; tiers rise in lightness, three end in a non-white colour)
+and 6 presets, and plays the game layer: avalanches measured as exact topple counts on the GPU, XP on a log scale, ranks, 6 missions,
+8 badges, a procedural Web Audio synth and a 30-second single-grain Avalanche Blitz. The UI is in Russian or English (RU/EN switch, `?lang=`).
 
 NEED, OBJECTIVES and REQUIREMENTS: [product-contract.txt](docs/contracts/product-contract.txt).
 USERS: anonymous web visitors; 1 OWNER. No accounts, no analytics, no third-party requests.

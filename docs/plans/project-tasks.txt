@@ -7,7 +7,7 @@ Terminal tasks stay registered. current-tasks.txt is the derived view of the TAS
 1. FILE METADATA
 Tag: GRN-PROJECT-TASKS
   file-id: GRN-PROJECT-TASKS
-  file-version: 0.0.1
+  file-version: 0.0.2
   project-id: GRN
   file-purpose: Own all GRN activities and tasks, open and terminal.
   file-type: PROJECT_TASKS
@@ -23,6 +23,8 @@ Tag: ACT-02
   requirement-slug: static-worker-site
 Tag: ACT-03
   requirement-slug: push-to-deploy
+Tag: ACT-04
+  requirement-slug: game-layer
 
 3. TASKS
 Common: session-id and thread-id: the "Finish granula.alxevt.com website" THREAD of the granula.alxevt.com project. Empty values are "".
@@ -47,7 +49,8 @@ Tag: GRN-T-03
   endtime: 2026-12-01
   state: done
   directive: Copy the GCM governance model without MESSAGES (GRN-ADR-03).
-  actual-outcome: AGENTS.md, CLAUDE.md, docs/contracts/, docs/plans/, docs/records/, references/ in the first PULL REQUEST.
+  actual-outcome: AGENTS.md, CLAUDE.md, docs/contracts/, docs/plans/, docs/records/ in the first PULL REQUEST; the references/ copies were
+    removed in the same PULL REQUEST (OWNER GRN-IN-05, trace.json#grn_gm_by_reference).
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-03 "copy governance model from gcm but without messages"
@@ -60,18 +63,18 @@ Tag: GRN-T-04
   activity-id: ACT-01
   intent-id: GRN-IN-01
 Tag: GRN-T-05
-  endtime: ""
-  state: null
+  endtime: 2026-12-01T01:24:30Z
+  state: done
   directive: After main holds wrangler.toml, run the seven steps of the DEPLOY RUNBOOK for WORKER granula, repo id 1478624282 and HOSTNAME granula.alxevt.com.
-  actual-outcome: ""
+  actual-outcome: PR #1 merged (main a3dafea); build success; custom domain attached (trace.json#grn_merge_pr1, #grn_prod_build, #grn_prod_domain).
   FailStatusInfo: ""
   activity-id: ACT-03
   intent-id: GRN-IN-02
 Tag: GRN-T-06
-  endtime: ""
-  state: null
+  endtime: 2026-12-01T01:35:00Z
+  state: done
   directive: DEV-LEAD runs GRN-C06 and GRN-C07 on the HOSTNAME after GRN-T-05.
-  actual-outcome: ""
+  actual-outcome: GRN-T-06/work-1 PASS (trace.json#grn_prod_build, #grn_live_check).
   FailStatusInfo: ""
   activity-id: ACT-02
   intent-id: GRN-IN-02
@@ -83,3 +86,20 @@ Tag: GRN-T-07
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-01
+Tag: GRN-T-08
+  endtime: 2026-12-01T01:35:00Z
+  state: done
+  directive: Set up the staging WORKER granula-staging, trigger on BRANCH staging and HOSTNAME granula-stage.alxevt.com as for lich.alxevt.com.
+  actual-outcome: PR #2 merged into main (40ac55f); granula-stage.alxevt.com serves the page (trace.json#grn_staging_setup, #grn_live_check).
+  FailStatusInfo: ""
+  activity-id: ACT-03
+  intent-id: GRN-IN-07 "setup staging environment granula-stage.alxevt.com like it is done in lich.axlevt.com"
+Tag: GRN-T-09
+  endtime: ""
+  state: "in progress"
+  directive: Product version 1.1.0: redesign the 5 PALETTES with non-white finals, measure AVALANCHES for the GAME LAYER, slow levelling,
+    add the English UI, fix camera re-centring and pause (product-contract.txt GRN-REQ-02 to GRN-REQ-06; OWNER GRN-IN-08 to GRN-IN-13); deliver via staging and PR #3.
+  actual-outcome: PR #3 open; candidate 7197b2f deployed to granula-stage.alxevt.com; GRN-T-09/work-1 PASS. Waits for the OWNER merge into main.
+  FailStatusInfo: ""
+  activity-id: ACT-04
+  intent-id: GRN-IN-08
