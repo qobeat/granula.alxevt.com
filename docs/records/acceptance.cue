@@ -267,8 +267,8 @@ criteria: "GRN-AC-47": {
 criteria: "GRN-AC-48": {
 	"owner-ref": "GRN-REQ-48", "source-refs": ["GRN-REQ-48", "GRN-IN-63"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present."
 	inputs: ["PRESET 65,536 in the centre at load", "GRID 512"]
-	action:            "Wait until state().occupied is above 0; in one page evaluation read occupied(), state().occupied and #occupied-pct."
-	"expected-result": "PASS when #occupied-pct sits beside #grain-count in the top bar and reads state().occupied / 262144 in percent with 1 decimal below 10 %, and state().occupied is within 10 % of occupied(). FAIL otherwise."
+	action:            "Run settle(20000); wait until state().occupied equals occupied(); in one page evaluation read occupied(), state() and the element after #grain-count."
+	"expected-result": "PASS when #occupied-pct follows #grain-count in the top bar, state().occupied equals occupied() and is above 0, and the text reads state().occupied / 262144 in percent with 1 decimal below 10 %. FAIL otherwise."
 }
 criteria: "GRN-AC-49": {
 	"owner-ref": "GRN-REQ-49", "source-refs": ["GRN-REQ-49", "GRN-IN-62", "GRN-IN-64"], condition: "Fresh context at 1280x800 with a fine pointer; page ?test&lang=en loaded; window.__granulaTest present."
