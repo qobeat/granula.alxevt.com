@@ -5618,6 +5618,8 @@
         const c = [0, 0, 0, 0];
         for (let i = 0; i < buf.length; i++) { const s = buf[i] & 15; if (s < 4) c[s]++; }
         bio.counts = c;
+        // The winner stop needs 2 or more strains alive since the last build or Clear (GRN-REQ-51)
+        if ((c[1] > 0) + (c[2] > 0) + (c[3] > 0) > 1) bio.multi = true;
         // Share history of the 3 strains for the LAB bar chart
         if (bio.model && bio.model.kind === 'rps') {
           const n = Math.max(1, r.w * r.h);
