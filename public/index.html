@@ -2666,6 +2666,10 @@
       // must catch it), run after the self-test (the run-time guard must catch it). For the acceptance checks only.
       const GPU_FAULT = new URLSearchParams(location.search).get('gpufault');
       const GPU_FAULT_IDX = GPU_FAULT && GPU_FAULT.endsWith('1') ? 1 : 0;
+      // The LABS step on the CPU unless ?labgpu: on the OWNER's iPad the GPU lost LAB writes even in One spark,
+      // where a turn writes a DOSE every day and the GPU guard never sees 3 steps in a row (GRN-REQ-55 0.0.2)
+      const LAB_GPU = new URLSearchParams(location.search).has('labgpu');
+      function labCpu() { return !!cpu || !LAB_GPU; }
       let gpuFaultOn = !!GPU_FAULT && GPU_FAULT.startsWith('init');
       // ?gpufault=lab0 or lab1 loses only the LAB writes into texture 0 or 1, as the OWNER's iPad did in Colonies (GRN-IN-91)
       const LAB_FAULT = !!GPU_FAULT && GPU_FAULT.startsWith('lab');
@@ -4562,12 +4566,13 @@
       // Numbers were tuned on a replica of EPI_SIM_FS (trace.json grn_labs_tuning).
       const OUTBREAK_SCENARIOS = [
         {
-          id: 'ob1', w: 41, h: 41, seed: 1, beta: 1, days: 1, mode: 'turn', dosesPerDay: 2, sparks: [[20, 20]],
+          id: 'ob1', w: 41, h: 41, seed: 1, beta: 1, days: 1, mode: 'turn', dosesPerDay: 2, dayMs: 4000, sparks: [[20, 20]],
           name: T('Одна искра', 'One spark'),
           short: T('2 дозы в день против одной искры', '2 doses a day against one spark'),
-          brief: T('Вы — санитарный врач посёлка из 1 681 дома. В центре заболел один дом. Каждый день вы прививаете 2 дома, затем болезнь переходит на всех незащищённых соседей больных домов, а больные выздоравливают. Остановите вспышку, пока она не дошла до края посёлка.',
-            'You are the health officer of a town of 1,681 households. One household in the centre is infected. Each day you vaccinate 2 households; then the infection passes to every unprotected neighbour of an infected household, and the infected recover. Stop the outbreak before it reaches the edge of the town.'),
-          howto: T('Нажимайте на зелёные дома, чтобы привить их. После второй дозы наступает следующий день.', 'Tap green households to vaccinate them. After the second dose the next day starts.'),
+          brief: T('Вы — санитарный врач посёлка из 1 681 дома. В центре заболел один дом. Каждый день (4 секунды) вы прививаете 2 дома, затем болезнь переходит на всех незащищённых соседей больных домов, а больные выздоравливают. Остановите вспышку, пока она не дошла до края посёлка.',
+            'You are the health officer of a town of 1,681 households. One household in the centre is infected. Each day (4 seconds) you vaccinate 2 households; then the infection passes to every unprotected neighbour of an infected household, and the infected recover. Stop the outbreak before it reaches the edge of the town.'),
+          howto: T('Прививайте зелёные дома рядом с больным, 2 в день. День идёт 4 секунды или до второй дозы; неиспользованные дозы сгорают.',
+            'Vaccinate green households next to the infected one, 2 a day. A day lasts 4 seconds or until the second dose; unused doses are lost.'),
           bet: { q: T('Хватит ли 2 доз в день, чтобы остановить одну искру?', 'Are 2 doses a day enough to stop one spark?'), options: [T('Да', 'Yes'), T('Нет', 'No')], answer: 0 },
           why: T('За день вспышка продвигается только на один дом. Две дозы в день позволяют строить стену быстрее, чем растёт фронт; одной дозы в день не хватает.',
             'Each day the outbreak moves only one household further. Two doses a day build a wall faster than the front grows; one dose a day does not.'),
@@ -4658,7 +4663,10 @@
 
       function labCellWrite(x, y, v) {
         writeCells(x, y, 1, 1, new Uint32Array([v >>> 0]));
-        if (labRuntime.labId === 'outbreak') labRuntime.cpuGrid = null;
+        if (labRuntime.labId !== 'outbreak') return;
+        const r = labRuntime.region, g = labRuntime.cpuGrid;
+        if (g && labInRegion(x, y)) g[(y - r.y0) * r.w + x - r.x0] = v >>> 0;
+        else labRuntime.cpuGrid = null;
       }
       // The LABS read and write the GRID like the SANDBOX: the CPU engine's GRID when the GPU failed its self-test, else RGBA_INTEGER read-back
       function labReadRegion(x0, y0, w, h) {
@@ -4694,36 +4702,37 @@
         uploadGrid(arr);
         clearOdometer();
         labRuntime.cpuInf = 0;
-        labRuntime.cpuGrid = null;
+        labRuntime.cpuGrid = new Uint32Array(sc.w * sc.h);
+        for (let y = 0; y < sc.h; y++) labRuntime.cpuGrid.set(arr.subarray((y0 + y) * G + x0, (y0 + y) * G + x0 + sc.w), y * sc.w);
       }
 
-      // CPU replica of EPI_SIM_FS, used with the CPU engine (GPU self-test failed, or ?cpu): same hash, same draws per neighbour
+      // CPU replica of EPI_SIM_FS over the LAB region (every CELL outside it is X): same hash of the GRID position, same draws per neighbour
       function epiRnd(x, y, s) { return (hashU(x, y, s >>> 0) >>> 8) / 16777216; }
       function epiStepCpu(beta, days, seed) {
-        const G = GRID_SIZE;
-        const g = labRuntime.cpuGrid || (labRuntime.cpuGrid = readCells(0, 0, G, G));
-        const nx = new Uint32Array(G * G);
-        const st = (x, y) => (x < 0 || y < 0 || x >= G || y >= G) ? 5 : (g[y * G + x] & 15);
+        const r = labRuntime.region, W = r.w, H = r.h;
+        const g = labRuntime.cpuGrid || (labRuntime.cpuGrid = readCells(r.x0, r.y0, W, H));
+        const nx = new Uint32Array(W * H);
+        const st = (x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? 5 : (g[y * W + x] & 15);
         let inf = 0;
-        for (let y = 0; y < G; y++) {
-          for (let x = 0; x < G; x++) {
-            const v = g[y * G + x], s = v & 15, age = v >>> 8;
+        for (let y = 0; y < H; y++) {
+          for (let x = 0; x < W; x++) {
+            const v = g[y * W + x], s = v & 15, age = v >>> 8, gx = r.x0 + x, gy = r.y0 + y;
             let nv = v;
             if (s === 0) {
-              if ((st(x, y + 1) === 1 && epiRnd(x, y, seed) < beta) || (st(x, y - 1) === 1 && epiRnd(x, y, seed + 0x9E3779B9) < beta)
-                || (st(x + 1, y) === 1 && epiRnd(x, y, seed + 0x3C6EF372) < beta) || (st(x - 1, y) === 1 && epiRnd(x, y, seed + 0xDAA66D2B) < beta)) { nv = 1; inf++; }
+              if ((st(x, y + 1) === 1 && epiRnd(gx, gy, seed) < beta) || (st(x, y - 1) === 1 && epiRnd(gx, gy, seed + 0x9E3779B9) < beta)
+                || (st(x + 1, y) === 1 && epiRnd(gx, gy, seed + 0x3C6EF372) < beta) || (st(x - 1, y) === 1 && epiRnd(gx, gy, seed + 0xDAA66D2B) < beta)) { nv = 1; inf++; }
             } else if (s === 1) {
               const a = age + 1;
               nv = a >= days ? 2 : (1 | (a << 8));
             } else if (s === 4) {
               nv = age <= 1 ? 0 : (4 | ((age - 1) << 8));
             }
-            nx[y * G + x] = nv;
+            nx[y * W + x] = nv;
           }
         }
         labRuntime.cpuGrid = nx;
         labRuntime.cpuInf += inf;
-        writeCells(0, 0, G, G, nx);
+        writeCells(r.x0, r.y0, W, H, nx);
       }
 
       function labFitCamera() {
@@ -4736,11 +4745,12 @@
       }
 
       function labMeasure() {
-        if (cpu) {
-          const G = GRID_SIZE, g = labRuntime.cpuGrid || readCells(0, 0, G, G);
+        if (labCpu()) {
+          const G = GRID_SIZE, r = labRuntime.region;
+          const g = labRuntime.cpuGrid || (labRuntime.cpuGrid = readCells(r.x0, r.y0, r.w, r.h));
           const n = [0, 0, 0, 0, 0, 0];
           for (let i = 0; i < g.length; i++) { const s = g[i] & 15; if (s < 6) n[s]++; }
-          const c = { S: n[0], I: n[1], R: n[2], V: n[3], Q: n[4], X: n[5] };
+          const c = { S: n[0], I: n[1], R: n[2], V: n[3], Q: n[4], X: G * G - n[0] - n[1] - n[2] - n[3] - n[4] };
           labRuntime.counts = c;
           labRuntime.households = G * G - c.X;
           labRuntime.infections = (labRuntime.cpuInf || 0) + labRuntime.sparked;
@@ -4795,7 +4805,7 @@
         }
         const beta = labBeta();
         if (sc.mode === 'timing' && labRuntime.distLeft <= 0 && labRuntime.distOn) labRuntime.distOn = false;
-        if (cpu) {
+        if (labCpu()) {
           epiStepCpu(beta, sc.mode === 'sandbox' ? labRuntime.params.days : sc.days, (Math.imul(sc.seed, 2654435761) + Math.imul(labRuntime.step, 40503)) >>> 0);
           labRuntime.step++;
           labRuntime.day++;
@@ -4819,6 +4829,7 @@
         if (!(LAB_FAULT && nextIdx === GPU_FAULT_IDX)) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         curIdx = nextIdx;
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        labRuntime.cpuGrid = null;
         labRuntime.step++;
         labRuntime.day++;
         if (labWatchStep(labRuntime.region)) { labRuntime.cpuGrid = null; labRuntime.cpuInf = Math.max(0, (labRuntime.infections || 0) - labRuntime.sparked); }
@@ -4850,6 +4861,7 @@
         labRecordDay();
         if (labBorderInfected()) labRuntime.escaped = true;
         labRuntime.dosesToday = labRuntime.sc.dosesPerDay;
+        labRuntime.dayClock = 0;
         if (labRuntime.counts.I === 0 || labRuntime.escaped || labRuntime.day >= 80) labFinish();
         else renderLabDock();
         updateLabTop();
@@ -4953,7 +4965,7 @@
         vaccinate: [T('Привить дом: нажмите на зелёный дом. Привитый дом не заболеет.', 'Vaccinate: tap a green household. A vaccinated household cannot be infected.'), 'GRN-AC-43'],
         spark: [T('Заразить дом: нажмите на зелёный дом.', 'Infect: tap a green household.'), 'GRN-AC-45'],
         quarantine: [T('Карантин: проведите по домам; 14 дней они не заражаются и не заражают.', 'Quarantine: drag over households; for 14 days they cannot be infected or infect.'), 'GRN-AC-43'],
-        skip: [T('Пропустить день без прививок.', 'Pass a day without doses.'), 'GRN-AC-43'],
+        skip: [T('Начать следующий день сейчас; оставшиеся дозы сгорают. Число — секунды до следующего дня.', 'Start the next day now; the doses left are lost. The number counts the seconds to the next day.'), 'GRN-AC-43'],
         run: [T('Запустить вспышку.', 'Run the outbreak.'), 'GRN-AC-44'],
         scatter: [T('Раздать оставшиеся дозы наугад.', 'Give the remaining doses at random.'), 'GRN-AC-44'],
         level: [T('Уровень дистанцирования: на сколько процентов снижается передача.', 'Distancing level: how many percent transmission drops.'), 'GRN-AC-44'],
@@ -4983,7 +4995,8 @@
         if (ph === 'play' || ph === 'sandbox') {
           if (sc.mode === 'turn') {
             html += labBtn('lab-tool-vaccinate', 'lab-tool selected', `${ICON.vaccinate}<span>${L('Привить', 'Vaccinate')} · <b id="lab-doses">${labRuntime.dosesToday}</b></span>`, LAB_TIP.vaccinate, ' data-tool="vaccinate"');
-            html += labBtn('lab-skip-day', '', L('Пропустить день', 'Skip day'), LAB_TIP.skip);
+            const clock = sc.dayMs ? ` · <b id="lab-clock">${Math.max(0, Math.ceil((sc.dayMs - labRuntime.dayClock) / 1000))}</b>` : '';
+            html += labBtn('lab-skip-day', '', `<span>${L('Пропустить день', 'Skip day')}${clock}</span>`, LAB_TIP.skip);
           } else if (sc.mode === 'level') {
             const chips = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90].map((lv) =>
               `<button class="mini-chip lab-level${lv === labRuntime.level ? ' selected' : ''}" data-level="${lv}" type="button"${labRuntime.running || labRuntime.day > 0 ? ' disabled' : ''}${tipAttr(LAB_TIP.level[0], LAB_TIP.level[1])}>${lv}%</button>`).join('');
@@ -5098,7 +5111,7 @@
         Object.assign(labRuntime, {
           labId: 'outbreak', sc, scenarioId: sc.id, running: false, step: 0, day: 0, acc: 0, lastTs: 0, result: null,
           dosesToday: sc.dosesPerDay || 0, dosesLeft: sc.doses || 0, level: 0, distOn: false, distLeft: sc.budget || 0,
-          distUsed: 0, distStart: -1, escaped: false, history: [], lastCell: -1, advancing: false,
+          distUsed: 0, distStart: -1, escaped: false, history: [], lastCell: -1, advancing: false, dayClock: 0,
           tool: sc.mode === 'sandbox' ? (labRuntime.tool || 'spark') : 'vaccinate'
         });
         labBuildWorld(sc);
@@ -5198,11 +5211,27 @@
         updateLabTop();
       }
 
+      // One spark: a day lasts dayMs, so the outbreak does not wait for the visitor (OWNER question of 2026-12-01T18:49:12Z).
+      // ?test stops the clock until the test hook labClock(true) starts it
+      let labClockOn = !new URLSearchParams(location.search).has('test');
+      function labTurnClock(now) {
+        const sc = labRuntime.sc;
+        const dt = labRuntime.lastTs ? Math.min(0.25, (now - labRuntime.lastTs) / 1000) : 0;
+        labRuntime.lastTs = now;
+        if (!sc.dayMs || !labClockOn || !labRuntime.running || labRuntime.advancing || labRuntime.phase !== 'play') return;
+        labRuntime.dayClock += dt * 1000;
+        if (labRuntime.dayClock >= sc.dayMs) { labAdvanceTurn(); return; }
+        const el = document.getElementById('lab-clock');
+        const left = String(Math.ceil((sc.dayMs - labRuntime.dayClock) / 1000));
+        if (el && el.textContent !== left) el.textContent = left;
+      }
+
       // Continuous modes advance at the SCENARIO rate in days per second
       function labFrame(now) {
         if (labRuntime.labId === 'colonies') { bioFrame(now); return; }
         const sc = labRuntime.sc;
-        if (!sc || !labRuntime.running || sc.mode === 'turn') { labRuntime.lastTs = now; return; }
+        if (sc && sc.mode === 'turn') { labTurnClock(now); return; }
+        if (!sc || !labRuntime.running) { labRuntime.lastTs = now; return; }
         const dt = labRuntime.lastTs ? Math.min(0.25, (now - labRuntime.lastTs) / 1000) : 0;
         labRuntime.lastTs = now;
         labRuntime.acc += dt * (sc.rate || 10);
@@ -5464,7 +5493,7 @@
       };
       // The MODELS of the Colonies LAB; w and h are the dish in CELLS, rate the steps a second
       const BIO_MODELS = [
-        { id: 'rps-plate', kind: 'rps', mixed: false, w: 256, h: 256, seed: 21, rate: 12, src: 'kerr',
+        { id: 'rps-plate', kind: 'rps', mixed: false, w: 256, h: 256, seed: 21, rate: 6, src: 'kerr',
           name: T('Камень-ножницы-бумага: чашка', 'Rock-paper-scissors: plate'),
           short: T('Три штамма E. coli соседствуют на агаре', 'Three E. coli strains side by side on agar'),
           brief: T('Три штамма кишечной палочки играют в камень-ножницы-бумагу. Красный выделяет яд колицин и убивает синего. Синий растёт быстрее жёлтого. Жёлтый устойчив к яду и обгоняет красного. На чашке каждый растёт только рядом с собой.',
@@ -5473,7 +5502,7 @@
             'Watch the patches chase each other. Tap the dish to seed the chosen strain. Then open Flask and compare.'),
           lesson: T('На чашке все три штамма живут долго: каждый прячется от врага в своих пятнах. Так и в опыте Керра 2002 года.',
             'On a plate all three strains last: each hides from its enemy in its own patches. So it was in the 2002 experiment of Kerr and colleagues.') },
-        { id: 'rps-flask', kind: 'rps', mixed: true, w: 256, h: 256, seed: 21, rate: 12, src: 'kerr',
+        { id: 'rps-flask', kind: 'rps', mixed: true, w: 256, h: 256, seed: 21, rate: 6, src: 'kerr',
           name: T('Камень-ножницы-бумага: колба', 'Rock-paper-scissors: flask'),
           short: T('Те же штаммы в перемешанной колбе', 'The same strains in a shaken flask'),
           brief: T('Те же три штамма, но колбу всё время встряхивают: потомок попадает в любое место. Убежать от врага негде.',
@@ -5552,7 +5581,7 @@
       }
 
       // CPU replica of BIO_SIM_FS, used with the CPU engine (GPU self-test failed, or ?cpu)
-      function bioGpu() { return !!bioSimProg && !cpu; }
+      function bioGpu() { return !!bioSimProg && !labCpu(); }
       function bioStepCpu() {
         const m = bio.model;
         const r = labRuntime.region;
@@ -5677,7 +5706,7 @@
       function bioMeasure() {
         const r = labRuntime.region;
         if (!r) return;
-        const buf = labReadRegion(r.x0, r.y0, r.w, r.h);
+        const buf = !bioGpu() && bio.cpu ? bio.cpu : labReadRegion(r.x0, r.y0, r.w, r.h);
         const c = [0, 0, 0, 0];
         for (let i = 0; i < buf.length; i++) { const s = buf[i] & 15; if (s < 4) c[s]++; }
         bio.counts = c;
@@ -5901,7 +5930,7 @@
         const r = labRuntime;
         return {
           open: r.open, labId: r.labId, scenarioId: r.scenarioId, phase: r.phase, running: r.running, day: r.day,
-          region: r.region, tool: r.tool, dosesToday: r.dosesToday, dosesLeft: r.dosesLeft, level: r.level,
+          region: r.region, tool: r.tool, dayClock: r.dayClock || 0, labCpu: labCpu(), dosesToday: r.dosesToday, dosesLeft: r.dosesLeft, level: r.level,
           distOn: r.distOn, distLeft: r.distLeft, distUsed: r.distUsed, distStart: r.distStart, counts: r.counts,
           households: r.households, infections: r.infections, escaped: r.escaped, bet: r.bet, result: r.result,
           historyLength: r.history.length, params: r.params, beta: r.sc ? labBeta() : null
@@ -6275,6 +6304,7 @@
           labRun(maxDays) {
             return labRunDays(maxDays || 2000);
           },
+          labClock(on) { labClockOn = !!on; return labClockOn; },
           bio() { return bioStateForTest(); },
           bioRun(steps) { return bioRun(steps || 1); },
           labProgress() {

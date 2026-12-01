@@ -287,8 +287,8 @@ requirements: "GRN-REQ-42": {
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
 }
 requirements: "GRN-REQ-43": {
-	slug: "outbreak-tools", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
-	statement:                "Type: Function. Gist: Outbreak tools. Must: In play a tap on a healthy HOUSEHOLD vaccinates it while the SCENARIO grants a DOSE; One spark grants 2 DOSES a day and starts the next day after the second DOSE or Skip day; Too few doses grants 8 DOSES before Run and Scatter gives the rest at random; Threshold offers distancing levels 0 to 90 % before Run, which multiply beta by 1 minus the level; Act early offers a Distancing switch that multiplies beta by 0.1 while on and spends one of its 20 budget days per day on. A tap on any other HOUSEHOLD or outside the region changes nothing (OWNER GRN-IN-40)."
+	slug: "outbreak-tools", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.2", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-29"
+	statement:                "Type: Function. Gist: Outbreak tools. Must: In play a tap on a healthy HOUSEHOLD vaccinates it while the SCENARIO grants a DOSE; One spark grants 2 DOSES a day and starts the next day after the second DOSE, Skip day or 4 seconds of the day, whichever comes first, losing the unused DOSES, and Skip day shows the seconds left (?test stops the clock until the test hook labClock(true)); Too few doses grants 8 DOSES before Run and Scatter gives the rest at random; Threshold offers distancing levels 0 to 90 % before Run, which multiply beta by 1 minus the level; Act early offers a Distancing switch that multiplies beta by 0.1 while on and spends one of its 20 budget days per day on. A tap on any other HOUSEHOLD or outside the region changes nothing (OWNER GRN-IN-40; the iPad screenshot of 2026-12-01T18:49:12Z)."
 	"goal-rationale":         "Each tool is one real intervention: vaccination, distancing level, timing of measures."
 	"iso-rationale":          "ISO/IEC 25010 operability."
 }
@@ -337,8 +337,8 @@ requirements: "GRN-REQ-50": {
 	"iso-rationale":          "ISO/IEC 25010 operability and recoverability."
 }
 requirements: "GRN-REQ-51": {
-	slug: "rps-strains", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.3", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-25"
-	statement:                "Type: Function. Gist: rock-paper-scissors strains. Must: On a dish of 256 by 256 CELLS (at most the GRID) 3 strains start in 16 by 16 patches with half the spots empty; each step an occupied spot dies with probability 1/3 (red, killer), 0.25 plus 1.5 times the share of red among its 8 neighbours (blue, sensitive) or 0.30 (yellow, resistant), and an empty spot takes the strain of 1 random neighbour (plate) or of 1 random spot of the dish (flask). A tap seeds a 5 by 5 patch of the chosen strain. The MODEL runs 12 steps a second; when 1 strain is left of a dish that held 2 or more it stops and its card names the strain, the step and the lesson. The LAB top bar shows Colonies, the MODEL name, the step and each strain's share beside a dot of its colour, a legend line of which strain beats which, and a chart of the 3 shares over time (Kerr et al. 2002; OWNER GRN-IN-52, GRN-IN-80, GRN-IN-85)."
+	slug: "rps-strains", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.4", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-29"
+	statement:                "Type: Function. Gist: rock-paper-scissors strains. Must: On a dish of 256 by 256 CELLS (at most the GRID) 3 strains start in 16 by 16 patches with half the spots empty; each step an occupied spot dies with probability 1/3 (red, killer), 0.25 plus 1.5 times the share of red among its 8 neighbours (blue, sensitive) or 0.30 (yellow, resistant), and an empty spot takes the strain of 1 random neighbour (plate) or of 1 random spot of the dish (flask). A tap seeds a 5 by 5 patch of the chosen strain. The MODEL runs 6 steps a second; when 1 strain is left of a dish that held 2 or more it stops and its card names the strain, the step and the lesson. The LAB top bar shows Colonies, the MODEL name, the step and each strain's share beside a dot of its colour, a legend line of which strain beats which, and a chart of the 3 shares over time (Kerr et al. 2002; OWNER GRN-IN-52, GRN-IN-80, GRN-IN-85; the iPad video of 2026-12-01T18:46:08Z)."
 	"goal-rationale":         "Local dispersal keeps all 3 strains; mixing leaves 1, as in the experiment of Kerr et al. 2002."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
 }
@@ -356,9 +356,9 @@ requirements: "GRN-REQ-53": {
 }
 
 requirements: "GRN-REQ-55": {
-	slug: "lab-gpu-guard", "parent-id": "GRN-O4", criticality: "HIGH", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-26"
-	statement:                "Type: Function. Gist: the LABS work when a GPU texture stays stale. Must: On every GPU step of Colonies or Outbreak a checksum of the central 64 by 64 CELLS of the LAB region is compared with the 2 steps before; when the state equals the one 2 steps back and differs from the step before 3 times, the LAB goes on from the texture that changed on the CPU engine and ?diag names the switch; ?gpufault=lab0 and lab1 lose the LAB writes into texture 0 or 1 (OWNER GRN-IN-91)."
-	"goal-rationale":         "On the OWNER's iPad the Colonies plate froze and every second step showed the old state, so empty spots jumped between 2 places; the start self-test checks only the SANDBOX."
+	slug: "lab-gpu-guard", "parent-id": "GRN-O4", criticality: "HIGH", revision: "0.0.2", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-29"
+	statement:                "Type: Function. Gist: the LABS work when a GPU texture stays stale. Must: The LABS step on the CPU over their region and write the result into the GRID textures; ?labgpu steps them on the GPU, where on every GPU step of Colonies or Outbreak a checksum of the central 64 by 64 CELLS of the LAB region is compared with the 2 steps before; when the state equals the one 2 steps back and differs from the step before 3 times, the LAB goes on from the texture that changed on the CPU engine and ?diag names the switch; ?gpufault=lab0 and lab1 lose the LAB writes into texture 0 or 1 with ?labgpu (OWNER GRN-IN-91; the iPad screenshot of 2026-12-01T18:49:12Z)."
+	"goal-rationale":         "On the OWNER's iPad the Colonies plate froze and every second step showed the old state, so empty spots jumped between 2 places; the start self-test checks only the SANDBOX; in One spark a DOSE is written every day, so the guard never saw 3 GPU steps in a row and the iPad lost the spread."
 	"iso-rationale":          "ISO/IEC 25010 fault tolerance."
 }
 requirements: "GRN-REQ-54": {

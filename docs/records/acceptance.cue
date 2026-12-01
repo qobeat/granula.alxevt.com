@@ -237,8 +237,8 @@ criteria: "GRN-AC-42": {
 criteria: "GRN-AC-43": {
 	"owner-ref": "GRN-REQ-43", "source-refs": ["GRN-REQ-43", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
 	inputs: ["SCENARIOS One spark, Too few doses, Threshold, Act early"]
-	action:            "One spark: tap HOUSEHOLD (19,20), read lab().dosesToday, tap (20,19), wait 400 ms, read lab().day and dosesToday; tap (20,20). Too few doses: tap 9 healthy HOUSEHOLDS, read dosesLeft and counts.V; click Scatter. Threshold: choose 50 %, read lab().beta. Act early: click Distancing, read distOn and beta."
-	"expected-result": "PASS when One spark reads dosesToday 1, then day 1 with dosesToday 2, and the tap on the recovered centre (20,20) changes no count; Too few doses reads dosesLeft 0 and V 8 after 9 taps and Scatter changes nothing; Threshold beta is 0.1; Act early reads distOn true and beta 0.02 within 1e-9. FAIL otherwise."
+	action:            "One spark: tap HOUSEHOLD (19,20), read lab().dosesToday, tap (20,19), wait 400 ms, read lab().day and dosesToday; tap (20,20); tap (5,5), call labClock(true), read #lab-clock, wait until lab().day is 2 (at most 6 s), read dosesToday and dayClock, call labClock(false). Too few doses: tap 9 healthy HOUSEHOLDS, read dosesLeft and counts.V; click Scatter. Threshold: choose 50 %, read lab().beta. Act early: click Distancing, read distOn and beta."
+	"expected-result": "PASS when One spark reads dosesToday 1, then day 1 with dosesToday 2, and the tap on the recovered centre (20,20) changes no count, #lab-clock reads 4 and day 2 starts by itself with dosesToday 2 and dayClock below 1000; Too few doses reads dosesLeft 0 and V 8 after 9 taps and Scatter changes nothing; Threshold beta is 0.1; Act early reads distOn true and beta 0.02 within 1e-9. FAIL otherwise."
 }
 criteria: "GRN-AC-44": {
 	"owner-ref": "GRN-REQ-44", "source-refs": ["GRN-REQ-44", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
@@ -308,9 +308,9 @@ criteria: "GRN-AC-54": {
 }
 criteria: "GRN-AC-55": {
 	"owner-ref": "GRN-REQ-55", "source-refs": ["GRN-REQ-55", "GRN-IN-91"], condition: "Fresh context per query; page ?test&diag&lang=en loaded; window.__granulaTest present."
-	inputs: ["queries: none, gpufault=lab0, gpufault=lab1", "MODEL rock-paper-scissors: plate", "Outbreak LAB sandbox, 30 days"]
-	action:            "Per query on 1 page: open the plate, Watch, Stop; run bioRun(12); read 32 by 32 CELLS (every second of the 64 by 64 from 96,96) 4 times with bioRun(1) between and read state().engine; exit; open the Outbreak LAB sandbox, tap 4 sparks at 40,40, 80,40, 40,80 and 80,80 of the region, run labRun(30) and read lab() and state().engine; exit; read #diag-panel. With gpufault=lab1 Outbreak runs first, so each LAB's guard meets a fault."
-	"expected-result": "PASS when the engine is GPU without a query and CPU with each fault on both LABS, no 2 readings 2 steps apart are 90 % or more equal, #diag-panel names a GPU texture that stayed stale with a fault, Outbreak advanced 30 days with I plus R above 5, and no page error occurs. FAIL otherwise."
+	inputs: ["queries: none, labgpu, labgpu&gpufault=lab0, labgpu&gpufault=lab1", "MODEL rock-paper-scissors: plate", "Outbreak LAB sandbox, 30 days"]
+	action:            "Per query on 1 page: open the plate, Watch, Stop; run bioRun(12); read 32 by 32 CELLS (every second of the 64 by 64 from 96,96) 4 times with bioRun(1) between and read state().engine and bio().gpu; exit; open the Outbreak LAB sandbox, tap 4 sparks at 40,40, 80,40, 40,80 and 80,80 of the region, run labRun(30) and read lab(), lab().labCpu and state().engine; exit; read #diag-panel. With gpufault=lab1 Outbreak runs first, so each LAB's guard meets a fault."
+	"expected-result": "PASS when the engine is GPU without a fault and CPU with each fault on both LABS, the LABS step on the CPU (bio().gpu false, labCpu true) except with labgpu alone, no 2 readings 2 steps apart are 90 % or more equal, #diag-panel names a GPU texture that stayed stale with a fault, Outbreak advanced 30 days with I plus R above 5, and no page error occurs. FAIL otherwise."
 }
 criteria: "GRN-VAL-AC01": {
 	"owner-ref": "GRN-NEED-01", "source-refs": ["GRN-NEED-01"], method: "DEMONSTRATION"
