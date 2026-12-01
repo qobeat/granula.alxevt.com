@@ -34,6 +34,7 @@ fileBindings: {
 	"PROJECT-TASKS": {"document-type": "PROJECT_TASKS", path: "docs/plans/project-tasks.txt", area: "BEHAVIOUR", purpose: "TASKS.", consumers: ["PM", "DEV-LEAD"], "template-ref": GM + "templates/project-tasks.txt"}
 	"PROJECT-WORKS": {"document-type": "PROJECT_WORKS", path: "docs/plans/project-works.txt", area: "BEHAVIOUR", purpose: "WORKS.", consumers: ["DEV-LEAD"], "template-ref": GM + "templates/project-works.txt"}
 	"CURRENT-TASKS": {"document-type": "CURRENT_TASKS", path: "docs/plans/current-tasks.txt", area: "BEHAVIOUR", purpose: "Current TASKS view.", consumers: ["OWNER", "PM"], "template-ref": GM + "templates/current-tasks.txt"}
+	"THREADS": {path: "docs/plans/threads.txt", area: "BEHAVIOUR", purpose: "THREAD ids, titles, branches, GOALS and the GOAL that owns each TASK (OWNER GRN-IN-78).", consumers: ["OWNER", "PM"]}
 	"THREAD-TASK-REPORT": {path: "docs/templates/thread-task-report.txt", area: "REFERENCES", purpose: "TEMPLATE of the per-thread task report; extends the gm activity-task report by reference.", consumers: ["PM"], "template-ref": GM + "templates/activity-task-report.txt", "schema-ref": "docs/records/governance.cue #THREAD_TASK_REPORT"}
 	"TRACE": {path: "trace.json", area: "BEHAVIOUR", purpose: "EVIDENCE: TRACE entries per ACTION.", consumers: ["REVIEWER", "AUDITOR"]}
 	"SITE": {path: "public/", area: "PRODUCTION", purpose: "IMPLEMENTATION served by the WORKER.", consumers: ["GRN-COMP-02"]}
