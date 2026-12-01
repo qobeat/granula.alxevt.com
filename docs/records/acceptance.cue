@@ -37,10 +37,10 @@ criteria: "GRN-AC-01": {
 	"expected-result": "PASS when for every TOPPLE RULE: gridSum equals the threshold, 0 unstable CELLS, centre CELL below threshold; BTW 4 leaves 1 GRAIN on each of the 4 neighbours. FAIL otherwise."
 }
 criteria: "GRN-AC-02": {
-	"owner-ref": "GRN-REQ-02", "source-refs": ["GRN-REQ-02", "GRN-IN-19"]
-	inputs: ["Presets > Empty field", "drop menu chip 64"]
-	action:            "Click the GRID centre once; read state() and gridSum(); settle; read gridSum() and the HUD GRAIN text."
-	"expected-result": "PASS when after the click gridSum is 64 and the HUD total is 64, after settling gridSum is still 64 and the HUD reads 64 grains. FAIL otherwise."
+	"owner-ref": "GRN-REQ-02", "source-refs": ["GRN-REQ-02", "GRN-IN-19", "GRN-IN-64", "GRN-IN-65", "GRN-IN-71"]
+	inputs: ["Presets > Empty field", "drop menu chip 64", "a click on the CELL 1 from the left edge at mid height", "the Rule, Presets, Palette and drop menus and the game panel, each opened in turn"]
+	action:            "Click the GRID centre once; read state() and gridSum(); settle; read gridSum() and the HUD GRAIN text. Click the edge CELL; settle; read gridSum() and state().totalGrains. With each menu or panel open, click the centre; read whether it is still open and gridSum()."
+	"expected-result": "PASS when after the centre click gridSum is 64 and the HUD total is 64, after settling gridSum is still 64 and the HUD reads 64 grains; after the edge click settles gridSum is below 128 and totalGrains equals it; each click with a menu or panel open closes it and leaves gridSum unchanged. FAIL otherwise."
 }
 criteria: "GRN-AC-03": {
 	"owner-ref": "GRN-REQ-03", "source-refs": ["GRN-REQ-03", "GRN-IN-08", "GRN-IN-09", "GRN-IN-25", "GRN-IN-47"], "statement-form": "SCALAR", method: "ANALYSIS"
@@ -85,10 +85,10 @@ criteria: "GRN-AC-08": {
 	"expected-result": "PASS when that check run concluded success. FAIL otherwise."
 }
 criteria: "GRN-AC-09": {
-	"owner-ref": "GRN-REQ-09"
-	inputs: ["Rule menu items 1, 2, 3, 0"]
-	action:            "Click each item in turn, first opening the Rule menu when it is closed (a rule with settings keeps it open); read state().ruleId and the dock label."
-	"expected-result": "PASS when the menu is open before each item click, each click sets ruleId to the item and the 4 labels differ. FAIL otherwise."
+	"owner-ref": "GRN-REQ-09", "source-refs": ["GRN-REQ-09", "GRN-IN-72", "GRN-IN-73"]
+	inputs: ["Rule menu items 1, 2, 3, 0", "language English"]
+	action:            "Open the Rule menu; read the data-id order and the description of each item. Click each item in turn, first opening the Rule menu when it is closed (a rule with settings keeps it open); read state().ruleId and the dock label."
+	"expected-result": "PASS when the items are ids 2, 3, 0, 1 with descriptions starting Cell capacity: 1 grain, Cell capacity: 1 grain, Cell capacity: 3 grains, Cell capacity: 5 grains, the menu is open before each item click, each click sets ruleId to the item and the 4 labels differ. FAIL otherwise."
 }
 criteria: "GRN-AC-10": {
 	"owner-ref": "GRN-REQ-10", "source-refs": ["GRN-REQ-10", "GRN-IN-28", "GRN-IN-29"]

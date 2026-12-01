@@ -1471,10 +1471,10 @@
       // App State
       // ------------------------------------------------------------
       const RULES = [
-        { id: 0, short: 'BTW 4', name: T('Абелева куча (BTW 4)', 'Abelian sandpile (BTW 4)'), desc: T('Порог 4 · классика из видео', 'Threshold 4 · the classic') },
-        { id: 1, short: T('BTW Гекс', 'BTW Hex'), name: T('Гексагональная (6)', 'Hexagonal (6)'), desc: T('Порог 6 · шестиугольные соты', 'Threshold 6 · honeycomb') },
-        { id: 2, short: T('Манна', 'Manna'), name: T('Стохастическая (Манна)', 'Stochastic (Manna)'), desc: T('Порог = разброс (2 или 3) · случайные соседи', 'Threshold = spread (2 or 3) · random neighbours') },
-        { id: 3, short: T('Каскад', 'Directed'), name: T('Направленный каскад', 'Directed cascade'), desc: T('Порог 2 · каскад в выбранную сторону', 'Threshold 2 · cascades the chosen way') }
+        { id: 0, short: 'BTW 4', name: T('Абелева куча (BTW 4)', 'Abelian sandpile (BTW 4)'), desc: T('Вместимость клетки: 3 зерна · классика из видео', 'Cell capacity: 3 grains · the classic') },
+        { id: 1, short: T('BTW Гекс', 'BTW Hex'), name: T('Гексагональная (6)', 'Hexagonal (6)'), desc: T('Вместимость клетки: 5 зёрен · шестиугольные соты', 'Cell capacity: 5 grains · honeycomb') },
+        { id: 2, short: T('Манна', 'Manna'), name: T('Стохастическая (Манна)', 'Stochastic (Manna)'), desc: T('Вместимость клетки: 1 зерно (разброс 2) или 2 (разброс 3) · случайные соседи', 'Cell capacity: 1 grain (spread 2) or 2 (spread 3) · random neighbours') },
+        { id: 3, short: T('Каскад', 'Directed'), name: T('Направленный каскад', 'Directed cascade'), desc: T('Вместимость клетки: 1 зерно · каскад в выбранную сторону', 'Cell capacity: 1 grain · cascades the chosen way') }
       ];
 
       // Per-rule settings (OWNER GRN-IN-32, GRN-ADR-05). Grid y grows upwards on screen, so sy -1 is screen-down.
@@ -1496,6 +1496,8 @@
           options: DIRECTED_DIRS.map((d, i) => ({ value: i, label: d.arrow, name: d.name })) }]
       };
       localize(RULES, DIRECTED_DIRS, RULE_SETTINGS);
+      // The Rule menu lists rules by cell capacity (GRAINS a CELL holds without toppling), smallest first (OWNER GRN-IN-72, GRN-IN-73)
+      const RULE_MENU_ORDER = [2, 3, 0, 1];
       function ruleThreshold(id) {
         return id === 1 ? 6 : (id === 2 ? state.mannaSpread : (id === 3 ? 2 : 4));
       }
@@ -2647,7 +2649,11 @@
 
       canvas.addEventListener('pointerdown', (e) => {
         dismissHint();
-        closeMenu();
+        // A press on the field while a menu or panel is open only closes it and drops nothing (OWNER GRN-IN-71)
+        if (closeFieldOverlays()) {
+          e.preventDefault();
+          return;
+        }
         try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
         activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
@@ -2811,6 +2817,19 @@
       const btnPreset = document.getElementById('btn-preset');
       const modeToggleBtn = document.getElementById('mode-toggle-btn');
 
+      // Menus and panels that a press on the field closes. A Lab panel registers itself with registerFieldOverlay.
+      const fieldOverlays = [
+        { isOpen: () => !!state.openMenu, close: () => closeMenu() },
+        { isOpen: () => typeof gameRuntime !== 'undefined' && gameRuntime.panelOpen, close: () => setGamePanelOpen(false) }
+      ];
+      function registerFieldOverlay(overlay) { fieldOverlays.push(overlay); }
+      // Close every open overlay; true when one was open, so the press drops no GRAINS
+      function closeFieldOverlays() {
+        let closed = false;
+        fieldOverlays.forEach((o) => { if (o.isOpen()) { o.close(); closed = true; } });
+        return closed;
+      }
+
       function closeMenu() {
         state.openMenu = null;
         popover.classList.remove('open');
@@ -2857,7 +2876,7 @@
         let html = '';
         if (type === 'rule') {
           html = popTitle('rule', L('как обрушается клетка', 'how a cell topples'));
-          RULES.forEach((r) => {
+          RULE_MENU_ORDER.map((i) => RULES[i]).forEach((r) => {
             const sel = r.id === state.ruleId ? 'selected' : '';
             html += `<button class="pop-item ${sel}" data-action="rule" data-id="${r.id}">
               <div class="pop-item-main">
@@ -3400,6 +3419,15 @@
         if (gameRuntime.panelOpen) renderGamePanel();
       }
 
+      // The GRAIN counter is the sum of the GRID: GRAINS that fall off the open edge leave the total, so it is re-read when an avalanche ends (OWNER GRN-IN-64, GRN-IN-65)
+      function syncGrainTotal() {
+        const buf = readGrid();
+        let sum = 0;
+        for (let i = 0; i < buf.length; i++) sum += buf[i];
+        state.totalGrains = sum;
+        updateHUD();
+      }
+
       // Called every few frames: exact topple count from the odometer reduction
       function sampleAvalancheActivity() {
         const { topples, active } = measureActivity();
@@ -3430,10 +3458,12 @@
           if (active === 0) {
             // Whole avalanche resolved between two samples
             gameRuntime.aval = null;
+            syncGrainTotal();
             finishAvalanche(a);
           }
         } else if (a) {
           gameRuntime.aval = null;
+          syncGrainTotal();
           finishAvalanche(a);
         } else if (pd && pd.kind === 'tap') {
           // The drop toppled nothing: a dud breaks the combo

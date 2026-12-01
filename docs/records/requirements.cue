@@ -121,10 +121,10 @@ requirements: "GRN-REQ-01": {
 }
 requirements: "GRN-REQ-02": {
 	slug: "tap-drop", "parent-id": "GRN-O1", criticality: "HIGH"
-	statement:                "Type: Function. Gist: tap drops grains. Must: A tap or click on the GRID adds exactly the DROP AMOUNT to the tapped CELL and updates the HUD GRAIN total (OWNER GRN-IN-19)."
-	"goal-rationale":         "Dropping GRAINS is the core interaction."
-	"iso-rationale":          "ISO/IEC 25010 functional correctness and operability of the main control."
-	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
+	statement:                "Type: Function. Gist: tap drops grains. Must: A tap or click on the GRID adds exactly the DROP AMOUNT to the tapped CELL and updates the HUD GRAIN total (OWNER GRN-IN-19); the HUD GRAIN total equals the GRID sum once an AVALANCHE ends, so GRAINS lost at the open edge leave it (OWNER GRN-IN-64, GRN-IN-65); a press on the GRID while a menu or panel is open only closes it and adds no GRAIN (OWNER GRN-IN-71)."
+	"goal-rationale":         "Dropping GRAINS is the core interaction; a total above the CELL count of a field of 0 and 1 GRAINS misled the OWNER; a press meant to close a menu must not change the pile."
+	"iso-rationale":          "ISO/IEC 25010 functional correctness and operability of the main control; user error protection."
+	revision: "0.0.7", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-15"
 }
 requirements: "GRN-REQ-03": {
 	slug: "palette-legibility", "parent-id": "GRN-O1", criticality: "MEDIUM"
@@ -148,9 +148,10 @@ requirements: "GRN-REQ-06": {
 }
 requirements: "GRN-REQ-09": {
 	slug: "rule-menu", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: choose rule. Must: The Rule menu lists the 4 TOPPLE RULES; choosing one applies it to the next simulation step and shows its short name on the dock button."
-	"goal-rationale":         "Comparing TOPPLE RULES is part of exploring the sandpile."
-	"iso-rationale":          "ISO/IEC 25010 functional completeness."
+	statement:                "Type: Function. Gist: choose rule. Must: The Rule menu lists the 4 TOPPLE RULES by cell capacity (GRAINS a CELL holds without toppling, threshold - 1), smallest first: Manna, Directed, BTW 4, Hex; each item reads Cell capacity: N grains with N 1, 1, 3, 5 (OWNER GRN-IN-72, GRN-IN-73); choosing one applies it to the next simulation step and shows its short name on the dock button."
+	"goal-rationale":         "Comparing TOPPLE RULES is part of exploring the sandpile; capacity says in plain words how full a CELL gets."
+	"iso-rationale":          "ISO/IEC 25010 functional completeness and appropriateness recognizability."
+	revision: "0.0.7", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-15"
 }
 requirements: "GRN-REQ-10": {
 	slug: "always-running", "parent-id": "GRN-O1", criticality: "HIGH"
