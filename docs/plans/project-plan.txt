@@ -7,7 +7,7 @@ TASK state stays in project-tasks.txt; this file plans those tasks and copies no
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-PLAN
   file-id: GRN-PROJECT-PLAN
-  file-version: 0.0.3
+  file-version: 0.0.4
   project-id: GRN
   file-purpose: Plan the GRN work through phases, allocations, dependencies and milestones.
   file-type: PROJECT_PLAN
@@ -62,6 +62,30 @@ Tag: GRN-PH-4
   exit-criteria-refs: GRN-M-4
   task-refs: GRN-T-07; GRN-T-10; GRN-T-11; GRN-T-12; GRN-T-13; GRN-T-14; GRN-T-15; GRN-T-16; GRN-T-17; GRN-T-18; GRN-T-19; GRN-T-20
   milestone-refs: GRN-M-4
+Tag: GRN-PH-5
+  name: Release 1.3.0
+  sequence: 5
+  purpose: Deliver the OWNER validation notes GRN-IN-24 to GRN-IN-30 (UI batch fd27678).
+  entry-criteria-refs: GRN-M-4
+  exit-criteria-refs: GRN-M-5
+  task-refs: GRN-T-23
+  milestone-refs: GRN-M-5
+Tag: GRN-PH-6
+  name: Release 1.4.0
+  sequence: 6
+  purpose: Deliver rule settings, the Tap, Drag and Hold drop menu and the per-thread task report through staging.
+  entry-criteria-refs: GRN-M-5
+  exit-criteria-refs: GRN-M-6
+  task-refs: GRN-T-24; GRN-T-25; GRN-T-26
+  milestone-refs: GRN-M-6
+Tag: GRN-PH-7
+  name: Labs
+  sequence: 7
+  purpose: Research and build gameplay Labs on staging; production only after the OWNER's OK (GRN-IN-36).
+  entry-criteria-refs: GRN-M-5
+  exit-criteria-refs: the OWNER's production OK
+  task-refs: GRN-T-21; GRN-T-22
+  milestone-refs: none
 
 SECTION 04: ALLOCATIONS
 Common: plan-ref GRN-PLAN-01; resource-refs []; source-ref: the intent-id of the TASK in project-tasks.txt. Times are not planned.
@@ -87,6 +111,12 @@ Common: plan-ref GRN-PLAN-01; resource-refs []; source-ref: the intent-id of the
 | GRN-PA-18 | GRN-T-18 | GRN-PH-4 | DEVELOPER |
 | GRN-PA-19 | GRN-T-19 | GRN-PH-4 | ARCHITECT |
 | GRN-PA-20 | GRN-T-20 | GRN-PH-4 | ARCHITECT |
+| GRN-PA-21 | GRN-T-21 | GRN-PH-7 | ARCHITECT |
+| GRN-PA-22 | GRN-T-22 | GRN-PH-7 | DEVELOPER |
+| GRN-PA-23 | GRN-T-23 | GRN-PH-5 | DEV-LEAD |
+| GRN-PA-24 | GRN-T-24 | GRN-PH-6 | DEVELOPER |
+| GRN-PA-25 | GRN-T-25 | GRN-PH-6 | PM |
+| GRN-PA-26 | GRN-T-26 | GRN-PH-6 | DEVELOPER |
 
 SECTION 05: DEPENDENCIES
 Common: plan-ref GRN-PLAN-01.
@@ -135,3 +165,17 @@ Tag: GRN-M-4
   expected-outcome: Product 1.2.0 served from main with every control criterion PASS and the audited governance FILES.
   criteria-refs: acceptance.cue GRN-AC-01 to GRN-AC-26 PASS in checks.cue; GRN-VAL-AC01 recorded in validations.cue
   task-refs: GRN-T-07; GRN-T-10; GRN-T-11; GRN-T-12; GRN-T-13; GRN-T-14; GRN-T-15; GRN-T-16; GRN-T-17; GRN-T-18; GRN-T-19; GRN-T-20
+Tag: GRN-M-5
+  phase-ref: GRN-PH-5
+  name: Release 1.3.0
+  expected-outcome: Product 1.3.0 served from main after review on granula-stage.alxevt.com.
+  criteria-refs: acceptance.cue GRN-AC-01 to GRN-AC-06, GRN-AC-09 to GRN-AC-28 PASS on fd27678 (checks.cue run-3); GRN-AC-08 PASS
+  task-refs: GRN-T-23
+  decision-ref: docs/records/lifecycle.cue GRN-LR-11
+Tag: GRN-M-6
+  phase-ref: GRN-PH-6
+  name: Release 1.4.0
+  expected-outcome: Product 1.4.0 served from main after review on granula-stage.alxevt.com.
+  criteria-refs: acceptance.cue criteria changed by GRN-LR-12 PASS on the candidate; GRN-AC-08 PASS
+  task-refs: GRN-T-24; GRN-T-25; GRN-T-26
+  decision-ref: the merge of its PULL REQUEST (GRN-IN-17)

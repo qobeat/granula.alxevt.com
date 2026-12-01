@@ -39,6 +39,7 @@ Rules:
 - task-id, semver, brief and status: base SECTION 03 rules.
 - agents: "<running>/<dispatched>"; dispatched sums subagents over the TASK's #WORK_AGENTS records, running is the count of
   running-source for the TASK, and 0 when the THREAD is resolved.
+- agents: "-" for a TASK with no #WORK_AGENTS record, by the base "-" rule.
 - pr: "#<number>" of the PULL REQUEST of the TASK's last WORK, else "-".
 
 SECTION 04: COMMENTS

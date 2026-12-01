@@ -168,7 +168,11 @@ Rows are docs/records/governance.cue #WORK_AGENTS records: SUBAGENTS dispatched 
 | GRN-T-16/work-1 | Opus-High: Release, Governance, Controls | 3 | ARCHITECT, ARCHITECT, AUDITOR |
 | GRN-T-17/work-1 | Opus-High: Release, Governance, Controls | 2 | V&V, V&V |
 | GRN-T-18/work-1 | Opus-High: Release, Governance, Controls | 1 | V&V |
+| GRN-T-19/work-1 | Opus-High: Release, Governance, Controls | 0 | - |
 | GRN-T-20/work-1 | Opus-High: Release, Governance, Controls | 2 | AUDITOR, V&V |
 | GRN-T-21/work-1 | Opus-High: New Gameplay | 0 | - |
 | GRN-T-22/work-1 | Opus-High: New Gameplay | 0 | - |
+| GRN-T-23/work-1 | Opus-High: Release, Governance, Controls | 0 | - |
+| GRN-T-24/work-1 | Opus-High: Release, Governance, Controls | 0 | - |
+| GRN-T-25/work-1 | Opus-High: Release, Governance, Controls | 0 | - |
 | GRN-T-26/work-1 | Opus-High: Release, Governance, Controls | 1 | DEVELOPER |

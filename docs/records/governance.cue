@@ -85,7 +85,7 @@ package gmdefinitions
 	"thread-name": #Text
 	"state": "working" | "blocked" | "review_ready" | "done" | "failed" | "stopped"
 	"tasks": int & >=0
-	"agents": =~"^[0-9]+/[0-9]+$"
+	"agents": =~"^([0-9]+/[0-9]+|-)$"
 	"blockers": [...#Text]
 })
 #REPORT_THREAD_TASK_ROW: close({
@@ -94,7 +94,7 @@ package gmdefinitions
 	"semver": #ReportSemver
 	"brief": #ReportBrief
 	"status": #ReportStatus
-	"agents": =~"^[0-9]+/[0-9]+$"
+	"agents": =~"^([0-9]+/[0-9]+|-)$"
 	"pr": =~"^(#[1-9][0-9]*|-)$"
 })
 #THREAD_TASK_REPORT: close({
