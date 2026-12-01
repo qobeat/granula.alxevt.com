@@ -207,3 +207,16 @@ lifecycle: "GRN-LR-17": {
 	"recorded-at": "2026-12-01T14:05:00Z"
 	"reason": "Patch 1.3.1: the GRAIN total follows the GRID sum, a press on the field with a menu open only closes it, the Rule menu by cell capacity with Directed renamed Lightning, an in-place language switch, and one drop control above the dock and one palette control in it. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }
+lifecycle: "GRN-LR-18": {
+	"subject-ref": "requirements.cue GRN-REQ-16 and GRN-REQ-17 revision 0.0.7; acceptance.cue GRN-AC-17."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-17"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-93"]
+	"evidence-refs": ["trace.json#grn_patch132"]
+	"recorded-at": "2026-12-01T18:55:00Z"
+	"reason": "Patch 1.3.2: along an axis on which the GRID fits the screen a pan may move it while it stays wholly on screen, so a two-finger drag on a phone in portrait moves the field up and down; recentre, Overview, 0 and Home still centre it. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+}

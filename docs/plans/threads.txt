@@ -10,7 +10,7 @@ The PM of the THREAD that receives an OWNER request keeps its rows current and t
 SECTION 01: FILE METADATA
 Tag: GRN-THREADS
   file-id: GRN-THREADS
-  file-version: 0.0.4
+  file-version: 0.0.5
   project-id: GRN
   file-purpose: Own the THREAD ids, titles, branches and GOALS of GRN, and which GOAL owns each TASK.
   file-type: THREADS
@@ -20,7 +20,7 @@ SECTION 02: THREADS
 | th-id | model | title | branch | scope |
 |---|---|---|---|---|
 | TH-1 | Opus-High | Opus-High - TH-1 - gameplay-labs, release-1-5 | claude/project-thread-a7wl21 | Labs and the combined release 1.4.0 + 1.5.0 (GRN-IN-78) |
-| TH-2 | Opus-High | Opus-High - TH-2 - patch-1-3-1, gm-governance | claude/project-thread-c5vxpg | Patch 1.3.1 and the governance records (GRN-IN-78) |
+| TH-2 | Opus-High | Opus-High - TH-2 - patch-1-3-2, gm-governance | claude/project-thread-c5vxpg | Patches 1.3.1, 1.3.2 and the governance records (GRN-IN-78, GRN-IN-93) |
 
 SECTION 03: GOALS
 | goal-id | slug | th-id | goal | state | task-refs | source-refs |
@@ -32,3 +32,4 @@ SECTION 03: GOALS
 | TH-2-G2 | gm-governance | TH-2 | The governance FILES follow gm and match the current scope | OPEN | GRN-T-25; GRN-T-31; GRN-T-40; GRN-T-41; GRN-T-47; GRN-T-52; GRN-T-62 | GRN-IN-60, GRN-IN-67, GRN-IN-86 |
 | TH-2-G3 | biology-rules | TH-2 | The sandbox offers biology rules with meaningful presets | CLOSE | none | GRN-IN-78 moved its TASKS to TH-1-G3 |
 | TH-2-G4 | patch-1-3-1 | TH-2 | Patch 1.3.1 reaches production | CLOSE | GRN-T-07; GRN-T-44 to GRN-T-46; GRN-T-48 to GRN-T-51; GRN-T-54; GRN-T-58 to GRN-T-59 | GRN-IN-75 to GRN-IN-77, GRN-IN-79, GRN-IN-83 to GRN-IN-84 |
+| TH-2-G5 | patch-1-3-2 | TH-2 | Patch 1.3.2 (two-finger drag on phones) reaches production | OPEN | GRN-T-64 | GRN-IN-93 |

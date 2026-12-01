@@ -134,9 +134,10 @@ criteria: "GRN-AC-16": {
 }
 criteria: "GRN-AC-17": {
 	"owner-ref": "GRN-REQ-17"
-	inputs: ["zoom + 3 times", "Shift+wheel deltaY 200", "wheel deltaX -200", "pan mode drag of 80 px"]
-	action:            "Zoom in; Shift+wheel; horizontal wheel; enable pan mode; drag; disable pan mode."
-	"expected-result": "PASS when each wheel changes camX, the pan drag lowers camX while tap drops and gridSum stay unchanged, and pan mode toggles on and off. FAIL otherwise."
+	"source-refs": ["GRN-REQ-17", "GRN-IN-93"]
+	inputs: ["zoom + 3 times", "Shift+wheel deltaY 200", "wheel deltaX -200", "pan mode drag of 80 px", "390x844 touch viewport: two-finger drags of 150 px down, 300 px up and 2000 px up at zoom 1.05", "key 0"]
+	action:            "Zoom in; Shift+wheel; horizontal wheel; enable pan mode; drag; disable pan mode. On the phone viewport: two-finger drags; read camera, GRID edges, taps and gridSum; press 0."
+	"expected-result": "PASS when each wheel changes camX, the pan drag lowers camX while tap drops and gridSum stay unchanged, and pan mode toggles on and off; on the phone the drag down raises camY, the drag up lowers it, zoom stays, no GRAIN is added, the GRID stays inside the viewport after the long drag, and 0 restores camera (0.5, 0.5) at zoom 1.05. FAIL otherwise."
 }
 criteria: "GRN-AC-18": {
 	"owner-ref": "GRN-REQ-18", "source-refs": ["GRN-REQ-18", "GRN-IN-12"]

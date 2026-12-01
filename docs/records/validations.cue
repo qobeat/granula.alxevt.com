@@ -16,3 +16,14 @@ validations: "GRN-VAL-AC01/run-1": {
 	"performer-ref": "OWNER"
 	"observed-at": "2026-12-01T10:50:11Z", "recorded-at": "2026-12-01T11:05:34Z", "evidence-refs": ["OWNER GRN-IN-24"]
 }
+validations: "GRN-VAL-AC01/run-2": {
+	"check-result-id": "GRN-VAL-AC01/run-2", "check-ref": "GRN-VAL-AC01", "criterion-ref": "GRN-VAL-AC01"
+	"target-ref": "https://HOSTNAME (production)", "target-revision": "main 692690cd6ff2dd1f3501824fb48689231def9502 (patch 1.3.1, PR #13)", method: "DEMONSTRATION"
+	"method-ref": "docs/records/acceptance.cue GRN-VAL-AC01 action"
+	"input-refs": ["docs/records/acceptance.cue GRN-VAL-AC01 inputs", "OWNER GRN-IN-93", "OWNER GRN-IN-94"], "expected-result-ref": "docs/records/acceptance.cue GRN-VAL-AC01 expected-result"
+	"observed-result": "iPhone: \"looks good ... all else looks ok\"; desktop: \"prod on desktop also works\". One new ask: a two-finger drag should move the page up and down as on other sites (GRN-T-64, patch 1.3.2)."
+	status: "PASS"
+	"FailStatusInfo": ""
+	"performer-ref": "OWNER"
+	"observed-at": "2026-12-01T18:41:17Z", "recorded-at": "2026-12-01T18:55:00Z", "evidence-refs": ["OWNER GRN-IN-93", "OWNER GRN-IN-94"]
+}

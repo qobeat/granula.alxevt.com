@@ -6,7 +6,7 @@ Writer: the PM. A derived view: change project-tasks.txt first, then regenerate 
 SECTION 01: FILE METADATA
 Tag: GRN-CURRENT-TASKS
   file-id: GRN-CURRENT-TASKS
-  file-version: 0.0.11
+  file-version: 0.0.12
   project-id: GRN
   file-purpose: Show the GRN TASKS not yet done or failed, with their holder, blocker and wait time.
   file-type: CURRENT_TASKS
@@ -17,17 +17,15 @@ Tag: GRN-CURRENT-VIEW
   view-kind: CURRENT-TASKS
   scope: every project-tasks.txt TASK whose state is null or "in progress"
   build-ref: product version 1.3.1 on main 692690c (PR #13)
-  generated-at: 2026-12-01T18:05:00Z
+  generated-at: 2026-12-01T18:55:00Z
 
 SECTION 03: SOURCE REVISIONS
 Tag: GRN-CURRENT-SRC-01
   path: docs/plans/project-tasks.txt
-  revision: file-version 0.0.10
+  revision: file-version 0.0.14
 
 SECTION 04: ROWS
 Common: FailStatusInfo "".
-Tag: GRN-T-07
-  state: null
 Tag: GRN-T-22
   state: in progress
 Tag: GRN-T-24
@@ -76,15 +74,10 @@ Tag: GRN-T-61
   state: in progress
 Tag: GRN-T-63
   state: in progress
+Tag: GRN-T-64
+  state: in progress
 
 SECTION 05: ASSIGNMENTS
-Tag: GRN-T-07
-  pr: "-"
-  type: VALIDATION
-  who-work: "OWNER: not handed off"
-  wait-time: UNKNOWN
-  blocked-by: OWNER
-  question: Has the OWNER run GRN-VAL-AC01 on granula.alxevt.com for main a61b33c?
 Tag: GRN-T-22
   pr: "#10"
   type: IMPLEMENTATION
@@ -161,7 +154,7 @@ Tag: GRN-T-41
   pr: "-"
   type: IMPLEMENTATION
   who-work: "PM: GRN-T-41/work-1"
-  thread: Opus-High - TH-2 - patch-1-3-1, gm-governance
+  thread: Opus-High - TH-2 - patch-1-3-2, gm-governance
   wait-time: UNKNOWN
 Tag: GRN-T-42
   pr: "-"
@@ -179,7 +172,7 @@ Tag: GRN-T-52
   pr: "-"
   type: DESIGN
   who-work: "PM: GRN-T-52/work-1"
-  thread: Opus-High - TH-2 - patch-1-3-1, gm-governance
+  thread: Opus-High - TH-2 - patch-1-3-2, gm-governance
   wait-time: UNKNOWN
 Tag: GRN-T-55
   pr: "-"
@@ -217,6 +210,12 @@ Tag: GRN-T-63
   who-work: "PM: not dispatched"
   thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
+Tag: GRN-T-64
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "DEV-LEAD: GRN-T-64/work-1"
+  thread: Opus-High - TH-2 - patch-1-3-2, gm-governance
+  wait-time: UNKNOWN
 Tag: GRN-T-53
   pr: "-"
   type: DELIVERY
@@ -227,5 +226,5 @@ Tag: GRN-T-47
   pr: "-"
   type: DESIGN
   who-work: "PM: not dispatched"
-  thread: Opus-High - TH-2 - patch-1-3-1, gm-governance
+  thread: Opus-High - TH-2 - patch-1-3-2, gm-governance
   wait-time: UNKNOWN
