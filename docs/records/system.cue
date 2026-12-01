@@ -5,7 +5,7 @@ package gmdefinitions
 
 scopes: "GRN-SCOPE-SYSTEM": #SCOPE_DESCRIPTION & {
 	"scope-id": "GRN-SCOPE-SYSTEM"
-	purpose:    "Realize GRN-REQ-01 to GRN-REQ-26 as one static SITE behind one Cloudflare WORKER per environment."
+	purpose:    "Realize GRN-REQ-01 to GRN-REQ-28 as one static SITE behind one Cloudflare WORKER per environment."
 	"in-scope": ["public/", "wrangler.toml", "the WORKERS, Workers Builds triggers and custom domains of project-contract.txt DEPLOYMENT"]
 	"out-of-scope": ["server-side code", "accounts", "analytics", "third-party RESOURCES"]
 	actors: ["ARCHITECT (owning ROLE)", "DEV-LEAD", "REVIEWER"]
@@ -49,7 +49,7 @@ standards: "STD-25010": {
 	"applicable-content": "Functional suitability, interaction capability, compatibility, reliability, security and maintainability characteristics."
 	"local-rule-refs": ["docs/records/requirements.cue iso-rationale"]
 	rationale:          "Each GRN REQUIREMENT names the quality characteristic it serves."
-	"assessment-scope": "GRN-REQ-01 to GRN-REQ-26."
+	"assessment-scope": "GRN-REQ-01 to GRN-REQ-28."
 	limits:             "No threshold beyond the GRN criteria; no conformity claim."
 }
 
@@ -75,7 +75,7 @@ patterns: "AZ-DESPAT:gatekeeper": {
 
 design: "GRN-DESIGN-01": #SYSTEM_DESIGN & {
 	id: "GRN-DESIGN-01", revision: "0.0.3", "scope-ref": SYS
-	purpose:          "Realize GRN-REQ-01 to GRN-REQ-26 as one static SITE behind one Cloudflare WORKER."
+	purpose:          "Realize GRN-REQ-01 to GRN-REQ-28 as one static SITE behind one Cloudflare WORKER."
 	"design-summary": "public/index.html is one page FILE holding its CSS, HTML and an IIFE script. The GRID lives in two R32UI textures ping-ponged by an integer fragment shader that also counts TOPPLES in an odometer texture; a reduce pass reads AVALANCHE activity back every 3 frames; a display shader draws tiers and toppling colours of the PALETTE. The GAME LAYER, i18n and the Web Audio synth run in the same script; GAME STATE persists in localStorage. The WORKER serves public/ without a script."
 	"model-refs": ["docs/contracts/product-model.txt"]
 	"archetype-ref": "GRN-ARCH-01"
@@ -98,7 +98,7 @@ archetypes: "GRN-ARCH-01": #ARCHETYPE_BINDING & {
 	"source-refs": ["https://learn.microsoft.com/en-us/azure/architecture/patterns/static-content-hosting"]
 }
 
-let PAGE = ["01", "02", "03", "04", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26"]
+let PAGE = ["01", "02", "03", "04", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28"]
 allocations: [ID=string]: #DESIGN_ALLOCATION & {id: ID, revision: "0.0.3", rationale: *"The page implements every visitor-facing behaviour (GRN-ADR-01)." | string}
 allocations: {
 	for n in PAGE {
@@ -130,7 +130,7 @@ adrs: [ID=string]: #ADR & {id: ID, revision: "0.0.2", "scope-ref": SYS, "lifecyc
 adrs: "GRN-ADR-01": {
 	title: "Static assets only", context: "The OWNER's site pack is one HTML page FILE holding its CSS and script."
 	decision:  "Serve the SITE as Workers static assets with no Worker script; keep the page one FILE with zero dependencies."
-	rationale: "Nothing in GRN-REQ-01 to GRN-REQ-26 needs server logic or bundling. RATIONALE-BASIS: FEASIBLE, NECESSARY (OWNER GRN-IN-01 \"finish this implementation\"); MF-PRACTICE:bliki/Yagni \"some capability we presume our software needs in the future should not be built now\"; ISO/IEC 25010:2023 maintainability; AZ-DESPAT:static-content-hosting \"Deploy static content to a cloud-based storage service that can deliver it directly to the client.\""
+	rationale: "Nothing in GRN-REQ-01 to GRN-REQ-28 needs server logic or bundling. RATIONALE-BASIS: FEASIBLE, NECESSARY (OWNER GRN-IN-01 \"finish this implementation\"); MF-PRACTICE:bliki/Yagni \"some capability we presume our software needs in the future should not be built now\"; ISO/IEC 25010:2023 maintainability; AZ-DESPAT:static-content-hosting \"Deploy static content to a cloud-based storage service that can deliver it directly to the client.\""
 	alternatives: ["A Worker script or a framework build step."]
 	"positive-consequences": ["No server code to fail or pay for."], "negative-consequences": ["No server-side storage for GAME STATE."]
 	"requirement-refs": ["GRN-REQ-07"], "component-refs": ["GRN-COMP-02", "GRN-COMP-03"]
@@ -214,7 +214,7 @@ interfaces: "GRN-IF-01": {
 	name: "Visitor controls", "owner-component-ref": "GRN-COMP-01", direction: "INBOUND"
 	purpose:   "Let a visitor drive the simulation."
 	operation: "Pointer, touch, wheel and keyboard events on the canvas, dock, quick bar, rail, HUD and game panel; URL query lang."
-	"input-contract-refs": ["docs/records/requirements.cue GRN-REQ-02, GRN-REQ-09 to GRN-REQ-26"], "output-contract-refs": ["rendered canvas and DOM"], "error-contract-refs": ["GRN-REQ-05 no-WebGL2 notice"]
+	"input-contract-refs": ["docs/records/requirements.cue GRN-REQ-02, GRN-REQ-09 to GRN-REQ-28"], "output-contract-refs": ["rendered canvas and DOM"], "error-contract-refs": ["GRN-REQ-05 no-WebGL2 notice"]
 	"source-refs": ["GRN-DESIGN-01"]
 }
 interfaces: "GRN-IF-02": {
@@ -232,7 +232,7 @@ interfaces: "GRN-IF-03": {
 	"source-refs": ["OWNER GRN-IN-19"]
 }
 
-dataContracts: [ID=string]: #DATA_CONTRACT & {id: ID, revision: "0.0.2", "scope-ref": CMP, "owner-ref": "GRN-COMP-01", "schema-language": "JSON in localStorage", "compatibility-policy-ref": "A breaking change uses a new storage key."}
+dataContracts: [ID=string]: #DATA_CONTRACT & {id: ID, revision: *"0.0.2" | string, "scope-ref": CMP, "owner-ref": "GRN-COMP-01", "schema-language": *"JSON in localStorage" | string, "compatibility-policy-ref": "A breaking change uses a new storage key."}
 dataContracts: "GRN-DC-01": {
 	name: "GAME STATE", purpose: "Keep XP, drops, missions, badges and records across visits."
 	"schema-ref": "public/index.html defaultGameState() under key granula_gamification_v2"
@@ -246,4 +246,12 @@ dataContracts: "GRN-DC-02": {
 	"record-type-refs": ["LANG_KEY"], "semantic-rule-refs": ["GRN-REQ-06"]
 	"producer-refs": ["GRN-COMP-01 lang toggle"], "consumer-refs": ["GRN-COMP-01 language resolution"]
 	"source-refs": ["GRN-REQ-06"]
+}
+dataContracts: "GRN-DC-03": {
+	revision: "0.0.1", "schema-language": "JSON in sessionStorage"
+	name: "Language switch carry", purpose: "Carry the field and the controls over the reload of a language switch; read once, then removed."
+	"schema-ref": "public/index.html saveLangCarry() under key granula_lang_carry: grid (base64 bytes, 255 marks a CELL listed in big), big, ruleId, paletteId, dropAmount, dragDropAmount, holdDropAmount, dropStats, camX, camY, zoom"
+	"record-type-refs": ["CARRY_KEY"], "semantic-rule-refs": ["GRN-REQ-06"]
+	"producer-refs": ["GRN-COMP-01 saveLangCarry"], "consumer-refs": ["GRN-COMP-01 restoreLangCarry"]
+	"source-refs": ["GRN-REQ-06", "OWNER GRN-IN-30"]
 }

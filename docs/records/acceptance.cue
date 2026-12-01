@@ -38,24 +38,24 @@ criteria: "GRN-AC-01": {
 }
 criteria: "GRN-AC-02": {
 	"owner-ref": "GRN-REQ-02", "source-refs": ["GRN-REQ-02", "GRN-IN-19"]
-	inputs: ["Presets > Empty field", "quick chip 64", "simulation paused with the Play button"]
-	action:            "Pause; click the GRID centre once; read state() and gridSum(); settle; read gridSum() and the HUD GRAIN text."
-	"expected-result": "PASS when after the click playing is true, gridSum is 64, HUD total is 64, after settling gridSum is still 64 and the HUD reads 64 grains. FAIL otherwise."
+	inputs: ["Presets > Empty field", "drop menu chip 64"]
+	action:            "Click the GRID centre once; read state() and gridSum(); settle; read gridSum() and the HUD GRAIN text."
+	"expected-result": "PASS when after the click gridSum is 64 and the HUD total is 64, after settling gridSum is still 64 and the HUD reads 64 grains. FAIL otherwise."
 }
 criteria: "GRN-AC-03": {
-	"owner-ref": "GRN-REQ-03", "source-refs": ["GRN-REQ-03", "GRN-IN-08", "GRN-IN-09"], "statement-form": "SCALAR", method: "ANALYSIS"
+	"owner-ref": "GRN-REQ-03", "source-refs": ["GRN-REQ-03", "GRN-IN-08", "GRN-IN-09", "GRN-IN-25"], "statement-form": "SCALAR", method: "ANALYSIS"
 	inputs: ["__granulaTest.palettes(): tier colours dots[0..3] and toppling colours hot[0..2] of the 5 PALETTES"]
-	action:            "Compute the WCAG relative luminance of each tier, the sRGB Euclidean distance of each hot colour to each tier, and count tier-3 colours with a channel below 225."
-	"expected-result": "PASS when each PALETTE rises strictly from tier 0 to 3, tier 0 is below 0.05, every distance is at least 60 and the count is at least 3. FAIL otherwise."
+	action:            "Compute the WCAG relative luminance of each tier, the brightest channel and channel spread of tier 0, the sRGB Euclidean distance of each hot colour to each tier, and count tier-3 colours with a channel below 225."
+	"expected-result": "PASS when each PALETTE rises strictly from tier 0 to 3, tier 0 is below 0.05 with brightest channel at least 40 and spread at least 8, every distance is at least 60 and the count is at least 3. FAIL otherwise."
 	scale:             "luminance 0..1; sRGB distance 0..441; count of PALETTES"
 	meter:             "The computation of the action on palettes()."
-	goal:              "5 of 5 PALETTES rising; minimum distance at least 60; at least 3 PALETTES with a non-white tier 3."
+	goal:              "5 of 5 PALETTES rising; 5 of 5 tinted tier 0; minimum distance at least 60; at least 3 PALETTES with a non-white tier 3."
 }
 criteria: "GRN-AC-04": {
 	"owner-ref": "GRN-REQ-04", "source-refs": ["GRN-REQ-04", "GRN-IN-10"]
-	inputs: ["Presets > Empty field", "quick chip 128", "then quick chip 1 and 6 rapid clicks 4 px apart"]
-	action:            "Click the centre with 128; wait for the .aval-pop element and an XP rise; read game(). Clear, choose 1, click 6 times as fast as possible and read XP before and after."
-	"expected-result": "PASS when an AVALANCHE pop shows, bestAvalanche exceeds 32, XP rose by at least 2, and the 6 clicks gave at most ceil(seconds/0.7)+1 XP. FAIL otherwise."
+	inputs: ["Presets > Empty field", "drop menu chip 128", "then drop menu chip 1, one click 60 px left of the centre and 6 rapid clicks 4 px apart"]
+	action:            "Click the centre with 128; wait for the .aval-pop element and an XP rise; read game(). Clear, choose 1, click once on an empty CELL and read the pop; click 6 times as fast as possible and read XP before and after."
+	"expected-result": "PASS when the AVALANCHE pop reads Avalanche: N topplings with a second line +X XP, bestAvalanche exceeds 32, XP rose by at least 2, the empty-CELL tap pops +1 grain · no avalanche, and the 6 clicks gave at most ceil(seconds/0.7)+1 XP. FAIL otherwise."
 }
 criteria: "GRN-AC-05": {
 	"owner-ref": "GRN-REQ-05", "source-refs": ["GRN-REQ-05"], "statement-form": "CONSTRAINT"
@@ -65,10 +65,10 @@ criteria: "GRN-AC-05": {
 	"expected-result": "PASS when scrollWidth does not exceed innerWidth, no button lies outside the viewport, 0 page errors, and the no-WebGL2 notice shows in English and in Russian. FAIL otherwise."
 }
 criteria: "GRN-AC-06": {
-	"owner-ref": "GRN-REQ-06", "source-refs": ["GRN-REQ-06", "GRN-IN-11"]
-	inputs: ["?test&lang=en", "Rule, Material, Drop and Presets menus", "game panel tabs Missions, Blitz, Badges", "RU/EN button"]
-	action:            "Read visible leaf texts, titles and aria-labels except the RU/EN control in the main view, each open menu and each game tab; click RU/EN and wait for the reload."
-	"expected-result": "PASS when html lang is en, no Cyrillic word appears, and after the toggle the URL has lang=ru, html lang is ru and localStorage granula_lang is ru. FAIL otherwise."
+	"owner-ref": "GRN-REQ-06", "source-refs": ["GRN-REQ-06", "GRN-IN-11", "GRN-IN-30"]
+	inputs: ["?test&lang=en", "Rule, Material, Drop and Presets menus", "game panel tabs Missions, Blitz, Badges", "before the switch: rule BTW Hex, palette Neon, drop menu chip 128, zoom + once, one click on CELL (300,300), settle", "RU/EN button"]
+	action:            "Read visible leaf texts, titles and aria-labels except the RU/EN control in the main view, each open menu and each game tab; set the inputs before the switch and read gridSum, CELL (256,256), ruleId, paletteId, dropAmount and zoom; click RU/EN, wait for the reload and read them again."
+	"expected-result": "PASS when html lang is en, no Cyrillic word appears, and after the toggle the URL has lang=ru, html lang is ru, localStorage granula_lang is ru and the 6 values read before and after are equal. FAIL otherwise."
 }
 criteria: "GRN-AC-07": {
 	"owner-ref": "GRN-REQ-07", "source-refs": ["GRN-REQ-07"]
@@ -91,16 +91,16 @@ criteria: "GRN-AC-09": {
 	"expected-result": "PASS when each click opens the menu, sets ruleId to the item and the 4 labels differ. FAIL otherwise."
 }
 criteria: "GRN-AC-10": {
-	"owner-ref": "GRN-REQ-10", "source-refs": ["GRN-REQ-10", "GRN-IN-13"]
-	inputs: ["Play button", "Space key", "paused badge"]
-	action:            "Click Play; click Play; press Space; click the paused badge; click Play and press Space."
-	"expected-result": "PASS when playing reads false (badge visible), true (badge hidden), false, true, and true after the last pair. FAIL otherwise."
+	"owner-ref": "GRN-REQ-10", "source-refs": ["GRN-REQ-10", "GRN-IN-28", "GRN-IN-29"]
+	inputs: ["Presets > Empty field", "drop menu chip 64", "Space key before and after the click, with no control focused"]
+	action:            "Look for #btn-play and #paused-badge; read state(); blur the focused control; press Space, click the centre, read gridSum, press Space; wait until the centre CELL is below 4."
+	"expected-result": "PASS when neither element exists, state() has no playing flag, the click adds 64 GRAINS, and the stack topples to below 4 with gridSum still 64. FAIL otherwise."
 }
 criteria: "GRN-AC-11": {
 	"owner-ref": "GRN-REQ-11"
-	inputs: ["quick chips 1, 4, 16, 32, 64, 128", "Presets > Empty field before each chip", "G key pressed 6 times"]
-	action:            "For each chip: clear, click it, read dropAmount, active chips and dock label, click the centre and read gridSum. Then press G 6 times reading dropAmount."
-	"expected-result": "PASS when each chip gives dropAmount N, only that chip active, label +N and gridSum N, and G yields 1, 4, 16, 32, 64, 128. FAIL otherwise."
+	inputs: ["drop menu chips 1, 4, 16, 32, 64, 128", "Presets > Empty field before each chip", "G key pressed 6 times"]
+	action:            "Count .quick-chip elements. For each chip: clear, open the drop menu, click it, read dropAmount, selected chips and dock label, close the menu, click the centre and read gridSum. Then press G 6 times reading dropAmount."
+	"expected-result": "PASS when no chip exists outside the menu, each chip gives dropAmount N, only that chip selected, label +N and gridSum N, and G yields 1, 4, 16, 32, 64, 128. FAIL otherwise."
 }
 criteria: "GRN-AC-12": {
 	"owner-ref": "GRN-REQ-12"
@@ -110,15 +110,15 @@ criteria: "GRN-AC-12": {
 }
 criteria: "GRN-AC-13": {
 	"owner-ref": "GRN-REQ-13"
-	inputs: ["drag amount 16 then Off", "mouse drag of 60 px through the centre in 12 steps", "Space pressed during a drag"]
-	action:            "Set drag 16; drag; read dropStats.drag. Set drag Off; drag again; read dropStats.drag. Set drag 16; press Space mid-drag; finish the drag; read playing."
-	"expected-result": "PASS when the first drag adds at least 5 drag drops, the Off drag adds 0 and playing is false after the paused drag. FAIL otherwise."
+	inputs: ["drag amount 16 then Off", "mouse drag of 60 px through the centre in 12 steps"]
+	action:            "Set drag 16; drag; read dropStats.drag. Set drag Off; drag again; read dropStats.drag. Set drag 16."
+	"expected-result": "PASS when the first drag adds at least 5 drag drops and the Off drag adds 0. FAIL otherwise."
 }
 criteria: "GRN-AC-14": {
 	"owner-ref": "GRN-REQ-14"
-	inputs: ["Presets > Empty field", "quick chip 1", "hold amount 32 then Off", "mouse held 4 s, then 3 s", "Space pressed 1 s into a 3 s hold"]
-	action:            "Set hold 32; hold the centre 4 s; read dropStats.hold and gridSum. Set Off; hold 3 s; read dropStats.hold. Set hold 32; hold 3 s pressing Space after 1 s; read playing."
-	"expected-result": "PASS when hold drops are at least 1, gridSum equals 1 + 32 x hold drops, Off adds none and playing is false after the paused hold. FAIL otherwise."
+	inputs: ["Presets > Empty field", "drop menu chip 1", "hold amount 32 then Off", "mouse held 4 s, then 3 s"]
+	action:            "Set hold 32; hold the centre 4 s; read dropStats.hold and gridSum. Set Off; hold 3 s; read dropStats.hold. Set hold 32."
+	"expected-result": "PASS when hold drops are at least 1, gridSum equals 1 + 32 x hold drops and Off adds none. FAIL otherwise."
 }
 criteria: "GRN-AC-15": {
 	"owner-ref": "GRN-REQ-15"
@@ -152,19 +152,19 @@ criteria: "GRN-AC-19": {
 }
 criteria: "GRN-AC-20": {
 	"owner-ref": "GRN-REQ-20"
-	inputs: ["Presets center65k, center262k, center1m, identity, random3, clear, each applied while paused"]
-	action:            "Pause; apply the preset and read gridSum in the same task; read state()."
-	"expected-result": "PASS when playing is true, totalGrains equals gridSum, and gridSum is 65536, 262144, 1048576, above 0 under BTW 4, between 524288 and 786432, and 0 respectively. FAIL otherwise."
+	inputs: ["Presets center65k, center262k, center1m, identity, random3, clear"]
+	action:            "Apply the preset and read gridSum in the same task; read state()."
+	"expected-result": "PASS when totalGrains equals gridSum, and gridSum is 65536, 262144, 1048576, above 0 under BTW 4, between 524288 and 786432, and 0 respectively. FAIL otherwise."
 }
 criteria: "GRN-AC-21": {
 	"owner-ref": "GRN-REQ-21"
-	inputs: ["game HUD pill", "tabs blitz, badges, missions", "close button"]
-	action:            "Click the pill; click each tab reading its active class and body text; click close; click the pill twice."
-	"expected-result": "PASS when the panel opens (aria-hidden false), each tab is active with more than 20 characters of content, close and the second pill click close it. FAIL otherwise."
+	inputs: ["game segment of the top bar", "tabs blitz, badges, missions", "close button"]
+	action:            "Click the game segment; click each tab reading its active class and body text; read the Missions body; click close; click the segment twice."
+	"expected-result": "PASS when the panel opens (aria-hidden false), each tab is active with more than 20 characters, the Missions body has the XP and combo explanation and 6 missions each with a description of at least 40 characters and a progress line, and close and the second click close it. FAIL otherwise."
 }
 criteria: "GRN-AC-22": {
 	"owner-ref": "GRN-REQ-22"
-	inputs: ["quick chip 64", "Blitz tab Start", "quick chip 16 during BLITZ", "13 clicks near the centre", "__granulaTest.setBlitzEnd(0)", "Start and Stop"]
+	inputs: ["drop menu chip 64", "Blitz tab Start", "drop menu chip 16 during BLITZ", "13 clicks near the centre", "__granulaTest.setBlitzEnd(0)", "Start and Stop"]
 	action:            "Click chip 64; start BLITZ; read rule, zoom and label; click chip 16; click once reading totalGrains; click 12 more; end the timer; read game(), dropAmount and label; start and stop again; read dropAmount."
 	"expected-result": "PASS when BLITZ runs under BTW 4 at zoom 3.2 with label +1 that chip 16 does not change, one click adds 1 GRAIN, the end records bestBlitz at least the score and sets amount 16 (label +16), and Stop ends a running BLITZ with amount 16. FAIL otherwise."
 }
@@ -188,9 +188,21 @@ criteria: "GRN-AC-25": {
 }
 criteria: "GRN-AC-26": {
 	"owner-ref": "GRN-REQ-26"
-	inputs: ["Presets > Empty field", "quick chip 1", "zoom + 3 times", "3 clicks on the centre (each tap resumes the simulation, GRN-REQ-02)", "the Play button", "mouse hover on the centre"]
-	action:            "Prepare the CELL with the 3 clicks, pause with the Play button, hover the CELL and read the inspector and __granulaTest.cell(256,256)."
-	"expected-result": "PASS when the inspector is visible and its text starts with the CELL value followed by grain. FAIL otherwise."
+	inputs: ["Presets > Empty field", "drop menu chip 1", "zoom + 3 times", "3 clicks on the centre", "mouse hover on the centre"]
+	action:            "Prepare the CELL with the 3 clicks, settle, hover the CELL and read the inspector and __granulaTest.cell(256,256)."
+	"expected-result": "PASS when the inspector has its visible class and its text starts with the CELL value followed by grain. FAIL otherwise."
+}
+criteria: "GRN-AC-27": {
+	"owner-ref": "GRN-REQ-27", "source-refs": ["GRN-REQ-27", "GRN-IN-26"]
+	inputs: ["the 16 controls: btn-rule, btn-material, btn-drop, btn-preset, btn-schema-toggle, zoom-in-btn, zoom-out-btn, mode-toggle-btn, recenter-btn, lang-toggle-btn, sound-toggle-btn, reset-view-btn, drops-hud-pill, reset-drops-btn, game-hud-pill, grain-count", "mouse hover on the drop button"]
+	action:            "Read data-tip, data-tip-code and title of each control; hover the drop button and read #tip-balloon; move the mouse away."
+	"expected-result": "PASS when each control has a hint of at least 15 characters, no native title, and a code list of GRN-AC-NN ids; the balloon shows and ends with Test: GRN-AC-11, and hides after the mouse leaves. FAIL otherwise."
+}
+criteria: "GRN-AC-28": {
+	"owner-ref": "GRN-REQ-28", "source-refs": ["GRN-REQ-28", "GRN-IN-27"]
+	inputs: ["viewports 640x480, 390x844 and 1280x800"]
+	action:            "At each viewport read the children of .hud-top, the bounds of its bar and the content of .quick-bar."
+	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #cell-inspector and #game-hud-pill, centred within 2 px and inside the viewport, and .quick-bar holds #drops-hud-pill with no .quick-chip on the page. FAIL otherwise."
 }
 criteria: "GRN-VAL-AC01": {
 	"owner-ref": "GRN-NEED-01", "source-refs": ["GRN-NEED-01"], method: "DEMONSTRATION"
@@ -201,31 +213,30 @@ criteria: "GRN-VAL-AC01": {
 	"evidence-required": "The OWNER's report recorded as a #CHECK_RESULT in docs/records/validations.cue."
 }
 
-let C = "docs/contracts/product-contract.txt 0.0.4"
-let REQ_O1 = ["01", "02", "03", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "26"]
+let C = "docs/contracts/product-contract.txt 0.0.5"
+let REQ_O1 = ["01", "02", "03", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "26", "27", "28"]
 let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
-// Criteria re-run on candidate 76f470d (run-2) because its code or text changed; the others keep run-1 on fd26d7b.
-let RUN2 = ["02", "03", "10", "11", "12", "13", "14", "22", "26"]
+// Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5).
 
 acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 	"contract-ref":  C
 	"scope-ref":     "GRN-SCOPE-ACCEPTANCE"
 	"acceptance-refs": []
 	"activation-conditions": ["VALIDATION GRN-VAL-AC01 by the OWNER"]
-	"candidate-ref":         "qobeat/granula.alxevt.com@76f470d5ec6224a508a863cf6ddffe4c2b50fb70"
+	"candidate-ref":         "qobeat/granula.alxevt.com@fd27678a4819dffbc797590fc634db9ee6f57d3b"
 }
 acceptanceIndex: "GRN-ACC-01": {
 	"capability-ref": "simulation"
-	"check-refs": [for n in REQ_O1 for r in [if list.Contains(RUN2, n) {2}, if !list.Contains(RUN2, n) {1}] {"GRN-AC-\(n)/run-\(r)"}]
+	"check-refs": [for n in REQ_O1 {"GRN-AC-\(n)/run-3"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs in checks.cue; public/ of fd26d7b and 76f470d differs only in the run-2 paths; VALIDATION GRN-VAL-AC01 not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
 	"criteria-refs": list.Concat([[for n in REQ_O1 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-02": {
 	"capability-ref": "game-layer"
-	"check-refs": [for n in REQ_O2 for r in [if list.Contains(RUN2, n) {2}, if !list.Contains(RUN2, n) {1}] {"GRN-AC-\(n)/run-\(r)"}]
+	"check-refs": [for n in REQ_O2 {"GRN-AC-\(n)/run-3"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs in checks.cue; public/ of fd26d7b and 76f470d differs only in the run-2 paths; VALIDATION GRN-VAL-AC01 not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
 	"criteria-refs": list.Concat([[for n in REQ_O2 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-03": {
