@@ -255,8 +255,8 @@ criteria: "GRN-AC-45": {
 criteria: "GRN-AC-46": {
 	"owner-ref": "GRN-REQ-46", "source-refs": ["GRN-REQ-46", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
 	inputs: ["SCENARIO Act early with Distancing off", "viewport 640x480"]
-	action:            "Open Act early, bet, click Run; wait 2 s; in one page evaluation read #lab-title, #lab-day, #lab-stat, the #lab-chart pixels and lab()."
-	"expected-result": "PASS when #lab-title reads Outbreak · Act early, #lab-day reads Day N with N from 3 to 8 equal to lab().day, #lab-stat names the infected count of lab().counts.I and the share never infected, and #lab-chart has drawn pixels. FAIL otherwise."
+	action:            "Open Act early, bet, click Run; wait 2 s; in one page evaluation read #lab-title, #lab-day, #lab-stat, #lab-legend, the #lab-chart pixels and lab()."
+	"expected-result": "PASS when #lab-title reads Outbreak · Act early, #lab-day reads Day N with N from 3 to 8 equal to lab().day, #lab-stat names the infected count of lab().counts.I and the share never infected, #lab-legend is shown and starts with Press Run., and #lab-chart has drawn pixels. FAIL otherwise."
 }
 criteria: "GRN-AC-47": {
 	"owner-ref": "GRN-REQ-47", "source-refs": ["GRN-REQ-47", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."

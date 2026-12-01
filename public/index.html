@@ -5016,9 +5016,13 @@
       function updateLabTop() {
         if (!labRuntime.open) return;
         if (labRuntime.labId === 'colonies') { updateBioTop(); return; }
-        document.getElementById('lab-legend').hidden = true;
-        labChart.hidden = false;
         const sc = labRuntime.sc;
+        // While a SCENARIO plays, the second line of the LAB bar keeps its how-to, so a visitor who closed the brief knows the next move (GRN-REQ-46)
+        const hint = document.getElementById('lab-legend');
+        const showHint = labRuntime.phase === 'play' && !!sc.howto;
+        hint.hidden = !showHint;
+        if (showHint) hint.textContent = sc.howto;
+        labChart.hidden = false;
         const c = labRuntime.counts;
         const hh = Math.max(1, labRuntime.households);
         document.getElementById('lab-title').textContent = `${L('Эпидемия', 'Outbreak')} · ${sc.mode === 'sandbox' ? L('Песочница', 'Sandbox') : sc.name}`;
