@@ -202,7 +202,7 @@ criteria: "GRN-AC-28": {
 	"owner-ref": "GRN-REQ-28", "source-refs": ["GRN-REQ-28", "GRN-IN-27", "GRN-IN-50", "GRN-IN-76", "GRN-IN-77", "GRN-IN-84"]
 	inputs: ["viewports 640x480, 390x844 and 1280x800"]
 	action:            "At each viewport read the children of .hud-top, the bounds of its bar, the dock buttons with their order and tops, and whether .quick-bar exists."
-	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #zoom-readout, #cell-inspector, #drops-hud-pill and #game-hud-pill, centred within 2 px and inside the viewport; the dock holds #btn-rule, #btn-preset, #btn-drop and #btn-material in that order on one line; and no .quick-bar, .quick-chip or #btn-schema-toggle is on the page. FAIL otherwise."
+	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #zoom-readout, #cell-inspector, #drops-hud-pill and #game-hud-pill, centred within 2 px, inside the viewport and with no content wider than the bar; the dock holds #btn-rule, #btn-preset, #btn-drop and #btn-material in that order on one line; and no .quick-bar, .quick-chip or #btn-schema-toggle is on the page. FAIL otherwise."
 }
 criteria: "GRN-AC-31": {
 	"owner-ref": "GRN-REQ-31", "source-refs": ["GRN-REQ-31", "GRN-IN-80", "GRN-IN-81", "GRN-IN-83"]
@@ -222,30 +222,30 @@ criteria: "GRN-VAL-AC01": {
 let C = "docs/contracts/product-contract.txt 0.0.6"
 let REQ_O1 = ["01", "02", "03", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "26", "27", "28", "31"]
 let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
-// Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5). Run-4: the criteria of RUN4 on patch 1.3.1 candidate 5f3376b
-// (checks.cue run-4); the other criteria keep their run-3 checks, since 1.3.1 changes none of the code they exercise.
-let RUN4 = ["01", "02", "04", "05", "06", "09", "10", "11", "13", "14", "15", "19", "21", "22", "26", "27", "28"]
-let RUN = {for n in list.Concat([REQ_O1, REQ_O2]) {"\(n)": [if list.Contains(RUN4, n) {"run-4"}, "run-3"][0]}}
+// Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5). Run-5: the criteria of RUN5 on patch 1.3.1 candidate e7924a7
+// (checks.cue run-5; run-4 on 5f3376b predates the WebKit fix); the other criteria keep their run-3 checks, since 1.3.1 changes none of the code they exercise.
+let RUN5 = ["01", "02", "04", "05", "06", "09", "10", "11", "13", "14", "15", "18", "19", "21", "22", "26", "27", "28", "31"]
+let RUN = {for n in list.Concat([REQ_O1, REQ_O2]) {"\(n)": [if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
 
 acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 	"contract-ref":  C
 	"scope-ref":     "GRN-SCOPE-ACCEPTANCE"
 	"acceptance-refs": []
 	"activation-conditions": ["VALIDATION GRN-VAL-AC01 by the OWNER"]
-	"candidate-ref":         "qobeat/granula.alxevt.com@5f3376b81ae4f3691d7815b0762574d157297b1e"
+	"candidate-ref":         "qobeat/granula.alxevt.com@e7924a715d0ef009c18cf0b2d0944bc2a62b6c6b"
 }
 acceptanceIndex: "GRN-ACC-01": {
 	"capability-ref": "simulation"
 	"check-refs": [for n in REQ_O1 {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-4 on 5f3376b and run-3 on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
 	"criteria-refs": list.Concat([[for n in REQ_O1 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-02": {
 	"capability-ref": "game-layer"
 	"check-refs": [for n in REQ_O2 {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-4 on 5f3376b and run-3 on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
 	"criteria-refs": list.Concat([[for n in REQ_O2 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-03": {

@@ -7,7 +7,7 @@ TASK state stays in project-tasks.txt; this file plans those tasks and copies no
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-PLAN
   file-id: GRN-PROJECT-PLAN
-  file-version: 0.0.8
+  file-version: 0.0.9
   project-id: GRN
   file-purpose: Plan the GRN work through phases, allocations, dependencies, milestones and THREAD GOALS.
   file-type: PROJECT_PLAN
@@ -80,7 +80,7 @@ Tag: GRN-PH-6
   entry-criteria-refs: GRN-M-8; GRN-PD-04; GRN-PD-05
   exit-criteria-refs: GRN-M-6
   task-refs: GRN-T-24; GRN-T-26; GRN-T-27; GRN-T-28; GRN-T-29; GRN-T-30; GRN-T-42; GRN-T-43; GRN-T-53; GRN-T-55; GRN-T-56; GRN-T-57; GRN-T-60;
-    GRN-T-61
+    GRN-T-61; GRN-T-63
   milestone-refs: GRN-M-6
 Tag: GRN-PH-7
   name: Labs
@@ -167,6 +167,7 @@ Common: plan-ref GRN-PLAN-01; resource-refs []; source-ref: the intent-id of the
 | GRN-PA-60 | GRN-T-60 | GRN-PH-6 | DEVELOPER |
 | GRN-PA-61 | GRN-T-61 | GRN-PH-6 | V&V |
 | GRN-PA-62 | GRN-T-62 | GRN-PH-9 | PM |
+| GRN-PA-63 | GRN-T-63 | GRN-PH-6 | DEVELOPER |
 | GRN-PA-53 | GRN-T-53 | GRN-PH-6 | DEV-LEAD |
 | GRN-PA-32 | GRN-T-32 | GRN-PH-7 | DEVELOPER |
 | GRN-PA-33 | GRN-T-33 | GRN-PH-7 | DEVELOPER |

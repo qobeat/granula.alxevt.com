@@ -195,7 +195,7 @@ lifecycle: "GRN-LR-16": {
 	"reason": "project-tasks.txt is the one owner of TASK state; the project contract, the change contract and the change protocol name it. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }
 lifecycle: "GRN-LR-17": {
-	"subject-ref": "requirements.cue GRN-REQ-02, GRN-REQ-06, GRN-REQ-09, GRN-REQ-15, GRN-REQ-19, GRN-REQ-27, GRN-REQ-28 revision 0.0.6 and new GRN-REQ-31; acceptance.cue GRN-AC-02, GRN-AC-04, GRN-AC-06, GRN-AC-09, GRN-AC-15, GRN-AC-19, GRN-AC-22, GRN-AC-27, GRN-AC-28 and new GRN-AC-31; product-contract.txt 0.0.6, product-acceptance.txt 0.0.6."
+	"subject-ref": "requirements.cue GRN-REQ-02, GRN-REQ-06, GRN-REQ-09, GRN-REQ-15, GRN-REQ-18, GRN-REQ-19, GRN-REQ-27, GRN-REQ-28 revision 0.0.6 and new GRN-REQ-31; acceptance.cue GRN-AC-02, GRN-AC-04, GRN-AC-06, GRN-AC-09, GRN-AC-15, GRN-AC-19, GRN-AC-22, GRN-AC-27, GRN-AC-28 and new GRN-AC-31; product-contract.txt 0.0.6, product-acceptance.txt 0.0.6."
 	"subject-revision": "the revision named per subject in subject-ref"
 	"previous-record-ref": "GRN-LR-10"
 	"previous-state": "PROPOSED"
