@@ -7,7 +7,7 @@ TASK state stays in project-tasks.txt; this file plans those tasks and copies no
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-PLAN
   file-id: GRN-PROJECT-PLAN
-  file-version: 0.0.7
+  file-version: 0.0.8
   project-id: GRN
   file-purpose: Plan the GRN work through phases, allocations, dependencies, milestones and THREAD GOALS.
   file-type: PROJECT_PLAN
@@ -79,7 +79,8 @@ Tag: GRN-PH-6
     OWNER GRN-IN-75, GRN-IN-78; it absorbs GRN-PH-8).
   entry-criteria-refs: GRN-M-8; GRN-PD-04; GRN-PD-05
   exit-criteria-refs: GRN-M-6
-  task-refs: GRN-T-24; GRN-T-26; GRN-T-27; GRN-T-28; GRN-T-29; GRN-T-30; GRN-T-42; GRN-T-43; GRN-T-53; GRN-T-55; GRN-T-56; GRN-T-57
+  task-refs: GRN-T-24; GRN-T-26; GRN-T-27; GRN-T-28; GRN-T-29; GRN-T-30; GRN-T-42; GRN-T-43; GRN-T-53; GRN-T-55; GRN-T-56; GRN-T-57; GRN-T-60;
+    GRN-T-61
   milestone-refs: GRN-M-6
 Tag: GRN-PH-7
   name: Labs
@@ -102,10 +103,12 @@ Tag: GRN-PH-9
   name: Patch 1.3.1
   sequence: 6
   purpose: Deliver the bounded fixes, the in-place language switch and the one-control layout on top of production 1.3.0, and the governance
-    records of the 2026-12-01 requests, through staging (THREAD TH-2; OWNER GRN-IN-75 to GRN-IN-78).
+    records of the 2026-12-01 requests, the iPad WebKit fix and the two-line layout, through staging (THREAD TH-2; OWNER GRN-IN-75 to
+    GRN-IN-78, GRN-IN-83, GRN-IN-84, GRN-IN-86).
   entry-criteria-refs: GRN-M-5
   exit-criteria-refs: GRN-M-8
-  task-refs: GRN-T-25; GRN-T-31; GRN-T-40; GRN-T-41; GRN-T-44; GRN-T-45; GRN-T-46; GRN-T-48; GRN-T-49; GRN-T-50; GRN-T-51; GRN-T-52; GRN-T-54
+  task-refs: GRN-T-25; GRN-T-31; GRN-T-40; GRN-T-41; GRN-T-44; GRN-T-45; GRN-T-46; GRN-T-48; GRN-T-49; GRN-T-50; GRN-T-51; GRN-T-52; GRN-T-54;
+    GRN-T-58; GRN-T-59; GRN-T-62
   milestone-refs: GRN-M-8
 
 SECTION 04: ALLOCATIONS
@@ -159,6 +162,11 @@ Common: plan-ref GRN-PLAN-01; resource-refs []; source-ref: the intent-id of the
 | GRN-PA-55 | GRN-T-55 | GRN-PH-6 | DEVELOPER |
 | GRN-PA-56 | GRN-T-56 | GRN-PH-6 | DEVELOPER |
 | GRN-PA-57 | GRN-T-57 | GRN-PH-6 | DEVELOPER |
+| GRN-PA-58 | GRN-T-58 | GRN-PH-9 | DEVELOPER |
+| GRN-PA-59 | GRN-T-59 | GRN-PH-9 | DEVELOPER |
+| GRN-PA-60 | GRN-T-60 | GRN-PH-6 | DEVELOPER |
+| GRN-PA-61 | GRN-T-61 | GRN-PH-6 | V&V |
+| GRN-PA-62 | GRN-T-62 | GRN-PH-9 | PM |
 | GRN-PA-53 | GRN-T-53 | GRN-PH-6 | DEV-LEAD |
 | GRN-PA-32 | GRN-T-32 | GRN-PH-7 | DEVELOPER |
 | GRN-PA-33 | GRN-T-33 | GRN-PH-7 | DEVELOPER |
