@@ -68,8 +68,8 @@ GRN-PMC-03 checks GRN-PINV-03: git grep -nwE 'CLAUDE\.md|AGENTS\.md|README\.md' 
   a gm FILE (@gm/, qobeat/gm) or a GRN-PINV-03 exception.
 GRN-PMC-04 run route: a fresh AGENT with only this REPOSITORY and the task "run GRN-AC-02" reads the ENTRY FILES up to How To Run.
   It then reads acceptance.cue and public/index.html, opens no ROLE FILE, reads no FILE twice and changes no FILE.
-GRN-PMC-05 change route: a fresh AGENT with the task "plan a new GRN TERM, write nothing" reads the ENTRY FILES up to How To Change,
-  @gm/AGENTS.md, change-contract.txt, its ROLE FILES, then terminology.txt; no FILE sends it back to an earlier one.
+GRN-PMC-05 change route: a fresh AGENT gets the task "plan a new GRN TERM, write nothing". It reads the ENTRY FILES up to
+  How To Change, @gm/AGENTS.md, change-contract.txt, its ROLE FILES, then terminology.txt; no FILE sends it back to an earlier one.
 Results: trace.json entries naming the check.
 
 SECTION 12: SOURCE

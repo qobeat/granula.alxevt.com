@@ -24,8 +24,8 @@ fileBindings: {
 	"README": {"document-type": "README", path: "README.md", area: "REFERENCES", purpose: "Entry for readers; How To Run and How To Change route AGENTS.", consumers: ["visitor", "OWNER", "every AGENT"], "template-ref": GM + "templates/README.md"}
 	"ENTRY": {path: "AGENTS.md", area: "NORMATIVE", purpose: "Entry of every AGENT: routes, authority order, guardrails G1 and G2.", consumers: ["every AGENT"]}
 	"CLAUDE-ENTRY": {path: "CLAUDE.md", area: "REFERENCES", purpose: "Imports AGENTS.md for Claude Code.", consumers: ["Claude Code"]}
-	"CHANGE-CONTRACT": {"document-type": "PROJECT_CONTRACT", path: "docs/contracts/change-contract.txt", area: "NORMATIVE", purpose: "OBLIGATIONS and CONSTRAINTS of every GRN CHANGE: authority, BRANCHES, BASELINES, REPOSITORY RULES.", consumers: ["every change ROLE"], "template-ref": GM + "templates/project-contract.txt"}
-	"CHANGE-PROTOCOL": {"document-type": "PROTOCOL_DEFINITION", path: "docs/protocols/change.txt", area: "BEHAVIOUR", purpose: "Steps, gates and modes of a GRN CHANGE, from OWNER INPUT to VALIDATION or rollback.", consumers: ["PO", "PM", "ARCHITECT", "DEV-LEAD"], "template-ref": GM + "templates/protocol-instance.txt", "schema-ref": GM + "schemas/protocol-instance.cue with protocol-logic.cue and protocol-continuation.cue"}
+	"CHANGE-CONTRACT": {path: "docs/contracts/change-contract.txt", area: "NORMATIVE", purpose: "OBLIGATIONS and CONSTRAINTS of every GRN CHANGE: authority, BRANCHES, BASELINES, REPOSITORY RULES.", consumers: ["every change ROLE"], "template-ref": GM + "templates/project-contract.txt"}
+	"CHANGE-PROTOCOL": {"document-type": "PROTOCOL_DEFINITION", path: "docs/protocols/change.txt", area: "NORMATIVE", purpose: "Steps, gates and modes of a GRN CHANGE, from OWNER INPUT to VALIDATION or rollback.", consumers: ["PO", "PM", "ARCHITECT", "DEV-LEAD"], "template-ref": GM + "templates/protocol-instance.txt", "schema-ref": GM + "schemas/protocol-instance.cue with protocol-logic.cue and protocol-continuation.cue"}
 	"AGENT-CORE": {path: "docs/contracts/agent-core.txt", area: "NORMATIVE", purpose: "RULES every change ROLE reads.", consumers: ["PM", "ARCHITECT", "DEV-LEAD", "DEVELOPER", "REVIEWER", "AUDITOR", "V&V"]}
 	"ARCHITECT-DEV-LEAD": {path: "docs/contracts/architect-and-dev-lead.txt", area: "NORMATIVE", purpose: "RULES of ARCHITECT and DEV-LEAD ACTIONS.", consumers: ["ARCHITECT", "DEV-LEAD"]}
 	"GOVERNANCE-RECORDS": {"document-type": "RECORD_CARRIER", path: "docs/records/governance.cue", area: "NORMATIVE", purpose: "GRN additions to the gm work model.", consumers: ["PM", "DEV-LEAD"]}
@@ -58,6 +58,12 @@ dependencies: "GRN-DEP-GM": #DEPENDENCY & {
 	"dependency-id": "GRN-DEP-GM", "source-ref": "https://github.com/qobeat/gm", revision: GMREV
 	purpose: "gm INVARIANTS, TERMINOLOGY, TEMPLATES and SCHEMAS.", "consumer-refs": ["AGENTS.md", "docs/contracts/", "docs/records/"]
 	"entry-ref": "@gm/AGENTS.md", compatibility: "Records vet against the schemas at this revision.", "availability-condition": "qobeat/gm readable by the ACTOR."
+}
+dependencies: "GRN-DEP-CF-RUNBOOK": #DEPENDENCY & {
+	"dependency-id": "GRN-DEP-CF-RUNBOOK", "source-ref": "anthropic-skills:cloudflare references/runbook.md", revision: "Live: the skill version installed in the session."
+	purpose: "Account constants and the steps that set up a WORKER, its Workers Builds trigger, repository connection and custom domain."
+	"consumer-refs": ["docs/contracts/project-contract.txt SECTION 05 DEPLOYMENT", "fileBindings README: Deployment procedure"]
+	"entry-ref": "references/runbook.md", compatibility: "Commands use wrangler 4.123.0; a step that fails stops the setup and is reported.", "availability-condition": "Only when a DEPLOYMENT RESOURCE is set up or recreated with OWNER APPROVAL (guardrail G2)."
 }
 
 baselines: "GRN-BL-1.1": #BASELINE & {
