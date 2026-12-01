@@ -43,5 +43,5 @@ Tag: GRN-T-10/work-1
   execution-directive: docs/plans/project-tasks.txt GRN-T-10 directive
   verification-directive: docs/records/acceptance.cue GRN-AC-01 to GRN-AC-26 except GRN-AC-07, GRN-AC-08
   criteria: docs/records/acceptance.cue revision 0.0.3
-  status: null
+  status: PASS
   FailStatusInfo: ""

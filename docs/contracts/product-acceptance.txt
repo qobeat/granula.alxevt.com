@@ -17,7 +17,7 @@ SECTION 01: FILE METADATA
 SECTION 02: PURPOSE AND BOUNDARY
 GRN-SCOPE-ACCEPTANCE (acceptance.cue scopes): decide, per capability and candidate commit, whether qualifying evidence exists.
 VERIFICATION environment: headless Chromium with SwiftShader WebGL2, viewport 640x480 unless stated, public/index.html?test&lang=en,
-the read-only hook window.__granulaTest (system.cue GRN-IF-03). VALIDATION: the OWNER's phone and desktop.
+the hook window.__granulaTest (system.cue GRN-IF-03; settle() and setBlitzEnd() change state, the rest reads). VALIDATION: the OWNER's phone and desktop.
 
 SECTION 03: CAPABILITY ACCEPTANCE INDEX
 acceptance.cue acceptanceIndex (gm #ACCEPTANCE_INDEX), one row per capability:

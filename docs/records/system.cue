@@ -205,7 +205,7 @@ interfaces: "GRN-IF-02": {
 }
 interfaces: "GRN-IF-03": {
 	name: "Acceptance observation hook", "owner-component-ref": "GRN-COMP-01", direction: "OUTBOUND"
-	purpose:   "Expose read-only state to criterion runs."
+	purpose:   "Expose state to criterion runs; settle() advances the simulation and setBlitzEnd() moves the Blitz end time, everything else only reads."
 	operation: "With ?test in the URL, window.__granulaTest offers cell, gridSum, unstable, settle, state, game, palettes, cellToClient and setBlitzEnd; without ?test it is absent."
 	"input-contract-refs": ["URL query test"], "output-contract-refs": ["docs/records/acceptance.cue criteria actions"], "error-contract-refs": []
 	"source-refs": ["OWNER GRN-IN-19"]

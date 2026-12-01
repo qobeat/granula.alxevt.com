@@ -36,7 +36,7 @@ need: "GRN-NEED-01": #NEED & {
 	"root-type":             "NEED"
 	"scope-type":            "CROSSCUTTING"
 	statement:               "Description: The OWNER needs a public, zero-install web page at granula.alxevt.com where a visitor explores the Abelian sandpile: drops GRAINS, watches AVALANCHES, switches RULES, PALETTES and PRESETS, and plays the GAME LAYER on desktop and phone. The page must live in the repository of the same name and deploy from it without manual steps."
-	"verification-directive": "Criteria GRN-AC-01 to GRN-AC-26 of docs/records/criteria.cue."
+	"verification-directive": "Criteria GRN-AC-01 to GRN-AC-26 of docs/records/acceptance.cue."
 	"validation-directive":   "Criterion GRN-VAL-AC01: the OWNER opens https://granula.alxevt.com on a phone and a desktop, drops GRAINS and switches every control."
 	"root-goal-part":         null
 	"goal-rationale":         "One static page keeps the product cheap to host and fast to load."
@@ -103,7 +103,7 @@ requirements: [ID=string]: #REQUIREMENT & {
 	iso:                     *"STD-25010" | string
 	"validation-directive":  *"Criterion GRN-VAL-AC01: the OWNER uses this control on a phone and a desktop and reports PASS or the failing step." | string
 	"lifecycle-record-ref":  *"docs/records/lifecycle.cue GRN-LR-06" | string
-	"verification-directive": *"Run criterion \(strings.Replace(ID, "REQ", "AC", 1)) of docs/records/criteria.cue in headless Chromium with SwiftShader WebGL2 on public/index.html?test (the __granulaTest hook); record its #CHECK_RESULT with the candidate commit in docs/records/checks.cue." | string
+	"verification-directive": *"Run criterion \(strings.Replace(ID, "REQ", "AC", 1)) of docs/records/acceptance.cue in headless Chromium with SwiftShader WebGL2 on public/index.html?test (the __granulaTest hook); record its #CHECK_RESULT with the candidate commit in docs/records/checks.cue." | string
 }
 
 // Simulation and drops (GRN-O1)
@@ -219,8 +219,8 @@ requirements: "GRN-REQ-26": {
 // Game layer (GRN-O2)
 requirements: "GRN-REQ-04": {
 	slug: "avalanche-xp", "parent-id": "GRN-O2", "root-goal-id": "GRN-O2", "root-goal-part": O2, criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: measured rewards. Must: Measure each AVALANCHE started by a drop as its exact TOPPLE count, show the count at the drop point, award XP of max(0, floor(log2(size+1)) - 3) for it, and award at most 1 XP per 700 ms for taps, so that holding or dragging for a minute raises at most 2 levels (OWNER GRN-IN-10)."
-	"goal-rationale":         "Rewards follow AVALANCHES, the phenomenon the page teaches."
+	statement:                "Type: Function. Gist: measured rewards. Must: Measure each AVALANCHE started by a drop as its exact TOPPLE count, show the count at the drop point, award XP of max(0, floor(log2(size+1)) - 3) for it, award at most 1 XP per 700 ms for taps, and award no XP for a drag or hold drop itself (OWNER GRN-IN-10)."
+	"goal-rationale":         "Rewards follow AVALANCHES, the phenomenon the page teaches; pouring for a minute must not level a visitor up (OWNER GRN-IN-10)."
 	"iso-rationale":          "ISO/IEC 25010 functional appropriateness."
 }
 requirements: "GRN-REQ-21": {

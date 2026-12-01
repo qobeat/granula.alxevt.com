@@ -364,6 +364,31 @@
    "status": "FAIL",
    "fail-state-info": "F-13 needs an OWNER decision on the plan-file size exception; F-14 (MODEL rows to CUE) is a follow-up TASK.",
    "time-source": "session clock"
+  },
+  {
+   "id": "grn_acceptance_run",
+   "start": "2026-12-01T09:44:40Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "Executed the FIXTURE INSTRUCTIONS GRN-AC-01 to GRN-AC-26 except GRN-AC-07, GRN-AC-08 on candidate fd26d7b (public/index.html) in headless Chromium with SwiftShader WebGL2.",
+   "criterion": "docs/records/acceptance.cue GRN-AC-NN expected-result",
+   "inputs": "public/index.html?test&lang=en at fd26d7b",
+   "output": "AC-01 PASS; AC-02 PASS; AC-03 PASS; AC-04 PASS; AC-05 PASS; AC-06 PASS; AC-09 PASS; AC-10 PASS; AC-11 PASS; AC-12 PASS; AC-13 PASS; AC-14 PASS; AC-15 PASS; AC-16 PASS; AC-17 PASS; AC-18 PASS; AC-19 PASS; AC-20 PASS; AC-21 PASS; AC-22 PASS; AC-23 PASS; AC-24 PASS; AC-25 PASS; AC-26 PASS",
+   "result": "24 of 24 PASS; one #CHECK_RESULT each in docs/records/checks.cue (run-1). Earlier runs found and fixed: tap while paused, toppling colours, Blitz label; and 4 mistakes in the instructions (menu closing, endonym of the language control, hold delta, pointer position).",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "run start by the session clock; observed-at 2026-12-01T10:10:35.630Z"
+  },
+  {
+   "id": "grn_pr4",
+   "start": "2026-12-01T09:50:30Z",
+   "type": "CHANGE",
+   "actor": "DEV-LEAD",
+   "action": "Opened PR #4 (branch claude/project-thread-a7wl21) and pushed the candidate to staging; granula-stage.alxevt.com serves public/index.html with sha256 d86cd0f1, equal to the candidate.",
+   "result": "Workers Builds: granula-staging success on 113cbcd.",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "GitHub PR creation time"
   }
  ]
 }
