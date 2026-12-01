@@ -6,7 +6,7 @@ FailStatusInfo is nonempty only for FAIL. Writer: the DEV-LEAD (agent-core.txt R
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-WORKS
   file-id: GRN-PROJECT-WORKS
-  file-version: 0.0.3
+  file-version: 0.0.4
   project-id: GRN
   file-purpose: Own the GRN WORK records, their directives, criteria and status.
   file-type: PROJECT_WORKS
@@ -93,3 +93,19 @@ Tag: GRN-T-18/work-1
   criteria: docs/records/acceptance.cue expected-result of each listed criterion
   status: PASS
   FailStatusInfo: ""
+Tag: GRN-T-19/work-1
+  work-id: GRN-T-19/work-1
+  task-id: GRN-T-19
+  execution-directive: docs/plans/project-tasks.txt GRN-T-19 directive
+  verification-directive: AUDITOR LINE-AUDIT of README.md section 03; each command checked against git, gh and wrangler 4.123.0 usage
+  criteria: @gm/references/invariants.txt LINE-AUDIT AXES; docs/protocols/change.txt PE6 to PE10 each have their commands
+  status: PASS
+  FailStatusInfo: "AUDITOR round 1 FAIL (F-01 to F-14), each fixed in 6281371 and checked by the DEV-LEAD; no second AUDITOR round."
+Tag: GRN-T-20/work-1
+  work-id: GRN-T-20/work-1
+  task-id: GRN-T-20
+  execution-directive: docs/plans/project-tasks.txt GRN-T-20 directive
+  verification-directive: cue vet -c of docs/records/; project-model.txt GRN-PMC-03 and GRN-PMC-05; AUDITOR LINE-AUDIT of the changed FILES
+  criteria: project-model.txt GRN-PINV-03; @gm/references/invariants.txt LINE-AUDIT AXES; one owner per RULE
+  status: PASS
+  FailStatusInfo: "AUDITOR round 1 FAIL (F-01 to F-14), each fixed in 6281371 and checked by the DEV-LEAD; no second AUDITOR round."

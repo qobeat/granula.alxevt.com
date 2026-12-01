@@ -152,3 +152,46 @@ lifecycle: "GRN-LR-10": {
 	"recorded-at": "2026-12-01T11:05:34Z"
 	"reason": "The OWNER's VALIDATION notes: no pause, amounts inside the drop menu, one top control, clear tap feedback and missions, hint balloons with test codes, tinted empty cells, and a language switch that keeps the field. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }
+
+lifecycle: "GRN-LR-13": {
+	"subject-ref": "TXT: README.md 0.0.4, AGENTS.md authority order, agent-core.txt 0.0.3, project-contract.txt 0.0.5, project-model.txt 0.0.4, new change-contract.txt 0.0.1, new docs/protocols/change.txt 0.0.1, the change-contract reference lines of product-contract.txt and product-acceptance.txt 0.0.5. New docs/templates/thread-task-report.txt. Records: project.cue fileBindings CHANGE-CONTRACT, CHANGE-PROTOCOL, THREAD-TASK-REPORT, the PROJECT-MODEL purpose, dependencies GRN-DEP-CF-RUNBOOK and threadTaskReportBinding; governance.cue #WORK_AGENTS and the thread report definitions."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-09"
+	"previous-state": "APPROVED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-33", "GRN-IN-34", "GRN-IN-38"]
+	"evidence-refs": ["trace.json#grn_change_contract", "trace.json#grn_change_checks"]
+	"recorded-at": "2026-12-01T11:18:57Z"
+	"reason": "The deployment procedure gets one owner in README.md; the change RULES and steps move into a change contract and a change protocol by @gm/ TEMPLATES. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+}
+
+lifecycle: "GRN-LR-11": {
+	"subject-ref": "GRN-LR-10 subject (the TXT FILES and records it names, each at its named revision)"
+	"subject-revision": "the revision named per subject in GRN-LR-10 subject-ref"
+	"previous-record-ref": "GRN-LR-10"
+	"previous-state": "PROPOSED"
+	"requested-state": "APPROVED"
+	"recorded-state": "APPROVED"
+	"deciding-actor-refs": ["PO"]
+	"decision-source-refs": ["GRN-IN-17", "GRN-IN-31", "PR #8 merged into main as a61b33c"]
+	"evidence-refs": ["trace.json#grn_acceptance_run_fd27678", "trace.json#grn_prod_check_pr8"]
+	"recorded-at": "2026-12-01T11:57:02Z"
+	"decided-at": "2026-12-01T11:55:29Z"
+	"reason": "GRN-LR-10 named the merge of its PULL REQUEST as the PO approval; the OWNER approved all merges in GRN-IN-17 and asked for production in GRN-IN-31."
+}
+
+lifecycle: "GRN-LR-20": {
+	"subject-ref": "requirements.cue GRN-NEED-01 0.0.3, new GRN-O4 0.0.1, new GRN-REQ-40 to GRN-REQ-47 0.0.1, GRN-REQ-10 and GRN-REQ-28 0.0.6, new capability labs; acceptance.cue new GRN-AC-40 to GRN-AC-47 and GRN-ACC-04, GRN-VAL-AC01 inputs; system.cue new GRN-ADR-10, GRN-ALLOC-40 to GRN-ALLOC-47 and GRN-DC-04 0.0.1, GRN-COMP-01 and GRN-SPEC-01 0.0.4, GRN-IF-01 and GRN-IF-03 0.0.3; product-contract.txt 0.0.6, product-acceptance.txt 0.0.6, product-model.txt 0.0.5, system-contract.txt 0.0.5, system-components.txt 0.0.5, terminology.txt 0.0.3."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-11"
+	"previous-state": "APPROVED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-36", "GRN-IN-40"]
+	"evidence-refs": ["trace.json#grn_labs_tuning", "trace.json#grn_labs_outbreak"]
+	"recorded-at": "2026-12-01T12:21:00Z"
+	"reason": "Step 1 of the approved LABS plan: the shared LAB foundation and the Outbreak LAB with 4 SCENARIOS and a LAB SANDBOX, shown on the STAGING HOSTNAME first. Production and approval only on the OWNER's OK (GRN-IN-36); the PO approves by merging its PULL REQUEST."
+}

@@ -26,7 +26,7 @@ criticalityDomain: #ENUM_DEFINITION & {
 
 need: "GRN-NEED-01": #NEED & {
 	"need-id":               "GRN-NEED-01"
-	revision:                "0.0.2"
+	revision:                "0.0.3"
 	"project-id":            "GRN"
 	"parent-id":             null
 	"root-goal-id":          null
@@ -38,19 +38,19 @@ need: "GRN-NEED-01": #NEED & {
 	criticality:             "HIGH"
 	"root-type":             "NEED"
 	"scope-type":            "CROSSCUTTING"
-	statement:               "Description: The OWNER needs a public, zero-install web page at the HOSTNAME where a visitor explores the Abelian sandpile: drops GRAINS, watches AVALANCHES, switches TOPPLE RULES, PALETTES and PRESETS, and plays the GAME LAYER on desktop and phone. The page must live in the repository of the same name and deploy from it without manual steps."
-	"verification-directive": "Criteria GRN-AC-01 to GRN-AC-28 of docs/records/acceptance.cue."
+	statement:               "Description: The OWNER needs a public, zero-install web page at the HOSTNAME where a visitor explores the Abelian sandpile: drops GRAINS, watches AVALANCHES, switches TOPPLE RULES, PALETTES and PRESETS, plays the GAME LAYER, and investigates real-life problems in LABS, on desktop and phone. The page must live in the repository of the same name and deploy from it without manual steps."
+	"verification-directive": "Criteria GRN-AC-01 to GRN-AC-28 and GRN-AC-40 to GRN-AC-47 of docs/records/acceptance.cue."
 	"validation-directive":   VAL
 	"root-goal-part":         null
 	"goal-rationale":         "One static page keeps the product cheap to host and fast to load."
 	"component-name":         "granula-site"
-	"lifecycle-record-ref":   "docs/records/lifecycle.cue GRN-LR-08"
+	"lifecycle-record-ref":   "docs/records/lifecycle.cue GRN-LR-20"
 }
 
 objectives: [ID=string]: #OBJECTIVE & {
 	"objective-id":          ID
 	"root-goal-id":          ID
-	revision:                "0.0.2"
+	revision:                *"0.0.2" | string
 	"project-id":            "GRN"
 	"parent-id":             null
 	"tier-level":            1
@@ -62,7 +62,7 @@ objectives: [ID=string]: #OBJECTIVE & {
 	"scope-type":            "CROSSCUTTING"
 	"root-goal-part":        null
 	"validation-directive":  VAL
-	"lifecycle-record-ref":  "docs/records/lifecycle.cue GRN-LR-08"
+	"lifecycle-record-ref":  *"docs/records/lifecycle.cue GRN-LR-08" | string
 }
 objectives: "GRN-O1": {
 	criticality:              "HIGH"
@@ -84,6 +84,14 @@ objectives: "GRN-O3": {
 	"verification-directive": "Criteria GRN-AC-07 and GRN-AC-08."
 	"goal-rationale":         "The OWNER changes the page only through the repository (GRN-NEED-01)."
 	"component-name":         "worker-deployment"
+}
+objectives: "GRN-O4": {
+	revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
+	criticality:              "MEDIUM"
+	statement:                "Type: Function. Gist: LABS. Must: Offer LABS in which a visitor investigates a real-life problem as a MODEL on the GRID, through SCENARIOS with a brief, a bet, a measured result and a sourced debrief, and through a LAB SANDBOX."
+	"verification-directive": "Criteria of GRN-REQ-40 to GRN-REQ-47."
+	"goal-rationale":         "The OWNER wants targeted, meaningful gameplay that investigates real-life problems such as epidemic control (OWNER GRN-IN-36, GRN-IN-40)."
+	"component-name":         "simulator-page"
 }
 
 // root-goal-id is the parent OBJECTIVE and root-goal-part the Must clause of its statement, read from the objectives records (no second literal).
@@ -154,10 +162,10 @@ requirements: "GRN-REQ-09": {
 }
 requirements: "GRN-REQ-10": {
 	slug: "always-running", "parent-id": "GRN-O1", criticality: "HIGH"
-	statement:                "Type: Function. Gist: always running. Must: The simulation runs continuously; the page offers no Play button, no paused badge and no pause key (OWNER GRN-IN-28, GRN-IN-29)."
+	statement:                "Type: Function. Gist: always running. Must: Outside a LAB (GRN-REQ-40) the simulation runs continuously; the page offers no Play button, no paused badge and no pause key (OWNER GRN-IN-28, GRN-IN-29)."
 	"goal-rationale":         "The OWNER found no use for a pause; a running pile never looks broken after a tap (GRN-IN-29)."
 	"iso-rationale":          "ISO/IEC 25010 operability and user error protection."
-	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
+	revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
 }
 requirements: "GRN-REQ-11": {
 	slug: "menu-amounts", "parent-id": "GRN-O1", criticality: "HIGH"
@@ -237,10 +245,60 @@ requirements: "GRN-REQ-27": {
 	"iso-rationale":          "ISO/IEC 25010 appropriateness recognizability and learnability."
 }
 requirements: "GRN-REQ-28": {
-	slug: "control-layout", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
-	statement:                "Type: Function. Gist: control layout. Must: The top of the page holds one control, centred: GRAIN total and zoom, the cell inspector and the game segment; the bar above the dock holds the drop counter and the palette switch (OWNER GRN-IN-27)."
+	slug: "control-layout", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
+	statement:                "Type: Function. Gist: control layout. Must: Outside a LAB (GRN-REQ-40) the top of the page holds one control, centred: GRAIN total and zoom, the cell inspector and the game segment; the bar above the dock holds the drop counter and the palette switch (OWNER GRN-IN-27)."
 	"goal-rationale":         "One top control mirrors the centred dock and leaves the field free."
 	"iso-rationale":          "ISO/IEC 25010 user interface aesthetics."
+}
+
+// LABS (GRN-O4): MODELS of real-life problems on the GRID (OWNER GRN-IN-36, GRN-IN-40)
+requirements: "GRN-REQ-40": {
+	slug: "lab-menu", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
+	statement:                "Type: Function. Gist: LABS entry. Must: The dock holds a Labs control that opens a menu of the LABS Outbreak, Blackout, Swarm and Wildfire; Outbreak lists its 4 SCENARIOS with the stars earned and its LAB SANDBOX, the other 3 show as coming and do nothing when chosen. Opening a SCENARIO or LAB SANDBOX stops the SANDBOX simulation and replaces the top bar, the bar above the dock and the dock with the LAB bar and the LAB dock; the LAB dock offers Scenarios and Exit; Exit restores the GRID, GRAIN total and camera of the SANDBOX as they were when the LAB opened. A language switch while a LAB is open keeps the SANDBOX and reopens the LAB at its start (OWNER GRN-IN-36, GRN-IN-40)."
+	"goal-rationale":         "One entry and a clean return keep the SANDBOX intact while a visitor investigates a problem."
+	"iso-rationale":          "ISO/IEC 25010 operability and recoverability."
+}
+requirements: "GRN-REQ-41": {
+	slug: "scenario-flow", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
+	statement:                "Type: Function. Gist: SCENARIO flow. Must: A SCENARIO runs as brief (the problem, how to play, Start), bet (one question with 2 or 3 answers; choosing one starts play), play, result (0 to 3 stars, the outcome the MODEL measured, the score and the bet marked right or wrong; Debrief and Replay) and debrief (what happened, why, where it is real with a link to its source, what the MODEL leaves out; Replay and Next, where Next of the last SCENARIO opens the LAB SANDBOX). Replay rebuilds the SCENARIO world and returns to play with the same bet (OWNER GRN-IN-40)."
+	"goal-rationale":         "A bet before play and a sourced debrief after it turn a run into a lesson about a real problem."
+	"iso-rationale":          "ISO/IEC 25010 functional appropriateness and learnability."
+}
+requirements: "GRN-REQ-42": {
+	slug: "outbreak-rule", "parent-id": "GRN-O4", criticality: "HIGH", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
+	statement:                "Type: Function. Gist: Outbreak MODEL. Must: Each Outbreak day updates every HOUSEHOLD at once: a healthy HOUSEHOLD becomes infected when at least one of its 4 infected neighbours passes the infection, each with probability beta drawn from a hash of the GRID position, the step seed and the direction; an infected HOUSEHOLD recovers after D days infected; a quarantined HOUSEHOLD neither infects nor is infected and turns healthy after 14 days; vaccinated and recovered HOUSEHOLDS never change. The same SCENARIO, actions and timing give the same days (OWNER GRN-IN-36, GRN-IN-40)."
+	"goal-rationale":         "A seeded, lattice SIR MODEL is the smallest one that shows chains of infection, thresholds and walls."
+	"iso-rationale":          "ISO/IEC 25010 functional correctness."
+}
+requirements: "GRN-REQ-43": {
+	slug: "outbreak-tools", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
+	statement:                "Type: Function. Gist: Outbreak tools. Must: In play a tap on a healthy HOUSEHOLD vaccinates it while the SCENARIO grants a DOSE; One spark grants 2 DOSES a day and starts the next day after the second DOSE or Skip day; Too few doses grants 8 DOSES before Run and Scatter gives the rest at random; Threshold offers distancing levels 0 to 90 % before Run, which multiply beta by 1 minus the level; Act early offers a Distancing switch that multiplies beta by 0.1 while on and spends one of its 20 budget days per day on. A tap on any other HOUSEHOLD or outside the region changes nothing (OWNER GRN-IN-40)."
+	"goal-rationale":         "Each tool is one real intervention: vaccination, distancing level, timing of measures."
+	"iso-rationale":          "ISO/IEC 25010 operability."
+}
+requirements: "GRN-REQ-44": {
+	slug: "outbreak-scenarios", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
+	statement:                "Type: Function. Gist: Outbreak SCENARIOS. Must: Offer the 4 SCENARIOS of public/index.html OUTBREAK_SCENARIOS with their worlds, seeds, beta, D, scores and stars: One spark (41x41, beta 1, D 1; score: HOUSEHOLDS lost; 3 stars at most 24, 2 at most 50, 0 when the outbreak reaches the edge), Threshold (96x96, beta 0.2, D 5; score 100 saved minus 0.4 per distancing percent; stars at 78, 70, 50), Too few doses (96x64, a river with two bridges; score: percent saved; stars at 50, 25, 5) and Act early (96x96; score 100 saved minus half a point per day of distancing; stars at 96, 90, 50). Saved is the share of HOUSEHOLDS never infected; a SCENARIO ends when no HOUSEHOLD is infected, and One spark also at the edge or day 80 (OWNER GRN-IN-40)."
+	"goal-rationale":         "Each SCENARIO teaches one lesson found in the literature: containment speed, the epidemic threshold, placement at a cut, early action."
+	"iso-rationale":          "ISO/IEC 25010 functional completeness."
+}
+requirements: "GRN-REQ-45": {
+	slug: "outbreak-sandbox", "parent-id": "GRN-O4", criticality: "LOW", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
+	statement:                "Type: Function. Gist: Outbreak LAB SANDBOX. Must: The Outbreak LAB SANDBOX starts a 128x128 region with one infected HOUSEHOLD at its centre and runs 10 days a second; it offers Infect (tap), Vaccinate and Quarantine (tap or drag; quarantine lasts 14 days), Settings with sliders for transmission 5 to 60 %, days infected 1 to 10 and distancing 0 to 90 %, and Reset to the start; it keeps no score (OWNER GRN-IN-40)."
+	"goal-rationale":         "Free play lets a visitor test their own hypotheses after the SCENARIOS."
+	"iso-rationale":          "ISO/IEC 25010 functional appropriateness."
+}
+requirements: "GRN-REQ-46": {
+	slug: "lab-measures", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
+	statement:                "Type: Function. Gist: LAB bar. Must: While a LAB is open the LAB bar shows the LAB and SCENARIO name, the day, the infected count, the share never infected and a chart of infected and total infections per day; continuous SCENARIOS advance at their rate of 3 to 16 days a second, at most 12 days per frame (OWNER GRN-IN-40)."
+	"goal-rationale":         "The score is the outcome of the MODEL, so the visitor must see that outcome as it unfolds."
+	"iso-rationale":          "ISO/IEC 25010 user engagement and appropriateness recognizability."
+}
+requirements: "GRN-REQ-47": {
+	slug: "lab-progress", "parent-id": "GRN-O4", criticality: "LOW", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
+	statement:                "Type: Function. Gist: LAB progress. Must: Keep the best stars and best score of each SCENARIO in localStorage key granula_labs_v1 and show the stars in the Labs menu; when storage throws, the LABS run with no page error (OWNER GRN-IN-40)."
+	"goal-rationale":         "Stars across visits invite a visitor to improve a strategy."
+	"iso-rationale":          "ISO/IEC 25010 fault tolerance."
 }
 
 // Game layer (GRN-O2)
@@ -327,4 +385,11 @@ capabilities: "delivery": {
 	conditions:         "The Cloudflare RESOURCES of project-contract.txt DEPLOYMENT."
 	"requirement-refs": ["GRN-REQ-07", "GRN-REQ-08"]
 	"realization-refs": ["GRN-COMP-02", "GRN-COMP-03"]
+}
+capabilities: "labs": {
+	"objective-id": "GRN-O4", "target-actors": ["visitor"], surface: "https://HOSTNAME"
+	"intended-outcome": "A visitor tests a strategy against a real-life problem in a MODEL and learns why it worked or failed."
+	conditions:         "As simulation; storage optional."
+	"requirement-refs": ["GRN-REQ-40", "GRN-REQ-41", "GRN-REQ-42", "GRN-REQ-43", "GRN-REQ-44", "GRN-REQ-45", "GRN-REQ-46", "GRN-REQ-47"]
+	"realization-refs": ["GRN-COMP-01"]
 }

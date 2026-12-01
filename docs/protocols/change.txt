@@ -1,0 +1,131 @@
+# CHANGE PROTOCOL
+Templates: @gm/references/templates/protocol-instance.txt, protocol-logic.txt, protocol-continuation.txt. A CHANGE-PROTOCOL
+(@gm/references/terminology/change.txt). Rows are PROTOCOL records; GATE kind and IO direction follow the SECTION.
+Left out by their applies-when conditions: SECTIONS 04, 07 (ROLES: agent-core.txt), 11.
+
+SECTION 01: FILE METADATA
+  file-id: GRN-CHANGE-PROTOCOL
+  file-version: 0.0.1
+  project-id: GRN
+  file-purpose: Take one GRN CHANGE from OWNER INPUT to a validated release, or roll it back.
+  file-type: PROTOCOL_DEFINITION
+  normative-sources: change-contract.txt; agent-core.txt; OWNER GRN-IN-33, GRN-IN-34
+  lifecycle-state: PROPOSED
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-13
+
+SECTION 02: PURPOSE
+PS1 One gated route from an OWNER INPUT to a merged, deployed, validated revision, and back to the BASELINE on a failed release.
+  Requirements: GRN-REQ-07, GRN-REQ-08.
+
+SECTION 03: APPLICATION
+PA1 Trigger: an OWNER INPUT asking for a CHANGE, or a contract gap the ARCHITECT finds. Condition: it changes a REPOSITORY FILE
+  or BRANCH main. Mode: IM1. Caller: PM. Scope: change-contract.txt SECTION 02.
+PA2 Trigger: a FAIL of PL4, or an OWNER report of a production defect. Condition: none. Mode: IM2. Caller: DEV-LEAD. Scope: as PA1.
+
+SECTION 05: INVARIANTS
+PI1 Each step writes its trace.json entry before the next step starts. Enforced by PL5.
+
+SECTION 06: REQUIREMENTS
+| Tag | Must | Meter |
+|---|---|---|
+| PR1 | GRN-CC-03 holds for the CHANGE | PL1 (D) |
+| PR2 | GRN-ADL-04 holds before the merge | PL2 (D) |
+| PR3 | GRN-CC-04 holds, and the staging build succeeds | PL3 (D) |
+| PR4 | GRN-AC-08 and GRN-AC-07 PASS for the merge commit | PL4 (D) |
+
+SECTION 08: INPUT
+| io-id | Name | Description | Producer | Presence |
+|---|---|---|---|---|
+| IN1 | OWNER INPUT | Verbatim, in owner-inputs.txt | PM | IM1 |
+| IN2 | Criteria | acceptance.cue criteria of the changed REQUIREMENTS | ARCHITECT | unconditional |
+| IN3 | BASE-REVISION | The fetched main HEAD | GitHub | unconditional |
+
+SECTION 09: OUTPUT
+| io-id | Name | Description | Consumer | Presence |
+|---|---|---|---|---|
+| OT1 | Release | The main commit that production serves | visitor, OWNER | XG1 or XG2 PASS |
+| OT2 | Records | Entries of SECTIONS 17 and 18 | REVIEWER, AUDITOR | unconditional |
+| OT3 | Report | Reply to the OWNER: step reached, remaining WORK | OWNER | at exit or halt |
+
+SECTION 10: BASIS
+BA1 STANDARD ISO/IEC/IEEE 12207:2017, 6.3.5 Configuration management, 6.4.9 to 6.4.11: PR1 to PR4.
+BA2 PRACTICE SWEBOK:software-configuration-management, change control: PR1, PR2, PE10.
+BA3 PRACTICE MF-PRACTICE:bliki/DeploymentPipeline, a build proven on staging before production: PR3, PR4.
+BA4 PATTERN EIP-DESPAT:ProcessManager. Problem: steps depend on earlier results. Mechanism: the DEV-LEAD picks each next step
+  by a gate result. Allocation: SECTIONS 13 to 15, 20.
+BA5 PATTERN AZ-DESPAT:compensating-transaction. Problem: a release fails in production. Mechanism: a revert undoes the merge.
+  Allocation: IM2, PE10.
+
+SECTION 12: INPUT-MODES
+| mode-id | Name | Selection | Inputs | Steps | Exit |
+|---|---|---|---|---|---|
+| IM1 | change | PA1 | IN1 to IN3 | PE1 to PE9 | XG1 |
+| IM2 | rollback | PA2 | IN2, IN3 | PE10, PE5, PE7, PE8 | XG2 |
+
+SECTION 13: ENTRY-GATE
+Restoration point of every gate: RP1.
+| gate-id | Criteria | Check | Pass | Fail action | Retry |
+|---|---|---|---|---|---|
+| EG1 | The INPUT is recorded; GRN-CC-01 authority holds | S: owner-inputs.txt, lifecycle.cue | PE2 | HG1 | 1 |
+| EG2 | github_sync PASS (GRN-CC-07) | D: git fetch, git status | PE4 | Reconcile (GRN-CC-08) | 3 |
+
+SECTION 14: HALT-GATE
+| gate-id | Blocker | Check | Pass | Fail action | Retry |
+|---|---|---|---|---|---|
+| HG1 | An OWNER DECISION is missing | S: the THREAD | the held step | Issue one RTO in the THREAD; hold dependent steps | 0 |
+| HG2 | A HOSTNAME is unreachable from the container | D: proxy error | the next step | Record NOT-RUN with the cause; the OWNER checks it in a browser | 0 |
+| HG3 | A Workers Builds run fails | D: check run conclusion | the held step | Stop; PE4 fixes a staging FAIL, PE10 a production FAIL | 0 |
+
+SECTION 15: EXIT-GATE
+| gate-id | PASS | Check | FAIL | Bound |
+|---|---|---|---|---|
+| XG1 | Merged; PL4 PASS; GRN-VAL-AC01 recorded | S: checks.cue, validations.cue | A criterion FAILs after 3 rounds of PE4 to PE6, or the PULL REQUEST closes unmerged: FailStatusInfo, OT3 | 3 |
+| XG2 | Revert merged; PL4 PASS | D: check runs, host check | HG1 with the EVIDENCE | 1 |
+
+SECTION 16: RESTORATION POINT
+RP1 Carrier: trace.json, a checkpoint after each PE step. Identity: BRANCH, candidate commit, PULL REQUEST. Authority: GRN-CC-01.
+
+SECTION 17: FILES AND RECORDS
+Carriers: docs/plans/ (FR1, FR2), docs/records/ (FR3 to FR6). Schemas and templates: @gm/references/.
+| Tag | Record | Carrier | Schema | Writer | Steps | Update rule |
+|---|---|---|---|---|---|---|
+| FR1 | OWNER INPUT | owner-inputs.txt | INPUT_SOURCE, adapted in its header | PM | PE1 | append only |
+| FR2 | TASK, WORK | project-tasks.txt, project-works.txt | same-named templates | PM, DEV-LEAD | PE1, PE4 | status replaceable; rows append only |
+| FR3 | REQUIREMENT, CRITERION | requirements.cue, acceptance.cue, system.cue | product-contract.cue, common.cue | ARCHITECT | PE2 | GRN-CC-06 |
+| FR4 | CHECK_RESULT | checks.cue | common.cue #CHECK_RESULT | DEV-LEAD | PE5, PE6, PE8 | append only |
+| FR5 | VALIDATION | validations.cue | common.cue #CHECK_RESULT | PO | PE9 | append only |
+| FR6 | DECISION | lifecycle.cue | worklog.cue #LIFECYCLE_RECORD | ARCHITECT | PE2, PE8 | append only |
+
+SECTION 18: TRACE
+TR1 Owned TRACE: trace.json (agent-core.txt TRACE and preservation), written by each step's actor after the step;
+  by the DEV-LEAD for PE7 and PE9.
+
+SECTION 19: RESUME
+RE1 The DEV-LEAD fetches main, staging and the BRANCH, compares them with RP1, then runs the step after the last traced one.
+
+SECTION 20: LOGIC
+| logic-id | Mode | Check | Pass | Fail |
+|---|---|---|---|---|
+| PL1 | D | Base main; `git merge-base` of the head and main is a main commit | PE5 | PE4 |
+| PL2 | D | checks.cue: PASS for each IN2 criterion at the head commit | PE6 (IM1), PE7 (IM2) | PE4, bound 3 |
+| PL3 | D | Staging tree equals the candidate tree; "Workers Builds: granula-staging" success; GRN-AC-02 PASS | PE7 | PE6 if staging holds another tree, else PE4 |
+| PL4 | D | GRN-AC-08 and GRN-AC-07 PASS for the merge commit | PE9 (IM1), XG2 (IM2) | PE10 |
+| PL5 | S | Each finished step has its trace.json entry | next step | write it first |
+| PL6 | S | The REVIEWER reports PASS on the PE2 records and cue vet exits 0 | PE4 | PE2, bound 3 |
+
+SECTION 21: EXECUTION
+| Step | Actor | Action | Inputs | Outputs | Logic | Next |
+|---|---|---|---|---|---|---|
+| PE1 | PM | Record the INPUT; plan TASKS | IN1 | FR1, FR2 | EG1 | PE2 |
+| PE2 | ARCHITECT | Write REQUIREMENTS and CRITERIA as PROPOSED, allocated in system.cue | IN1 | FR3, FR6 | PL5 | PE3 |
+| PE3 | ARCHITECT, REVIEWER | Review; cue vet (GRN-CC-10) | PE2 | PASS or FAIL | PL6 | PE4 |
+| PE4 | DEVELOPER | Implement on a BRANCH of main; open the PULL REQUEST | IN3 | commits | EG2, PL1 | PE5 |
+| PE5 | DEV-LEAD | Run the criteria; record them | IN2 | FR4 | PL2 | PE6 (IM1), PE7 (IM2) |
+| PE6 | DEV-LEAD | Stage the candidate; check its build; run GRN-AC-02 on staging | PE5 | staging commit, FR4 | PL3, HG2, HG3 | PE7 |
+| PE7 | PO | Merge into main (GRN-CC-02) | PE5 or PE6 | merge commit | PL2; PL3 in IM1 | PE8 |
+| PE8 | DEV-LEAD | Run GRN-AC-08, GRN-AC-07; record results and approval | PE7 | FR4, FR6 | PL4, HG2 | PE9 (IM1), exit (IM2) |
+| PE9 | OWNER, PO | The OWNER runs GRN-VAL-AC01; the PO records it | OT1 | FR5 | XG1 | exit |
+| PE10 | DEV-LEAD | Open a revert PULL REQUEST (GRN-CC-11) | IN3 | revert commit | PL1 | PE5 |
+
+SECTION 22: CONFIGURATION-VALUES
+HOSTNAME, STAGING HOSTNAME, CUE VERSION: project.cue configurationValues. WORKERS and build triggers: project-contract.txt SECTION 05.

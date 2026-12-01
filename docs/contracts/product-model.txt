@@ -3,13 +3,13 @@ Template: @gm/references/templates/product-model.txt. Rows below are MODEL recor
 
 SECTION 01: FILE METADATA
   file-id: GRN-PRODUCT-MODEL
-  file-version: 0.0.4
+  file-version: 0.0.5
   project-id: GRN
   file-purpose: Model how a visitor uses the GRANULA sandpile and GAME LAYER: relations, behaviour, states and product INVARIANTS.
   file-type: PRODUCT_MODEL
   normative-sources: product-contract.txt; terminology.txt; system-components.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-10
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-20
 
 SECTION 02: SCOPE
 Subject: the sandpile a visitor drives and the GAME LAYER around it. Actors: visitor; the page (GRN-COMP-01), which responds.
@@ -18,11 +18,13 @@ Readiness: product-acceptance.txt SECTION 03.
 
 SECTION 03: CONCEPT
 Concepts are TERMS of terminology.txt SECTION 03 and SECTION 04: GRID, CELL, GRAIN, DROP, DROP AMOUNT, TOPPLE RULE, TOPPLE, AVALANCHE,
-PALETTE, PRESET, GAME LAYER, BLITZ, GAME STATE, XP, HUD. Other TERMS: @gm/references/terminology.txt. This section defines none.
+PALETTE, PRESET, GAME LAYER, BLITZ, GAME STATE, XP, HUD,
+SANDBOX, LAB, SCENARIO, LAB SANDBOX, HOUSEHOLD, DOSE. Other TERMS: @gm/references/terminology.txt. This section defines none.
 
 SECTION 04: RELATION
 A tap, click, drag or hold makes one DROP on one CELL; a DROP may start one AVALANCHE; GRAINS a TOPPLE moves past the GRID edge leave the GRID.
 The AVALANCHE size feeds the combo and XP (GRN-REQ-04), or the BLITZ score during a BLITZ (GRN-REQ-22).
+A LAB replaces the SANDBOX while open and returns it unchanged on Exit; a SCENARIO score is an outcome of its MODEL (GRN-REQ-44).
 Capabilities with their REQUIREMENTS and realizing COMPONENTS: product-contract.txt SECTION 06.
 
 SECTION 05: PROCESS
@@ -40,14 +42,15 @@ SECTION 06: PROTOCOL
 No PROTOCOL call applies: the page talks to no server (system.cue GRN-ADR-01).
 
 SECTION 07: STATE
-Simulation: always running; the page has no pause (GRN-REQ-10, OWNER GRN-IN-28, GRN-IN-29).
+Simulation: always running outside a LAB; the page has no pause (GRN-REQ-10, OWNER GRN-IN-28, GRN-IN-29).
+LAB: closed or open; open holds one SCENARIO in brief, bet, play, result or debrief, or the LAB SANDBOX (GRN-REQ-40, GRN-REQ-41).
 Input mode: drop or pan; pan mode drops nothing (GRN-REQ-17).
 BLITZ: idle, active, ended; its time limit or Stop ends it (GRN-REQ-22). While active, each tap DROP adds 1 GRAIN and the dock shows +1;
   amount controls and G set the chosen DROP AMOUNT, which the drop menu shows; the end sets it, else the amount before the BLITZ.
 AVALANCHE: none, pending (after a DROP), live, finished; finished is scored once.
 
 SECTION 08: RECORD
-GAME STATE: system.cue GRN-DC-01; language choice: GRN-DC-02; language switch carry: GRN-DC-03. Each names its storage entry, writer and reader.
+GAME STATE: system.cue GRN-DC-01; language choice: GRN-DC-02; language switch carry: GRN-DC-03; LAB progress: GRN-DC-04. Each names its storage entry, writer and reader.
 
 SECTION 09: RULE
 No RULE is owned here: each behaviour obligation is a REQUIREMENT indexed in product-contract.txt SECTION 05.

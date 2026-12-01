@@ -204,11 +204,59 @@ criteria: "GRN-AC-28": {
 	action:            "At each viewport read the children of .hud-top, the bounds of its bar and the content of .quick-bar."
 	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #cell-inspector and #game-hud-pill, centred within 2 px and inside the viewport, and .quick-bar holds #drops-hud-pill with no .quick-chip on the page. FAIL otherwise."
 }
+criteria: "GRN-AC-40": {
+	"owner-ref": "GRN-REQ-40", "source-refs": ["GRN-REQ-40", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
+	inputs: ["Labs control #btn-labs", "Presets > Empty field, one click with 64 at the GRID centre, settled"]
+	action:            "Read gridSum and state(); click #btn-labs; read the menu; click Outbreak 3. Too few doses; read .hud-top, .quick-bar, the SANDBOX .dock and #lab-dock visibility and lab(); click Blackout in the Labs menu of #lab-menu; click Exit (#lab-exit); read gridSum, state() and visibility again."
+	"expected-result": "PASS when the menu lists Outbreak with 4 SCENARIOS and a Sandbox item and Blackout, Swarm and Wildfire as coming; in the LAB .hud-top, .quick-bar and the SANDBOX dock are hidden, #lab-top and #lab-dock are shown and lab() has open true and scenarioId ob3; Blackout leaves scenarioId ob3; after Exit lab().open is false, the SANDBOX controls are shown and gridSum, camX, camY and zoom equal the values before. FAIL otherwise."
+}
+criteria: "GRN-AC-41": {
+	"owner-ref": "GRN-REQ-41", "source-refs": ["GRN-REQ-41", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
+	inputs: ["SCENARIO One spark", "the 8-day plan of GRN-AC-44"]
+	action:            "Open One spark; read #lab-card; click Start; read the card; click the bet Yes; read lab(); play the plan; read the card; click Debrief; read the card and the a.lab-source href; click Next."
+	"expected-result": "PASS when the brief has Start, the bet shows 2 answers, lab().phase is play with bet 0 after the choice, the result shows 3 stars and Your bet: Yes, right, the debrief has the 4 parts What happened, Why, Where it is real with a link to arxiv.org/abs/1005.1694 and What the model leaves out, and Next opens Threshold at its brief. FAIL otherwise."
+}
+criteria: "GRN-AC-42": {
+	"owner-ref": "GRN-REQ-42", "source-refs": ["GRN-REQ-42", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
+	inputs: ["SCENARIO Threshold at 0 %", "SCENARIO One spark with no DOSES"]
+	action:            "Open Threshold, bet, keep 0 %; in one page evaluation click #lab-run, then 6 times read labCell(44, 50), labCell(45, 50) and call labRun(1). Open One spark, bet, click Skip day 3 times and read lab().counts."
+	"expected-result": "PASS when at day 0 labCell(44, 50) is state 1 (infected) with age 0 and labCell(45, 50) state 0 (healthy); labCell(44, 50) stays state 1 for days 1 to 4 with age equal to the day and is state 2 (recovered) at day 5; One spark with no DOSES reads I 12, R 13 and S 1656 after 3 days. FAIL otherwise."
+}
+criteria: "GRN-AC-43": {
+	"owner-ref": "GRN-REQ-43", "source-refs": ["GRN-REQ-43", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
+	inputs: ["SCENARIOS One spark, Too few doses, Threshold, Act early"]
+	action:            "One spark: tap HOUSEHOLD (19,20), read lab().dosesToday, tap (20,19), wait 400 ms, read lab().day and dosesToday; tap (20,20). Too few doses: tap 9 healthy HOUSEHOLDS, read dosesLeft and counts.V; click Scatter. Threshold: choose 50 %, read lab().beta. Act early: click Distancing, read distOn and beta."
+	"expected-result": "PASS when One spark reads dosesToday 1, then day 1 with dosesToday 2, and the tap on the recovered centre (20,20) changes no count; Too few doses reads dosesLeft 0 and V 8 after 9 taps and Scatter changes nothing; Threshold beta is 0.1; Act early reads distOn true and beta 0.02 within 1e-9. FAIL otherwise."
+}
+criteria: "GRN-AC-44": {
+	"owner-ref": "GRN-REQ-44", "source-refs": ["GRN-REQ-44", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
+	inputs: ["One spark plan by day: (19,20) (20,19); (19,21) (20,22); (21,18) (22,19); (21,23) (23,19); (24,19) (25,20); (22,24) (23,23); (24,23) (26,21); (25,23) (26,22)", "Threshold level 50 %; Too few doses DOSES at (47,14), (47,15), (47,16), (47,46), (47,47), (47,48); Act early Distancing on before Run"]
+	action:            "Play each SCENARIO with its input (bet the recorded answer); for continuous SCENARIOS click Run and call labRun(3000); read lab().result after each."
+	"expected-result": "PASS when One spark gives lost 18, 8 days and 3 stars; Threshold saved 0.988 (plus or minus 0.001) in 79 days, score 79, 3 stars; Too few doses saved 0.509 (plus or minus 0.001) in 118 days, 3 stars; Act early saved 0.9996 in 5 days, 5 days used, score 97, 3 stars. FAIL otherwise."
+}
+criteria: "GRN-AC-45": {
+	"owner-ref": "GRN-REQ-45", "source-refs": ["GRN-REQ-45", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
+	inputs: ["LAB SANDBOX", "drag from (10,100) to (30,100) with Quarantine", "Settings sliders"]
+	action:            "Open the Outbreak Sandbox; read lab(); wait 1.5 s and read lab(); choose Quarantine and drag; read labCell(20,100) and counts.Q; open Settings and set transmission to 40; read lab(); choose Infect, tap (120,120) and read labCell(120,120) at once; in one page evaluation click #lab-reset and read lab()."
+	"expected-result": "PASS when the Sandbox starts running with tool spark, 1 infected HOUSEHOLD and day 0; after 1.5 s the day is at least 5; the drag quarantines at least 15 HOUSEHOLDS with labCell(20,100) state 4; params.beta and beta read 0.4; labCell(120,120) is state 1; Reset reads day 0 with 1 infected and 0 quarantined. FAIL otherwise."
+}
+criteria: "GRN-AC-46": {
+	"owner-ref": "GRN-REQ-46", "source-refs": ["GRN-REQ-46", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
+	inputs: ["SCENARIO Act early with Distancing off", "viewport 640x480"]
+	action:            "Open Act early, bet, click Run; wait 2 s; in one page evaluation read #lab-title, #lab-day, #lab-stat, the #lab-chart pixels and lab()."
+	"expected-result": "PASS when #lab-title reads Outbreak · Act early, #lab-day reads Day N with N from 3 to 8 equal to lab().day, #lab-stat names the infected count of lab().counts.I and the share never infected, and #lab-chart has drawn pixels. FAIL otherwise."
+}
+criteria: "GRN-AC-47": {
+	"owner-ref": "GRN-REQ-47", "source-refs": ["GRN-REQ-47", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
+	inputs: ["SCENARIO One spark won with 3 stars (GRN-AC-44)", "a second page with localStorage.setItem throwing"]
+	action:            "Win One spark; read labProgress() and localStorage granula_labs_v1; reload; open the Labs menu and read the stars of One spark. In a fresh context make localStorage.setItem throw, open and finish Threshold at 50 %, and collect page errors."
+	"expected-result": "PASS when labProgress() and the stored JSON hold stars.ob1 3 and best.ob1 18, after reload the One spark item shows 3 filled stars, and the context with throwing storage shows a result with no page error. FAIL otherwise."
+}
 criteria: "GRN-VAL-AC01": {
 	"owner-ref": "GRN-NEED-01", "source-refs": ["GRN-NEED-01"], method: "DEMONSTRATION"
 	condition:           "The OWNER on one phone and one desktop at https://HOSTNAME (project.cue configurationValues)."
-	inputs: ["every control of GRN-REQ-02 and GRN-REQ-09 to GRN-REQ-26"]
-	action:              "The OWNER drops GRAINS and uses every control."
+	inputs: ["every control of GRN-REQ-02, GRN-REQ-09 to GRN-REQ-26 and GRN-REQ-40 to GRN-REQ-47"]
+	action:              "The OWNER drops GRAINS, uses every control and plays each SCENARIO of the Outbreak LAB."
 	"expected-result":   "PASS when the OWNER reports PASS; FAIL with the failing step otherwise."
 	"evidence-required": "The OWNER's report recorded as a #CHECK_RESULT in docs/records/validations.cue."
 }
@@ -216,28 +264,28 @@ criteria: "GRN-VAL-AC01": {
 let C = "docs/contracts/product-contract.txt 0.0.5"
 let REQ_O1 = ["01", "02", "03", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "26", "27", "28"]
 let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
-// Criteria re-run on candidate 76f470d (run-2) because its code or text changed; the others keep run-1 on fd26d7b.
-let RUN2 = ["02", "03", "10", "11", "12", "13", "14", "22", "26"]
+let REQ_O4 = ["40", "41", "42", "43", "44", "45", "46", "47"]
+// Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5).
 
 acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 	"contract-ref":  C
 	"scope-ref":     "GRN-SCOPE-ACCEPTANCE"
 	"acceptance-refs": []
 	"activation-conditions": ["VALIDATION GRN-VAL-AC01 by the OWNER"]
-	"candidate-ref":         "qobeat/granula.alxevt.com@76f470d5ec6224a508a863cf6ddffe4c2b50fb70"
+	"candidate-ref":         *"qobeat/granula.alxevt.com@fd27678a4819dffbc797590fc634db9ee6f57d3b" | string
 }
 acceptanceIndex: "GRN-ACC-01": {
 	"capability-ref": "simulation"
-	"check-refs": [for n in REQ_O1 for r in [if list.Contains(RUN2, n) {2}, if !list.Contains(RUN2, n) {1}] {"GRN-AC-\(n)/run-\(r)"}]
+	"check-refs": [for n in REQ_O1 {"GRN-AC-\(n)/run-3"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs in checks.cue; public/ of fd26d7b and 76f470d differs only in the run-2 paths; VALIDATION GRN-VAL-AC01 not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
 	"criteria-refs": list.Concat([[for n in REQ_O1 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-02": {
 	"capability-ref": "game-layer"
-	"check-refs": [for n in REQ_O2 for r in [if list.Contains(RUN2, n) {2}, if !list.Contains(RUN2, n) {1}] {"GRN-AC-\(n)/run-\(r)"}]
+	"check-refs": [for n in REQ_O2 {"GRN-AC-\(n)/run-3"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs in checks.cue; public/ of fd26d7b and 76f470d differs only in the run-2 paths; VALIDATION GRN-VAL-AC01 not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
 	"criteria-refs": list.Concat([[for n in REQ_O2 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-03": {
@@ -246,4 +294,12 @@ acceptanceIndex: "GRN-ACC-03": {
 	readiness:          "NOT-READY"
 	"readiness-basis":  "GRN-AC-07 and GRN-AC-08 PASS on main 28a740f; VALIDATION GRN-VAL-AC01 not run by the OWNER."
 	"criteria-refs": [{"criterion-ref": "GRN-AC-07", "check-scope": "VERIFICATION"}, {"criterion-ref": "GRN-AC-08", "check-scope": "VERIFICATION"}]
+}
+acceptanceIndex: "GRN-ACC-04": {
+	"capability-ref": "labs"
+	"candidate-ref":  "the head of BRANCH claude/project-thread-a7wl21 staged on the STAGING HOSTNAME"
+	"check-refs": []
+	readiness:          "NOT-READY"
+	"readiness-basis":  "No #CHECK_RESULT of GRN-AC-40 to GRN-AC-47 recorded yet; VALIDATION GRN-VAL-AC01 of the LABS not recorded."
+	"criteria-refs": list.Concat([[for n in REQ_O4 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
