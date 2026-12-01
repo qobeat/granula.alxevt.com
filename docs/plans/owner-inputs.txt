@@ -190,3 +190,6 @@ GRN-IN-98 2026-12-01T20:04:45Z "one more bounded fix : do not start main screen 
 GRN-IN-99 2026-12-01T20:04:58Z "two fingers work on ipad".
 GRN-IN-100 2026-12-01T20:06:38Z "preset 262144 grains in the center drops only 4 grains , at least on ipad in prod"; 20:13:39Z an iPad screenshot
   shows 262,208 grains in the HUD and a frozen cross of 5 CELLS in the centre.
+GRN-IN-101 2026-12-01T21:00:37Z "i tested iskra
+  looks good, but a bit difficult to play".
+GRN-IN-102 2026-12-01T21:02:13Z "i give my ok for big release to prod after you will fix all know issues".

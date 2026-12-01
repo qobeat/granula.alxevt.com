@@ -547,12 +547,21 @@ Tag: GRN-T-65
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-98, GRN-IN-100
+Tag: GRN-T-66
+  endtime: ""
+  state: in progress
+  directive: Make the One spark SCENARIO easier: outline the households the infection reaches tomorrow, a 6 s day, and a clock that
+    starts with the first dose (THREAD TH-1).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-101
 Tag: GRN-T-53
   endtime: ""
   state: null
   directive: Release 1.4.0 + 1.5.0 on top of patch 1.3.1: GRN-T-24, GRN-T-26 to GRN-T-30, GRN-T-42, GRN-T-43, GRN-T-55 to GRN-T-57, GRN-T-60,
-    GRN-T-61 and GRN-T-63, through staging (THREAD TH-1).
+    GRN-T-61, GRN-T-63 and GRN-T-66, through staging (THREAD TH-1).
   actual-outcome: ""
   FailStatusInfo: ""
   activity-id: ACT-01
-  intent-id: GRN-IN-75, GRN-IN-78
+  intent-id: GRN-IN-75, GRN-IN-78, GRN-IN-102

@@ -2413,11 +2413,18 @@
         diag('engine: CPU, switched at run time: ' + reason);
         return lostDrops ? lostDrops.reduce((a, d) => a + d[2], 0) : 0;
       }
+      // The latest drops whose GRAINS add up to exactly `missing`: the drops a faulty GPU lost while earlier ones survived
+      function lostDropsFor(missing) {
+        let acc = 0, k = gpuWatch.drops.length;
+        while (k > 0 && acc < missing) acc += gpuWatch.drops[--k][2];
+        return missing > 0 && acc === missing ? gpuWatch.drops.slice(k) : null;
+      }
       // Returns the GRAINS put back on the GRID
       function checkGpuSum(sum) {
         let restored = 0;
-        if (!cpu && gpuWatch.base !== null && gpuWatch.pending > 0 && (sum === gpuWatch.base || sum === 0)) {
-          restored = switchToCpu(`${gpuWatch.pending} dropped GRAINS left the GRID sum at ${sum}`, gpuWatch.drops);
+        if (!cpu && gpuWatch.base !== null && gpuWatch.pending > 0) {
+          const lost = (sum === gpuWatch.base || sum === 0) ? gpuWatch.drops : lostDropsFor(gpuWatch.base + gpuWatch.pending - sum);
+          if (lost) restored = switchToCpu(`${gpuWatch.pending} dropped GRAINS left the GRID sum at ${sum}`, lost);
         }
         gpuWatch.base = sum + restored;
         gpuWatch.pending = 0;
@@ -2454,6 +2461,13 @@
         let bad = -1;
         for (let i = 0; i < after.length; i++) if (after[i] !== ref.g[i]) { bad = i; break; }
         if (bad < 0) { cpu = null; return; }
+        // Drops that the faulty GPU lost since the last sum check go back on the GRID, as in switchToCpu
+        let sumBefore = 0;
+        for (let i = 0; i < before.length; i++) sumBefore += before[i];
+        const lost = lostDropsFor(state.totalGrains - sumBefore);
+        if (lost) lost.forEach(([x, y, n]) => { ref.g[y * GRID_SIZE + x] += n; });
+        gpuWatch.pending = 0;
+        gpuWatch.drops = [];
         uploadGrid(ref.g);
         diag(`engine: CPU, switched at run time: GPU step differs at CELL ${bad % GRID_SIZE},${Math.floor(bad / GRID_SIZE)} (GPU ${after[bad]}, CPU ${ref.g[bad]})`);
       }
@@ -3696,7 +3710,11 @@
           gameRuntime.aval = null;
           syncGrainTotal();
           finishAvalanche(a);
-        } else if (pd && pd.kind === 'tap') {
+        } else if (pd) {
+          // A drop that toppled nothing: on the GPU the GRID sum shows whether a faulty GPU lost it; the switch to the CPU
+          // engine then puts it back and it topples there (GRN-IN-100)
+          if (!cpu) { syncGrainTotal(); if (cpu) return; }
+          if (pd.kind !== 'tap') return;
           // The drop toppled nothing: a dud breaks the combo
           setCombo(1);
           showAvalanchePop(pd.cx, pd.cy, gameRuntime.blitzActive

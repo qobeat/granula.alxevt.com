@@ -80,7 +80,7 @@ Tag: GRN-PH-6
   entry-criteria-refs: GRN-M-8; GRN-PD-04; GRN-PD-05
   exit-criteria-refs: GRN-M-6
   task-refs: GRN-T-24; GRN-T-26; GRN-T-27; GRN-T-28; GRN-T-29; GRN-T-30; GRN-T-42; GRN-T-43; GRN-T-53; GRN-T-55; GRN-T-56; GRN-T-57; GRN-T-60;
-    GRN-T-61; GRN-T-63
+    GRN-T-61; GRN-T-63; GRN-T-66
   milestone-refs: GRN-M-6
 Tag: GRN-PH-7
   name: Labs
@@ -171,6 +171,7 @@ Common: plan-ref GRN-PLAN-01; resource-refs []; source-ref: the intent-id of the
 | GRN-PA-63 | GRN-T-63 | GRN-PH-6 | DEVELOPER |
 | GRN-PA-64 | GRN-T-64 | GRN-PH-9 | DEV-LEAD |
 | GRN-PA-65 | GRN-T-65 | GRN-PH-9 | DEV-LEAD |
+| GRN-PA-66 | GRN-T-66 | GRN-PH-6 | DEVELOPER |
 | GRN-PA-53 | GRN-T-53 | GRN-PH-6 | DEV-LEAD |
 | GRN-PA-32 | GRN-T-32 | GRN-PH-7 | DEVELOPER |
 | GRN-PA-33 | GRN-T-33 | GRN-PH-7 | DEVELOPER |

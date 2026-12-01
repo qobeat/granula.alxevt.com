@@ -27,7 +27,7 @@ SECTION 03: GOALS
 |---|---|---|---|---|---|---|
 | TH-1-G1 | gameplay-research | TH-1 | Gameplay modes are researched that teach real-life control problems | CLOSE | GRN-T-21 | GRN-IN-33 |
 | TH-1-G2 | gameplay-labs | TH-1 | The four approved Labs (Outbreak, Blackout, Swarm, Wildfire) run on staging and reach production after the OWNER's OK | OPEN | GRN-T-22; GRN-T-32 to GRN-T-36 | GRN-IN-36 |
-| TH-1-G3 | release-1-5 | TH-1 | 1.4.0 + 1.5.0 in production | OPEN | GRN-T-24; GRN-T-26 to GRN-T-30; GRN-T-42; GRN-T-43; GRN-T-53; GRN-T-55 to GRN-T-57; GRN-T-60; GRN-T-61; GRN-T-63 | GRN-IN-75, GRN-IN-78, GRN-IN-80, GRN-IN-85 |
+| TH-1-G3 | release-1-5 | TH-1 | 1.4.0+1.5.0 live | OPEN | GRN-T-24; GRN-T-26 to GRN-T-30; GRN-T-42; GRN-T-43; GRN-T-53; GRN-T-55 to GRN-T-57; GRN-T-60; GRN-T-61; GRN-T-63; GRN-T-66 | GRN-IN-75, GRN-IN-78, GRN-IN-80, GRN-IN-85 |
 | TH-2-G1 | owner-releases | TH-2 | Each OWNER change outside gameplay reaches production through staging | CLOSE | GRN-T-23 | GRN-IN-78 split it into TH-2-G4 and TH-1-G3 |
 | TH-2-G2 | gm-governance | TH-2 | The governance FILES follow gm and match the current scope | OPEN | GRN-T-25; GRN-T-31; GRN-T-40; GRN-T-41; GRN-T-47; GRN-T-52; GRN-T-62 | GRN-IN-60, GRN-IN-67, GRN-IN-86 |
 | TH-2-G3 | biology-rules | TH-2 | The sandbox offers biology rules with meaningful presets | CLOSE | none | GRN-IN-78 moved its TASKS to TH-1-G3 |
