@@ -248,8 +248,8 @@ requirements: "GRN-REQ-27": {
 	"iso-rationale":          "ISO/IEC 25010 appropriateness recognizability and learnability."
 }
 requirements: "GRN-REQ-28": {
-	slug: "control-layout", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.8", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-21"
-	statement:                "Type: Function. Gist: control layout. Must: Outside a LAB (GRN-REQ-40) the top of the page holds one control, centred: GRAIN total and zoom, the cell inspector and the game segment; the bar above the dock holds the drop button and the drop counter; the dock holds Rule, Presets, the palette button and Labs in that order; no control appears twice (OWNER GRN-IN-27, GRN-IN-50, GRN-IN-51, GRN-IN-40)."
+	slug: "control-layout", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.9", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-23"
+	statement:                "Type: Function. Gist: control layout. Must: Outside a LAB (GRN-REQ-40) the top of the page holds one control, centred: GRAIN total and zoom, the cell inspector and the game segment; the bar above the dock holds the drop button and the drop counter; the dock holds Rule, Presets, the palette button, Labs and Clear (GRN-REQ-54) in that order; no control appears twice (OWNER GRN-IN-27, GRN-IN-50, GRN-IN-51, GRN-IN-40, GRN-IN-80)."
 	"goal-rationale":         "One top control mirrors the centred dock and leaves the field free."
 	"iso-rationale":          "ISO/IEC 25010 user interface aesthetics."
 }
@@ -330,14 +330,14 @@ requirements: "GRN-REQ-49": {
 	"iso-rationale":          "ISO/IEC 25010 time behaviour and adaptability."
 }
 requirements: "GRN-REQ-50": {
-	slug: "colonies-lab", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-22"
-	statement:                "Type: Function. Gist: Colonies LAB. Must: The Labs menu lists the LAB Colonies with 4 MODELS: rock-paper-scissors on a plate, rock-paper-scissors in a flask, Eden colony and branching colony (DLA). A MODEL opens with a card of what it shows, what to watch, what the visitor will see and its source, and runs after Watch; its dock holds Stop or Resume, Reset, Models and Exit; the LAB bar shows the MODEL, the step and its counts; Exit restores the SANDBOX as GRN-REQ-40 states (OWNER GRN-IN-52)."
+	slug: "colonies-lab", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.2", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-23"
+	statement:                "Type: Function. Gist: Colonies LAB. Must: The Labs menu lists the LAB Colonies with 4 MODELS: rock-paper-scissors on a plate, rock-paper-scissors in a flask, Eden colony and branching colony (DLA). A MODEL opens with a card of what it shows, what to watch, what the visitor will see and its source, and runs after Watch; its dock holds Stop or Resume, Reset, Clear, Models and Exit, and Clear empties the dish; the LAB bar shows the MODEL, the step and its counts; the MODEL steps on the GPU and, where its shader does not build, on the CPU with the same rules; Exit restores the SANDBOX as GRN-REQ-40 states (OWNER GRN-IN-52, GRN-IN-80)."
 	"goal-rationale":         "Known biology on the same GRID shows how simple local rules make the patterns of real colonies."
 	"iso-rationale":          "ISO/IEC 25010 operability and recoverability."
 }
 requirements: "GRN-REQ-51": {
-	slug: "rps-strains", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-22"
-	statement:                "Type: Function. Gist: rock-paper-scissors strains. Must: On a dish of 256 by 256 CELLS (at most the GRID) 3 strains start in 16 by 16 patches with half the spots empty; each step an occupied spot dies with probability 1/3 (red, killer), 0.25 plus 1.5 times the share of red among its 8 neighbours (blue, sensitive) or 0.30 (yellow, resistant), and an empty spot takes the strain of 1 random neighbour (plate) or of 1 random spot of the dish (flask). A tap seeds a 5 by 5 patch of the chosen strain (Kerr et al. 2002; OWNER GRN-IN-52)."
+	slug: "rps-strains", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.2", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-23"
+	statement:                "Type: Function. Gist: rock-paper-scissors strains. Must: On a dish of 256 by 256 CELLS (at most the GRID) 3 strains start in 16 by 16 patches with half the spots empty; each step an occupied spot dies with probability 1/3 (red, killer), 0.25 plus 1.5 times the share of red among its 8 neighbours (blue, sensitive) or 0.30 (yellow, resistant), and an empty spot takes the strain of 1 random neighbour (plate) or of 1 random spot of the dish (flask). A tap seeds a 5 by 5 patch of the chosen strain. The MODEL runs 12 steps a second; when 1 strain is left it stops and its card names the strain, the step and the lesson (Kerr et al. 2002; OWNER GRN-IN-52, GRN-IN-80)."
 	"goal-rationale":         "Local dispersal keeps all 3 strains; mixing leaves 1, as in the experiment of Kerr et al. 2002."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
 }
@@ -352,6 +352,13 @@ requirements: "GRN-REQ-53": {
 	statement:                "Type: Function. Gist: branching colony. Must: From 1 cell in the centre of a 192 by 192 dish, walkers start one at a time 5 CELLS outside the colony radius, step to 1 of 4 neighbours (strides of half the gap far from it), restart beyond twice the radius plus 20 and stick on first touch of the colony among 8 neighbours; the last 120 stuck cells show light; growth stops 6 CELLS before the dish edge; a tap plants a seed (Witten and Sander 1981; OWNER GRN-IN-52)."
 	"goal-rationale":         "Food that arrives by diffusion reaches branch tips first, so the colony branches like Bacillus subtilis on poor agar."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
+}
+
+requirements: "GRN-REQ-54": {
+	slug: "clear-field", "parent-id": "GRN-O1", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-23"
+	statement:                "Type: Function. Gist: empty the field. Must: The Clear button, last in the dock, closes any open menu, stops a BLITZ and lays the empty field: every CELL of the GRID holds 0 GRAINS, the rule, its settings, the PALETTE and the GRID size stay as chosen, and the empty field is the PRESET laid again after a GRID size change (OWNER GRN-IN-80)."
+	"goal-rationale":         "The OWNER asked for a reset to an empty board, one tap from the dock instead of the Presets menu."
+	"iso-rationale":          "ISO/IEC 25010 operability."
 }
 
 // Game layer (GRN-O2)
@@ -422,7 +429,7 @@ capabilities: "simulation": {
 	"objective-id": "GRN-O1", "target-actors": ["visitor"], surface: "https://HOSTNAME"
 	"intended-outcome": "A visitor drops GRAINS and explores TOPPLE RULES, PALETTES, PRESETS and the view."
 	conditions:         "A browser with WebGL2."
-	"requirement-refs": ["GRN-REQ-01", "GRN-REQ-02", "GRN-REQ-03", "GRN-REQ-05", "GRN-REQ-06", "GRN-REQ-09", "GRN-REQ-10", "GRN-REQ-11", "GRN-REQ-12", "GRN-REQ-13", "GRN-REQ-14", "GRN-REQ-15", "GRN-REQ-16", "GRN-REQ-17", "GRN-REQ-18", "GRN-REQ-19", "GRN-REQ-20", "GRN-REQ-26", "GRN-REQ-27", "GRN-REQ-28", "GRN-REQ-29", "GRN-REQ-30", "GRN-REQ-48", "GRN-REQ-49"]
+	"requirement-refs": ["GRN-REQ-01", "GRN-REQ-02", "GRN-REQ-03", "GRN-REQ-05", "GRN-REQ-06", "GRN-REQ-09", "GRN-REQ-10", "GRN-REQ-11", "GRN-REQ-12", "GRN-REQ-13", "GRN-REQ-14", "GRN-REQ-15", "GRN-REQ-16", "GRN-REQ-17", "GRN-REQ-18", "GRN-REQ-19", "GRN-REQ-20", "GRN-REQ-26", "GRN-REQ-27", "GRN-REQ-28", "GRN-REQ-29", "GRN-REQ-30", "GRN-REQ-48", "GRN-REQ-49", "GRN-REQ-54"]
 	"realization-refs": ["GRN-COMP-01"]
 }
 capabilities: "game-layer": {

@@ -1553,6 +1553,14 @@
         </svg>
         <span class="btn-label-hide-xs">Лаборатории</span>
       </button>
+
+      <!-- One press empties the field to 0 GRAINS (OWNER GRN-IN-80); the rule stays -->
+      <button id="btn-clear" class="dock-btn" title="Очистить поле">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>
+        </svg>
+        <span class="btn-label-hide-xs">Очистить</span>
+      </button>
     </div>
 
     <div id="lab-dock" class="dock lab-dock" role="toolbar"></div>
@@ -1685,6 +1693,8 @@
         ['#btn-drop', null, { title: 'Grains per touch' }],
         ['#btn-preset', null, { title: 'Presets and reset' }],
         ['#btn-preset .btn-label-hide-xs', 'Presets'],
+        ['#btn-clear', null, { title: 'Clear the field' }],
+        ['#btn-clear .btn-label-hide-xs', 'Clear'],
         ['#inspector-text', '0 grains · colour Lagoon'],
       ];
       const staticRu = new Map();
@@ -4203,7 +4213,7 @@
             for (int x = 0; x < ${RED_BLOCK}; x++) {
               ivec2 q = b + ivec2(x, y);
               uint s = min(texelFetch(u_state, q, 0).r & 15u, 5u);
-              c[s] += 1u;
+              c[int(s)] += 1u;
               odo += texelFetch(u_odo, q, 0).r;
             }
           }
@@ -5023,6 +5033,8 @@
         if (!b) return;
         const sc = labRuntime.sc;
         if (b.id === 'bio-start') { labSetPhase('bio'); return; }
+        if (b.id === 'bio-again') { bioBuildWorld(bio.model); bio.paused = false; bio.winner = 0; labSetPhase('bio'); return; }
+        if (b.id === 'bio-models') { openMenu('labs'); return; }
         if (b.id === 'lab-start') labSetPhase('bet');
         else if (b.classList.contains('lab-bet-option')) { labRuntime.bet = parseInt(b.dataset.i, 10); labStartPlay(); }
         else if (b.id === 'lab-debrief') labSetPhase('debrief');
@@ -5034,6 +5046,12 @@
       });
 
       btnLabs.addEventListener('click', () => openMenu('labs'));
+      document.getElementById('btn-clear').addEventListener('click', () => {
+        closeMenu();
+        if (gameRuntime.blitzActive) stopBlitz(false);
+        state.presetId = 'clear';
+        applyPreset('clear');
+      });
 
       // ------------------------------------------------------------
       // COLONIES LAB: biology rules on the LAB engine (OWNER GRN-IN-52; GRN-REQ-50 to GRN-REQ-53; system.cue GRN-ADR-10)
@@ -5067,7 +5085,13 @@
           return h ^ (h >> 16u);
         }
         float rnd(ivec2 p, uint s) { return float(hash(p, s) >> 8u) / 16777216.0; }
-        const ivec2 N8[8] = ivec2[8](ivec2(-1, -1), ivec2(0, -1), ivec2(1, -1), ivec2(-1, 0), ivec2(1, 0), ivec2(-1, 1), ivec2(0, 1), ivec2(1, 1));
+        // The 8 neighbours by index 0 to 7, without a constant array (WebKit compiles this form on every GPU)
+        ivec2 n8(int k) {
+          if (k < 3) return ivec2(k - 1, -1);
+          if (k == 3) return ivec2(-1, 0);
+          if (k == 4) return ivec2(1, 0);
+          return ivec2(k - 6, 1);
+        }
         void main() {
           ivec2 p = ivec2(gl_FragCoord.xy);
           uint v = getV(p);
@@ -5077,7 +5101,7 @@
           } else if (u_kind == 0) {
             if (v == 0u) {
               // An empty spot takes the strain of one random neighbour (plate) or of one random spot of the whole dish (flask)
-              ivec2 q = p + N8[hash(p, u_seed + 11u) % 8u];
+              ivec2 q = p + n8(int(hash(p, u_seed + 11u) % 8u));
               if (u_mixed == 1) q = u_region.xy + ivec2(int(hash(p, u_seed + 13u) % uint(u_region.z)), int(hash(p, u_seed + 17u) % uint(u_region.w)));
               uint n = getV(q);
               if (n >= 1u && n <= 3u) nv = n;
@@ -5085,22 +5109,22 @@
               float d = v == 1u ? u_death.x : (v == 3u ? u_death.z : u_death.y);
               if (v == 2u) {
                 float c = 0.0;
-                for (int i = 0; i < 8; i++) c += getV(p + N8[i]) == 1u ? 1.0 : 0.0;
+                for (int i = 0; i < 8; i++) c += getV(p + n8(i)) == 1u ? 1.0 : 0.0;
                 d += u_death.w * c / 8.0;
               }
               if (rnd(p, u_seed) < d) nv = 0u;
             }
           } else {
             // Eden growth: an empty spot next to the colony joins it with probability u_grow; 1 is the rim, 2 the inside
-            bool near = false;
-            bool open = false;
+            bool touches = false;
+            bool rimOpen = false;
             for (int i = 0; i < 8; i++) {
-              uint n = getV(p + N8[i]);
-              if (n == 1u || n == 2u) near = true;
-              if (n == 0u && (i == 1 || i == 3 || i == 4 || i == 6)) open = true;
+              uint n = getV(p + n8(i));
+              if (n == 1u || n == 2u) touches = true;
+              if (n == 0u && (i == 1 || i == 3 || i == 4 || i == 6)) rimOpen = true;
             }
-            if (v == 0u) { if (near && rnd(p, u_seed) < u_grow) nv = 1u; }
-            else if (v == 1u && !open) nv = 2u;
+            if (v == 0u) { if (touches && rnd(p, u_seed) < u_grow) nv = 1u; }
+            else if (v == 1u && !rimOpen) nv = 2u;
           }
           outColor = uvec4(nv, 0u, 0u, 1u);
           outOdo = uvec4(texelFetch(u_odo, p, 0).r, 0u, 0u, 1u);
@@ -5124,7 +5148,7 @@
       };
       // The MODELS of the Colonies LAB; w and h are the dish in CELLS, rate the steps a second
       const BIO_MODELS = [
-        { id: 'rps-plate', kind: 'rps', mixed: false, w: 256, h: 256, seed: 21, rate: 20, src: 'kerr',
+        { id: 'rps-plate', kind: 'rps', mixed: false, w: 256, h: 256, seed: 21, rate: 12, src: 'kerr',
           name: T('Камень-ножницы-бумага: чашка', 'Rock-paper-scissors: plate'),
           short: T('Три штамма E. coli соседствуют на агаре', 'Three E. coli strains side by side on agar'),
           brief: T('Три штамма кишечной палочки играют в камень-ножницы-бумагу. Красный выделяет яд колицин и убивает синего. Синий растёт быстрее жёлтого. Жёлтый устойчив к яду и обгоняет красного. На чашке каждый растёт только рядом с собой.',
@@ -5133,7 +5157,7 @@
             'Watch the patches chase each other. Tap the dish to seed the chosen strain. Then open Flask and compare.'),
           lesson: T('На чашке все три штамма живут долго: каждый прячется от врага в своих пятнах. Так и в опыте Керра 2002 года.',
             'On a plate all three strains last: each hides from its enemy in its own patches. So it was in the 2002 experiment of Kerr and colleagues.') },
-        { id: 'rps-flask', kind: 'rps', mixed: true, w: 256, h: 256, seed: 21, rate: 20, src: 'kerr',
+        { id: 'rps-flask', kind: 'rps', mixed: true, w: 256, h: 256, seed: 21, rate: 12, src: 'kerr',
           name: T('Камень-ножницы-бумага: колба', 'Rock-paper-scissors: flask'),
           short: T('Те же штаммы в перемешанной колбе', 'The same strains in a shaken flask'),
           brief: T('Те же три штамма, но колбу всё время встряхивают: потомок попадает в любое место. Убежать от врага негде.',
@@ -5165,6 +5189,7 @@
       const BIO_TIP = {
         seed: [T('Посеять: нажмите на чашку.', 'Seed: tap the dish.'), 'GRN-AC-51'],
         reset: [T('Начать заново с начального посева.', 'Start again from the first seeding.'), 'GRN-AC-50'],
+        clear: [T('Очистить чашку: посейте сами нажатием.', 'Empty the dish: seed it yourself with a tap.'), 'GRN-AC-50'],
         pause: [T('Остановить или продолжить рост.', 'Stop or continue the growth.'), 'GRN-AC-50'],
         menu: [T('Выбрать другую модель или лабораторию.', 'Choose another model or Lab.'), 'GRN-AC-50']
       };
@@ -5203,12 +5228,66 @@
         bio.step = 0;
         bio.acc = 0;
         bio.lastTs = 0;
+        bio.cpu = null;
+        bio.winner = 0;
         bioMeasure();
+      }
+
+      // CPU replica of BIO_SIM_FS for a GPU that does not build the program (seen on WebKit); ?biocpu forces it for tests
+      const bioGpu = !!bioSimProg && !new URLSearchParams(location.search).has('biocpu');
+      function bioStepCpu() {
+        const m = bio.model;
+        const r = labRuntime.region;
+        const W = r.w, H = r.h;
+        if (!bio.cpu) {
+          const buf = new Uint32Array(W * H);
+          gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
+          gl.readPixels(r.x0, r.y0, W, H, gl.RED_INTEGER, gl.UNSIGNED_INT, buf);
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+          bio.cpu = Uint8Array.from(buf, (v) => v & 15);
+          bio.cpuRand = bioRng(m.seed + 7 + bio.step);
+        }
+        const g = bio.cpu, rnd = bio.cpuRand, next = new Uint8Array(W * H);
+        const get = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? 5 : g[y * W + x]);
+        const NX = [-1, 0, 1, -1, 1, -1, 0, 1], NY = [-1, -1, -1, 0, 0, 1, 1, 1];
+        for (let y = 0; y < H; y++) {
+          for (let x = 0; x < W; x++) {
+            const i = y * W + x, v = g[i];
+            let nv = v;
+            if (v === 5) { next[i] = 5; continue; }
+            if (m.kind === 'rps') {
+              if (v === 0) {
+                let n;
+                if (m.mixed) n = g[Math.floor(rnd() * H) * W + Math.floor(rnd() * W)];
+                else { const k = Math.floor(rnd() * 8); n = get(x + NX[k], y + NY[k]); }
+                if (n >= 1 && n <= 3) nv = n;
+              } else {
+                let d = v === 1 ? BIO_RPS.dC : v === 3 ? BIO_RPS.dR : BIO_RPS.dS;
+                if (v === 2) { let c = 0; for (let k = 0; k < 8; k++) if (get(x + NX[k], y + NY[k]) === 1) c++; d += BIO_RPS.tox * c / 8; }
+                if (rnd() < d) nv = 0;
+              }
+            } else {
+              let touches = false, rimOpen = false;
+              for (let k = 0; k < 8; k++) {
+                const n = get(x + NX[k], y + NY[k]);
+                if (n === 1 || n === 2) touches = true;
+                if (n === 0 && (k === 1 || k === 3 || k === 4 || k === 6)) rimOpen = true;
+              }
+              if (v === 0) { if (touches && rnd() < (m.grow || 0.25)) nv = 1; } else if (v === 1 && !rimOpen) nv = 2;
+            }
+            next[i] = nv;
+          }
+        }
+        bio.cpu = next;
+        gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, r.x0, r.y0, W, H, gl.RED_INTEGER, gl.UNSIGNED_INT, Uint32Array.from(next));
+        bio.step++;
       }
 
       function bioStep() {
         const m = bio.model;
         const r = labRuntime.region;
+        if (!bioGpu) { bioStepCpu(); return; }
         gl.useProgram(bioSimProg);
         gl.bindVertexArray(vao);
         gl.viewport(0, 0, GRID_SIZE, GRID_SIZE);
@@ -5307,7 +5386,18 @@
           if (n <= 0) return;
           while (n-- > 0) bioStep();
         }
-        if (bio.step % 4 === 0) { bioMeasure(); updateBioTop(); }
+        if (bio.step % 4 === 0) { bioMeasure(); updateBioTop(); bioCheckWinner(); }
+      }
+
+      // When one strain is left the run stops and the card names the winner, so the flask does not churn on as noise
+      function bioCheckWinner() {
+        const m = bio.model;
+        if (!m || m.kind !== 'rps' || labRuntime.phase !== 'bio') return;
+        const alive = [1, 2, 3].filter((k) => bio.counts[k] > 0);
+        if (alive.length !== 1) return;
+        bio.winner = alive[0];
+        bio.paused = true;
+        labSetPhase('bio-done');
       }
 
       // Test hook helper: advance a MODEL without waiting for frames
@@ -5319,6 +5409,7 @@
         }
         bioMeasure();
         updateBioTop();
+        bioCheckWinner();
         return bio.step;
       }
 
@@ -5342,6 +5433,7 @@
           const rr = Math.sqrt((lx - d.cx) * (lx - d.cx) + (ly - d.cy) * (ly - d.cy));
           if (rr > d.rMax) d.rMax = rr;
         }
+        bio.cpu = null;
         bioMeasure();
         updateBioTop();
       }
@@ -5378,10 +5470,18 @@
 
       function renderBioCard() {
         const m = bio.model;
-        const show = labRuntime.open && m && labRuntime.phase === 'bio-brief';
+        const show = labRuntime.open && m && (labRuntime.phase === 'bio-brief' || labRuntime.phase === 'bio-done');
         labCard.classList.toggle('open', !!show);
         labCard.setAttribute('aria-hidden', show ? 'false' : 'true');
         if (!show) return;
+        if (labRuntime.phase === 'bio-done') {
+          const names = { 1: L('красный', 'red'), 2: L('синий', 'blue'), 3: L('жёлтый', 'yellow') };
+          labCard.innerHTML = `<div class="lab-card-kicker">${L('Колонии', 'Colonies')} · ${L('Итог', 'Result')}</div><div class="lab-card-title">${esc(m.name)}</div>` +
+            `<div class="lab-card-body"><p>${L('Остался один штамм', 'One strain is left')}: <b>${names[bio.winner]}</b>, ${L('шаг', 'step')} ${bio.step}.</p><p>${esc(m.lesson)}</p></div>` +
+            `<div class="lab-card-actions"><button id="bio-again" class="lab-btn primary" type="button">${L('Ещё раз', 'Again')}</button>` +
+            `<button id="bio-models" class="lab-btn" type="button">${L('Модели', 'Models')}</button></div>`;
+          return;
+        }
         const s = BIO_SOURCES[m.src];
         const extra = m.kind === 'dla' ? BIO_SOURCES.bacillus : null;
         const link = (x) => `<a class="lab-source" href="${x.url}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`;
@@ -5404,6 +5504,7 @@
           }
           html += labBtn('bio-pause', bio.paused ? 'active' : '', bio.paused ? L('Дальше', 'Resume') : L('Стоп', 'Stop'), BIO_TIP.pause);
           html += labBtn('bio-reset', '', L('Заново', 'Reset'), BIO_TIP.reset);
+          html += labBtn('bio-clear', '', L('Очистить', 'Clear'), BIO_TIP.clear);
         }
         html += labBtn('lab-menu', '', `${ICON.menu}<span class="btn-label-hide-xs">${L('Модели', 'Models')}</span>`, BIO_TIP.menu, ' data-menu="labs"');
         html += labBtn('lab-exit', 'lab-exit', `${ICON.exit}<span class="btn-label-hide-xs">${L('Выйти', 'Exit')}</span>`, LAB_TIP.exit);
@@ -5420,11 +5521,25 @@
         }
         if (b.id === 'bio-pause') { bio.paused = !bio.paused; bio.lastTs = 0; renderBioDock(); return true; }
         if (b.id === 'bio-reset') { closeMenu(); bioBuildWorld(bio.model); updateBioTop(); return true; }
+        if (b.id === 'bio-clear') { closeMenu(); bioClear(); return true; }
         return false;
       }
 
+      // An empty dish: every spot of the region empty; DLA restarts with no colony until a tap plants a seed
+      function bioClear() {
+        const r = labRuntime.region;
+        const zeros = new Uint32Array(r.w * r.h);
+        gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, r.x0, r.y0, r.w, r.h, gl.RED_INTEGER, gl.UNSIGNED_INT, zeros);
+        if (bio.dla) { bio.dla.grid.fill(0); bio.dla.n = 0; bio.dla.rMax = 1; bio.dla.walker = null; bio.dla.recent = []; }
+        bio.cpu = null;
+        bio.step = 0;
+        bioMeasure();
+        updateBioTop();
+      }
+
       function bioStateForTest() {
-        return { model: bio.model ? bio.model.id : null, step: bio.step, paused: bio.paused, strain: bio.strain, counts: bio.counts.slice(),
+        return { gpu: bioGpu, model: bio.model ? bio.model.id : null, step: bio.step, paused: bio.paused, strain: bio.strain, counts: bio.counts.slice(),
           region: labRuntime.region, phase: labRuntime.phase, dla: bio.dla ? { n: bio.dla.n, rMax: bio.dla.rMax } : null };
       }
 
@@ -5553,6 +5668,7 @@
         '#drop-row-drag': [T('Ведение: зёрна в каждую клетку под указателем, 1–128.', 'Drag: grains into each cell under the pointer, 1 to 128.'), 'GRN-AC-13'],
         '#drop-row-hold': [T('Удержание: зёрна раз за разом, пока нажатие держится, 1–128.', 'Hold: grains again and again while the press is held, 1 to 128.'), 'GRN-AC-14'],
         '#btn-preset': [T('Пресеты: известные узоры и случаи из жизни. Каждый пресет сам включает своё правило; пустое поле правило не меняет.', 'Presets: known patterns and real-life cases. Each preset switches to its own rule; the empty field keeps the rule.'), 'GRN-AC-20'],
+        '#btn-clear': [T('Очистить: убрать все зёрна с поля. Правило и размер поля не меняются.', 'Clear: remove every grain from the field. The rule and the field size stay.'), 'GRN-AC-54'],
         '#btn-labs': [T('Лаборатории: реальные задачи на модели, например как остановить эпидемию.', 'Labs: real-life problems on a model, such as how to stop an outbreak.'), 'GRN-AC-40, GRN-AC-41'],
       };
       localize(TIPS);
@@ -5561,7 +5677,7 @@
         '#mode-toggle-btn': 'view', '#recenter-btn': 'view', '#game-hud-pill': 'game', '#btn-rule': 'rule',
         '#btn-material': 'palette', '#drops-hud-pill': 'grains', '#reset-drops-btn': 'grains',
         '#btn-drop': 'grains', '#drop-row-tap': 'grains', '#drop-row-drag': 'grains', '#drop-row-hold': 'grains',
-        '#btn-preset': 'presets', '#lang-toggle-btn': 'settings', '#sound-toggle-btn': 'settings', '#btn-labs': 'labs'
+        '#btn-preset': 'presets', '#lang-toggle-btn': 'settings', '#sound-toggle-btn': 'settings', '#btn-labs': 'labs', '#btn-clear': 'presets'
       };
       // Each hint ends with the acceptance criteria of docs/records/acceptance.cue that test the control
       function applyTips(root) {

@@ -199,10 +199,10 @@ criteria: "GRN-AC-27": {
 	"expected-result": "PASS when each control has a hint of at least 15 characters, no native title, a code list of GRN-AC-NN ids and an area code among Game, Rule, Palette, Grains, Presets, View and Settings; the balloon starts with Grains in bold, ends with Test: GRN-AC-11 and hides after the mouse leaves; and the menu and panel titles start with Rule, Presets, Palette, Grains and Game in bold. FAIL otherwise."
 }
 criteria: "GRN-AC-28": {
-	"owner-ref": "GRN-REQ-28", "source-refs": ["GRN-REQ-28", "GRN-IN-27", "GRN-IN-50", "GRN-IN-51", "GRN-IN-40"]
+	"owner-ref": "GRN-REQ-28", "source-refs": ["GRN-REQ-28", "GRN-IN-27", "GRN-IN-50", "GRN-IN-51", "GRN-IN-40", "GRN-IN-80"]
 	inputs: ["viewports 640x480, 390x844 and 1280x800"]
 	action:            "At each viewport read the children of .hud-top, the bounds of its bar, the content of .quick-bar and the order of the dock buttons."
-	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #cell-inspector and #game-hud-pill, centred within 2 px and inside the viewport; .quick-bar holds #btn-drop and #drops-hud-pill; the dock holds #btn-rule, #btn-preset, #btn-material and #btn-labs in that order (GRN-REQ-28 0.0.8); and no .quick-chip or #btn-schema-toggle is on the page. FAIL otherwise."
+	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #cell-inspector and #game-hud-pill, centred within 2 px and inside the viewport; .quick-bar holds #btn-drop and #drops-hud-pill; the dock holds #btn-rule, #btn-preset, #btn-material, #btn-labs and #btn-clear in that order (GRN-REQ-28 0.0.9); and no .quick-chip or #btn-schema-toggle is on the page. FAIL otherwise."
 }
 criteria: "GRN-AC-29": {
 	"owner-ref": "GRN-REQ-29", "source-refs": ["GRN-REQ-29", "GRN-IN-32"]
@@ -277,16 +277,16 @@ criteria: "GRN-AC-49": {
 	"expected-result": "PASS when the chips read 256, 512, 1024, 2048, 512×1024 with 512 selected, every gridSum() is 65536, cell(512, 512) holds GRAINS after the 1024 choice, and after reload 1024 is selected; on the phone the chips read 256, 512, 1024, 512×1024, and after 512×1024 gridSum() is 65536, cell(100, 512) is 0 and the zoom is above 1.5. FAIL otherwise."
 }
 criteria: "GRN-AC-50": {
-	"owner-ref": "GRN-REQ-50", "source-refs": ["GRN-REQ-50", "GRN-IN-52"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.bio() reads the Colonies LAB and bioRun(n) advances it n steps without frames."
+	"owner-ref": "GRN-REQ-50", "source-refs": ["GRN-REQ-50", "GRN-IN-52", "GRN-IN-80"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.bio() reads the Colonies LAB and bioRun(n) advances it n steps without frames."
 	inputs: ["Labs menu", "MODEL Eden colony"]
 	action:            "Open Labs and read the bio-model items; open Eden colony and read #lab-card; click #bio-start, read bio() and the dock; click #bio-pause twice; click #lab-exit and read gridSum() and lab().open."
-	"expected-result": "PASS when the items are rps-plate, rps-flask, eden, dla; the card holds a source link and #bio-start; after Watch bio().phase is bio and the dock holds #bio-pause, #bio-reset, #lab-menu and #lab-exit; Stop sets paused and Resume clears it; Exit gives gridSum() 65536 and lab().open false. FAIL otherwise."
+	"expected-result": "PASS when the items are rps-plate, rps-flask, eden, dla; the card holds a source link and #bio-start; after Watch bio().phase is bio and the dock holds #bio-pause, #bio-reset, #bio-clear, #lab-menu and #lab-exit; Stop sets paused and Resume clears it; Exit gives gridSum() 65536 and lab().open false. FAIL otherwise."
 }
 criteria: "GRN-AC-51": {
-	"owner-ref": "GRN-REQ-51", "source-refs": ["GRN-REQ-51", "GRN-IN-52"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.bio() reads the Colonies LAB and bioRun(n) advances it n steps without frames."
+	"owner-ref": "GRN-REQ-51", "source-refs": ["GRN-REQ-51", "GRN-IN-52", "GRN-IN-80"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.bio() reads the Colonies LAB and bioRun(n) advances it n steps without frames."
 	inputs: ["MODEL rock-paper-scissors: plate, 600 steps", "MODEL rock-paper-scissors: flask, 400 steps", "a tap with Blue chosen"]
-	action:            "Open the plate, Watch, Stop; run bioRun(50) 12 times and read the shares of red, blue and yellow after each. Choose Blue and tap the dish centre; read labCell there. Open the flask, Watch, Stop; run bioRun(400) and read the shares."
-	"expected-result": "PASS when on the plate every share stays at least 2 % from step 100 to 600, the tapped CELL is blue (state 2), and in the flask red and blue are 0 and yellow is above 50 % after 400 steps. FAIL otherwise."
+	action:            "Open the plate, Watch, Stop; run bioRun(50) 12 times and read the shares of red, blue and yellow after each. Choose Blue and tap the dish centre; read labCell there. Open the flask, Watch, Stop; run bioRun(400) and read the shares, bio().phase and #lab-card. Repeat with the page ?test&lang=en&biocpu (CPU path)."
+	"expected-result": "PASS when on the plate every share stays at least 2 % from step 100 to 600, the tapped CELL is blue (state 2), and in the flask red and blue are 0, yellow is above 50 %, the phase is bio-done and the card reads One strain is left: yellow, on both paths. FAIL otherwise."
 }
 criteria: "GRN-AC-52": {
 	"owner-ref": "GRN-REQ-52", "source-refs": ["GRN-REQ-52", "GRN-IN-52"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.bio() reads the Colonies LAB and bioRun(n) advances it n steps without frames."
@@ -299,6 +299,12 @@ criteria: "GRN-AC-53": {
 	inputs: ["MODEL branching colony (DLA), 150 runs of 60,000 walker steps"]
 	action:            "Open the branching colony, Watch, Stop; run bioRun(150) and read bio().dla."
 	"expected-result": "PASS when dla.n is at least 1000, dla.rMax at least 60 and dla.n below 0.2 times pi rMax squared, so the colony is sparse and branched. FAIL otherwise."
+}
+criteria: "GRN-AC-54": {
+	"owner-ref": "GRN-REQ-54", "source-refs": ["GRN-REQ-54", "GRN-IN-80"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present."
+	inputs: ["PRESET center65k", "rule chosen before Clear", "Colonies MODEL Eden colony after 40 steps"]
+	action:            "Lay center65k; read the rule; click #btn-clear; read gridSum(), the rule and the dock order. Open Eden colony, Watch, run bioRun(40), click #bio-clear and read bio().counts; exit and lay center65k again."
+	"expected-result": "PASS when after Clear gridSum() is 0, the rule is unchanged and #btn-clear is the last dock button, and after #bio-clear the dish holds 0 colony cells. FAIL otherwise."
 }
 criteria: "GRN-VAL-AC01": {
 	"owner-ref": "GRN-NEED-01", "source-refs": ["GRN-NEED-01"], method: "DEMONSTRATION"
@@ -314,7 +320,7 @@ let REQ_O1 = ["01", "02", "03", "05", "06", "09", "10", "11", "12", "13", "14", 
 let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
 let REQ_O4 = ["40", "41", "42", "43", "44", "45", "46", "47"]
 // Release 1.5.0 criteria: field size and occupied share (simulation), Colonies LAB (labs); runs recorded in checks.cue
-let REQ_15_O1 = ["48", "49"]
+let REQ_15_O1 = ["48", "49", "54"]
 let REQ_15_O4 = ["50", "51", "52", "53"]
 // Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5).
 

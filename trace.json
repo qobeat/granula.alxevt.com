@@ -657,6 +657,18 @@
    "status": "PASS",
    "fail-state-info": "GRN-AC-48 run after GRN-AC-02 met a share below 0.1 %, which the page shows as <0.1 %; the criterion now names that display.",
    "time-source": "container clock"
+  },
+  {
+   "id": "grn_release15_owner_video",
+   "start": "2026-12-01T15:15:00Z",
+   "type": "CHANGE",
+   "actor": "DEV-LEAD",
+   "action": "OWNER video from an iPad (DuckDuckGo) of the Colonies flask on STAGING: flicker and taps without effect. Cause: BIO_SIM_FS indexed a const ivec2 array with a dynamic index, which WebKit GLSL ES 3.00 does not link, so the page swapped stale GRID textures. Fix: n8() offsets, a CPU step with the same rules where the program still fails (?biocpu forces it), stop with a result card when 1 strain is left, flask 12 steps a second. Added Clear (#btn-clear, #bio-clear) for the OWNER ask of an empty board (GRN-IN-80). Ran GRN-AC-28, GRN-AC-50 to GRN-AC-54 on c5c4bce, GRN-AC-51 and GRN-AC-52 again on the CPU path.",
+   "criterion": "acceptance.cue GRN-AC-28, GRN-AC-50 to GRN-AC-54",
+   "result": "6 of 6 PASS, CPU path 2 of 2 PASS (checks.cue GRN-AC-28/run-4, GRN-AC-50/run-2 to GRN-AC-53/run-2, GRN-AC-54/run-1).",
+   "status": "PASS",
+   "fail-state-info": "The WebKit cause is inferred from the video and the GLSL ES 3.00 rules; no WebKit browser runs in the container, so the OWNER confirms it on the iPad (GRN-VAL-AC01).",
+   "time-source": "container clock"
   }
  ]
 }
