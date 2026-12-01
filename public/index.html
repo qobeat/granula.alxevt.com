@@ -3223,7 +3223,7 @@
         popover.innerHTML = html;
         popover.classList.add('open');
         popover.setAttribute('aria-hidden', 'false');
-        if (type === 'drop') {
+        if (type === 'drop' || type === 'preset') {
           bindDropControls();
         }
       }
@@ -4995,7 +4995,8 @@
         }
 
         // The simulation always runs: no pause control (OWNER GRN-IN-28, GRN-IN-29)
-        runSimSteps(state.stepsPerFrame);
+        // Bigger GRIDS take fewer steps a frame, so one frame costs at most 4 times the 512 GRID (GRN-REQ-49)
+        runSimSteps(GRID_SIZE >= 2048 ? 12 : GRID_SIZE >= 1024 ? 24 : state.stepsPerFrame);
         if (state.frameCount % 3 === 0) {
           sampleAvalancheActivity();
         }
