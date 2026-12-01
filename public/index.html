@@ -94,12 +94,6 @@
       cursor: pointer;
     }
 
-    .quick-divider {
-      width: 1px;
-      height: 16px;
-      background: var(--glass-border);
-      flex-shrink: 0;
-    }
 
     .hud-drops-breakdown {
       color: var(--text-secondary);
@@ -159,6 +153,12 @@
       font-variant-numeric: tabular-nums;
       font-weight: 500;
       color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .hud-bar .game-level-badge,
+    .hud-bar .hud-sub {
+      white-space: nowrap;
     }
 
     .hud-sep {
@@ -617,62 +617,10 @@
     }
 
 
-    /* Bar above the dock: drop counter and colour scheme switch; the grain amounts 1..128 live in the drops menu (OWNER GRN-IN-24, GRN-IN-27) */
-    .quick-bar {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 6px;
-      border-radius: 999px;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(22px) saturate(175%);
-      -webkit-backdrop-filter: blur(22px) saturate(175%);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      max-width: calc(100vw - 24px);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
 
-    .quick-bar::-webkit-scrollbar {
-      display: none;
-    }
 
-    .schema-switch {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      height: 28px;
-      padding: 0 10px 0 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-primary);
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-    }
 
-    .schema-switch:hover {
-      background: rgba(255, 255, 255, 0.13);
-      border-color: var(--accent);
-    }
-
-    .schema-switch svg { width: 13px; height: 13px; flex-shrink: 0; }
-    .seed-switch {
-      background: rgba(223, 142, 88, 0.14);
-      border-color: rgba(223, 142, 88, 0.28);
-      color: #f8cca8;
-      font-variant-numeric: tabular-nums;
-    }
-    .seed-switch.open { background: rgba(223, 142, 88, 0.26); }
     .hud-drops-pill { cursor: default; }
-    .schema-switch:active {
-      transform: scale(0.96);
-    }
 
     .schema-dots {
       display: inline-flex;
@@ -1211,17 +1159,19 @@
         display: none;
       }
       .hud-bar {
-        gap: 7px;
-        padding: 5px 6px 5px 12px;
+        gap: 6px;
+        padding: 5px 6px 5px 10px;
+        font-size: 12px;
+      }
+      .hud-bar .hud-drops-pill {
+        padding: 0 2px 0 4px;
+        gap: 5px;
       }
       .hud-drops-breakdown {
         display: none;
       }
       .zoom-rail {
         right: 10px;
-      }
-      .schema-switch-name {
-        display: none;
       }
       .game-xp-track {
         display: none;
@@ -1233,7 +1183,7 @@
   <canvas id="gl-canvas"></canvas>
 
   <div class="hud-top">
-    <!-- One top control (OWNER GRN-IN-27): field status, cell inspector and game progress -->
+    <!-- One top control holds every board stat (OWNER GRN-IN-27, GRN-IN-84): field status, zoom, cell inspector, drop counter, game progress -->
     <div class="hud-pill hud-bar">
       <span id="status-dot" class="hud-dot"></span>
       <span id="grain-count" class="hud-stat">65 536 зёрен</span>
@@ -1244,6 +1194,13 @@
       <div id="cell-inspector" class="cell-inspector">
         <span id="inspector-swatch" class="swatch-mini"></span>
         <span id="inspector-text">0 зёрен · Лагуна</span>
+      </div>
+      <span class="hud-sep"></span>
+      <div id="drops-hud-pill" class="hud-drops-pill" title="Счётчик сбросов по типам касаний">
+        <span id="drops-total-stat" class="hud-stat">Сбросов: 0</span>
+        <span class="hud-sep"></span>
+        <span id="drops-breakdown" class="hud-drops-breakdown">Тап 0 · Вед. 0 · Удерж. 0</span>
+        <button id="reset-drops-btn" class="hud-drops-reset" title="Сбросить счётчик касаний" aria-label="Сбросить счётчик касаний">↺</button>
       </div>
       <span class="hud-sep"></span>
       <button id="game-hud-pill" class="hud-game-pill" type="button" title="Испытания, Блиц 30с и награды">
@@ -1306,22 +1263,7 @@
   <div class="dock-wrap">
     <div id="popover" class="popover" role="dialog" aria-hidden="true"></div>
 
-    <div class="quick-bar" role="group" aria-label="Зёрна за касание и счётчик бросков">
-      <button id="btn-drop" class="schema-switch seed-switch" type="button" data-menu="drop" title="Количество зёрен за касание">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-        </svg>
-        <span id="label-drop">+64</span>
-      </button>
-      <span class="quick-divider"></span>
-      <div id="drops-hud-pill" class="hud-drops-pill" title="Счётчик сбросов по типам касаний">
-        <span id="drops-total-stat" class="hud-stat">Сбросов: 0</span>
-        <span class="hud-sep"></span>
-        <span id="drops-breakdown" class="hud-drops-breakdown">Тап 0 · Вед. 0 · Удерж. 0</span>
-        <button id="reset-drops-btn" class="hud-drops-reset" title="Сбросить счётчик касаний" aria-label="Сбросить счётчик касаний">↺</button>
-      </div>
-    </div>
-
+    <!-- One bottom line holds every configuration control (OWNER GRN-IN-84): Rule, Presets, drop amount, Palette -->
     <div class="dock" role="toolbar" aria-label="Управление симуляцией">
       <button id="btn-rule" class="dock-btn" data-menu="rule" title="Правило автомата">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1339,6 +1281,13 @@
           <path d="M3 3v5h5"/>
         </svg>
         <span class="btn-label-hide-xs">Пресеты</span>
+      </button>
+
+      <button id="btn-drop" class="dock-btn seed-btn" type="button" data-menu="drop" title="Количество зёрен за касание">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+        </svg>
+        <span id="label-drop">+64</span>
       </button>
 
       <button id="btn-material" class="dock-btn" data-menu="material" title="Фактурная палитра">
@@ -1433,7 +1382,6 @@
         ['#recenter-btn', null, { title: 'Centre the tablet (0)', 'aria-label': 'Centre the tablet' }],
         ['#sound-toggle-btn', null, { title: 'Grain and avalanche sound (on/off)', 'aria-label': 'Toggle sound' }],
         ['#hint-toast', 'Tap — drop grains · Pinch or wheel — zoom · Hover or long-press a button — hint'],
-        ['.quick-bar', null, { 'aria-label': 'Grains per touch and drop counter' }],
         ['.dock', null, { 'aria-label': 'Simulation controls' }],
         ['#btn-rule', null, { title: 'Automaton rule' }],
         ['#btn-material', null, { title: 'Textured palette' }],
@@ -2317,6 +2265,11 @@
       // Only the box of unstable CELLS (plus one CELL) is stepped, so a settled field costs nothing.
       // ------------------------------------------------------------
       const FORCE_CPU = new URLSearchParams(location.search).has('cpu');
+      // ?gpufault=<init|run><0|1> drops the simulation's writes into texture 0 or 1, as the iPad did: init from the start (the self-test
+      // must catch it), run after the self-test (the run-time guard must catch it). For the acceptance checks only.
+      const GPU_FAULT = new URLSearchParams(location.search).get('gpufault');
+      const GPU_FAULT_IDX = GPU_FAULT && GPU_FAULT.endsWith('1') ? 1 : 0;
+      let gpuFaultOn = !!GPU_FAULT && GPU_FAULT.startsWith('init');
       let cpu = null;
 
       function ruleThreshold(r) { return r === 1 ? 6 : (r >= 2 ? 2 : 4); }
@@ -2416,6 +2369,31 @@
         if (cpu.live) { cpu.x0 = bx0; cpu.y0 = by0; cpu.x1 = bx1; cpu.y1 = by1; }
       }
 
+      // Runtime guard for a GPU that passed the self-test: dropped GRAINS that leave the GRID sum exactly unchanged (or zero) mean the
+      // simulation's writes are lost, as on the OWNER's iPad (GRN-IN-83); the field then moves to the CPU engine with its current GRID.
+      // Unstable CELLS that do not topple over several samples mean the same.
+      const gpuWatch = { base: null, pending: 0, stall: 0 };
+      function switchToCpu(reason) {
+        const grid = readGrid();
+        cpu = createCpuEngine();
+        uploadGrid(grid);
+        diag('engine: CPU, switched at run time: ' + reason);
+      }
+      function checkGpuSum(sum) {
+        if (!cpu && gpuWatch.base !== null && gpuWatch.pending > 0 && (sum === gpuWatch.base || sum === 0)) {
+          switchToCpu(`${gpuWatch.pending} dropped GRAINS left the GRID sum at ${sum}`);
+        }
+        gpuWatch.base = sum;
+        gpuWatch.pending = 0;
+      }
+      function checkGpuStall(topples, active) {
+        gpuWatch.stall = (!cpu && active > 0 && topples === 0) ? gpuWatch.stall + 1 : 0;
+        if (gpuWatch.stall >= 4) {
+          gpuWatch.stall = 0;
+          switchToCpu(`${active} unstable CELLS did not topple in 4 samples`);
+        }
+      }
+
       // Copies the changed rectangle of the JS GRID into the texture the display reads
       function cpuFlush() {
         if (!cpu || !cpu.dirty) return;
@@ -2494,7 +2472,7 @@
           gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
           gl.uniform1i(stateLoc, 0);
           gl.uniform1ui(seedLoc, (state.frameCount * 97 + i * 31) >>> 0);
-          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          if (!(gpuFaultOn && nextIdx === GPU_FAULT_IDX)) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
           curIdx = nextIdx;
         }
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -2517,6 +2495,7 @@
           gl.texSubImage2D(gl.TEXTURE_2D, 0, cx, cy, 1, 1, gl.RED_INTEGER, gl.UNSIGNED_INT, single);
         }
         state.totalGrains += amount;
+        gpuWatch.pending += amount;
         if (touchKind && state.dropStats[touchKind] !== undefined) {
           state.dropStats[touchKind] += 1;
           state.dropStats.grains += amount;
@@ -2611,6 +2590,8 @@
           state.totalGrains = sum;
         }
         clearOdometer();
+        gpuWatch.base = state.totalGrains;
+        gpuWatch.pending = 0;
         if (typeof onPresetApplied === 'function') onPresetApplied();
         updateHUD();
       }
@@ -3591,6 +3572,7 @@
         const buf = readGrid();
         let sum = 0;
         for (let i = 0; i < buf.length; i++) sum += buf[i];
+        checkGpuSum(sum);
         state.totalGrains = sum;
         updateHUD();
       }
@@ -3598,6 +3580,7 @@
       // Called every few frames: exact topple count from the odometer reduction
       function sampleAvalancheActivity() {
         const { topples, active } = measureActivity();
+        checkGpuStall(topples, active);
         const now = performance.now();
         gameRuntime.liveAvalanche = active;
         document.getElementById('status-dot').classList.toggle('live', active > 0);
@@ -4019,6 +4002,7 @@
       }
 
       const selfTestFail = gpuSelfTest();
+      if (GPU_FAULT !== null) gpuFaultOn = true;
       if (selfTestFail || FORCE_CPU) cpu = createCpuEngine();
       if (DIAG) {
         const dbg = gl.getExtension('WEBGL_debug_renderer_info');
