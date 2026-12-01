@@ -67,7 +67,7 @@ objectives: [ID=string]: #OBJECTIVE & {
 objectives: "GRN-O1": {
 	criticality:              "HIGH"
 	statement:                "Type: Function. Gist: interactive sandpile. Must: Simulate and render the sandpile with DROP, TOPPLE RULE, PALETTE and PRESET controls."
-	"verification-directive": "Criteria of GRN-REQ-01 to GRN-REQ-03, GRN-REQ-05, GRN-REQ-06, GRN-REQ-09 to GRN-REQ-20 and GRN-REQ-26 to GRN-REQ-28."
+	"verification-directive": "Criteria of GRN-REQ-01 to GRN-REQ-03, GRN-REQ-05, GRN-REQ-06, GRN-REQ-09 to GRN-REQ-20 and GRN-REQ-26 to GRN-REQ-29."
 	"goal-rationale":         "The simulator is the PRODUCT (GRN-NEED-01)."
 	"component-name":         "simulator-page"
 }
@@ -189,7 +189,7 @@ requirements: "GRN-REQ-14": {
 }
 requirements: "GRN-REQ-15": {
 	slug: "drop-counter", "parent-id": "GRN-O1", criticality: "LOW"
-	statement:                "Type: Function. Gist: drop counter. Must: The drop counter, in the bar above the dock beside the drop button, counts tap, drag and hold drops; its reset button and the drop menu Reset zero the counts without opening a menu; clicking the counter opens no menu, the drop button opens the drop menu (OWNER GRN-IN-27, GRN-IN-50, GRN-IN-77)."
+	statement:                "Type: Function. Gist: drop counter. Must: The drop counter, in the top bar beside the cell inspector, counts tap, drag and hold drops; its reset button and the drop menu Reset zero the counts without opening a menu; clicking the counter opens no menu, the drop button of the dock opens the drop menu (OWNER GRN-IN-27, GRN-IN-50, GRN-IN-77, GRN-IN-84)."
 	"goal-rationale":         "The counter shows how the pile was built."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
 	revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-17"
@@ -233,16 +233,22 @@ requirements: "GRN-REQ-26": {
 	"iso-rationale":          "ISO/IEC 25010 appropriateness recognizability."
 }
 requirements: "GRN-REQ-27": {
-	slug: "control-hints", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
-	statement:                "Type: Function. Gist: control hints. Must: Every control of the dock, the bar above it, the zoom rail and the top bar shows a hint balloon on mouse hover, keyboard focus or a long press, which explains the control and ends with the codes of the acceptance criteria that test it (Test: GRN-AC-NN); a long press shows the hint without activating the control (OWNER GRN-IN-24, GRN-IN-26)."
+	slug: "control-hints", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-17"
+	statement:                "Type: Function. Gist: control hints. Must: Every control of the dock, the zoom rail and the top bar shows a hint balloon on mouse hover, keyboard focus or a long press, which explains the control and ends with the codes of the acceptance criteria that test it (Test: GRN-AC-NN); a long press shows the hint without activating the control (OWNER GRN-IN-24, GRN-IN-26)."
 	"goal-rationale":         "The OWNER maps each control to its test while validating; visitors learn a control without trying it."
 	"iso-rationale":          "ISO/IEC 25010 appropriateness recognizability and learnability."
 }
 requirements: "GRN-REQ-28": {
 	slug: "control-layout", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-17"
-	statement:                "Type: Function. Gist: control layout. Must: The top of the page holds one control, centred: GRAIN total and zoom, the cell inspector and the game segment; the bar above the dock holds the drop button and the drop counter; the dock holds Rule, Presets and the palette button in that order; no control appears twice (OWNER GRN-IN-27, GRN-IN-50, GRN-IN-76, GRN-IN-77)."
+	statement:                "Type: Function. Gist: control layout. Must: Every board stat is in one control at the top of the page, centred: GRAIN total, zoom, the cell inspector, the drop counter and the game segment; every configuration control is in the dock, one bottom line: Rule, Presets, the drop button and the palette button in that order; no bar between them; no control appears twice (OWNER GRN-IN-27, GRN-IN-50, GRN-IN-76, GRN-IN-77, GRN-IN-84)."
 	"goal-rationale":         "One top control mirrors the centred dock and leaves the field free."
 	"iso-rationale":          "ISO/IEC 25010 user interface aesthetics."
+}
+requirements: "GRN-REQ-29": {
+	slug: "engine-fallback", "parent-id": "GRN-O1", criticality: "HIGH", revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-17"
+	statement:                "Type: Function. Gist: works on every WebGL2 browser. Must: The field drops, topples and follows rule changes on a browser whose GPU loses the simulation's writes (iPad WebKit): at start a self-test steps known GRIDS of the 4 rules through both textures and compares them with a CPU engine of the same rules; a difference, a GL error or a missing program, and at run time a drop that leaves the GRID sum unchanged or unstable CELLS that do not topple in 4 samples, move the field to the CPU engine with its GRID and the lost drops; GRID reads use RGBA_INTEGER; ?cpu forces the CPU engine and ?diag shows renderer, programs, framebuffers, self-test and engine (OWNER GRN-IN-80, GRN-IN-81, GRN-IN-83)."
+	"goal-rationale":         "On the OWNER's iPad a tap and a rule change did nothing and the Colonies flask flickered: one ping-pong texture stayed stale."
+	"iso-rationale":          "ISO/IEC 25010 compatibility (interoperability) and fault tolerance."
 }
 
 // Game layer (GRN-O2)
@@ -313,7 +319,7 @@ capabilities: "simulation": {
 	"objective-id": "GRN-O1", "target-actors": ["visitor"], surface: "https://HOSTNAME"
 	"intended-outcome": "A visitor drops GRAINS and explores TOPPLE RULES, PALETTES, PRESETS and the view."
 	conditions:         "A browser with WebGL2."
-	"requirement-refs": ["GRN-REQ-01", "GRN-REQ-02", "GRN-REQ-03", "GRN-REQ-05", "GRN-REQ-06", "GRN-REQ-09", "GRN-REQ-10", "GRN-REQ-11", "GRN-REQ-12", "GRN-REQ-13", "GRN-REQ-14", "GRN-REQ-15", "GRN-REQ-16", "GRN-REQ-17", "GRN-REQ-18", "GRN-REQ-19", "GRN-REQ-20", "GRN-REQ-26", "GRN-REQ-27", "GRN-REQ-28"]
+	"requirement-refs": ["GRN-REQ-01", "GRN-REQ-02", "GRN-REQ-03", "GRN-REQ-05", "GRN-REQ-06", "GRN-REQ-09", "GRN-REQ-10", "GRN-REQ-11", "GRN-REQ-12", "GRN-REQ-13", "GRN-REQ-14", "GRN-REQ-15", "GRN-REQ-16", "GRN-REQ-17", "GRN-REQ-18", "GRN-REQ-19", "GRN-REQ-20", "GRN-REQ-26", "GRN-REQ-27", "GRN-REQ-28", "GRN-REQ-29"]
 	"realization-refs": ["GRN-COMP-01"]
 }
 capabilities: "game-layer": {
