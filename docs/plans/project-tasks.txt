@@ -7,7 +7,7 @@ Terminal tasks stay registered. current-tasks.txt is the derived view of the TAS
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-TASKS
   file-id: GRN-PROJECT-TASKS
-  file-version: 0.0.5
+  file-version: 0.0.8
   project-id: GRN
   file-purpose: Own all GRN activities and tasks, open and terminal.
   file-type: PROJECT_TASKS
@@ -204,3 +204,199 @@ Tag: GRN-T-20
   FailStatusInfo: ""
   activity-id: ACT-06
   intent-id: GRN-IN-34 "create change contract using contract template and change protocol using protocol template"
+Tag: GRN-T-21
+  endtime: 2026-12-01T11:53:16Z
+  state: done
+  directive: Research gameplay modes that teach real-life control problems (spread, swarms, pandemics) and redesign the game goals; THREAD
+    "Opus-High: New Gameplay".
+  actual-outcome: Proposal of four Labs (Outbreak, Blackout, Swarm, Wildfire) delivered; the OWNER approved it (GRN-IN-40).
+  FailStatusInfo: ""
+  activity-id: ACT-04
+  intent-id: GRN-IN-35 "Please redesign game mode accordingly"; GRN-IN-36 "Do research how to make the app more useful for real life scenarios"
+Tag: GRN-T-22
+  endtime: ""
+  state: in progress
+  directive: Build the Labs foundation and the Outbreak Lab; THREAD TH-1; staged (PR #10); production after release 1.4.0 (OWNER OK GRN-IN-55).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-04
+  intent-id: GRN-IN-40
+Tag: GRN-T-23
+  endtime: 2026-12-01T11:57:09Z
+  state: done
+  directive: Verify the UI batch fd27678 (GRN-IN-24 to GRN-IN-30) on all driver criteria, release it to production and record the checks.
+  actual-outcome: 26 of 26 PASS on fd27678 (checks.cue run-3); PR #8 merged as a61b33c; GRN-AC-08 PASS, GRN-AC-07 NOT-RUN; GRN-LR-11.
+  FailStatusInfo: ""
+  activity-id: ACT-05
+  intent-id: GRN-IN-31 "when ready push to staging and then to prod"
+Tag: GRN-T-24
+  endtime: ""
+  state: in progress
+  directive: Add per-rule settings to the Rule menu: Directed direction ↘ ↙ ↖ ↗ and Manna spread 2 or 3, through one settings registry.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-32 "There should be control to set Лавина direction , other modes may also have own controls"
+Tag: GRN-T-25
+  endtime: 2026-12-01T12:07:25Z
+  state: done
+  directive: Write a report TEMPLATE that lists every TASK per THREAD with its status and SUBAGENT count, extending the gm activity-task-report
+    by reference; render the project activity report with it.
+  actual-outcome: docs/templates/thread-task-report.txt (PR #9); the report rendered to /mnt/project-files/granula/thread-task-report-2026-12-01.txt.
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-38 "Create report template for this and use it to report project activity"
+Tag: GRN-T-26
+  endtime: ""
+  state: in progress
+  directive: Rebuild the drop menu as Tap, Drag and Hold rows with hints; Tap gets 2 rows of 6 equal chips; a second click turns a touch off;
+    no Off chip, no + sign, no exact-amount input or slider; chips aligned left.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-05
+  intent-id: GRN-IN-41 to GRN-IN-46
+Tag: GRN-T-27
+  endtime: ""
+  state: in progress
+  directive: Balance the palettes and show 4 swatches; switch the language in place; open each balloon with a bold area code that titles
+    its menu; one drop control up and one palette control in the dock; balloons for every top-bar part.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-05
+  intent-id: GRN-IN-47, GRN-IN-48, GRN-IN-50, GRN-IN-53
+Tag: GRN-T-28
+  endtime: ""
+  state: in progress
+  directive: Research sandpile presets that show a known pattern or a real-life case; link each preset to a rule that it sets; Presets right of Rules.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-51 "Presets should also be linked to Rules and change Rules on selection"
+Tag: GRN-T-29
+  endtime: ""
+  state: null
+  directive: Add the cyclic rock-paper-scissors rule (three E. coli strains, Kerr et al. 2002) with presets, on the Labs cell engine.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-52 "are there evolution presets + rules combod showing bacteria ,  virus or other  species behavior"
+Tag: GRN-T-30
+  endtime: ""
+  state: null
+  directive: Add colony-growth rules, Eden and diffusion-limited aggregation, with presets, on the Labs cell engine.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-52
+Tag: GRN-T-31
+  endtime: 2026-12-01T12:41:45Z
+  state: done
+  directive: Bring project-plan.txt up to date with every release, the Labs and the biology rules; keep it current with each scope change.
+  actual-outcome: project-plan.txt 0.0.5: release 1.4.0 widened to the UI batch, phase GRN-PH-8 and milestone GRN-M-7 (1.5.0 biology), dependency GRN-PD-04.
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-54 "do you maintan project-plans.txt ? if not why?"
+Tag: GRN-T-32
+  endtime: ""
+  state: null
+  directive: Build the Blackout Lab (power grid cascades) on the Labs engine; THREAD TH-1; staging first.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-04
+  intent-id: GRN-IN-40
+Tag: GRN-T-33
+  endtime: ""
+  state: null
+  directive: Build the Swarm Lab (occupy and expand) on the Labs engine; THREAD TH-1; staging first.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-04
+  intent-id: GRN-IN-40
+Tag: GRN-T-34
+  endtime: ""
+  state: null
+  directive: Build the Wildfire Lab on the Labs engine; THREAD TH-1; staging first.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-04
+  intent-id: GRN-IN-40
+Tag: GRN-T-35
+  endtime: ""
+  state: null
+  directive: Add a symmetry challenge to the Sandbox; THREAD TH-1; PROPOSED, design after the OWNER's go-ahead.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-04
+  intent-id: GRN-IN-36
+Tag: GRN-T-36
+  endtime: ""
+  state: null
+  directive: Design an Experiments layer (Monte Carlo, A/B strategy comparison, parameter sweep); THREAD TH-1; PROPOSED, waiting for the OWNER's go-ahead.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-04
+  intent-id: GRN-IN-36
+Tag: GRN-T-40
+  endtime: 2026-12-01T13:02:47Z
+  state: done
+  directive: Give each THREAD a TH id and SINGULAR GOALS with slugs and state OPEN or CLOSE in project-plan.txt SECTION 07; TH ids in the report.
+  actual-outcome: project-plan.txt SECTION 07 THREADS; thread-task-report.txt D6 and the goals cell.
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-60, GRN-IN-61
+Tag: GRN-T-41
+  endtime: ""
+  state: in progress
+  directive: Record every OWNER request as a TASK of this FILE with its state; reference this FILE from project-contract.txt, change-contract.txt and the change protocol.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-67 to GRN-IN-70
+Tag: GRN-T-42
+  endtime: ""
+  state: null
+  directive: Add a GRID size control: 256, 512, 1024, 2048 and a portrait rectangle for phones, capped by the GPU MAX_TEXTURE_SIZE and performance; a change resets to the current preset.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-62, GRN-IN-64
+Tag: GRN-T-43
+  endtime: ""
+  state: null
+  directive: Show the percentage of occupied CELLS (at least 1 GRAIN) beside the GRAIN total of the top bar.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-63
+Tag: GRN-T-44
+  endtime: ""
+  state: in progress
+  directive: Fix the GRAIN total that exceeds the CELL count on a Manna field of 0 or 1 GRAINS per CELL; it must equal the GRID sum.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-64 to GRN-IN-66
+Tag: GRN-T-45
+  endtime: ""
+  state: in progress
+  directive: While any menu or panel is open (Drop, Rule, Presets, Palette, Labs), a click or tap on the field only closes it and drops no GRAINS.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-05
+  intent-id: GRN-IN-71
+Tag: GRN-T-46
+  endtime: ""
+  state: in progress
+  directive: Order the Rule menu by GRAINS per CELL at toppling: Manna first, then Directed, BTW 4 and Hex.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-72
+Tag: GRN-T-47
+  endtime: ""
+  state: null
+  directive: Recommendation, PROPOSED: a GitHub Action running cue vet and the back-link check on each PULL REQUEST.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-34
