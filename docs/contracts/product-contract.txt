@@ -73,5 +73,5 @@ All VERIFICATION and VALIDATION CRITERIA: product-acceptance.txt SECTION 03.
 
 SECTION 08: GOVERNANCE REFERENCES
 MANIFEST and FILE bindings: project-contract.txt SECTION 04. MODEL: product-model.txt. INVARIANTS: @gm/references/invariants.txt.
-LIFECYCLE_RECORD carrier: docs/records/lifecycle.cue; who changes a lifecycle-state to APPROVED: project-model.txt GRN-RULE-APPROVED.
+LIFECYCLE_RECORD carrier: docs/records/lifecycle.cue; who changes a lifecycle-state to APPROVED: change-contract.txt GRN-RULE-APPROVED.
 Acceptance procedure: product-acceptance.txt.

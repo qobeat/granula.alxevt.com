@@ -1,7 +1,7 @@
 # PRODUCT ACCEPTANCE
 Template: @gm/references/templates/product-acceptance.txt. Records: docs/records/acceptance.cue (SCOPE, criteria, index),
 docs/records/checks.cue (VERIFICATION results) and docs/records/validations.cue (VALIDATION results), vetted with cue against @gm/references/schemas/.
-Criteria are FIXTURE INSTRUCTIONS (project-contract.txt SECTION 04 GM ADAPTATIONS); the steps that run them: project-model.txt SECTION 05.
+Criteria are FIXTURE INSTRUCTIONS (project-contract.txt SECTION 04 GM ADAPTATIONS); the steps that run them: the CHANGE-PROTOCOL PE5, PE6 and PE8 (docs/protocols/change.txt).
 
 SECTION 01: FILE METADATA
   file-id: GRN-PRODUCT-ACCEPTANCE
