@@ -4174,7 +4174,7 @@
           },
           state() {
             return JSON.parse(JSON.stringify({
-              ruleId: state.ruleId, paletteId: state.paletteId, panMode: state.panMode,
+              engine: cpu ? 'CPU' : 'GPU', ruleId: state.ruleId, paletteId: state.paletteId, panMode: state.panMode,
               dropAmount: state.dropAmount, dragDropAmount: state.dragDropAmount, holdDropAmount: state.holdDropAmount,
               zoom: state.zoom, camX: state.camX, camY: state.camY, totalGrains: state.totalGrains, dropStats: state.dropStats,
               lang, soundEnabled
