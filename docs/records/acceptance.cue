@@ -153,9 +153,10 @@ criteria: "GRN-AC-19": {
 }
 criteria: "GRN-AC-20": {
 	"owner-ref": "GRN-REQ-20"
-	inputs: ["Presets center65k, center262k, center1m, identity, random3, clear"]
-	action:            "Apply the preset and read gridSum in the same task; read state()."
-	"expected-result": "PASS when totalGrains equals gridSum, and gridSum is 65536, 262144, 1048576, above 0 under BTW 4, between 524288 and 786432, and 0 respectively. FAIL otherwise."
+	"source-refs": ["GRN-REQ-20", "GRN-IN-98"]
+	inputs: ["a fresh page load, read 1 s after the test hook appears", "Presets center65k, center262k, center1m, identity, random3, clear"]
+	action:            "Load the page, read gridSum, unstable CELLS and state(); then apply each preset and read gridSum in the same task; read state()."
+	"expected-result": "PASS when the fresh page has gridSum 0, totalGrains 0 and no unstable CELL, and for each preset totalGrains equals gridSum, and gridSum is 65536, 262144, 1048576, above 0 under BTW 4, between 524288 and 786432, and 0 respectively. FAIL otherwise."
 }
 criteria: "GRN-AC-21": {
 	"owner-ref": "GRN-REQ-21"
@@ -183,9 +184,9 @@ criteria: "GRN-AC-24": {
 }
 criteria: "GRN-AC-25": {
 	"owner-ref": "GRN-REQ-25"
-	inputs: ["1 click on the GRID and the schema switch", "page reload", "init script making Storage getItem and setItem throw"]
+	inputs: ["1 click on the GRID and palette 2 from the palette control of the dock", "page reload", "init script making Storage getItem and setItem throw"]
 	action:            "Earn progress, read game(), reload, read game(). In a new context with throwing storage click the GRID and wait 1.5 s."
-	"expected-result": "PASS when XP, totalDrops and visitedPalettes match after reload, and with throwing storage there are 0 page errors and totalGrains is 65600. FAIL otherwise."
+	"expected-result": "PASS when XP, totalDrops and visitedPalettes match after reload, and with throwing storage there are 0 page errors and totalGrains is 64 (one tap on the empty opening GRID, GRN-IN-98). FAIL otherwise."
 }
 criteria: "GRN-AC-26": {
 	"owner-ref": "GRN-REQ-26"
@@ -206,10 +207,10 @@ criteria: "GRN-AC-28": {
 	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #zoom-readout, #cell-inspector, #drops-hud-pill and #game-hud-pill, centred within 2 px, inside the viewport and with no content wider than the bar; the dock holds #btn-rule, #btn-preset, #btn-drop and #btn-material in that order on one line; and no .quick-bar, .quick-chip or #btn-schema-toggle is on the page. FAIL otherwise."
 }
 criteria: "GRN-AC-31": {
-	"owner-ref": "GRN-REQ-31", "source-refs": ["GRN-REQ-31", "GRN-IN-80", "GRN-IN-81", "GRN-IN-83"]
-	inputs: ["?test&diag with nothing, ?gpufault=init0, init1, run0, run1 (the simulation's writes into texture 0 or 1 are lost from the start or after the self-test) and ?cpu", "Presets > Empty field", "drop menu chip 64", "a tap at the centre, then a tap 40 px right"]
-	action:            "For each query: empty the field, set 64, tap the centre and let it settle; read gridSum; tap 40 px right; wait until no CELL is unstable and the total equals gridSum; read gridSum, the total and the ?diag panel."
-	"expected-result": "PASS when the second tap adds exactly 64 to gridSum and the total equals gridSum, the panel names the renderer and the self-test result, the engine is GPU without a query and CPU with each fault and with ?cpu, and no page error occurs. FAIL otherwise."
+	"owner-ref": "GRN-REQ-31", "source-refs": ["GRN-REQ-31", "GRN-IN-80", "GRN-IN-81", "GRN-IN-83", "GRN-IN-100"]
+	inputs: ["?test&diag with nothing, ?gpufault=init0, init1, run0, run1 (the simulation's writes into texture 0 or 1 are lost from the start or after the self-test) and ?cpu", "Presets > Empty field", "drop menu chip 64", "a tap at the centre, then a tap 40 px right", "?test&diag with nothing under BTW 4 and Manna, and ?gpufault=state0, state1 (only the GRID writes into texture 0 or 1 are lost after the self-test, the odometer still counts)", "Presets > 262 144 GRAINS in the centre"]
+	action:            "For each of the first queries: empty the field, set 64, tap the centre and let it settle; read gridSum; tap 40 px right; wait until no CELL is unstable and the total equals gridSum; read gridSum, the total and the ?diag panel. For each of the last queries: apply the 262 144 preset, wait 12 s, read the unstable CELLS, wait 4 s, read them again with gridSum, the total and the panel."
+	"expected-result": "PASS when the second tap adds exactly 64 to gridSum and the total equals gridSum, the panel names the renderer and the self-test result, the engine is GPU without a query and CPU with each fault and with ?cpu; the 262 144 preset keeps gridSum and the total at 262 144 and its unstable count changes between the reads, on the GPU without a query and on the CPU with state0 and state1; and no page error occurs. FAIL otherwise."
 }
 criteria: "GRN-VAL-AC01": {
 	"owner-ref": "GRN-NEED-01", "source-refs": ["GRN-NEED-01"], method: "DEMONSTRATION"
@@ -228,27 +229,29 @@ let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
 let RUN5 = ["01", "02", "04", "05", "06", "09", "10", "11", "13", "14", "15", "18", "19", "21", "22", "26", "27", "28", "31"]
 // Run-9: the criteria of RUN9 on patch 1.3.2 (checks.cue run-9) replace their earlier checks.
 let RUN9 = ["16", "17", "18", "26"]
-let RUN = {for n in list.Concat([REQ_O1, REQ_O2]) {"\(n)": [if list.Contains(RUN9, n) {"run-9"}, if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
+// Run-11: the criteria of RUN11 on patch 1.3.3 (checks.cue run-11) replace their earlier checks.
+let RUN11 = ["02", "04", "10", "20", "22", "25", "31"]
+let RUN = {for n in list.Concat([REQ_O1, REQ_O2]) {"\(n)": [if list.Contains(RUN11, n) {"run-11"}, if list.Contains(RUN9, n) {"run-9"}, if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
 
 acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 	"contract-ref":  C
 	"scope-ref":     "GRN-SCOPE-ACCEPTANCE"
 	"acceptance-refs": []
 	"activation-conditions": ["VALIDATION GRN-VAL-AC01 by the OWNER"]
-	"candidate-ref":         "qobeat/granula.alxevt.com@bb4fb006ca0d1fc21c5204b6bff52b4f9355fde0"
+	"candidate-ref":         "qobeat/granula.alxevt.com@d5094647b8feb39ba83bcd3d7e1f0f13b5e21815"
 }
 acceptanceIndex: "GRN-ACC-01": {
 	"capability-ref": "simulation"
 	"check-refs": [for n in REQ_O1 {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-9 on bb4fb00, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on 1.3.2."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-11 on d509464 and 450dcdc, run-9 on bb4fb00, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on 1.3.3."
 	"criteria-refs": list.Concat([[for n in REQ_O1 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-02": {
 	"capability-ref": "game-layer"
 	"check-refs": [for n in REQ_O2 {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-9 on bb4fb00, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on 1.3.2."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-11 on d509464 and 450dcdc, run-9 on bb4fb00, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on 1.3.3."
 	"criteria-refs": list.Concat([[for n in REQ_O2 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-03": {

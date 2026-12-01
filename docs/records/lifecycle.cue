@@ -220,3 +220,16 @@ lifecycle: "GRN-LR-18": {
 	"recorded-at": "2026-12-01T18:55:00Z"
 	"reason": "Patch 1.3.2: along an axis on which the GRID fits the screen a pan may move it while it stays wholly on screen, so a two-finger drag on a phone in portrait moves the field up and down; recentre, Overview, 0 and Home still centre it. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }
+lifecycle: "GRN-LR-19": {
+	"subject-ref": "requirements.cue GRN-REQ-20 and GRN-REQ-31 revision 0.0.7; acceptance.cue GRN-AC-20, GRN-AC-25 and GRN-AC-31."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-18"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-98", "GRN-IN-100"]
+	"evidence-refs": ["trace.json#grn_patch133"]
+	"recorded-at": "2026-12-01T20:20:00Z"
+	"reason": "Patch 1.3.3: the page opens on an empty GRID with a HUD total of 0 instead of 65 536 GRAINS toppling in the centre, so nothing plays before the first drop or preset; the 65 536 preset stays in the Presets menu. On the OWNER's iPad the 262 144 preset froze after one step while the odometer still counted: the self-test adds a pile of that size and, during an AVALANCHE, a GPU step is compared with the CPU engine's step. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+}
