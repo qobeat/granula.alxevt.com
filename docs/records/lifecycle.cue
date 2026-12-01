@@ -94,3 +94,18 @@ lifecycle: "GRN-LR-06": {
 	"recorded-at": "2026-12-01T09:48:34Z"
 	"reason": "Revision 0.0.3 splits the controls into singular REQUIREMENTS with one FIXTURE criterion each and brings the contracts into the gm sections. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }
+
+lifecycle: "GRN-LR-07": {
+	"subject-ref": "GRN-LR-06 subject (requirements.cue and acceptance.cue revision 0.0.3 with the contracts of PR #4)"
+	"subject-revision": "0.0.3"
+	"previous-record-ref": "GRN-LR-06"
+	"previous-state": "PROPOSED"
+	"requested-state": "APPROVED"
+	"recorded-state": "APPROVED"
+	"deciding-actor-refs": ["PO"]
+	"decision-source-refs": ["GRN-IN-17", "PR #4 merged into main as 28a740f"]
+	"evidence-refs": ["trace.json#grn_prod_check_pr4"]
+	"recorded-at": "2026-12-01T10:13:23Z"
+	"decided-at": "2026-12-01T10:12:22Z"
+	"reason": "GRN-LR-06 named the merge of its PULL REQUEST as the PO approval; the OWNER approved all merges in GRN-IN-17."
+}

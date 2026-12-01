@@ -96,13 +96,13 @@ requirements: [ID=string]: #REQUIREMENT & {
 	"superseded-by":         null
 	"verified-in-baseline":  null
 	"validated-in-baseline": null
-	"lifecycle-state":       *"PROPOSED" | "APPROVED"
+	"lifecycle-state":       *"APPROVED" | "PROPOSED"
 	"req-type":              *"COMPONENT" | "CROSSCUTTING"
 	"root-type":             *"PRODUCT" | "SYSTEM"
 	"component-name":        *"simulator-page" | string
 	iso:                     *"STD-25010" | string
 	"validation-directive":  *"Criterion GRN-VAL-AC01: the OWNER uses this control on a phone and a desktop and reports PASS or the failing step." | string
-	"lifecycle-record-ref":  *"docs/records/lifecycle.cue GRN-LR-06" | string
+	"lifecycle-record-ref":  *"docs/records/lifecycle.cue GRN-LR-07" | string
 	"verification-directive": *"Run criterion \(strings.Replace(ID, "REQ", "AC", 1)) of docs/records/acceptance.cue in headless Chromium with SwiftShader WebGL2 on public/index.html?test (the __granulaTest hook); record its #CHECK_RESULT with the candidate commit in docs/records/checks.cue." | string
 }
 

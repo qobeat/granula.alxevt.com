@@ -389,6 +389,18 @@
    "status": "PASS",
    "fail-state-info": "",
    "time-source": "GitHub PR creation time"
+  },
+  {
+   "id": "grn_prod_check_pr4",
+   "start": "2026-12-01T10:12:22Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "PR #4 merged into main as 28a740f (OWNER GRN-IN-17); ran GRN-AC-07 on https://granula.alxevt.com in the built-in browser and GRN-AC-08 from the GitHub check runs of 28a740f.",
+   "criterion": "acceptance.cue GRN-AC-07, GRN-AC-08",
+   "result": "Both PASS: production serves the candidate index.html (sha256 d86cd0f1); Workers Builds: granula success at 10:13:01Z. Approval of revision 0.0.3 recorded as GRN-LR-07.",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "GitHub merged_at and check run completed_at"
   }
  ]
 }
