@@ -1,0 +1,57 @@
+# CURRENT TASKS
+Template: @gm/references/templates/current-tasks.txt; records per @gm/references/schemas/current-tasks.cue.
+Record convention: Tag is the record id; in section 5 Tag is the task-id of the row it extends (docs/records/governance.cue #CURRENT_TASK_ASSIGNMENT).
+Writer: the PM. A derived view: change project-tasks.txt first, then regenerate this file. A row grants no dispatch authority.
+
+1. FILE METADATA
+Tag: GRN-CURRENT-TASKS
+  file-id: GRN-CURRENT-TASKS
+  file-version: 0.0.1
+  project-id: GRN
+  file-purpose: Show the GRN TASKS not yet done or failed, with their holder, blocker and wait time.
+  file-type: CURRENT_TASKS
+  normative-sources: docs/plans/project-tasks.txt; docs/plans/project-works.txt; docs/records/governance.cue
+
+2. VIEW
+Tag: GRN-CURRENT-VIEW
+  view-kind: CURRENT-TASKS
+  scope: every project-tasks.txt TASK whose state is null or "in progress"
+  build-ref: product version 1.0.0
+  generated-at: 2026-12-01T01:20:00Z
+
+3. SOURCE REVISIONS
+Tag: GRN-CURRENT-SRC-01
+  path: docs/plans/project-tasks.txt
+  revision: file-version 0.0.1
+
+4. ROWS
+Common: FailStatusInfo "".
+Tag: GRN-T-05
+  state: null
+Tag: GRN-T-06
+  state: null
+Tag: GRN-T-07
+  state: null
+
+5. ASSIGNMENTS
+Tag: GRN-T-05
+  pr: "-"
+  type: DELIVERY
+  who-work: "DEV-LEAD: not handed off"
+  wait-time: UNKNOWN
+  blocked-by: OWNER, GRN-M-1
+  question: Is the first PULL REQUEST merged into main?
+Tag: GRN-T-06
+  pr: "-"
+  type: VERIFICATION
+  who-work: "DEV-LEAD: not handed off"
+  wait-time: UNKNOWN
+  blocked-by: DEV-LEAD, GRN-T-05
+  question: Is the custom domain attached?
+Tag: GRN-T-07
+  pr: "-"
+  type: VALIDATION
+  who-work: "OWNER: not handed off"
+  wait-time: UNKNOWN
+  blocked-by: DEV-LEAD, GRN-T-06
+  question: Do GRN-C06 and GRN-C07 PASS?

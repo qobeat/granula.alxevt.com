@@ -1,0 +1,46 @@
+# SYSTEM COMPONENTS
+Template: @gm/references/templates/system-components.txt; records per @gm/references/schemas/system-components.cue.
+Record convention: Tag is the record id. A Common line gives the mandatory field values shared by every record of its section.
+An omitted optional or conditional field does not apply. Requirement statements stay in product-contract.txt.
+
+1. FILE METADATA
+Tag: GRN-SYSTEM-COMPONENTS
+  file-id: GRN-SYSTEM-COMPONENTS
+  file-version: 0.0.1
+  project-id: GRN
+  file-purpose: Own GRN component identities and their specifications, interfaces and implementation locations.
+  file-type: SYSTEM_COMPONENTS
+  normative-sources: system-contract.txt; product-contract.txt
+  lifecycle-state: PROPOSED
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
+
+2. SCOPE
+Tag: GRN-SCOPE-COMPONENTS
+  scope-id: GRN-SCOPE-COMPONENTS
+  purpose: Decompose GRN-DESIGN-01 into bounded components.
+  in-scope: public/, wrangler.toml, the Cloudflare RESOURCES of project-contract.txt DEPLOYMENT.
+  out-of-scope: visitor browsers.
+
+3. COMPONENTS
+Common: revision 0.0.1; design-ref GRN-DESIGN-01.
+Tag: GRN-COMP-01
+  name: Simulator page
+  purpose: Simulate, render and gamify the sandpile in the browser.
+  responsibility: GRID textures and simulation shader; display shader with PALETTES; DROP, zoom and pan input; PRESETS; GAME LAYER; Web Audio synth.
+  interfaces: browser DOM, WebGL2, Web Audio, localStorage key of GAME_STORAGE_KEY.
+  implementation-refs: public/index.html
+  requirement-refs: GRN-REQ-01 to GRN-REQ-06
+Tag: GRN-COMP-02
+  name: Static asset set
+  purpose: Supply the edge with the FILES and headers of the SITE.
+  responsibility: public/index.html, public/404.html, public/robots.txt, public/_headers.
+  interfaces: Cloudflare Workers static assets (_headers format, 404-page not-found handling).
+  implementation-refs: public/
+  requirement-refs: GRN-REQ-07
+Tag: GRN-COMP-03
+  name: Worker and deployment
+  purpose: Serve the asset set at the HOSTNAME and rebuild it on each push to main.
+  responsibility: wrangler.toml (name granula, [assets] directory ./public); Workers Builds trigger; custom domain granula.alxevt.com.
+  interfaces: Cloudflare API of anthropic-skills:cloudflare references/runbook.md.
+  implementation-refs: wrangler.toml; project-contract.txt DEPLOYMENT
+  requirement-refs: GRN-REQ-07, GRN-REQ-08

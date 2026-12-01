@@ -1,0 +1,36 @@
+# file-id: GRN-PROJECT-MODEL; file-version: 0.0.1; project-id: GRN
+# file-purpose: Resolve GRN document ownership, engineering roles, source changes and evidence.
+
+# PROJECT MODEL
+
+## SCOPE
+Model the project document set and the engineering process that resolves and changes it.
+Actors: OWNER; PO; PM/ARCHITECT/DEV-LEAD controller; DEVELOPER, REVIEWER (project-contract.txt ROLE BINDINGS).
+Boundary: sources, owners, requirements and evidence; runtime responsibilities belong to system-components.txt.
+
+## CONCEPT
+Resolve terms through terminology.txt, capability identity through product-contract.txt, and engineering roles through AGENTS.md.
+
+## RELATION
+README owns entry; project-contract.txt resolves local and external dependencies.
+product-contract.txt allocates capabilities to requirements; product-acceptance.txt locates criteria and evidence.
+product-model.txt orders delivery; system-components.txt allocates runtime responsibilities.
+ARCHITECT controls canonical meaning; DEVELOPER implements it; REVIEWER reviews it.
+
+## PROCESS
+| Step | Actor | Event/source | Condition | Action | Outcome/next |
+|---|---|---|---|---|---|
+| P1 | Controller | OWNER request | Repository identified | Read manifest and governance | Resolved sources/P2 |
+| P2 | ARCHITECT | P1 or contract gap | Scope known | Locate requirements, components and criteria | Bounded change surface/P3 |
+| P3 | ARCHITECT and REVIEWER | P2/proposed replacements | Owners identified | Review meaning; allocate writers | PASS/P4; FAIL/P2 |
+| P4 | DEVELOPER | Reviewed change | Branch from main | Implement through product-model.txt | Commits and evidence/P5 |
+| P5 | Controller and REVIEWER | P4/PULL REQUEST | Criteria available | Run criteria; reconcile indexes and trace.json | PASS/P6; FAIL/P2 or P4 |
+| P6 | Controller | P5/merge into main | OWNER merge | Workers Builds deploys; run GRN-C06, GRN-C07 | Scoped report |
+
+## STATE
+Keep TASK and WORK states of gm project-tasks.cue and project-works.cue; introduce no runtime states.
+A historical PASS, file write or planning version is not current acceptance.
+
+## RECORD
+README: entry. project-contract.txt: bindings. product-contract.txt: NEED, OBJECTIVES, REQUIREMENTS, capabilities.
+product-acceptance.txt: criteria and acceptance lookup. CUE: record shapes. trace.json: results.

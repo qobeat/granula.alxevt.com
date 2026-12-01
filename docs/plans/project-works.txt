@@ -1,0 +1,23 @@
+# PROJECT WORKS
+Template: @gm/references/templates/project-works.txt; WORK records per @gm/references/schemas/project-works.cue.
+Record convention: Tag is the work-id: <task-id>/work-<1 + count of the TASK's reopens>. status is null until a terminal PASS or FAIL;
+FailStatusInfo is nonempty only for FAIL. Writer: the DEV-LEAD (AGENTS.md Roles).
+
+1. FILE METADATA
+Tag: GRN-PROJECT-WORKS
+  file-id: GRN-PROJECT-WORKS
+  file-version: 0.0.1
+  project-id: GRN
+  file-purpose: Own the GRN WORK records, their directives, criteria and status.
+  file-type: PROJECT_WORKS
+  normative-sources: docs/plans/project-tasks.txt
+
+2. WORK REGISTRY
+Tag: GRN-T-04/work-1
+  work-id: GRN-T-04/work-1
+  task-id: GRN-T-04
+  execution-directive: docs/plans/project-tasks.txt GRN-T-04 directive
+  verification-directive: docs/contracts/product-acceptance.txt GRN-C01 to GRN-C05
+  criteria: docs/contracts/product-acceptance.txt 0.0.1 GRN-C01 to GRN-C05
+  status: PASS
+  FailStatusInfo: ""

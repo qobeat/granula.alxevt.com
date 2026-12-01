@@ -1,0 +1,67 @@
+# SYSTEM CONTRACT
+Template: @gm/references/templates/system-contract.txt; records per @gm/references/schemas/system-contract.cue.
+Record convention: Tag is the record id. A Common line gives the mandatory field values shared by every record of its section.
+An omitted optional or conditional field does not apply.
+
+NORMATIVE ISO STANDARDS
+Satisfy each standard within its Application and Limit in every GRN document and component. Change or waive one only by a new ADR.
+Claim conformance only from an executed check, never ISO certification.
+STD-29148 — ISO/IEC/IEEE 29148:2018, Requirements engineering. https://www.iso.org/standard/72089.html
+  Application: requirement ownership, source traceability and criteria. Limit: a source citation does not establish implementation.
+STD-42010 — ISO/IEC/IEEE 42010:2022, Architecture description. https://www.iso.org/standard/74393.html
+  Application: actors, concerns, models and decisions. Limit: it governs the description, not the architecture's correctness.
+STD-25010 — ISO/IEC 25010:2023, Product quality model. https://www.iso.org/standard/78176.html
+  Application: compatibility, usability and security characteristics of GRN-REQ-05 and GRN-REQ-07. Limit: no threshold beyond the criteria.
+
+NORMATIVE PATTERNS
+AZ-DESPAT:static-content-hosting — serve public/ as static assets, no server code (GRN-ADR-01).
+AZ-DESPAT:gatekeeper — Cloudflare edge applies public/_headers before content reaches the browser.
+
+1. FILE METADATA
+Tag: GRN-SYSTEM-CONTRACT
+  file-id: GRN-SYSTEM-CONTRACT
+  file-version: 0.0.1
+  project-id: GRN
+  file-purpose: Own the GRN design, allocation and architecture decisions.
+  file-type: SYSTEM_CONTRACT
+  normative-sources: product-contract.txt; project-contract.txt
+  lifecycle-state: PROPOSED
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
+
+2. SCOPE
+Tag: GRN-SCOPE-SYSTEM
+  scope-id: GRN-SCOPE-SYSTEM
+  purpose: Realize GRN-REQ-01 to GRN-REQ-08 as one static SITE behind one Cloudflare WORKER.
+  in-scope: public/; wrangler.toml; Cloudflare WORKER granula, its Workers Builds trigger and its custom domain.
+  out-of-scope: server-side code, accounts, analytics, third-party RESOURCES.
+  environment: Cloudflare account and zone alxevt.com of project-contract.txt DEPLOYMENT; any browser with WebGL2.
+
+3. DESIGN
+Tag: GRN-DESIGN-01
+  summary: public/index.html is one self-contained page: CSS, HTML and an IIFE script; the GRID lives in two R32UI textures ping-ponged
+    by an integer fragment shader (simulation) and drawn by a display shader (PBR material, PALETTE, zoom, ripple); the GAME LAYER and the
+    Web Audio synth run in the same script; GAME STATE persists in localStorage under one key. The WORKER serves public/ without a script.
+
+4. ALLOCATION
+Tag: GRN-ALLOC-01
+  GRN-REQ-01 to GRN-REQ-06: GRN-COMP-01. GRN-REQ-07: GRN-COMP-02, GRN-COMP-03. GRN-REQ-08: GRN-COMP-03.
+
+5. ARCHITECTURE DECISIONS
+Tag: GRN-ADR-01
+  title: Static assets only
+  decision: Serve the SITE as Workers static assets with no Worker script; keep the page self-contained with zero dependencies.
+  rejected: A Worker script or a framework build step; nothing in GRN-REQ-01 to GRN-REQ-08 needs server logic or bundling.
+  source-refs: INITIAL IMPLEMENTATION SOURCE; MF-PRACTICE:bliki/Yagni.
+Tag: GRN-ADR-02
+  title: Cloudflare Workers Builds instead of GitHub Pages
+  decision: Deploy with a Workers Builds trigger on main and a Workers custom domain, as for the other alxevt.com sites; drop the pack's
+    GitHub Pages workflow, CNAME, .nojekyll and the publish.sh and publish.ps1 helpers that pushed to qobeat/granula.
+  rejected: GitHub Pages: the OWNER asked for the Cloudflare route (OWNER GRN-IN-02) and the repository name differs from the pack's qobeat/granula.
+  source-refs: OWNER GRN-IN-02; anthropic-skills:cloudflare references/runbook.md.
+Tag: GRN-ADR-03
+  title: Governance model of GCM without MESSAGES
+  decision: Adopt the GCM document set (AGENTS.md, agent-core, contracts, models, plans, records) without
+    project-communications.txt, communications.cue, the MESSAGE REPOSITORY, LEDGER-based task links and inputs/ message bodies;
+    load gm templates and schemas through @gm/ instead of copying them (OWNER GRN-IN-05).
+  rejected: The full GCM set: GRN has no AGENT MESSAGE channel, so those FILES would bind nothing.
+  source-refs: OWNER GRN-IN-03, GRN-IN-05.

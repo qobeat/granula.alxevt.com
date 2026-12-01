@@ -1,0 +1,8 @@
+# Cloudflare Worker with static assets: serves public/ at https://granula.alxevt.com
+# Deployed by Workers Builds on every push to main (docs/contracts/system-contract.txt GRN-ADR-02).
+name = "granula"
+compatibility_date = "2026-08-16"
+
+[assets]
+directory = "./public"
+not_found_handling = "404-page"

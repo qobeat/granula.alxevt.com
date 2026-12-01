@@ -1,0 +1,93 @@
+{
+ "file-id": "GRN-TRACE",
+ "project-id": "GRN",
+ "entries": [
+  {
+   "id": "grn_initial_import",
+   "start": "2026-12-01T00:55:30Z",
+   "type": "CHANGE",
+   "actor": "DEVELOPER (Claude, project thread)",
+   "action": "Unpacked granula-site-pack.zip; copied index.html unchanged to public/index.html (130641 bytes).",
+   "result": "public/index.html",
+   "status": "PASS"
+  },
+  {
+   "id": "grn_gm_sources",
+   "start": "2026-12-01T00:58:00Z",
+   "type": "OBSERVATION",
+   "actor": "ARCHITECT",
+   "action": "Read qobeat/gm AGENTS.md, references/invariants.txt, references/terminology.txt, references/templates/ and references/schemas/.",
+   "result": "qobeat/gm@890cb30a78d57e251972f1100729006010d96778",
+   "status": "PASS"
+  },
+  {
+   "id": "grn_governance_copy",
+   "start": "2026-12-01T01:00:00Z",
+   "type": "CHANGE",
+   "actor": "ARCHITECT",
+   "action": "Instantiated the qobeat/gpt-cursor-mcp governance model for GRN without MESSAGES (system-contract.txt GRN-ADR-03).",
+   "result": "AGENTS.md, CLAUDE.md, docs/contracts/, docs/plans/, docs/records/",
+   "status": "PASS"
+  },
+  {
+   "id": "grn_wrangler_dry_run",
+   "start": "2026-12-01T01:03:30Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "npx wrangler@4.123.0 deploy --dry-run",
+   "criterion": "wrangler.toml parses; public/ assets read",
+   "result": "Read 4 files from the assets directory; No bindings found; exit 0",
+   "status": "PASS"
+  },
+  {
+   "id": "grn_wrangler_dev_headers",
+   "start": "2026-12-01T01:05:30Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "npx wrangler@4.123.0 dev; curl / and /missing",
+   "criterion": "GRN-C06 local part: 200 text/html with public/_headers; 404 with public/404.html",
+   "result": "GET / 200 text/html with content-security-policy, x-content-type-options nosniff, HSTS; GET /missing 404 body <h1>404</h1>",
+   "status": "PASS",
+   "fail-state-info": "compatibility_date 2026-11-16 failed first: workerd of wrangler 4.123.0 supports up to 2026-08-18; set 2026-08-16."
+  },
+  {
+   "id": "grn_cf_preflight",
+   "start": "2026-12-01T01:08:00Z",
+   "type": "OBSERVATION",
+   "actor": "DEV-LEAD",
+   "action": "Cloudflare API: list Workers, config_autofill for repo 1478624282, DNS records for granula.alxevt.com",
+   "result": "41 Workers, none named granula; config_autofill 404 (empty repository); no DNS record",
+   "status": "PASS"
+  },
+  {
+   "id": "grn_browser_check",
+   "start": "2026-12-01T01:12:00Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "Playwright headless Chromium (SwiftShader WebGL2) on public/index.html at 1280x800 and 390x844 (touch)",
+   "criterion": "GRN-C01 to GRN-C05",
+   "result": "lang ru; menu items rule 4, palette 5, preset 6 all applied; amount buttons 1,4,16,32,64,128; 2 taps: drops 0->2, XP 235->278; localStorage key granula_gamification_v1 restored after reload; localStorage throwing: page renders; no WebGL2: Russian notice; horizontal overflow false at both viewports; 0 page errors; only file:// requests. Blitz 30 s end not observed.",
+   "status": "PASS",
+   "fail-state-info": "GRN-C04 Blitz duration not run; recorded as NOT-RUN."
+  },
+  {
+   "id": "grn_cf_setup_1_4",
+   "start": "2026-12-01T01:24:00Z",
+   "type": "CHANGE",
+   "actor": "DEV-LEAD",
+   "action": "DEPLOY RUNBOOK steps 1-4: placeholder Worker granula; script tag; repo connection for repo 1478624282; Workers Builds trigger 'Production Deploy' on main",
+   "result": "config_autofill default_worker_name granula; script_tag d256455c4b4649a2b6501d6616052287; repo_connection_uuid 13a63965-0a8d-4738-bded-94ec524b15ce; trigger_uuid 5fee2a70-a4c7-49d3-881f-be2a653514cb",
+   "status": "PASS",
+   "fail-state-info": "Steps 5-7 (first build, custom domain, HTTP check) wait for the merge of PR #1 into main."
+  },
+  {
+   "id": "grn_gm_by_reference",
+   "start": "2026-12-01T01:23:00Z",
+   "type": "CHANGE",
+   "actor": "ARCHITECT",
+   "action": "Removed the references/ copies of gm templates and schemas; every gm FILE is now named by @gm/<path> at GEMS MODEL REFERENCE (OWNER GRN-IN-05).",
+   "result": "AGENTS.md Load from gm; project-contract.txt GM REFERENCE NOTATION",
+   "status": "PASS"
+  }
+ ]
+}

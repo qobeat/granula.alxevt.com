@@ -1,0 +1,169 @@
+# PRODUCT CONTRACT
+Template: @gm/references/templates/product-contract.txt; records per @gm/references/schemas/product-contract.cue.
+Record convention: Tag is the record id. A Common line gives the mandatory field values shared by every record of its section.
+An omitted optional or conditional field does not apply. criticality is null until project-contract.txt binds a CRITICALITY_DOMAIN.
+
+1. FILE METADATA
+Tag: GRN-PRODUCT-CONTRACT
+  file-id: GRN-PRODUCT-CONTRACT
+  file-version: 0.0.1
+  project-id: GRN
+  file-purpose: Own the GRN NEED, objectives, product-level requirements, capabilities and criteria.
+  file-type: PRODUCT_CONTRACT
+  normative-sources: OWNER GRN-IN-01 to GRN-IN-03; project-contract.txt; AGENTS.md
+  lifecycle-state: PROPOSED
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
+
+2. PROJECT
+Tag: GRN
+  project-id: GRN
+  current: 1.0.0
+  stable:
+  target: 1.0.0 served at https://granula.alxevt.com from main.
+  repo: qobeat/granula.alxevt.com
+  path: .
+  name: GRANULA
+
+Version 1.0.0 is the first repository version of the uploaded site pack. Runtime acceptance is NOT-RUN until GRN-C06 and GRN-C07 run on the HOSTNAME.
+
+3. NEED
+Tag: GRN-NEED-01
+  need-id: GRN-NEED-01
+  revision: 0.0.1
+  project-id: GRN
+  parent-id: null
+  root-goal-id: null
+  tier-level: 1
+  superseded-by: null
+  verified-in-baseline: null
+  validated-in-baseline: null
+  lifecycle-state: PROPOSED
+  criticality: null
+  root-type: NEED
+  scope-type: CROSSCUTTING
+  statement: Description: The OWNER needs a public, zero-install web page at granula.alxevt.com where a visitor explores the Abelian sandpile:
+    drops GRAINS, watches AVALANCHES, switches RULES, PALETTES and PRESETS, and plays the GAME LAYER on desktop and phone.
+    The page must live in the repository of the same name and deploy from it without manual steps.
+  verification-directive: Criteria GRN-C01 to GRN-C07 (product-acceptance.txt section 7).
+  validation-directive: The OWNER opens https://granula.alxevt.com on a phone and a desktop, drops GRAINS and switches every control.
+  root-goal-part: null
+  goal-rationale: One static page keeps the product cheap to host and fast to load.
+  component-name: granula-site
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
+
+4. OBJECTIVES
+GOAL: Serve the GRANULA simulator at the HOSTNAME from the repository, interactive on desktop and phone.
+The DEV-LEAD runs every verification-directive (VERIFICATION); the OWNER runs every validation-directive (VALIDATION).
+
+Common: revision 0.0.1; project-id GRN; parent-id null; tier-level 1; superseded-by null; verified-in-baseline null;
+validated-in-baseline null; lifecycle-state PROPOSED; criticality null; root-type OBJECTIVE; scope-type CROSSCUTTING; root-goal-part null; root-goal-id null.
+statement is PLANGUAGE: Type, Gist and Must for a function; Type, Gist, Scale, Meter, Goal and Fail for a quality.
+Tag: GRN-O1
+  statement: Type: Function. Gist: interactive sandpile. Must: Simulate and render the sandpile with DROP, RULE, PALETTE and PRESET controls.
+  verification-directive: Criteria GRN-C01, GRN-C02, GRN-C03.
+  validation-directive: GRN-NEED-01 validation-directive.
+  goal-rationale: The simulator is the PRODUCT.
+  component-name: simulation
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
+Tag: GRN-O2
+  statement: Type: Function. Gist: game layer. Must: Offer the GAME LAYER and keep GAME STATE across visits in the same browser.
+  verification-directive: Criterion GRN-C04.
+  validation-directive: GRN-NEED-01 validation-directive.
+  goal-rationale: Missions and badges invite exploration of every control.
+  component-name: game-layer
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
+Tag: GRN-O3
+  statement: Type: Function. Gist: hosted from the repository. Must: Serve the SITE at the HOSTNAME and redeploy it on each push to main.
+  verification-directive: Criteria GRN-C06, GRN-C07.
+  validation-directive: GRN-NEED-01 validation-directive.
+  goal-rationale: The OWNER changes the page only through the repository.
+  component-name: delivery
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
+
+5. REQUIREMENTS
+Common: revision 0.0.1; project-id GRN; tier-level 2; superseded-by null; verified-in-baseline null; validated-in-baseline null;
+lifecycle-state PROPOSED; criticality null; root-goal-part null; lifecycle-record-ref docs/records/lifecycle.cue GRN-LR-01.
+Tag: GRN-REQ-01
+  slug: sandpile-simulation
+  root-type: PRODUCT
+  parent-id: GRN-O1
+  statement: Type: Function. Gist: simulate. Must: Run the sandpile on a GRID of 512 x 512 CELLS on the GPU with WebGL2 under 4 RULES:
+    BTW 4, hexagonal 6, stochastic Manna, directed avalanche; play and pause on demand.
+  rationale: The OWNER's site pack defines the simulator this way (INITIAL IMPLEMENTATION SOURCE).
+  validation: Criterion GRN-C01.
+Tag: GRN-REQ-02
+  slug: drop-controls
+  root-type: PRODUCT
+  parent-id: GRN-O1
+  statement: Type: Function. Gist: drop grains. Must: Add the selected DROP AMOUNT (1, 4, 16, 32, 64 or 128) at the tapped CELL; keep adding while held; zoom and pan the view.
+  rationale: Quick toggles of the 6 amounts are named in the pack README.
+  validation: Criterion GRN-C02.
+Tag: GRN-REQ-03
+  slug: palettes-and-presets
+  root-type: PRODUCT
+  parent-id: GRN-O1
+  statement: Type: Function. Gist: look and start state. Must: Switch among 5 PALETTES and reset the GRID to each of 6 PRESETS.
+  rationale: The pack README names 5 colour schemas; the page defines 6 PRESETS.
+  validation: Criterion GRN-C03.
+Tag: GRN-REQ-04
+  slug: game-layer
+  root-type: PRODUCT
+  parent-id: GRN-O2
+  statement: Type: Function. Gist: gamification. Must: Award XP and ranks, track 6 missions and 8 badges, play the Web Audio synth on demand,
+    run a 30 s Avalanche Blitz, and keep GAME STATE in localStorage; a storage failure must not stop the simulation.
+  rationale: The pack README names this Gamification Add-On.
+  validation: Criterion GRN-C04.
+Tag: GRN-REQ-05
+  slug: device-support
+  root-type: PRODUCT
+  parent-id: GRN-O1
+  statement: Type: Quality. Gist: desktop and phone. Scale: horizontal page overflow and uncaught page errors at viewports 1280x800 and 390x844.
+    Meter: GRN-C05 browser run. Goal: 0 overflow, 0 page errors. Fail: any. A browser without WebGL2 shows a Russian notice instead of a blank page.
+  rationale: Visitors arrive on phones; the page uses touch, pinch and safe-area insets.
+  validation: Criterion GRN-C05.
+Tag: GRN-REQ-06
+  slug: russian-ui
+  root-type: PRODUCT
+  parent-id: GRN-O1
+  statement: Type: Function. Gist: language. Must: Present every user interface text in Russian (html lang ru).
+  rationale: The pack ships a Russian UI.
+  validation: Criterion GRN-C05 inspection.
+Tag: GRN-REQ-07
+  slug: static-worker-site
+  root-type: SYSTEM
+  parent-id: GRN-O3
+  statement: Type: Function. Gist: hosting. Must: Serve public/ as static assets of the WORKER at https://HOSTNAME with HTTP 200 for / and the
+    security headers of public/_headers; the page loads no third-party RESOURCE.
+  rationale: Static assets need no server code (system-contract.txt GRN-ADR-01; AZ-DESPAT:static-content-hosting).
+  validation: Criterion GRN-C06.
+Tag: GRN-REQ-08
+  slug: push-to-deploy
+  root-type: SYSTEM
+  parent-id: GRN-O3
+  statement: Type: Function. Gist: continuous deployment. Must: Build and deploy the WORKER on each push to main through the Workers Builds trigger.
+  rationale: The OWNER asked to deploy the same way as the other alxevt.com sites (OWNER GRN-IN-02; system-contract.txt GRN-ADR-02).
+  validation: Criterion GRN-C07.
+
+6. PRODUCT-CAPABILITIES
+Common: actors visitor; surface https://granula.alxevt.com.
+Tag: GRN-CAP-01
+  name: simulation
+  requirement-refs: GRN-REQ-01, GRN-REQ-02, GRN-REQ-03, GRN-REQ-05, GRN-REQ-06
+  realization: GRN-COMP-01 (system-components.txt)
+Tag: GRN-CAP-02
+  name: game-layer
+  requirement-refs: GRN-REQ-04
+  realization: GRN-COMP-01 game module
+Tag: GRN-CAP-03
+  name: delivery
+  actors: OWNER
+  surface: qobeat/granula.alxevt.com main
+  requirement-refs: GRN-REQ-07, GRN-REQ-08
+  realization: GRN-COMP-02, GRN-COMP-03
+
+7. KEY VALIDATION CRITERIA AND COMMON ARRANGEMENTS
+Full VERIFICATION and VALIDATION CRITERIA GRN-C01 to GRN-C07: product-acceptance.txt section 7.
+
+8. GOVERNANCE REFERENCES
+Manifest: project-contract.txt. Invariants: @gm/references/invariants.txt. Lifecycle carrier: docs/records/lifecycle.cue.
+Acceptance procedure: product-acceptance.txt; VALIDATION results: docs/records/validations.cue.

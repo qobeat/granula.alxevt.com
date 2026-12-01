@@ -1,0 +1,23 @@
+# file-id: GRN-TERMINOLOGY; file-version: 1; project-id: GRN
+# file-purpose: Define the GRN product vocabulary and reference the GM TERMS it uses.
+
+# TERMINOLOGY
+Use controlled TERMS in capitals; preserve exact field names, code literals, filenames and source titles.
+Take every other controlled TERM from @gm/references/terminology.txt and its modules.
+
+GRANULA: Web PRODUCT simulating a sandpile on a GRID in the browser and rendering it with WebGL2.
+GRID: Square lattice of 512 x 512 CELLS holding the simulation state.
+CELL: GRID element holding a non-negative integer count of GRAINS.
+GRAIN: Unit of sand added to a CELL.
+DROP: ACTION adding a DROP AMOUNT of GRAINS to one CELL chosen by a tap, a click or a hold.
+DROP AMOUNT: VALUE from the set 1, 4, 16, 32, 64, 128 that one DROP adds.
+TOPPLE: TRANSITION of one CELL whose count reaches its RULE threshold, moving GRAINS to its neighbours.
+AVALANCHE: Sequence of TOPPLES caused by one DROP.
+RULE: Topple law of the simulation: BTW 4 (Abelian, 4 neighbours), hexagonal 6, stochastic Manna, directed avalanche.
+PALETTE: Named colour schema of 5 for rendering CELL counts with procedural PBR material.
+PRESET: Named initial GRID state: 65 536, 262 144 or 1 048 576 GRAINS in the centre, group identity, empty, critical field.
+GAME LAYER: Optional gamification set: XP, ranks, 6 missions, 8 badges, procedural Web Audio synth and 30 s Avalanche Blitz.
+GAME STATE: GAME LAYER progress stored in the viewer's browser localStorage.
+SITE: Static FILES of public/ served at the HOSTNAME.
+HOSTNAME: granula.alxevt.com.
+WORKER: Cloudflare Worker named granula that serves the SITE as static assets.

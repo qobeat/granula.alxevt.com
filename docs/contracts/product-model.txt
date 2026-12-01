@@ -1,0 +1,25 @@
+# file-id: GRN-PRODUCT-MODEL; file-version: 0.0.1; project-id: GRN
+# file-purpose: Allocate the GRN product lifecycle from canonical requirements to evidenced delivery.
+
+# PRODUCT MODEL
+
+## SCOPE
+Model preparation, implementation, verification, validation and delivery of the GRANULA SITE.
+Keep runtime responsibilities in system-components.txt.
+
+## CONCEPT
+Identify each candidate by commit, scope and criteria. A planning version is not a release.
+
+## RELATION
+Capability IDs: simulation, game-layer, delivery (product-contract.txt section 6).
+Verification evaluates requirements; validation evaluates intended use. Acceptance and delivery are separate observations.
+
+## PROCESS
+| Step | Actor | Event/source | Condition | Action | Outcome/next |
+|---|---|---|---|---|---|
+| P1 | Controller | OWNER request | Source available | Register TASK in project-tasks.txt | Admitted scope/P2 |
+| P2 | DEVELOPER | P1 | Requirements resolved | Change public/ or wrangler.toml on a BRANCH | Candidate commit/P3 |
+| P3 | DEV-LEAD | P2/PULL REQUEST | Browser available | Run GRN-C01 to GRN-C05 on the candidate | PASS/P4; FAIL/P2 |
+| P4 | OWNER | P3 PASS | Review done | Merge into main | Push event/P5 |
+| P5 | DEV-LEAD | Workers Builds build | Build stopped | Run GRN-C06, GRN-C07 | PASS/P6; FAIL/P2 |
+| P6 | OWNER | P5 PASS | Devices available | Run GRN-VAL-C01 | VALIDATION record |

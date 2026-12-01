@@ -1,0 +1,75 @@
+# PRODUCT ACCEPTANCE
+Template: @gm/references/templates/product-acceptance.txt; records per @gm/references/schemas/product-acceptance.cue.
+Record convention: Tag is the record id. A Common line gives the mandatory field values shared by every record of its section.
+Section 7 holds the full VERIFICATION and VALIDATION CRITERIA (gm invariants); product-contract.txt section 7 indexes them.
+Section 7 is a GRN addition inherited from GCM: the gm template has no section for criterion definitions.
+
+1. FILE METADATA
+Tag: GRN-PRODUCT-ACCEPTANCE
+  file-id: GRN-PRODUCT-ACCEPTANCE
+  file-version: 0.0.1
+  project-id: GRN
+  file-purpose: Map the GRN capabilities to criteria, checks, evidence and actual acceptance state.
+  file-type: PRODUCT_ACCEPTANCE
+  normative-sources: product-contract.txt; system-components.txt
+  lifecycle-state: PROPOSED
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
+
+2. PURPOSE AND BOUNDARY
+Tag: GRN-SCOPE-ACCEPTANCE
+  scope-id: GRN-SCOPE-ACCEPTANCE
+  purpose: Decide, per capability and candidate, whether qualifying evidence exists.
+  in-scope: public/ SITE; wrangler.toml; the Cloudflare WORKER, build trigger and custom domain named in project-contract.txt DEPLOYMENT.
+  out-of-scope: browser vendors' WebGL2 drivers; visitors' devices.
+  actors: OWNER (validation); DEV-LEAD (verification); REVIEWER.
+  environment: verification in headless Chromium with SwiftShader WebGL2 and on the HOSTNAME; validation by the OWNER on own devices.
+  activation-condition: CANDIDATE is the head commit of the PULL REQUEST or of main named in the check record.
+
+ACCEPTANCE: NOT-RUN for runtime behaviour on the HOSTNAME until GRN-C06 and GRN-C07 record a result.
+A missing or unexecuted check stays NOT-RUN; a source inspection certifies no runtime CRITERION.
+
+3. CAPABILITY ACCEPTANCE INDEX
+Common: candidate-ref product version 1.0.0; contract-ref product-contract.txt 0.0.1; scope-ref GRN-SCOPE-ACCEPTANCE; acceptance-refs none recorded;
+readiness NOT-ASSESSED.
+Tag: GRN-ACC-01
+  capability-ref: GRN-CAP-01
+  criteria-refs: GRN-C01, GRN-C02, GRN-C03, GRN-C05
+Tag: GRN-ACC-02
+  capability-ref: GRN-CAP-02
+  criteria-refs: GRN-C04
+Tag: GRN-ACC-03
+  capability-ref: GRN-CAP-03
+  criteria-refs: GRN-C06, GRN-C07
+
+4. DECISION AND EVIDENCE REFERENCES
+Lifecycle: docs/records/lifecycle.cue GRN-LR-01 (PROPOSED). Evidence: trace.json. VALIDATION: docs/records/validations.cue (none recorded).
+
+7. CRITERIA
+Common: performer DEV-LEAD unless stated; method TEST unless stated; evidence trace.json entry naming the criterion and candidate commit.
+Tag: GRN-C01
+  requirement-refs: GRN-REQ-01
+  criterion: The page creates a WebGL2 context, renders the default PRESET 65 536 GRAINS in the centre, and switching each of the 4 RULES raises no page error.
+Tag: GRN-C02
+  requirement-refs: GRN-REQ-02
+  criterion: Each DROP AMOUNT 1, 4, 16, 32, 64, 128 is selectable; a tap increases the drop counter; holding adds GRAINS repeatedly; zoom buttons change the view.
+Tag: GRN-C03
+  requirement-refs: GRN-REQ-03
+  criterion: Each of the 5 PALETTES and each of the 6 PRESETS is selectable and applies without a page error.
+Tag: GRN-C04
+  requirement-refs: GRN-REQ-04
+  criterion: After a DROP, XP rises; after reload GAME STATE is restored; with localStorage throwing, the simulation still renders; Blitz ends after 30 s.
+Tag: GRN-C05
+  requirement-refs: GRN-REQ-05, GRN-REQ-06
+  criterion: At 1280x800 and 390x844, 0 page errors and no horizontal overflow; html lang is ru; without WebGL2 the Russian notice shows.
+Tag: GRN-C06
+  requirement-refs: GRN-REQ-07
+  criterion: GET https://granula.alxevt.com/ returns 200, text/html, the Content-Security-Policy and X-Content-Type-Options of public/_headers;
+    the page requests no host other than granula.alxevt.com; GET /missing returns 404 with public/404.html.
+Tag: GRN-C07
+  requirement-refs: GRN-REQ-08
+  criterion: The newest Workers Builds build for the WORKER has build_outcome success and commit_hash equal to main HEAD.
+Tag: GRN-VAL-C01
+  requirement-refs: GRN-NEED-01
+  performer: OWNER
+  method: DEMONSTRATION
+  criterion: GRN-NEED-01 validation-directive on one phone and one desktop; the OWNER reports PASS or the failing step.
