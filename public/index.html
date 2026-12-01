@@ -446,16 +446,17 @@
       border: 1px solid rgba(255, 255, 255, 0.24);
     }
 
-    /* Seed drop selector inside popover */
+    /* Drop menu: Tap, Drag and Hold rows of equal chips, aligned left; clicking the selected chip turns that touch off */
     .seed-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 6px;
-      padding: 2px 4px 6px;
     }
 
     .seed-chip {
+      min-width: 0;
       height: 36px;
+      padding: 0;
       border-radius: 11px;
       border: 1px solid rgba(255, 255, 255, 0.1);
       background: rgba(255, 255, 255, 0.05);
@@ -482,88 +483,46 @@
       box-shadow: 0 0 12px rgba(223, 142, 88, 0.2);
     }
 
-    .seed-custom-box {
-      padding: 8px 8px 6px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    .touch-modes-box {
+      padding: 2px 4px 4px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-    }
-
-    .seed-custom-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .seed-custom-label {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    .seed-num-input {
-      width: 108px;
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-primary);
-      font-size: 13px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      text-align: right;
-      outline: none;
-      user-select: text;
-      -webkit-user-select: text;
-    }
-
-    .seed-num-input:focus {
-      border-color: var(--accent);
-      background: rgba(223, 142, 88, 0.1);
-    }
-
-    .seed-slider {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-      height: 4px;
-    }
-
-    .seed-hint {
-      font-size: 11px;
-      color: var(--text-secondary);
-      line-height: 1.35;
-      padding: 0 2px;
-    }
-
-    .touch-modes-box {
-      padding: 8px 8px 4px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
     }
 
     .touch-mode-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .touch-mode-row + .touch-mode-row {
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .touch-mode-head {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding: 0 2px;
     }
 
     .touch-mode-label {
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
     }
 
-    .touch-mode-chips {
-      display: inline-flex;
-      gap: 4px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+    .touch-mode-hint,
+    .touch-mode-note {
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--text-secondary);
+    }
+
+    .touch-mode-note {
+      padding: 0 2px;
     }
 
     .mini-chip {
@@ -600,18 +559,6 @@
       min-width: 44px;
       height: 32px;
       font-size: 15px;
-    }
-
-    .touch-stats-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 8px 2px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 11px;
-      color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
     }
 
     .touch-stats-reset {
@@ -1353,7 +1300,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
         </svg>
-        <span id="label-drop">+64</span>
+        <span id="label-drop">64</span>
       </button>
 
       <button id="btn-preset" class="dock-btn" data-menu="preset" title="Пресеты и сброс">
@@ -1576,18 +1523,25 @@
 
       const QUICK_DROP_PRESETS = [1, 4, 16, 32, 64, 128];
 
+      // Drop menu chips: Drag, Hold and the first Tap row share DROP_PRESETS; the second Tap row adds TAP_MORE_PRESETS.
+      // An amount of 0 means that touch kind is off: clicking the selected chip turns it off.
       const DROP_PRESETS = [
         { value: 1, label: '1' },
         { value: 4, label: '4' },
         { value: 16, label: '16' },
         { value: 32, label: '32' },
         { value: 64, label: '64' },
-        { value: 128, label: '128' },
+        { value: 128, label: '128' }
+      ];
+      const TAP_MORE_PRESETS = [
         { value: 256, label: '256' },
+        { value: 512, label: '512' },
         { value: 1000, label: '1K' },
+        { value: 4000, label: '4K' },
         { value: 10000, label: '10K' },
         { value: 65536, label: '65K' }
       ];
+      const TAP_PRESETS = DROP_PRESETS.concat(TAP_MORE_PRESETS);
 
       const PRESETS = [
         { id: 'center65k', name: L('65 536 зёрен в центр', '65,536 grains in the centre'), desc: L('Классический фрактальный узор', 'Classic fractal pattern') },
@@ -1636,37 +1590,55 @@
         hoverCell: null
       };
 
+      // Chip label of an amount, with no "+" (64, 1K, 65K); 0 (tap off) shows 0
       function formatDropShort(n) {
-        if (n >= 1000000) return '+' + (n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1) + 'M';
-        if (n >= 10000) return '+' + Math.round(n / 1000) + 'K';
-        if (n >= 1000) return '+' + (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + 'K';
-        return '+' + n;
+        const preset = TAP_PRESETS.find((p) => p.value === n);
+        if (preset) return preset.label;
+        if (n >= 1000000) return (n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1) + 'M';
+        if (n >= 10000) return Math.round(n / 1000) + 'K';
+        if (n >= 1000) return (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + 'K';
+        return String(n);
       }
 
-      function describeDropAmount(n) {
-        const head = `${n.toLocaleString(uiLocale())} ${grainsWord(n)} ${L('за касание', 'per touch')}`;
-        if (n === 1) return `${head} — ${L('точечный запуск лавины', 'pinpoint avalanche trigger')}`;
-        if (n <= 4) return `${head} — ${L('мгновенный локальный обвал', 'instant local collapse')}`;
-        if (n <= 64) return `${head} — ${L('плавное рисование при удержании', 'smooth drawing while held')}`;
-        if (n < 1000) return `${head} — ${L('локальная волна', 'local wave')}`;
-        return `${head} — ${L('крупный фрактал одним тапом', 'a large fractal in one tap')}`;
+      // True when v is 0 (off) or a chip value of that touch kind ('tap', 'drag' or 'hold')
+      function isTouchAmount(kind, v) {
+        return v === 0 || (kind === 'tap' ? TAP_PRESETS : DROP_PRESETS).some((p) => p.value === v);
       }
 
       // The amount the visitor chose: during a Blitz it waits in blitzPrevDrop while every tap drops 1 grain
       function chosenDropAmount() {
-        return gameRuntime.blitzActive && gameRuntime.blitzPrevDrop ? gameRuntime.blitzPrevDrop : state.dropAmount;
+        return gameRuntime.blitzActive && gameRuntime.blitzPrevDrop != null ? gameRuntime.blitzPrevDrop : state.dropAmount;
       }
 
+      // Grains per tap; 0 turns tap off (a tap then drops nothing)
       function setDropAmount(val, force) {
-        const clamped = Math.max(1, Math.min(1000000, Math.round(Number(val) || 1)));
+        const amount = Math.max(0, Math.min(1000000, Math.round(Number(val) || 0)));
         // Blitz taps drop exactly 1 grain: a chosen amount waits until the Blitz ends instead of showing a label the tap ignores
         if (!force && gameRuntime.blitzActive) {
-          gameRuntime.blitzPrevDrop = clamped;
-          showGameToast(L('В Блице каждый тап — 1 зерно; ', 'In Blitz every tap is 1 grain; ') + formatDropShort(clamped) + L(' включится после Блица', ' applies after the Blitz'));
+          gameRuntime.blitzPrevDrop = amount;
+          showGameToast(L('В Блице каждый тап — 1 зерно; ', 'In Blitz every tap is 1 grain; ') +
+            (amount ? formatDropShort(amount) + L(' включится после Блица', ' applies after the Blitz') : L('тап выключится после Блица', 'tap turns off after the Blitz')));
+          syncDropChips('tap');
           return;
         }
-        state.dropAmount = clamped;
-        document.getElementById('label-drop').textContent = formatDropShort(clamped);
+        state.dropAmount = amount;
+        document.getElementById('label-drop').textContent = formatDropShort(amount);
+        syncDropChips('tap');
+      }
+
+      // Amount of a touch kind as the drop menu shows it
+      function touchAmount(kind) {
+        if (kind === 'drag') return state.dragDropAmount;
+        if (kind === 'hold') return state.holdDropAmount;
+        return chosenDropAmount();
+      }
+
+      // Mark the selected chip of one row of the open drop menu (none when that touch is off)
+      function syncDropChips(kind) {
+        const cur = touchAmount(kind);
+        document.querySelectorAll(`#popover .seed-chip[data-touch-kind="${kind}"]`).forEach((c) => {
+          c.classList.toggle('selected', parseInt(c.dataset.val, 10) === cur);
+        });
       }
 
       function applyPalette(id) {
@@ -2527,6 +2499,9 @@
         state.pourStartTime = nowMs;
         state.lastPourTime = nowMs;
         const { cx, cy } = screenToGrid(clientX, clientY);
+        // Drag pours only into the cells the pointer moves into, also when tap is off (tap amount 0 drops nothing)
+        state.lastDropCellX = cx;
+        state.lastDropCellY = cy;
         dropGrainsAt(cx, cy, tapAmount(), true, 'tap');
       }
 
@@ -2735,102 +2710,36 @@
         [btnRule, btnMaterial, btnDrop, btnPreset].forEach((b) => b.classList.remove('open'));
       }
 
-      const SUB_TOUCH_OPTIONS = [
-        { value: 0, label: L('Выкл', 'Off') },
-        { value: 1, label: '+1' },
-        { value: 4, label: '+4' },
-        { value: 16, label: '+16' },
-        { value: 32, label: '+32' },
-        { value: 64, label: '+64' },
-        { value: 128, label: '+128' }
-      ];
-
-      function popStatsText() {
-        const d = state.dropStats;
-        const total = d.tap + d.drag + d.hold;
-        return `${L('Сбросов', 'Drops')}: ${total} (${L('тап', 'tap')} ${d.tap} · ${L('вед.', 'drag')} ${d.drag} · ${L('удерж.', 'hold')} ${d.hold})`;
+      // One row of the drop menu: label, short hint and chip rows; TIPS gives the row its balloon and criteria codes
+      function touchRowHTML(kind, name, hint, chipRows) {
+        const cur = touchAmount(kind);
+        const rows = chipRows.map((presets) => `<div class="seed-grid">${presets.map((p) =>
+          `<button class="seed-chip ${p.value === cur ? 'selected' : ''}" type="button" data-touch-kind="${kind}" data-val="${p.value}">${p.label}</button>`).join('')}</div>`).join('');
+        return `<div class="touch-mode-row" id="drop-row-${kind}">
+            <div class="touch-mode-head"><span class="touch-mode-label">${name}</span><span class="touch-mode-hint">${hint}</span></div>
+            ${rows}
+          </div>`;
       }
 
       function renderDropMenuHTML() {
-        const logPos = Math.round((Math.log10(Math.max(1, chosenDropAmount())) / 6) * 1000);
-        const chips = DROP_PRESETS.map((p) => {
-          const sel = p.value === chosenDropAmount() ? 'selected' : '';
-          return `<button class="seed-chip ${sel}" data-action="drop" data-val="${p.value}">${p.label}</button>`;
-        }).join('');
-
-        const dragChips = SUB_TOUCH_OPTIONS.map((o) => {
-          const sel = o.value === state.dragDropAmount ? 'selected' : '';
-          return `<button class="mini-chip ${sel}" data-touch-kind="drag" data-val="${o.value}">${o.label}</button>`;
-        }).join('');
-
-        const holdChips = SUB_TOUCH_OPTIONS.map((o) => {
-          const sel = o.value === state.holdDropAmount ? 'selected' : '';
-          return `<button class="mini-chip ${sel}" data-touch-kind="hold" data-val="${o.value}">${o.label}</button>`;
-        }).join('');
-
-        const totalDrops = state.dropStats.tap + state.dropStats.drag + state.dropStats.hold;
-
         return `
-          <div class="pop-title">${L('Зёрен за тап', 'Grains per tap')}</div>
-          <div class="seed-grid">${chips}</div>
-          <div class="seed-custom-box">
-            <div class="seed-custom-row">
-              <span class="seed-custom-label">${L('Точное число', 'Exact amount')}</span>
-              <input id="seed-custom-input" class="seed-num-input" type="number" min="1" max="1000000" step="1" value="${chosenDropAmount()}" aria-label="${L('Точное число зёрен', 'Exact grain amount')}" />
-            </div>
-            <input id="seed-custom-slider" class="seed-slider" type="range" min="0" max="1000" value="${logPos}" aria-label="${L('Шкала количества зёрен', 'Grain amount scale')}" />
-            <div id="seed-hint-text" class="seed-hint">${describeDropAmount(chosenDropAmount())}</div>
-          </div>
+          <div class="pop-title">${L('Зёрен за касание', 'Grains per touch')}</div>
           <div class="touch-modes-box">
-            <div class="touch-mode-row">
-              <span class="touch-mode-label">${L('Ведение', 'Drag')}</span>
-              <div class="touch-mode-chips">${dragChips}</div>
-            </div>
-            <div class="touch-mode-row">
-              <span class="touch-mode-label">${L('Удержание', 'Hold')}</span>
-              <div class="touch-mode-chips">${holdChips}</div>
-            </div>
-          </div>
-          <div class="touch-stats-bar">
-            <span id="pop-touch-stats">${popStatsText()}</span>
-            <button id="pop-reset-stats-btn" class="touch-stats-reset" type="button">${L('Сбросить', 'Reset')}</button>
+            ${touchRowHTML('tap', L('Тап', 'Tap'), L('Один клик или тап бросает N зёрен в одну клетку.', 'One click or tap drops N grains on one cell.'), [DROP_PRESETS, TAP_MORE_PRESETS])}
+            ${touchRowHTML('drag', L('Ведение', 'Drag'), L('Сыплет N зёрен в каждую клетку, пока вы ведёте указатель по полю.', 'Pours N grains into each cell while you drag the pointer across the grid.'), [DROP_PRESETS])}
+            ${touchRowHTML('hold', L('Удержание', 'Hold'), L('Сыплет N зёрен снова и снова, пока вы держите нажатие.', 'Pours N grains repeatedly while you press and hold.'), [DROP_PRESETS])}
+            <div class="touch-mode-note">${L('Нажмите выбранное число ещё раз, чтобы выключить это касание.', 'Click the selected amount again to turn that touch off.')}</div>
           </div>
         `;
       }
 
+      // Give the rows of the drop menu their hint balloons from TIPS (the menu is rebuilt on each opening)
       function bindDropControls() {
-        const numInput = document.getElementById('seed-custom-input');
-        const slider = document.getElementById('seed-custom-slider');
-        const hintEl = document.getElementById('seed-hint-text');
-        if (!numInput || !slider || !hintEl) return;
-
-        function syncChipsAndHint() {
-          hintEl.textContent = describeDropAmount(chosenDropAmount());
-          popover.querySelectorAll('.seed-chip').forEach((chip) => {
-            chip.classList.toggle('selected', parseInt(chip.dataset.val, 10) === chosenDropAmount());
-          });
-        }
-
-        slider.addEventListener('input', () => {
-          const frac = parseInt(slider.value, 10) / 1000;
-          const raw = Math.round(Math.pow(10, frac * 6));
-          setDropAmount(raw);
-          numInput.value = chosenDropAmount();
-          syncChipsAndHint();
-        });
-
-        numInput.addEventListener('input', () => {
-          if (numInput.value === '') return;
-          setDropAmount(numInput.value);
-          slider.value = Math.round((Math.log10(Math.max(1, chosenDropAmount())) / 6) * 1000);
-          syncChipsAndHint();
-        });
-
-        numInput.addEventListener('change', () => {
-          setDropAmount(numInput.value);
-          numInput.value = chosenDropAmount();
-          slider.value = Math.round((Math.log10(Math.max(1, chosenDropAmount())) / 6) * 1000);
-          syncChipsAndHint();
+        Object.entries(TIPS).forEach(([sel, [text, code]]) => {
+          const el = popover.querySelector(sel);
+          if (!el) return;
+          el.dataset.tip = text;
+          el.dataset.tipCode = code;
         });
       }
 
@@ -2912,12 +2821,6 @@
       }
 
       popover.addEventListener('click', (e) => {
-        const resetBtn = e.target.closest('#pop-reset-stats-btn');
-        if (resetBtn) {
-          resetDropStats();
-          return;
-        }
-
         const ruleChip = e.target.closest('.rule-set-chip');
         if (ruleChip) {
           const val = parseInt(ruleChip.dataset.val, 10);
@@ -2930,31 +2833,17 @@
           return;
         }
 
-        const miniChip = e.target.closest('.mini-chip');
-        if (miniChip) {
-          const kind = miniChip.dataset.touchKind;
-          const val = parseInt(miniChip.dataset.val, 10);
-          if (kind === 'drag') state.dragDropAmount = val;
-          if (kind === 'hold') state.holdDropAmount = val;
-          popover.querySelectorAll(`.mini-chip[data-touch-kind="${kind}"]`).forEach((c) => {
-            c.classList.toggle('selected', parseInt(c.dataset.val, 10) === val);
-          });
-          return;
-        }
-
+        // A chip selects its amount; the selected chip turns its touch kind off (amount 0)
         const chip = e.target.closest('.seed-chip');
         if (chip) {
-          setDropAmount(parseInt(chip.dataset.val, 10));
-          const numInput = document.getElementById('seed-custom-input');
-          const slider = document.getElementById('seed-custom-slider');
-          const hintEl = document.getElementById('seed-hint-text');
-          const chosen = chosenDropAmount();
-          if (numInput) numInput.value = chosen;
-          if (slider) slider.value = Math.round((Math.log10(Math.max(1, chosen)) / 6) * 1000);
-          if (hintEl) hintEl.textContent = describeDropAmount(chosen);
-          popover.querySelectorAll('.seed-chip').forEach((c) => {
-            c.classList.toggle('selected', parseInt(c.dataset.val, 10) === chosen);
-          });
+          const kind = chip.dataset.touchKind;
+          const val = parseInt(chip.dataset.val, 10);
+          if (!isTouchAmount(kind, val)) return;
+          const next = touchAmount(kind) === val ? 0 : val;
+          if (kind === 'tap') setDropAmount(next);
+          if (kind === 'drag') state.dragDropAmount = next;
+          if (kind === 'hold') state.holdDropAmount = next;
+          syncDropChips(kind);
           return;
         }
 
@@ -3021,10 +2910,6 @@
         document.getElementById('drops-total-stat').textContent = `${L('Сбросов', 'Drops')}: ${totalDrops}`;
         document.getElementById('drops-breakdown').textContent =
           `${L('Тап', 'Tap')} ${state.dropStats.tap} · ${L('Вед.', 'Drag')} ${state.dropStats.drag} · ${L('Удерж.', 'Hold')} ${state.dropStats.hold}`;
-        const popStats = document.getElementById('pop-touch-stats');
-        if (popStats) {
-          popStats.textContent = popStatsText();
-        }
 
         const moved = Math.abs(state.zoom - 1.05) > 0.15 ||
                       Math.abs(state.camX - 0.5) > 0.04 ||
@@ -3493,7 +3378,7 @@
       function stopBlitz(completed) {
         if (!gameRuntime.blitzActive) return;
         gameRuntime.blitzActive = false;
-        if (gameRuntime.blitzPrevDrop) setDropAmount(gameRuntime.blitzPrevDrop, true);
+        if (gameRuntime.blitzPrevDrop != null) setDropAmount(gameRuntime.blitzPrevDrop, true);
         const score = gameRuntime.blitzScore;
         const isRecord = completed && score > game.bestBlitz;
         if (isRecord) {
@@ -3831,9 +3716,9 @@
           if (MANNA_SPREADS.includes(c.mannaSpread)) state.mannaSpread = c.mannaSpread;
           updateRuleLabel();
           applyPalette(PALETTES[c.paletteId] ? c.paletteId : 0);
-          setDropAmount(c.dropAmount);
-          if (SUB_TOUCH_OPTIONS.some((o) => o.value === c.dragDropAmount)) state.dragDropAmount = c.dragDropAmount;
-          if (SUB_TOUCH_OPTIONS.some((o) => o.value === c.holdDropAmount)) state.holdDropAmount = c.holdDropAmount;
+          if (isTouchAmount('tap', c.dropAmount)) setDropAmount(c.dropAmount);
+          if (isTouchAmount('drag', c.dragDropAmount)) state.dragDropAmount = c.dragDropAmount;
+          if (isTouchAmount('hold', c.holdDropAmount)) state.holdDropAmount = c.holdDropAmount;
           if (c.dropStats) Object.assign(state.dropStats, c.dropStats);
           state.camX = +c.camX || 0.5;
           state.camY = +c.camY || 0.5;
@@ -3879,7 +3764,10 @@
         '#btn-schema-toggle': [L('Следующая цветовая схема (клавиша C).', 'Next colour scheme (C key).'), 'GRN-AC-19'],
         '#btn-rule': [L('Правило обрушения клетки: BTW 4 отдаёт по зерну 4 соседям, Гекс — 6, Манна — 2 или 3 случайным (разброс), Каскад — двум соседям в выбранную сторону.', 'How a full cell topples: BTW 4 gives a grain to each of 4 neighbours, Hex to 6, Manna to 2 or 3 random ones (spread), Directed to 2 neighbours the chosen way.'), 'GRN-AC-09, GRN-AC-29, GRN-AC-30'],
         '#btn-material': [L('Палитра: 5 цветовых схем. Чем светлее клетка, тем больше в ней зёрен.', 'Palette: 5 colour schemes. The lighter a cell, the more grains it holds.'), 'GRN-AC-19'],
-        '#btn-drop': [L('Сколько зёрен падает за тап: 1–128 одним нажатием, точное число до 1 000 000, а также зёрна для ведения и удержания. Клавиша G перебирает 1–128.', 'Grains per tap: 1 to 128 in one click, an exact number up to 1,000,000, and the grains for drag and hold. The G key cycles 1 to 128.'), 'GRN-AC-11, GRN-AC-12, GRN-AC-13, GRN-AC-14'],
+        '#btn-drop': [L('Сколько зёрен падает за касание: тап от 1 до 65 536, ведение и удержание от 1 до 128. Выбранное число, нажатое ещё раз, выключает это касание. Клавиша G перебирает 1–128.', 'Grains per touch: tap 1 to 65,536, drag and hold 1 to 128. Clicking the selected amount again turns that touch off. The G key cycles 1 to 128.'), 'GRN-AC-11, GRN-AC-12, GRN-AC-13, GRN-AC-14'],
+        '#drop-row-tap': [L('Тап: 1–128 в первом ряду, 256–65 536 во втором. Клавиша G перебирает 1–128.', 'Tap: 1 to 128 in the first row, 256 to 65,536 in the second. The G key cycles 1 to 128.'), 'GRN-AC-11, GRN-AC-12'],
+        '#drop-row-drag': [L('Ведение: зёрна в каждую клетку под указателем, 1–128.', 'Drag: grains into each cell under the pointer, 1 to 128.'), 'GRN-AC-13'],
+        '#drop-row-hold': [L('Удержание: зёрна раз за разом, пока нажатие держится, 1–128.', 'Hold: grains again and again while the press is held, 1 to 128.'), 'GRN-AC-14'],
         '#btn-preset': [L('Пресеты: заполнить поле классическим узором или очистить его.', 'Presets: fill the field with a classic pattern or clear it.'), 'GRN-AC-20']
       };
       (function initTips() {
