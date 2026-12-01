@@ -87,8 +87,8 @@ criteria: "GRN-AC-08": {
 criteria: "GRN-AC-09": {
 	"owner-ref": "GRN-REQ-09"
 	inputs: ["Rule menu items 1, 2, 3, 0"]
-	action:            "Open the Rule menu and click each item in turn; read state().ruleId and the dock label."
-	"expected-result": "PASS when each click opens the menu, sets ruleId to the item and the 4 labels differ. FAIL otherwise."
+	action:            "Click each item in turn, first opening the Rule menu when it is closed (a rule with settings keeps it open); read state().ruleId and the dock label."
+	"expected-result": "PASS when the menu is open before each item click, each click sets ruleId to the item and the 4 labels differ. FAIL otherwise."
 }
 criteria: "GRN-AC-10": {
 	"owner-ref": "GRN-REQ-10", "source-refs": ["GRN-REQ-10", "GRN-IN-28", "GRN-IN-29"]
@@ -164,8 +164,8 @@ criteria: "GRN-AC-21": {
 }
 criteria: "GRN-AC-22": {
 	"owner-ref": "GRN-REQ-22"
-	inputs: ["drop menu chip 64", "Blitz tab Start", "drop menu chip 16 during BLITZ", "13 clicks near the centre", "__granulaTest.setBlitzEnd(0)", "Start and Stop"]
-	action:            "Click chip 64; start BLITZ; read rule, zoom and label; click chip 16; click once reading totalGrains; click 12 more; end the timer; read game(), dropAmount and label; start and stop again; read dropAmount."
+	inputs: ["drop menu chip 64", "Blitz tab Start", "__granulaTest.setBlitzEnd(600000)", "drop menu chip 16 during BLITZ", "13 clicks near the centre", "__granulaTest.setBlitzEnd(0)", "Start and Stop"]
+	action:            "Click chip 64; start BLITZ and hold its timer 10 min away; read rule, zoom and label; click chip 16; click once reading totalGrains; click 12 more; end the timer; read game(), dropAmount and label; start and stop again; read dropAmount."
 	"expected-result": "PASS when BLITZ runs under BTW 4 at zoom 3.2 with label 1 that chip 16 does not change, one click adds 1 GRAIN, the end records bestBlitz at least the score and sets amount 16 (label 16), and Stop ends a running BLITZ with amount 16. FAIL otherwise."
 }
 criteria: "GRN-AC-23": {
