@@ -4847,6 +4847,8 @@
           return;
         }
         if (b.dataset.tool) {
+          // Picking a tool is a deliberate action: it closes an open Lab menu, so the next field press acts (OWNER GRN-IN-71)
+          if (state.openMenu) closeMenu();
           labRuntime.tool = b.dataset.tool;
           renderLabDock();
         }
