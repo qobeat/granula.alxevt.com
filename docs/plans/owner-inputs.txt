@@ -170,7 +170,3 @@ GRN-IN-85 2026-12-01T15:31:34Z, with a staging screenshot of the Colonies LAB, "
   check all controls and find possible bugs".
 GRN-IN-86 2026-12-01T15:33:34Z "ok, thanks, waiting for new version
   record all tasks and update github".
-OWNER INPUTS (source: the granula.alxevt.com project THREAD "Fable-Extra: New Gameplay"):
-GRN-IN-40 2026-12-01T11:53:16Z decision card "Утвердить четыре Labs и порядок: Outbreak, Blackout, Swarm, Wildfire?",
-  answer "Утвердить все четыре" (the Claude Doc "Granula gameplay for real-life problems: research and mode proposal").
-GRN-IN-55 2026-12-01T13:21:43Z, in the project chat, to the question whether to ship Outbreak to production, "Labs переедут на prod".

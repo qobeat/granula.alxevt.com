@@ -181,33 +181,6 @@ lifecycle: "GRN-LR-11": {
 	"decided-at": "2026-12-01T11:55:29Z"
 	"reason": "GRN-LR-10 named the merge of its PULL REQUEST as the PO approval; the OWNER approved all merges in GRN-IN-17 and asked for production in GRN-IN-31."
 }
-
-lifecycle: "GRN-LR-12": {
-	"subject-ref": "requirements.cue GRN-REQ-11 to GRN-REQ-15, GRN-REQ-22 revision 0.0.6 and new GRN-REQ-29, GRN-REQ-30 0.0.6; acceptance.cue default condition FIX, GRN-AC-01, GRN-AC-11 to GRN-AC-15, GRN-AC-22, GRN-VAL-AC01 inputs and new GRN-AC-29, GRN-AC-30; system.cue GRN-ADR-05 0.0.1 and allocations GRN-ALLOC-29, GRN-ALLOC-30; product-contract.txt 0.0.6, product-acceptance.txt 0.0.6, system-contract.txt 0.0.5."
-	"subject-revision": "the revision named per subject in subject-ref"
-	"previous-record-ref": "GRN-LR-11"
-	"previous-state": "APPROVED"
-	"requested-state": "PROPOSED"
-	"recorded-state": "PROPOSED"
-	"deciding-actor-refs": ["ARCHITECT"]
-	"decision-source-refs": ["GRN-IN-32", "GRN-IN-41", "GRN-IN-42", "GRN-IN-43", "GRN-IN-44", "GRN-IN-45", "GRN-IN-46"]
-	"evidence-refs": ["trace.json#grn_rules_drop_records", "trace.json#grn_rules_drop_checks"]
-	"recorded-at": "2026-12-01T12:02:04Z"
-	"reason": "Rule settings for Directed and Manna, and a drop menu of Tap, Drag and Hold rows with off by a second click, no + sign and no exact amount. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
-}
-lifecycle: "GRN-LR-15": {
-	"subject-ref": "requirements.cue GRN-REQ-02, GRN-REQ-03, GRN-REQ-06, GRN-REQ-09, GRN-REQ-15, GRN-REQ-19, GRN-REQ-20, GRN-REQ-27, GRN-REQ-28 revision 0.0.7; acceptance.cue GRN-AC-02, GRN-AC-03, GRN-AC-06, GRN-AC-09, GRN-AC-15, GRN-AC-19, GRN-AC-20, GRN-AC-22, GRN-AC-27, GRN-AC-28; product-contract.txt 0.0.7, product-acceptance.txt 0.0.7."
-	"subject-revision": "the revision named per subject in subject-ref"
-	"previous-record-ref": "GRN-LR-12"
-	"previous-state": "PROPOSED"
-	"requested-state": "PROPOSED"
-	"recorded-state": "PROPOSED"
-	"deciding-actor-refs": ["ARCHITECT"]
-	"decision-source-refs": ["GRN-IN-47", "GRN-IN-48", "GRN-IN-50", "GRN-IN-51", "GRN-IN-53"]
-	"evidence-refs": ["trace.json#grn_ui15_records", "trace.json#grn_ui15_checks"]
-	"recorded-at": "2026-12-01T12:43:31Z"
-	"reason": "Balanced palettes with 4 swatches, an in-place language switch, bold area codes in balloons and titles, one drop control above the dock and one palette control in it, and 11 presets that set their rule. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
-}
 lifecycle: "GRN-LR-16": {
 	"subject-ref": "TXT: project-contract.txt 0.0.6 (TASKS line), change-contract.txt 0.0.2 (GRN-CC-12), docs/protocols/change.txt 0.0.2 (FR2)."
 	"subject-revision": "the revision named per subject in subject-ref"
@@ -221,62 +194,8 @@ lifecycle: "GRN-LR-16": {
 	"recorded-at": "2026-12-01T13:40:58Z"
 	"reason": "project-tasks.txt is the one owner of TASK state; the project contract, the change contract and the change protocol name it. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }
-
-lifecycle: "GRN-LR-20": {
-	"subject-ref": "requirements.cue GRN-NEED-01 0.0.3, new GRN-O4 0.0.1, new GRN-REQ-40 to GRN-REQ-47 0.0.1, GRN-REQ-10 and GRN-REQ-28 0.0.6, new capability labs; acceptance.cue new GRN-AC-40 to GRN-AC-47 and GRN-ACC-04, GRN-VAL-AC01 inputs; system.cue new GRN-ADR-10, GRN-ALLOC-40 to GRN-ALLOC-47 and GRN-DC-04 0.0.1, GRN-COMP-01 and GRN-SPEC-01 0.0.4, GRN-IF-01 and GRN-IF-03 0.0.3; product-contract.txt 0.0.6, product-acceptance.txt 0.0.6, product-model.txt 0.0.5, system-contract.txt 0.0.5, system-components.txt 0.0.5, terminology.txt 0.0.3."
-	"subject-revision": "the revision named per subject in subject-ref"
-	"previous-record-ref": "GRN-LR-11"
-	"previous-state": "APPROVED"
-	"requested-state": "PROPOSED"
-	"recorded-state": "PROPOSED"
-	"deciding-actor-refs": ["ARCHITECT"]
-	"decision-source-refs": ["GRN-IN-36", "GRN-IN-40"]
-	"evidence-refs": ["trace.json#grn_labs_tuning", "trace.json#grn_labs_outbreak"]
-	"recorded-at": "2026-12-01T12:21:00Z"
-	"reason": "Step 1 of the approved LABS plan: the shared LAB foundation and the Outbreak LAB with 4 SCENARIOS and a LAB SANDBOX, shown on the STAGING HOSTNAME first. Production and approval only on the OWNER's OK (GRN-IN-36); the PO approves by merging its PULL REQUEST."
-}
-lifecycle: "GRN-LR-21": {
-	"subject-ref": "merge of the 1.4.0 candidate (GRN-LR-12, GRN-LR-15) with the LABS (GRN-LR-20): requirements.cue GRN-REQ-28 revision 0.0.8; acceptance.cue GRN-VAL-AC01 inputs; system.cue assessment scope, GRN-IF-01 inputs; product-contract.txt 0.0.8, product-acceptance.txt 0.0.8, system-contract.txt 0.0.6."
-	"subject-revision": "the revision named per subject in subject-ref"
-	"previous-record-ref": "GRN-LR-20"
-	"previous-state": "PROPOSED"
-	"requested-state": "PROPOSED"
-	"recorded-state": "PROPOSED"
-	"deciding-actor-refs": ["ARCHITECT"]
-	"decision-source-refs": ["GRN-IN-40", "GRN-IN-50", "GRN-IN-51", "GRN-IN-55"]
-	"evidence-refs": ["trace.json#grn_release15_merge"]
-	"recorded-at": "2026-12-01T13:55:37Z"
-	"reason": "One tree holds rule settings, the drop menu, palettes, area codes, presets and the LABS; outside a LAB the dock holds Rule, Presets, the palette button and Labs. GRN-LR-15 and GRN-LR-20 both precede it. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
-}
-lifecycle: "GRN-LR-22": {
-	"subject-ref": "Release 1.5.0 scope: requirements.cue GRN-O4 0.0.2, GRN-REQ-40 0.0.2, new GRN-REQ-48 to GRN-REQ-53 0.0.1; acceptance.cue new GRN-AC-48 to GRN-AC-53, GRN-VAL-AC01 inputs, GRN-ACC-01 and GRN-ACC-04 criteria; system.cue new GRN-ALLOC-48 to GRN-ALLOC-53 and GRN-DC-05 0.0.1, GRN-COMP-01 and GRN-SPEC-01 0.0.5, GRN-IF-01 and GRN-IF-03 0.0.4; product-contract.txt 0.0.9, product-acceptance.txt 0.0.9, system-contract.txt 0.0.7, system-components.txt 0.0.6."
-	"subject-revision": "the revision named per subject in subject-ref"
-	"previous-record-ref": "GRN-LR-21"
-	"previous-state": "PROPOSED"
-	"requested-state": "PROPOSED"
-	"recorded-state": "PROPOSED"
-	"deciding-actor-refs": ["ARCHITECT"]
-	"decision-source-refs": ["GRN-IN-52", "GRN-IN-62", "GRN-IN-63", "GRN-IN-64"]
-	"evidence-refs": ["trace.json#grn_bio_tuning", "trace.json#grn_release15_g3"]
-	"recorded-at": "2026-12-01T14:13:22Z"
-	"reason": "The share of occupied CELLS beside the GRAIN total, a GRID size control of 256 to 2048 CELLS, and the Colonies LAB with rock-paper-scissors strains, Eden growth and DLA. Shown on the STAGING HOSTNAME first; the PO approves it by merging its PULL REQUEST (GRN-IN-17)."
-}
-lifecycle: "GRN-LR-23": {
-	"subject-ref": "OWNER feedback on release 1.5.0 STAGING: requirements.cue GRN-REQ-28 0.0.9, GRN-REQ-50 and GRN-REQ-51 0.0.2, new GRN-REQ-54 0.0.1; acceptance.cue GRN-AC-28, GRN-AC-50, GRN-AC-51, new GRN-AC-54, GRN-ACC-01 criteria; system.cue new GRN-ALLOC-54; product-contract.txt and product-acceptance.txt 0.0.10."
-	"subject-revision": "the revision named per subject in subject-ref"
-	"previous-record-ref": "GRN-LR-22"
-	"previous-state": "PROPOSED"
-	"requested-state": "PROPOSED"
-	"recorded-state": "PROPOSED"
-	"deciding-actor-refs": ["ARCHITECT"]
-	"decision-source-refs": ["GRN-IN-80"]
-	"evidence-refs": ["trace.json#grn_release15_owner_video"]
-	"recorded-at": "2026-12-01T15:40:00Z"
-	"reason": "The OWNER video from an iPad showed the flask MODEL flickering and taps doing nothing: the Colonies shader did not build on WebKit, so the page swapped stale textures. The shader drops the dynamic index of a const array, a CPU path runs the same rules where it still fails, the rock-paper-scissors MODELS stop when 1 strain is left, and a Clear button empties the field and the dish (OWNER GRN-IN-80)."
-}
-
 lifecycle: "GRN-LR-17": {
-	"subject-ref": "requirements.cue GRN-REQ-02, GRN-REQ-06, GRN-REQ-09, GRN-REQ-15, GRN-REQ-19, GRN-REQ-27, GRN-REQ-28 revision 0.0.6 and new GRN-REQ-31; acceptance.cue GRN-AC-02, GRN-AC-04, GRN-AC-06, GRN-AC-09, GRN-AC-15, GRN-AC-19, GRN-AC-22, GRN-AC-27, GRN-AC-28 and new GRN-AC-31; product-contract.txt 0.0.6, product-acceptance.txt 0.0.6."
+	"subject-ref": "requirements.cue GRN-REQ-02, GRN-REQ-06, GRN-REQ-09, GRN-REQ-15, GRN-REQ-18, GRN-REQ-19, GRN-REQ-27, GRN-REQ-28 revision 0.0.6 and new GRN-REQ-31; acceptance.cue GRN-AC-02, GRN-AC-04, GRN-AC-06, GRN-AC-09, GRN-AC-15, GRN-AC-19, GRN-AC-22, GRN-AC-27, GRN-AC-28 and new GRN-AC-31; product-contract.txt 0.0.6, product-acceptance.txt 0.0.6."
 	"subject-revision": "the revision named per subject in subject-ref"
 	"previous-record-ref": "GRN-LR-10"
 	"previous-state": "PROPOSED"
@@ -287,17 +206,4 @@ lifecycle: "GRN-LR-17": {
 	"evidence-refs": ["trace.json#grn_patch131_records", "trace.json#grn_patch131_checks"]
 	"recorded-at": "2026-12-01T14:05:00Z"
 	"reason": "Patch 1.3.1: the GRAIN total follows the GRID sum, a press on the field with a menu open only closes it, the Rule menu by cell capacity with Directed renamed Lightning, an in-place language switch, and one drop control above the dock and one palette control in it. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
-}
-lifecycle: "GRN-LR-24": {
-	"subject-ref": "merge of patch 1.3.1 (GRN-LR-17, b74ff4a) into release 1.4.0+1.5.0 (GRN-LR-23): requirements.cue GRN-O1 verification-directive, GRN-REQ-02, GRN-REQ-06, GRN-REQ-09, GRN-REQ-15, GRN-REQ-19, GRN-REQ-27 0.0.8, GRN-REQ-28 0.0.10, GRN-REQ-31 0.0.6, capability simulation; acceptance.cue GRN-AC-09, GRN-AC-15, GRN-AC-19, GRN-AC-27, GRN-AC-28, GRN-AC-31, GRN-ACC-01 scope and run index; system.cue new GRN-ALLOC-31; checks.cue GRN-AC-28/run-6 (was the release run-4); product-contract.txt and product-acceptance.txt 0.0.11."
-	"subject-revision": "the revision named per subject in subject-ref"
-	"previous-record-ref": "GRN-LR-23"
-	"previous-state": "PROPOSED"
-	"requested-state": "PROPOSED"
-	"recorded-state": "PROPOSED"
-	"deciding-actor-refs": ["ARCHITECT"]
-	"decision-source-refs": ["GRN-IN-75", "GRN-IN-79", "GRN-IN-80", "GRN-IN-83", "GRN-IN-84", "GRN-IN-85"]
-	"evidence-refs": ["trace.json#grn_release15_merge131"]
-	"recorded-at": "2026-12-01T16:45:00Z"
-	"reason": "The release carries the patch (OWNER GRN-IN-75): every board stat in the top bar and every configuration control in one dock line, now Rule, Presets, drop, Palette, Labs and Clear; the Lightning name; the GPU self-test with the CPU engine, extended to the Manna spread, the 4 Lightning directions and the portrait field; the LABS read and write through the same engine, so Outbreak and Colonies also run on a GPU that loses its writes (iPad WebKit, GRN-IN-80, GRN-IN-83)."
 }

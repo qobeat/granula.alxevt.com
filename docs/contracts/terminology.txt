@@ -4,13 +4,13 @@ Deviation from the template: SECTIONS 05 ROLES and 06 PROTOCOLS are left out; GR
 
 SECTION 01: FILE METADATA
   file-id: GRN-TERMINOLOGY
-  file-version: 0.0.3
+  file-version: 0.0.2
   project-id: GRN
   file-purpose: Define each GRN TERM once and resolve every other TERM to the gm TERMINOLOGY.
   file-type: TERMINOLOGY
-  normative-sources: @gm/references/terminology.txt; OWNER GRN-IN-01, GRN-IN-23, GRN-IN-40
+  normative-sources: @gm/references/terminology.txt; OWNER GRN-IN-01, GRN-IN-23
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-20
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-08
 
 SECTION 02: TERMINOLOGY INVARIANTS
 @gm/references/terminology.txt TERMINOLOGY INVARIANTS govern each definition below; its genus is a TERM or a gm primitive noun.
@@ -45,12 +45,6 @@ SITE: set of the static FILES in public/ that make up the page.
 WORKER: Cloudflare Worker RESOURCE that serves the SITE as static assets; GRN runs one for production and one for STAGING.
 HOSTNAME: IDENTIFIER of the internet host at which the production WORKER serves the SITE.
 STAGING HOSTNAME: IDENTIFIER of the internet host at which the STAGING WORKER serves the SITE.
-SANDBOX: part of GRANULA in which a visitor drives the sandpile freely with the controls of GRN-O1; the page outside any LAB.
-LAB: part of GRANULA in which a visitor investigates one real-life problem as a MODEL on the GRID (OWNER GRN-IN-40).
-SCENARIO: part of a LAB with a fixed world, goal and score, played as brief, bet, play, result and debrief (GRN-REQ-41).
-LAB SANDBOX: part of a LAB in which every tool and MODEL setting is free and no score is kept (GRN-REQ-45).
-HOUSEHOLD: CELL of the Outbreak LAB, healthy, infected, recovered, vaccinated, quarantined or empty (GRN-REQ-42).
-DOSE: ACTION that vaccinates one healthy HOUSEHOLD in the Outbreak LAB (GRN-REQ-43).
 
 SECTION 07: LIFECYCLE AND CLOSED SETS
 GRN owns one closed set: GRN-CRITICALITY (requirements.cue criticalityDomain), the CRITICALITY_DOMAIN of project-contract.txt SECTION 05.
