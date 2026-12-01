@@ -261,3 +261,16 @@ lifecycle: "GRN-LR-22": {
 	"recorded-at": "2026-12-01T14:13:22Z"
 	"reason": "The share of occupied CELLS beside the GRAIN total, a GRID size control of 256 to 2048 CELLS, and the Colonies LAB with rock-paper-scissors strains, Eden growth and DLA. Shown on the STAGING HOSTNAME first; the PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }
+lifecycle: "GRN-LR-23": {
+	"subject-ref": "OWNER feedback on release 1.5.0 STAGING: requirements.cue GRN-REQ-28 0.0.9, GRN-REQ-50 and GRN-REQ-51 0.0.2, new GRN-REQ-54 0.0.1; acceptance.cue GRN-AC-28, GRN-AC-50, GRN-AC-51, new GRN-AC-54, GRN-ACC-01 criteria; system.cue new GRN-ALLOC-54; product-contract.txt and product-acceptance.txt 0.0.10."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-22"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-80"]
+	"evidence-refs": ["trace.json#grn_release15_owner_video"]
+	"recorded-at": "2026-12-01T15:40:00Z"
+	"reason": "The OWNER video from an iPad showed the flask MODEL flickering and taps doing nothing: the Colonies shader did not build on WebKit, so the page swapped stale textures. The shader drops the dynamic index of a const array, a CPU path runs the same rules where it still fails, the rock-paper-scissors MODELS stop when 1 strain is left, and a Clear button empties the field and the dish (OWNER GRN-IN-80)."
+}
