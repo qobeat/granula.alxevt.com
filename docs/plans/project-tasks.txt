@@ -7,7 +7,7 @@ Terminal tasks stay registered. current-tasks.txt is the derived view of the TAS
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-TASKS
   file-id: GRN-PROJECT-TASKS
-  file-version: 0.0.6
+  file-version: 0.0.7
   project-id: GRN
   file-purpose: Own all GRN activities and tasks, open and terminal.
   file-type: PROJECT_TASKS
@@ -255,3 +255,44 @@ Tag: GRN-T-26
   FailStatusInfo: ""
   activity-id: ACT-05
   intent-id: GRN-IN-41 to GRN-IN-46
+Tag: GRN-T-27
+  endtime: ""
+  state: in progress
+  directive: Balance the palettes and show 4 swatches; switch the language in place; open each balloon with a bold area code that titles
+    its menu; one drop control up and one palette control in the dock; balloons for every top-bar part.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-05
+  intent-id: GRN-IN-47, GRN-IN-48, GRN-IN-50, GRN-IN-53
+Tag: GRN-T-28
+  endtime: ""
+  state: in progress
+  directive: Research sandpile presets that show a known pattern or a real-life case; link each preset to a rule that it sets; Presets right of Rules.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-51 "Presets should also be linked to Rules and change Rules on selection"
+Tag: GRN-T-29
+  endtime: ""
+  state: null
+  directive: Add the cyclic rock-paper-scissors rule (three E. coli strains, Kerr et al. 2002) with presets, on the Labs cell engine.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-52 "are there evolution presets + rules combod showing bacteria ,  virus or other  species behavior"
+Tag: GRN-T-30
+  endtime: ""
+  state: null
+  directive: Add colony-growth rules, Eden and diffusion-limited aggregation, with presets, on the Labs cell engine.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-52
+Tag: GRN-T-31
+  endtime: 2026-12-01T12:40:00Z
+  state: done
+  directive: Bring project-plan.txt up to date with every release, the Labs and the biology rules; keep it current with each scope change.
+  actual-outcome: project-plan.txt 0.0.5: phases GRN-PH-8, GRN-PH-9, milestones GRN-M-7, GRN-M-8, dependency GRN-PD-04.
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-54 "do you maintan project-plans.txt ? if not why?"
