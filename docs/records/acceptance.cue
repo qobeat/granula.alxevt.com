@@ -236,9 +236,9 @@ criteria: "GRN-AC-44": {
 }
 criteria: "GRN-AC-45": {
 	"owner-ref": "GRN-REQ-45", "source-refs": ["GRN-REQ-45", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
-	inputs: ["LAB SANDBOX", "drag from (10,10) to (30,10) with Quarantine", "Settings sliders"]
-	action:            "Open the Outbreak Sandbox; read lab(); wait 1.5 s and read lab(); choose Quarantine and drag; read labCell(20,10) and counts.Q; open Settings and set transmission to 40; read lab(); choose Infect, tap (120,8) and read labCell(120,8) at once; in one page evaluation click #lab-reset and read lab()."
-	"expected-result": "PASS when the Sandbox starts running with tool spark, 1 infected HOUSEHOLD and day 0; after 1.5 s the day is at least 5; the drag quarantines at least 15 HOUSEHOLDS with labCell(20,10) state 4; params.beta and beta read 0.4; labCell(120,8) is state 1; Reset reads day 0 with 1 infected and 0 quarantined. FAIL otherwise."
+	inputs: ["LAB SANDBOX", "drag from (10,100) to (30,100) with Quarantine", "Settings sliders"]
+	action:            "Open the Outbreak Sandbox; read lab(); wait 1.5 s and read lab(); choose Quarantine and drag; read labCell(20,100) and counts.Q; open Settings and set transmission to 40; read lab(); choose Infect, tap (120,120) and read labCell(120,120) at once; in one page evaluation click #lab-reset and read lab()."
+	"expected-result": "PASS when the Sandbox starts running with tool spark, 1 infected HOUSEHOLD and day 0; after 1.5 s the day is at least 5; the drag quarantines at least 15 HOUSEHOLDS with labCell(20,100) state 4; params.beta and beta read 0.4; labCell(120,120) is state 1; Reset reads day 0 with 1 infected and 0 quarantined. FAIL otherwise."
 }
 criteria: "GRN-AC-46": {
 	"owner-ref": "GRN-REQ-46", "source-refs": ["GRN-REQ-46", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."

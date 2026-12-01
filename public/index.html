@@ -364,6 +364,9 @@
       gap: 4px;
       min-width: 268px;
       max-width: min(352px, calc(100vw - 24px));
+      max-height: calc(100vh - 150px - var(--safe-top) - var(--safe-bottom));
+      overflow-y: auto;
+      overscroll-behavior: contain;
       padding: 9px;
       border-radius: 22px;
       background: rgba(18, 20, 25, 0.92);
@@ -1209,6 +1212,10 @@
     }
     body.lab-mode .lab-dock {
       display: inline-flex;
+    }
+    /* The Scenarios menu opens above a SCENARIO card */
+    body.lab-mode .dock-wrap {
+      z-index: 40;
     }
     .lab-bar {
       max-width: calc(100vw - 28px);
