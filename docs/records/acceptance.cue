@@ -344,7 +344,7 @@ acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 	"scope-ref":     "GRN-SCOPE-ACCEPTANCE"
 	"acceptance-refs": []
 	"activation-conditions": ["VALIDATION GRN-VAL-AC01 by the OWNER"]
-	"candidate-ref":         *"qobeat/granula.alxevt.com@01de3bb18a46ba9d13c2476476e0af01ce47de3c" | string
+	"candidate-ref":         *"qobeat/granula.alxevt.com@4c27b60f8e517f90b7ee29c442713d5fbdbb210f" | string
 }
 acceptanceIndex: "GRN-ACC-01": {
 	"capability-ref": "simulation"
@@ -369,10 +369,10 @@ acceptanceIndex: "GRN-ACC-03": {
 }
 acceptanceIndex: "GRN-ACC-04": {
 	"capability-ref": "labs"
-	"candidate-ref":  "qobeat/granula.alxevt.com@01de3bb18a46ba9d13c2476476e0af01ce47de3c"
-	"check-refs": [for n in list.Concat([REQ_O4, REQ_15_O4]) {"GRN-AC-\(n)/run-8"}]
+	"candidate-ref":  "qobeat/granula.alxevt.com@4c27b60f8e517f90b7ee29c442713d5fbdbb210f"
+	"check-refs": [for n in list.Concat([REQ_O4, REQ_15_O4]) {"GRN-AC-\(n)/run-10"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on 01de3bb (run-8, GPU; CPU engine for Colonies); VALIDATION GRN-VAL-AC01 of the LABS by the OWNER on the STAGING HOSTNAME not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-10 on 8f388dc, 8b511ad and 4c27b60 (LABS on the CPU; GPU with ?labgpu); VALIDATION GRN-VAL-AC01 of the LABS by the OWNER on the STAGING HOSTNAME not recorded."
 	"criteria-refs": list.Concat([[for n in list.Concat([REQ_O4, REQ_15_O4]) {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 

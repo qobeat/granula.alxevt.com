@@ -996,3 +996,90 @@ checks: "GRN-AC-26/run-9": {
 	"observed-result": "inspector shows \"3 grains · Sandstone\"", status: "PASS", "FailStatusInfo": ""
 	"observed-at": "2026-12-01T19:05:03Z", "recorded-at": "2026-12-01T19:08:00Z", "evidence-refs": ["trace.json#grn_patch132"]
 }
+
+// Run-10 (TH-1): the LAB criteria after the LABS moved to the CPU (GRN-LR-29): GRN-AC-40 to 47 on 8f388dc, GRN-AC-50 to 54 on 8b511ad (with patch 1.3.2),
+// GRN-AC-55 on 4c27b60 (test hook labCells); headless Chromium with SwiftShader, run.js and run-1.5.0.js of the project files.
+checks: "GRN-AC-40/run-10": {
+	"check-ref": "GRN-AC-40", "criterion-ref": "GRN-AC-40", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "8f388dc768ae8a7b5993e28b71a3a909fef2c279", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-40 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-40 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-40 expected-result"
+	"observed-result": "menu 4 SCENARIOS + Sandbox + 3 coming; LAB hides SANDBOX controls; Blackout inert; Exit restores gridSum 0 and camera", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:02:00Z", "recorded-at": "2026-12-01T20:05:00Z", "evidence-refs": ["trace.json#grn_release15_lab_cpu"]
+}
+checks: "GRN-AC-41/run-10": {
+	"check-ref": "GRN-AC-41", "criterion-ref": "GRN-AC-41", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "8f388dc768ae8a7b5993e28b71a3a909fef2c279", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-41 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-41 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-41 expected-result"
+	"observed-result": "brief (474 chars) > bet 2 answers > play > result 3 stars, bet right > debrief 4 parts + https://arxiv.org/abs/1005.1694 > Next Threshold brief", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:02:00Z", "recorded-at": "2026-12-01T20:05:00Z", "evidence-refs": ["trace.json#grn_release15_lab_cpu"]
+}
+checks: "GRN-AC-42/run-10": {
+	"check-ref": "GRN-AC-42", "criterion-ref": "GRN-AC-42", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "8f388dc768ae8a7b5993e28b71a3a909fef2c279", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-42 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-42 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-42 expected-result"
+	"observed-result": "spark ages 0..4 then recovers on day 5; One spark day 3 I 12 R 13 S 1656", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:02:00Z", "recorded-at": "2026-12-01T20:05:00Z", "evidence-refs": ["trace.json#grn_release15_lab_cpu"]
+}
+checks: "GRN-AC-43/run-10": {
+	"check-ref": "GRN-AC-43", "criterion-ref": "GRN-AC-43", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "8f388dc768ae8a7b5993e28b71a3a909fef2c279", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-43 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-43 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-43 expected-result"
+	"observed-result": "One spark 2 doses then day 1; recovered tap inert; 1 dose then the 4 s clock starts day 2; 8 doses then inert; Threshold beta 0.1; Act early beta 0.02", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:02:00Z", "recorded-at": "2026-12-01T20:05:00Z", "evidence-refs": ["trace.json#grn_release15_lab_cpu"]
+}
+checks: "GRN-AC-44/run-10": {
+	"check-ref": "GRN-AC-44", "criterion-ref": "GRN-AC-44", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "8f388dc768ae8a7b5993e28b71a3a909fef2c279", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-44 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-44 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-44 expected-result"
+	"observed-result": "ob1 lost 18 days 8; ob2 saved 0.9884 days 79; ob3 saved 0.5093 days 118; ob4 saved 0.9996 days 5 used 5; all 3 stars", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:02:00Z", "recorded-at": "2026-12-01T20:05:00Z", "evidence-refs": ["trace.json#grn_release15_lab_cpu"]
+}
+checks: "GRN-AC-45/run-10": {
+	"check-ref": "GRN-AC-45", "criterion-ref": "GRN-AC-45", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "8f388dc768ae8a7b5993e28b71a3a909fef2c279", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-45 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-45 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-45 expected-result"
+	"observed-result": "running at day 15 after 1.5 s; quarantined >=15; beta 0.4; infect tap; Reset to day 0", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:02:00Z", "recorded-at": "2026-12-01T20:05:00Z", "evidence-refs": ["trace.json#grn_release15_lab_cpu"]
+}
+checks: "GRN-AC-46/run-10": {
+	"check-ref": "GRN-AC-46", "criterion-ref": "GRN-AC-46", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "8f388dc768ae8a7b5993e28b71a3a909fef2c279", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-46 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-46 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-46 expected-result"
+	"observed-result": "Outbreak · Act early | Day 5 | Infected 25 · Never infected 99.7 % | chart 434 px", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:02:00Z", "recorded-at": "2026-12-01T20:05:00Z", "evidence-refs": ["trace.json#grn_release15_lab_cpu"]
+}
+checks: "GRN-AC-47/run-10": {
+	"check-ref": "GRN-AC-47", "criterion-ref": "GRN-AC-47", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "8f388dc768ae8a7b5993e28b71a3a909fef2c279", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-47 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-47 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-47 expected-result"
+	"observed-result": "stars.ob1 3, best.ob1 18 stored; menu 3 stars after reload; throwing storage: result, 0 page errors", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:02:00Z", "recorded-at": "2026-12-01T20:05:00Z", "evidence-refs": ["trace.json#grn_release15_lab_cpu"]
+}
+checks: "GRN-AC-50/run-10": {
+	"check-ref": "GRN-AC-50", "criterion-ref": "GRN-AC-50", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "8b511adf3ef4e2d3a55b173b0fccf6891d0f5df9", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-50 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-50 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-50 expected-result"
+	"observed-result": "4 MODELS; card with source; dock bio-pause,bio-reset,bio-clear,lab-menu,lab-exit; Stop and Resume; Exit restores the SANDBOX sum 65536", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:16:00Z", "recorded-at": "2026-12-01T20:05:00Z", "evidence-refs": ["trace.json#grn_release15_lab_cpu"]
+}
+checks: "GRN-AC-51/run-10": {
+	"check-ref": "GRN-AC-51", "criterion-ref": "GRN-AC-51", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "8b511adf3ef4e2d3a55b173b0fccf6891d0f5df9", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-51 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-51 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-51 expected-result"
+	"observed-result": "plate minimum shares 9.6 % / 2.5 % / 20.3 % over steps 100 to 600; top bar Colonies · Rock-paper-scissors: plate | Step 600 | 3 shares, legend and chart; Clear then a blue tap seeds blue and runs on; flask after 400: yellow 70.3 %, red and blue 0", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:17:00Z", "recorded-at": "2026-12-01T20:05:00Z", "evidence-refs": ["trace.json#grn_release15_lab_cpu"]
+}
+checks: "GRN-AC-52/run-10": {
+	"check-ref": "GRN-AC-52", "criterion-ref": "GRN-AC-52", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "8b511adf3ef4e2d3a55b173b0fccf6891d0f5df9", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-52 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-52 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-52 expected-result"
+	"observed-result": "after 150 steps: 37685 cells, rim 2875, inside 34810, empty 27851", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:17:00Z", "recorded-at": "2026-12-01T20:05:00Z", "evidence-refs": ["trace.json#grn_release15_lab_cpu"]
+}
+checks: "GRN-AC-53/run-10": {
+	"check-ref": "GRN-AC-53", "criterion-ref": "GRN-AC-53", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "8b511adf3ef4e2d3a55b173b0fccf6891d0f5df9", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-53 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-53 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-53 expected-result"
+	"observed-result": "n 1436, radius 87.1, fill 0.060", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:17:00Z", "recorded-at": "2026-12-01T20:05:00Z", "evidence-refs": ["trace.json#grn_release15_lab_cpu"]
+}
+checks: "GRN-AC-54/run-10": {
+	"check-ref": "GRN-AC-54", "criterion-ref": "GRN-AC-54", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "8b511adf3ef4e2d3a55b173b0fccf6891d0f5df9", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-54 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-54 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-54 expected-result"
+	"observed-result": "field 65536 -> 0 GRAINS, rule kept, Clear last in the dock; Eden dish emptied", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:18:00Z", "recorded-at": "2026-12-01T20:05:00Z", "evidence-refs": ["trace.json#grn_release15_lab_cpu"]
+}
+checks: "GRN-AC-55/run-10": {
+	"check-ref": "GRN-AC-55", "criterion-ref": "GRN-AC-55", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "4c27b60f8e517f90b7ee29c442713d5fbdbb210f", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-55 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-55 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-55 expected-result"
+	"observed-result": "plain: GPU, LAB CPU, Colonies lag-2 equality 58 %, Outbreak day 48 I 553 R 1904; labgpu: GPU, LAB GPU, 57 %, day 55 I 559 R 2260; labgpu&gpufault=lab0: CPU, LAB CPU, 57 %, day 46 I 473 R 1503; labgpu&gpufault=lab1: CPU, LAB CPU, 56 %, day 51 I 500 R 1416", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T20:02:00Z", "recorded-at": "2026-12-01T20:05:00Z", "evidence-refs": ["trace.json#grn_release15_lab_cpu"]
+}
