@@ -274,3 +274,30 @@ lifecycle: "GRN-LR-23": {
 	"recorded-at": "2026-12-01T15:40:00Z"
 	"reason": "The OWNER video from an iPad showed the flask MODEL flickering and taps doing nothing: the Colonies shader did not build on WebKit, so the page swapped stale textures. The shader drops the dynamic index of a const array, a CPU path runs the same rules where it still fails, the rock-paper-scissors MODELS stop when 1 strain is left, and a Clear button empties the field and the dish (OWNER GRN-IN-80)."
 }
+
+lifecycle: "GRN-LR-17": {
+	"subject-ref": "requirements.cue GRN-REQ-02, GRN-REQ-06, GRN-REQ-09, GRN-REQ-15, GRN-REQ-19, GRN-REQ-27, GRN-REQ-28 revision 0.0.6 and new GRN-REQ-31; acceptance.cue GRN-AC-02, GRN-AC-04, GRN-AC-06, GRN-AC-09, GRN-AC-15, GRN-AC-19, GRN-AC-22, GRN-AC-27, GRN-AC-28 and new GRN-AC-31; product-contract.txt 0.0.6, product-acceptance.txt 0.0.6."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-10"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-47", "GRN-IN-50", "GRN-IN-64", "GRN-IN-65", "GRN-IN-71", "GRN-IN-72", "GRN-IN-73", "GRN-IN-75", "GRN-IN-76", "GRN-IN-77", "GRN-IN-79", "GRN-IN-80", "GRN-IN-81", "GRN-IN-83", "GRN-IN-84"]
+	"evidence-refs": ["trace.json#grn_patch131_records", "trace.json#grn_patch131_checks"]
+	"recorded-at": "2026-12-01T14:05:00Z"
+	"reason": "Patch 1.3.1: the GRAIN total follows the GRID sum, a press on the field with a menu open only closes it, the Rule menu by cell capacity with Directed renamed Lightning, an in-place language switch, and one drop control above the dock and one palette control in it. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+}
+lifecycle: "GRN-LR-24": {
+	"subject-ref": "merge of patch 1.3.1 (GRN-LR-17, b74ff4a) into release 1.4.0+1.5.0 (GRN-LR-23): requirements.cue GRN-O1 verification-directive, GRN-REQ-02, GRN-REQ-06, GRN-REQ-09, GRN-REQ-15, GRN-REQ-19, GRN-REQ-27 0.0.8, GRN-REQ-28 0.0.10, GRN-REQ-31 0.0.6, capability simulation; acceptance.cue GRN-AC-09, GRN-AC-15, GRN-AC-19, GRN-AC-27, GRN-AC-28, GRN-AC-31, GRN-ACC-01 scope and run index; system.cue new GRN-ALLOC-31; checks.cue GRN-AC-28/run-6 (was the release run-4); product-contract.txt and product-acceptance.txt 0.0.11."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-23"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-75", "GRN-IN-79", "GRN-IN-80", "GRN-IN-83", "GRN-IN-84", "GRN-IN-85"]
+	"evidence-refs": ["trace.json#grn_release15_merge131"]
+	"recorded-at": "2026-12-01T16:45:00Z"
+	"reason": "The release carries the patch (OWNER GRN-IN-75): every board stat in the top bar and every configuration control in one dock line, now Rule, Presets, drop, Palette, Labs and Clear; the Lightning name; the GPU self-test with the CPU engine, extended to the Manna spread, the 4 Lightning directions and the portrait field; the LABS read and write through the same engine, so Outbreak and Colonies also run on a GPU that loses its writes (iPad WebKit, GRN-IN-80, GRN-IN-83)."
+}

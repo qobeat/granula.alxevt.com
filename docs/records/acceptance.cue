@@ -53,8 +53,8 @@ criteria: "GRN-AC-03": {
 }
 criteria: "GRN-AC-04": {
 	"owner-ref": "GRN-REQ-04", "source-refs": ["GRN-REQ-04", "GRN-IN-10"]
-	inputs: ["Presets > Empty field", "drop menu chip 128", "then drop menu chip 1, one click 60 px left of the centre and 6 rapid clicks 4 px apart"]
-	action:            "Click the centre with 128; wait for the .aval-pop element and an XP rise; read game(). Clear, choose 1, click once on an empty CELL and read the pop; click 6 times as fast as possible and read XP before and after."
+	inputs: ["Presets > Empty field", "drop menu chip 128", "then drop menu chip 1, one click 60 px left of the centre, 2 clicks on other empty CELLS and 6 rapid clicks 4 px apart"]
+	action:            "Click the centre with 128; wait for the .aval-pop element and an XP rise; read game(). Clear, choose 1, click once on an empty CELL and read the pop; click 2 other empty CELLS, so a First spark mission reward falls before the measure; click 6 times as fast as possible and read XP before and after."
 	"expected-result": "PASS when the AVALANCHE pop reads Avalanche: N topplings with a second line +X XP, bestAvalanche exceeds 32, XP rose by at least 2, the empty-CELL tap pops +1 grain · no avalanche, and the 6 clicks gave at most ceil(seconds/0.7)+1 XP. FAIL otherwise."
 }
 criteria: "GRN-AC-05": {
@@ -85,7 +85,7 @@ criteria: "GRN-AC-08": {
 	"expected-result": "PASS when that check run concluded success. FAIL otherwise."
 }
 criteria: "GRN-AC-09": {
-	"owner-ref": "GRN-REQ-09", "source-refs": ["GRN-REQ-09", "GRN-IN-72", "GRN-IN-73"]
+	"owner-ref": "GRN-REQ-09", "source-refs": ["GRN-REQ-09", "GRN-IN-72", "GRN-IN-73", "GRN-IN-79"]
 	inputs: ["Rule menu items 1, 2, 3, 0", "language English"]
 	action:            "Open the Rule menu; read the data-id order and the description of each item. Click each item in turn, first opening the Rule menu when it is closed (a rule with settings keeps it open); read state().ruleId and the dock label."
 	"expected-result": "PASS when the items are ids 2, 3, 0, 1 with descriptions starting Cell capacity: 1 grain, Cell capacity: 1 grain, Cell capacity: 3 grains, Cell capacity: 5 grains, the menu is open before each item click, each click sets ruleId to the item and the 4 labels differ. FAIL otherwise."
@@ -121,7 +121,7 @@ criteria: "GRN-AC-14": {
 	"expected-result": "PASS when hold drops are at least 1, gridSum equals 1 + 32 x hold drops and the hold at 0 adds none. FAIL otherwise."
 }
 criteria: "GRN-AC-15": {
-	"owner-ref": "GRN-REQ-15", "source-refs": ["GRN-REQ-15", "GRN-IN-41", "GRN-IN-50"]
+	"owner-ref": "GRN-REQ-15", "source-refs": ["GRN-REQ-15", "GRN-IN-41", "GRN-IN-50", "GRN-IN-77", "GRN-IN-84"]
 	inputs: ["HUD reset button", "3 clicks on the GRID", "HUD counter", "drop button"]
 	action:            "Reset; click the GRID 3 times; read the HUD; reset from the HUD; click once; click the counter and read the menu state; click the drop button; read the drop menu."
 	"expected-result": "PASS when the HUD reads Drops: 3 with Tap 3, the HUD reset gives Drops: 0 with no menu open, the counter click opens no menu, the drop button opens the drop menu, and the menu holds no Reset button or drop counter. FAIL otherwise."
@@ -145,7 +145,7 @@ criteria: "GRN-AC-18": {
 	"expected-result": "PASS when every action leaves zoom 1.05 and camera (0.5, 0.5). FAIL otherwise."
 }
 criteria: "GRN-AC-19": {
-	"owner-ref": "GRN-REQ-19", "source-refs": ["GRN-REQ-19", "GRN-IN-47", "GRN-IN-50"]
+	"owner-ref": "GRN-REQ-19", "source-refs": ["GRN-REQ-19", "GRN-IN-47", "GRN-IN-50", "GRN-IN-77"]
 	inputs: ["Material menu items 1, 2, 3, 4, 0", "palette button of the dock", "C key 5 times"]
 	action:            "Choose each palette in the menu from the palette button, reading paletteId, the button label and the colours of the button squares; press C; press C 4 more times."
 	"expected-result": "PASS when each item sets paletteId with the button label equal to its name, the 5 names differ, the button shows 4 squares equal to dots[0..3] of the palette, C gives 1 and 4 more C give 0. FAIL otherwise."
@@ -193,16 +193,16 @@ criteria: "GRN-AC-26": {
 	"expected-result": "PASS when the inspector has its visible class and its text starts with the CELL value followed by grain. FAIL otherwise."
 }
 criteria: "GRN-AC-27": {
-	"owner-ref": "GRN-REQ-27", "source-refs": ["GRN-REQ-27", "GRN-IN-26", "GRN-IN-47", "GRN-IN-48", "GRN-IN-53"]
+	"owner-ref": "GRN-REQ-27", "source-refs": ["GRN-REQ-27", "GRN-IN-26", "GRN-IN-47", "GRN-IN-48", "GRN-IN-53", "GRN-IN-77"]
 	inputs: ["the 17 controls: btn-rule, btn-material, btn-drop, btn-preset, zoom-in-btn, zoom-out-btn, mode-toggle-btn, recenter-btn, lang-toggle-btn, sound-toggle-btn, reset-view-btn, drops-hud-pill, reset-drops-btn, game-hud-pill, grain-count, zoom-readout, cell-inspector", "mouse hover on the drop button", "Rule, Presets, Material and drop menus, game panel"]
 	action:            "Read data-tip, data-tip-code, data-tip-area and title of each control; hover the drop button and read #tip-balloon; move the mouse away; open each menu and the game panel and read the bold code of its first title."
 	"expected-result": "PASS when each control has a hint of at least 15 characters, no native title, a code list of GRN-AC-NN ids and an area code among Game, Rule, Palette, Grains, Presets, View and Settings; the balloon starts with Grains in bold, ends with Test: GRN-AC-11 and hides after the mouse leaves; and the menu and panel titles start with Rule, Presets, Palette, Grains and Game in bold. FAIL otherwise."
 }
 criteria: "GRN-AC-28": {
-	"owner-ref": "GRN-REQ-28", "source-refs": ["GRN-REQ-28", "GRN-IN-27", "GRN-IN-50", "GRN-IN-51", "GRN-IN-40", "GRN-IN-80"]
+	"owner-ref": "GRN-REQ-28", "source-refs": ["GRN-REQ-28", "GRN-IN-27", "GRN-IN-40", "GRN-IN-50", "GRN-IN-51", "GRN-IN-76", "GRN-IN-77", "GRN-IN-80", "GRN-IN-84"]
 	inputs: ["viewports 640x480, 390x844 and 1280x800"]
-	action:            "At each viewport read the children of .hud-top, the bounds of its bar, the content of .quick-bar and the order of the dock buttons."
-	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #cell-inspector and #game-hud-pill, centred within 2 px and inside the viewport; .quick-bar holds #btn-drop and #drops-hud-pill; the dock holds #btn-rule, #btn-preset, #btn-material, #btn-labs and #btn-clear in that order (GRN-REQ-28 0.0.9); and no .quick-chip or #btn-schema-toggle is on the page. FAIL otherwise."
+	action:            "At each viewport read the children of .hud-top, the bounds of its bar, the dock buttons with their order and tops, and whether .quick-bar exists."
+	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #zoom-readout, #cell-inspector, #drops-hud-pill and #game-hud-pill, centred within 2 px and inside the viewport; the dock holds #btn-rule, #btn-preset, #btn-drop, #btn-material, #btn-labs and #btn-clear in that order on one line (GRN-REQ-28 0.0.10); and no .quick-bar, .quick-chip or #btn-schema-toggle is on the page. FAIL otherwise."
 }
 criteria: "GRN-AC-29": {
 	"owner-ref": "GRN-REQ-29", "source-refs": ["GRN-REQ-29", "GRN-IN-32"]
@@ -315,14 +315,17 @@ criteria: "GRN-VAL-AC01": {
 	"evidence-required": "The OWNER's report recorded as a #CHECK_RESULT in docs/records/validations.cue."
 }
 
-let C = "docs/contracts/product-contract.txt 0.0.5"
-let REQ_O1 = ["01", "02", "03", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "26", "27", "28", "29", "30"]
+let C = "docs/contracts/product-contract.txt 0.0.11"
+let REQ_O1 = ["01", "02", "03", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "26", "27", "28", "29", "30", "31"]
 let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
 let REQ_O4 = ["40", "41", "42", "43", "44", "45", "46", "47"]
 // Release 1.5.0 criteria: field size and occupied share (simulation), Colonies LAB (labs); runs recorded in checks.cue
 let REQ_15_O1 = ["48", "49", "54"]
 let REQ_15_O4 = ["50", "51", "52", "53"]
-// Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5).
+// Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5). Run-4: the criteria of RUN4 on patch 1.3.1 candidate 5f3376b
+// (checks.cue run-4); the other criteria keep their run-3 checks, since 1.3.1 changes none of the code they exercise.
+let RUN4 = ["01", "02", "04", "05", "06", "09", "10", "11", "13", "14", "15", "19", "21", "22", "26", "27", "28"]
+let RUN = {for n in list.Concat([REQ_O1, REQ_O2]) {"\(n)": [if list.Contains(RUN4, n) {"run-4"}, "run-3"][0]}}
 
 acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 	"contract-ref":  C
@@ -333,14 +336,14 @@ acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 }
 acceptanceIndex: "GRN-ACC-01": {
 	"capability-ref": "simulation"
-	"check-refs": [for n in REQ_O1 {"GRN-AC-\(n)/run-3"}]
+	"check-refs": [for n in REQ_O1 {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
 	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
 	"criteria-refs": list.Concat([[for n in list.Concat([REQ_O1, REQ_15_O1]) {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-02": {
 	"capability-ref": "game-layer"
-	"check-refs": [for n in REQ_O2 {"GRN-AC-\(n)/run-3"}]
+	"check-refs": [for n in REQ_O2 {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
 	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
 	"criteria-refs": list.Concat([[for n in REQ_O2 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
@@ -359,4 +362,11 @@ acceptanceIndex: "GRN-ACC-04": {
 	readiness:          "NOT-READY"
 	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on 3ba52de; VALIDATION GRN-VAL-AC01 of the LABS by the OWNER on the STAGING HOSTNAME not recorded."
 	"criteria-refs": list.Concat([[for n in list.Concat([REQ_O4, REQ_15_O4]) {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
+}
+
+criteria: "GRN-AC-31": {
+	"owner-ref": "GRN-REQ-31", "source-refs": ["GRN-REQ-31", "GRN-IN-80", "GRN-IN-81", "GRN-IN-83"]
+	inputs: ["?test&diag with nothing, ?gpufault=init0, init1, run0, run1 (the simulation's writes into texture 0 or 1 are lost from the start or after the self-test) and ?cpu", "Presets > Empty field", "drop menu chip 64", "a tap at the centre, then a tap 40 px right"]
+	action:            "For each query: empty the field, set 64, tap the centre and let it settle; read gridSum; tap 40 px right; wait until no CELL is unstable and the total equals gridSum; read gridSum, the total and the ?diag panel."
+	"expected-result": "PASS when the second tap adds exactly 64 to gridSum and the total equals gridSum, the panel names the renderer and the self-test result, the engine is GPU without a query and CPU with each fault and with ?cpu, and no page error occurs. FAIL otherwise."
 }

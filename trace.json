@@ -665,9 +665,67 @@
    "actor": "DEV-LEAD",
    "action": "OWNER video from an iPad (DuckDuckGo) of the Colonies flask on STAGING: flicker and taps without effect. Cause: BIO_SIM_FS indexed a const ivec2 array with a dynamic index, which WebKit GLSL ES 3.00 does not link, so the page swapped stale GRID textures. Fix: n8() offsets, a CPU step with the same rules where the program still fails (?biocpu forces it), stop with a result card when 1 strain is left, flask 12 steps a second. Added Clear (#btn-clear, #bio-clear) for the OWNER ask of an empty board (GRN-IN-80). Ran GRN-AC-28, GRN-AC-50 to GRN-AC-54 on c5c4bce, GRN-AC-51 and GRN-AC-52 again on the CPU path.",
    "criterion": "acceptance.cue GRN-AC-28, GRN-AC-50 to GRN-AC-54",
-   "result": "6 of 6 PASS, CPU path 2 of 2 PASS (checks.cue GRN-AC-28/run-4, GRN-AC-50/run-2 to GRN-AC-53/run-2, GRN-AC-54/run-1).",
+   "result": "6 of 6 PASS, CPU path 2 of 2 PASS (checks.cue GRN-AC-28/run-6, GRN-AC-50/run-2 to GRN-AC-53/run-2, GRN-AC-54/run-1).",
    "status": "PASS",
    "fail-state-info": "The WebKit cause is inferred from the video and the GLSL ES 3.00 rules; no WebKit browser runs in the container, so the OWNER confirms it on the iPad (GRN-VAL-AC01).",
+   "time-source": "container clock"
+  },
+  {
+   "id": "grn_tasks_records",
+   "start": "2026-12-01T13:40:58Z",
+   "type": "CHANGE",
+   "actor": "PM",
+   "action": "Recorded every OWNER request of 2026-12-01 as a normalized TASK in docs/plans/project-tasks.txt; named it from project-contract.txt (TASKS), change-contract.txt GRN-CC-12 and docs/protocols/change.txt FR2 (OWNER GRN-IN-67, GRN-IN-68, GRN-IN-70). Merged as PR #11 (main 5904838).",
+   "result": "docs/plans/, docs/contracts/project-contract.txt, docs/contracts/change-contract.txt, docs/protocols/change.txt; GRN-LR-16",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "commit and merge times"
+  },
+  {
+   "id": "grn_patch131_records",
+   "start": "2026-12-01T14:05:00Z",
+   "type": "CHANGE",
+   "actor": "ARCHITECT",
+   "action": "Revised GRN-REQ-02, 06, 09, 15, 19, 28 to revision 0.0.6 and GRN-AC-02, 04, 06, 09, 15, 19, 22, 27, 28 for patch 1.3.1; product-contract.txt and product-acceptance.txt 0.0.6; threads ledger docs/plans/threads.txt (OWNER GRN-IN-64, 65, 71 to 79).",
+   "result": "docs/records/requirements.cue, acceptance.cue, lifecycle.cue GRN-LR-17; docs/plans/",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "commit times"
+  },
+  {
+   "id": "grn_patch131_checks",
+   "start": "2026-12-01T14:12:00Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "Ran the acceptance driver (Playwright, SwiftShader WebGL2) on the frozen patch 1.3.1 candidates dcaf5c4 (AC-01, AC-05) and 5f3376b (the other 15). First attempts of AC-02, AC-04 and AC-22 failed on driver races in the slow cloud browser (a free field point under the open menu; the pop read after it was gone and a First spark reward inside the measure; the 30 s Blitz ending mid-check); AC-04 failed the same way on production 1.3.0. The driver was fixed and the criteria AC-04 and AC-22 name the precondition and the held timer.",
+   "criterion": "acceptance.cue criteria of RUN4",
+   "result": "17 of 17 PASS (checks.cue run-4)",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "driver results.json at"
+  },
+  {
+   "id": "grn_task_records_62",
+   "start": "2026-12-01T15:40:00Z",
+   "type": "CHANGE",
+   "actor": "PM (TH-2)",
+   "action": "Recorded GRN-IN-83 to GRN-IN-86 and GRN-T-58 to GRN-T-62 with state and THREAD; threads ledger docs/plans/threads.txt 0.0.2 owns THREADS and GOALS; project-plan, current-tasks, project-works regenerated; docs-only PULL REQUEST (OWNER GRN-IN-86 \"record all tasks and update github\").",
+   "criterion": "every OWNER INPUT of 2026-12-01 is the intent-id of a TASK; cue vet of docs/records passes; plan lines at most 230 characters",
+   "result": "cue vet OK; no line over 230 characters",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "container clock"
+  },
+  {
+   "id": "grn_release15_merge131",
+   "start": "2026-12-01T16:17:00Z",
+   "type": "CHANGE",
+   "actor": "DEV-LEAD",
+   "action": "Merged patch 1.3.1 b74ff4a (base main a3248ac) into the release 4ac90e0. Not 49dac7f: its history holds 1b6cc1d, a merge that dropped the 1.4.0 tree, so a merge of it would delete 1.4.0. Page: 1.3.1 layout (drop counter in the top bar, drop button in the dock) with the release dock Rule, Presets, drop, Palette, Labs, Clear; Lightning name; GPU self-test, CPU engine, run-time guard, RGBA_INTEGER read-back, ?cpu, ?diag, ?gpufault. The CPU engine gained the Manna spread 2 and 3, the 4 Lightning directions, the portrait active field and a rescan on a spread change; the self-test pattern lies in the active field. The LABS read and write through readCells and writeCells, with CPU steps for Outbreak and Colonies when the CPU engine runs; ?biocpu is replaced by ?cpu. Records merged per record; GRN-AC-28/run-4 of the release renamed run-6, since the patch has its own run-4.",
+   "criterion": "cue vet of docs/records; page smoke test with ?test, ?cpu, ?gpufault=init1 and ?diag",
+   "result": "cue vet passes; engine GPU on Chromium SwiftShader with self-test passed, CPU with ?cpu and with ?gpufault=init1; Clear empties the field on each; no page error.",
+   "status": "PASS",
+   "fail-state-info": "",
    "time-source": "container clock"
   }
  ]
