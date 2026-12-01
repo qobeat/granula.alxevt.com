@@ -196,7 +196,7 @@ lifecycle: "GRN-LR-12": {
 	"reason": "Rule settings for Directed and Manna, and a drop menu of Tap, Drag and Hold rows with off by a second click, no + sign and no exact amount. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }
 lifecycle: "GRN-LR-15": {
-	"subject-ref": "requirements.cue GRN-REQ-03, GRN-REQ-06, GRN-REQ-15, GRN-REQ-19, GRN-REQ-20, GRN-REQ-27, GRN-REQ-28 revision 0.0.7; acceptance.cue GRN-AC-03, GRN-AC-06, GRN-AC-15, GRN-AC-19, GRN-AC-20, GRN-AC-27, GRN-AC-28."
+	"subject-ref": "requirements.cue GRN-REQ-03, GRN-REQ-06, GRN-REQ-15, GRN-REQ-19, GRN-REQ-20, GRN-REQ-27, GRN-REQ-28 revision 0.0.7; acceptance.cue GRN-AC-03, GRN-AC-06, GRN-AC-09, GRN-AC-15, GRN-AC-19, GRN-AC-20, GRN-AC-22, GRN-AC-27, GRN-AC-28; product-contract.txt 0.0.7, product-acceptance.txt 0.0.7."
 	"subject-revision": "the revision named per subject in subject-ref"
 	"previous-record-ref": "GRN-LR-12"
 	"previous-state": "PROPOSED"
