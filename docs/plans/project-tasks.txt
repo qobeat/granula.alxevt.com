@@ -106,7 +106,7 @@ Tag: GRN-T-09
   actual-outcome: PR #3 merged into main as ad8ae5f under OWNER GRN-IN-17; production build success (trace.json#grn_merge_pr3).
   FailStatusInfo: ""
   activity-id: ACT-04
-  intent-id: GRN-IN-08
+  intent-id: GRN-IN-08, GRN-IN-14 "i see white color as final in all schemas"
 Tag: GRN-T-10
   endtime: 2026-12-01T10:13:01Z
   state: done
