@@ -45,7 +45,7 @@ package gmdefinitions
 	"running-now": #Text
 	// [M] work-ids whose WORK record changed since the last report.
 	"changed-work": [...#ID]
-	// [M] "<work-id>#<attempt-no>" of ATTEMPTs appended to the WORKLOG FILES (project-contract.txt WORK FILES) since the last report.
+	// [M] "<work-id>#<attempt-no>" of ATTEMPTs recorded in trace.json (project.cue fileBindings TRACE) since the last report.
 	"new-attempts": [...#Text]
 	// [M] Current blockers, each with the ROLE that can remove it.
 	"blockers": [...#Text]

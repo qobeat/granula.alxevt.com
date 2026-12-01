@@ -4,7 +4,7 @@ Record convention: Tag is the record id. A Common line gives the mandatory field
 In a table section each row is one record; its first column is the record id.
 TASK state stays in project-tasks.txt; this file plans those tasks and copies no state.
 
-1. FILE METADATA
+SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-PLAN
   file-id: GRN-PROJECT-PLAN
   file-version: 0.0.2
@@ -12,10 +12,8 @@ Tag: GRN-PROJECT-PLAN
   file-purpose: Plan the GRN work through phases, allocations, dependencies and milestones.
   file-type: PROJECT_PLAN
   normative-sources: project-tasks.txt; product-contract.txt
-  lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
 
-2. PLAN
+SECTION 02: PLAN
 Tag: GRN-PLAN-01
   plan-id: GRN-PLAN-01
   project-id: GRN
@@ -28,7 +26,7 @@ Tag: GRN-PLAN-01
   dependency-refs: GRN-PD-01; GRN-PD-02; GRN-PD-03
   source-refs: OWNER GRN-IN-01 to GRN-IN-03, GRN-IN-07, GRN-IN-08, GRN-IN-19, GRN-IN-20, GRN-IN-22, GRN-IN-23
 
-3. PHASES
+SECTION 03: PHASES
 Common: plan-ref GRN-PLAN-01. task-refs is derived from ALLOCATIONS and milestone-refs from MILESTONES.
 Tag: GRN-PH-1
   name: Repository
@@ -65,7 +63,7 @@ Tag: GRN-PH-4
   task-refs: GRN-T-07; GRN-T-10; GRN-T-11; GRN-T-12; GRN-T-13; GRN-T-14; GRN-T-15; GRN-T-16; GRN-T-17
   milestone-refs: GRN-M-4
 
-4. ALLOCATIONS
+SECTION 04: ALLOCATIONS
 Common: plan-ref GRN-PLAN-01; resource-refs []; source-ref: the intent-id of the TASK in project-tasks.txt. Times are not planned.
 | allocation-id | task-ref | phase-ref | actor-ref |
 |---|---|---|---|
@@ -87,7 +85,7 @@ Common: plan-ref GRN-PLAN-01; resource-refs []; source-ref: the intent-id of the
 | GRN-PA-16 | GRN-T-16 | GRN-PH-4 | ARCHITECT |
 | GRN-PA-17 | GRN-T-17 | GRN-PH-4 | ARCHITECT |
 
-5. DEPENDENCIES
+SECTION 05: DEPENDENCIES
 Common: plan-ref GRN-PLAN-01.
 Tag: GRN-PD-01
   predecessor-task-ref: GRN-T-02
@@ -105,7 +103,7 @@ Tag: GRN-PD-03
   required-outcome-ref: product 1.2.0 served at the HOSTNAME
   condition-ref: acceptance.cue GRN-AC-07 and GRN-AC-08 PASS in checks.cue
 
-6. MILESTONES
+SECTION 06: MILESTONES
 Common: plan-ref GRN-PLAN-01. A milestone named "Release <version>" gives the semver of its TASKS in the activity-task report.
 Tag: GRN-M-1
   phase-ref: GRN-PH-1

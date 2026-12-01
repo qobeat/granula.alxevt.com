@@ -4,7 +4,7 @@ Record convention: Tag is the record id. A Common line gives the mandatory field
 Records follow @gm/references/schemas/project-tasks.cue: state is null | "in progress" | done | failed, with FailStatusInfo nonempty only for failed.
 Terminal tasks stay registered. current-tasks.txt is the derived view of the TASKS not yet done or failed.
 
-1. FILE METADATA
+SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-TASKS
   file-id: GRN-PROJECT-TASKS
   file-version: 0.0.4
@@ -12,10 +12,8 @@ Tag: GRN-PROJECT-TASKS
   file-purpose: Own all GRN activities and tasks, open and terminal.
   file-type: PROJECT_TASKS
   normative-sources: product-contract.txt; system-contract.txt
-  lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
 
-2. ACTIVITIES
+SECTION 02: ACTIVITIES
 Common: project-slug grn. requirement-slug is a product-contract.txt REQUIREMENT slug, or project-governance, which
   project.cue activityTaskReportBinding requirement-rule resolves. One ACTIVITY per requirement group.
 Tag: ACT-01
@@ -31,7 +29,7 @@ Tag: ACT-05
 Tag: ACT-06
   requirement-slug: project-governance
 
-3. TASKS
+SECTION 03: TASKS
 Common: session-id and thread-id: the granula.alxevt.com project THREAD that owner-inputs.txt names as the source
   of the intent-id. Empty values are "".
 Tag: GRN-T-01
@@ -58,7 +56,7 @@ Tag: GRN-T-03
   actual-outcome: AGENTS.md, CLAUDE.md, docs/contracts/, docs/plans/, docs/records/ in the first PULL REQUEST; the references/ copies were
     removed in the same PULL REQUEST (OWNER GRN-IN-05, trace.json#grn_gm_by_reference).
   FailStatusInfo: ""
-  activity-id: ACT-01
+  activity-id: ACT-06
   intent-id: GRN-IN-03 "copy governance model from gcm but without messages"
 Tag: GRN-T-04
   endtime: 2026-12-01

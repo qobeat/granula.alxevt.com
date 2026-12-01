@@ -22,6 +22,11 @@ fileBindings: {
 	"TERMINOLOGY": {"document-type": "TERMINOLOGY", path: "docs/contracts/terminology.txt", area: "NORMATIVE", purpose: "GRN TERMS over gm TERMINOLOGY.", consumers: ["every ROLE"], "template-ref": GM + "templates/terminology.txt"}
 	"INVARIANTS": {"document-type": "INVARIANTS", path: GM + "invariants.txt", area: "NORMATIVE", purpose: "Shared gm INVARIANTS; GRN adds AGENTS.md guardrails.", consumers: ["every ROLE"], direction: "OUTBOUND"}
 	"README": {"document-type": "README", path: "README.md", area: "REFERENCES", purpose: "Human entry point.", consumers: ["visitor", "OWNER"], "template-ref": GM + "templates/README.md"}
+	"ENTRY": {path: "AGENTS.md", area: "REFERENCES", purpose: "Entry of every AGENT: routes, authority order, guardrails G1 and G2.", consumers: ["every AGENT"]}
+	"CLAUDE-ENTRY": {path: "CLAUDE.md", area: "REFERENCES", purpose: "Imports AGENTS.md for Claude Code.", consumers: ["Claude Code"]}
+	"AGENT-CORE": {path: "docs/contracts/agent-core.txt", area: "NORMATIVE", purpose: "RULES every change ROLE reads.", consumers: ["PM", "ARCHITECT", "DEV-LEAD", "DEVELOPER", "REVIEWER", "AUDITOR", "V&V"]}
+	"ARCHITECT-DEV-LEAD": {path: "docs/contracts/architect-and-dev-lead.txt", area: "NORMATIVE", purpose: "RULES of ARCHITECT and DEV-LEAD ACTIONS.", consumers: ["ARCHITECT", "DEV-LEAD"]}
+	"GOVERNANCE-RECORDS": {"document-type": "RECORD_CARRIER", path: "docs/records/governance.cue", area: "NORMATIVE", purpose: "GRN additions to the gm work model.", consumers: ["PM", "DEV-LEAD"]}
 	"OWNER-INPUTS": {path: "docs/plans/owner-inputs.txt", area: "BEHAVIOUR", purpose: "OWNER INPUTS that admit GRN work, verbatim, append only.", consumers: ["every ROLE"]}
 	"PROJECT-PLAN": {"document-type": "PROJECT_PLAN", path: "docs/plans/project-plan.txt", area: "BEHAVIOUR", purpose: "Plan.", consumers: ["OWNER", "PM"], "template-ref": GM + "templates/project-plan.txt"}
 	"PROJECT-TASKS": {"document-type": "PROJECT_TASKS", path: "docs/plans/project-tasks.txt", area: "BEHAVIOUR", purpose: "TASKS.", consumers: ["PM", "DEV-LEAD"], "template-ref": GM + "templates/project-tasks.txt"}
