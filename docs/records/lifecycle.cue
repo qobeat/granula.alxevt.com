@@ -123,3 +123,18 @@ lifecycle: "GRN-LR-08": {
 	"recorded-at": "2026-12-01T10:28:52Z"
 	"reason": "One owner per fact across the contracts and models, one-way agent bootstrap, and the last LINE-AUDIT ROUND FINDINGS F-18 to F-48. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }
+
+lifecycle: "GRN-LR-09": {
+	"subject-ref": "GRN-LR-08 subject (the TXT FILES and records it names, each at its named revision)"
+	"subject-revision": "the revision named per subject in GRN-LR-08 subject-ref"
+	"previous-record-ref": "GRN-LR-08"
+	"previous-state": "PROPOSED"
+	"requested-state": "APPROVED"
+	"recorded-state": "APPROVED"
+	"deciding-actor-refs": ["PO"]
+	"decision-source-refs": ["GRN-IN-17", "PR #6 merged into main as 3129609"]
+	"evidence-refs": ["trace.json#grn_prod_check_pr6"]
+	"recorded-at": "2026-12-01T11:03:21Z"
+	"decided-at": "2026-12-01T11:02:01Z"
+	"reason": "GRN-LR-08 named the merge of its PULL REQUEST as the PO approval; the OWNER approved all merges in GRN-IN-17."
+}

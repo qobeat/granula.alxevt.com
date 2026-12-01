@@ -215,3 +215,9 @@ checks: "GRN-AC-26/run-2": {
 	"observed-result": "zoom 4.72, paused; inspector visible with \"3 grains · Sandstone\"; cell(256,256) = 3", status: "PASS", "FailStatusInfo": ""
 	"observed-at": "2026-12-01T10:49:57Z", "recorded-at": "2026-12-01T10:59:39Z", "evidence-refs": ["trace.json#grn_review_fixes"]
 }
+checks: "GRN-AC-08/run-2": {
+	"check-ref": "GRN-AC-08", "criterion-ref": "GRN-AC-08", "target-ref": "Workers Builds: granula", "target-revision": "31296095f91ec97d6ff7781038b574eb96ed245f"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-08 action", "input-refs": ["GitHub check runs of main HEAD 3129609"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-08 expected-result"
+	"observed-result": "Workers Builds: granula completed with conclusion success at 2026-12-01T11:02:58Z for main 3129609.", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T11:02:58Z", "recorded-at": "2026-12-01T11:03:21Z", "evidence-refs": ["trace.json#grn_prod_check_pr6"]
+}
