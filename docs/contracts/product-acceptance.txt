@@ -57,10 +57,12 @@ Tag: GRN-C03
   criterion: Each of the 5 PALETTES and each of the 6 PRESETS is selectable and applies without a page error.
 Tag: GRN-C04
   requirement-refs: GRN-REQ-04
-  criterion: After a DROP, XP rises; after reload GAME STATE is restored; with localStorage throwing, the simulation still renders; Blitz ends after 30 s.
+  criterion: After a tap that starts an AVALANCHE, XP rises and the AVALANCHE size shows at the tap point; after reload GAME STATE is restored;
+    with localStorage throwing, the simulation still renders; a Blitz tap adds 1 grain and its AVALANCHE adds size × combo to the score; Blitz ends after 30 s.
 Tag: GRN-C05
   requirement-refs: GRN-REQ-05, GRN-REQ-06
-  criterion: At 1280x800 and 390x844, 0 page errors and no horizontal overflow; html lang is ru; without WebGL2 the Russian notice shows.
+  criterion: At 1280x800 and 390x844, 0 page errors and no horizontal overflow; html lang is ru for ?lang=ru and en for ?lang=en with no Cyrillic
+    text visible in English; without WebGL2 the notice shows in the UI language; zooming out re-centres the GRID; Play and Space toggle pause.
 Tag: GRN-C06
   requirement-refs: GRN-REQ-07
   criterion: GET https://granula.alxevt.com/ returns 200, text/html, the Content-Security-Policy and X-Content-Type-Options of public/_headers;

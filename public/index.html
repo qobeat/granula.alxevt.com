@@ -11,7 +11,7 @@
   <meta property="og:description" content="Интерактивная WebGL2-симуляция абелевой песчаной кучи с пресетами сброса, 5 палитрами и режимом испытаний." />
   <meta property="og:url" content="https://granula.alxevt.com" />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0e14'/%3E%3Ccircle cx='32' cy='22' r='9' fill='%23df8e58'/%3E%3Ccircle cx='21' cy='41' r='9' fill='%232c8266'/%3E%3Ccircle cx='43' cy='41' r='9' fill='%23efe5cf'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0e14'/%3E%3Ccircle cx='32' cy='22' r='9' fill='%23cf6d4a'/%3E%3Ccircle cx='21' cy='41' r='9' fill='%231d5c58'/%3E%3Ccircle cx='43' cy='41' r='9' fill='%23f0cf94'/%3E%3C/svg%3E" />
   <style>
     :root {
       --glass-bg: rgba(16, 18, 22, 0.74);
@@ -258,6 +258,12 @@
       font-size: 16px;
       font-weight: 500;
       transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .rail-btn.rail-lang {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
     }
 
     .rail-btn:hover {
@@ -851,6 +857,54 @@
       transform: translate(-50%, 0);
     }
 
+    /* Floating avalanche score at the drop point */
+    .aval-pop {
+      position: fixed;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 25;
+      font-weight: 700;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 0 14px var(--accent-glow);
+      white-space: nowrap;
+      animation: avalRise 1.4s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    }
+    .aval-pop.big { font-size: 17px; color: var(--accent); }
+    .aval-pop.huge { font-size: 23px; color: var(--accent); }
+    .aval-pop.dud { font-size: 11px; font-weight: 500; color: var(--text-secondary); }
+    @keyframes avalRise {
+      0% { opacity: 0; transform: translate(-50%, -30%) scale(0.85); }
+      15% { opacity: 1; transform: translate(-50%, -70%) scale(1.05); }
+      100% { opacity: 0; transform: translate(-50%, -190%) scale(1); }
+    }
+
+    .hud-dot.live {
+      animation: dotPulse 0.6s ease-in-out infinite alternate;
+    }
+    @keyframes dotPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.6); }
+    }
+
+    .paused-badge {
+      display: none;
+      pointer-events: auto;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .paused-badge.visible { display: inline-flex; }
+
     .game-panel {
       position: fixed;
       top: calc(60px + var(--safe-top));
@@ -1255,6 +1309,13 @@
         <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
       </svg>
     </button>
+    <button id="recenter-btn" class="rail-btn" title="Центрировать поле (0)" aria-label="Центрировать поле">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+      </svg>
+    </button>
+    <button id="lang-toggle-btn" class="rail-btn rail-lang" type="button" title="English interface">EN</button>
     <button id="sound-toggle-btn" class="rail-btn" title="Звук зёрен и лавин (вкл/выкл)" aria-label="Переключить звук">
       <svg id="icon-sound" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -1264,10 +1325,12 @@
     </button>
   </div>
 
-  <div id="hint-toast" class="hint-toast">Касание — сброс зёрен · Щипок или колесо — зум к клеткам</div>
+  <div id="hint-toast" class="hint-toast">Касание — сброс зёрен · Щипок или колесо — зум · Shift+колесо — сдвиг</div>
 
   <div class="dock-wrap">
     <div id="popover" class="popover" role="dialog" aria-hidden="true"></div>
+
+    <button id="paused-badge" class="paused-badge" type="button">Пауза · нажмите ▶ или пробел</button>
 
     <div class="quick-bar" role="group" aria-label="Быстрые пресеты зёрен и переключение цветовой схемы">
       <div id="quick-grain-toggles" class="quick-group" aria-label="Пресеты зёрен: 1, 4, 16, 32, 64, 128">
@@ -1281,11 +1344,11 @@
       <span class="quick-divider"></span>
       <button id="btn-schema-toggle" class="schema-switch" type="button" title="Переключить цветовую схему (5 палитр, клавиша C)">
         <span id="schema-switch-dots" class="schema-dots">
-          <span style="background:#c87444"></span>
+          <span style="background:#1d5c58"></span>
           <span style="background:#2c8266"></span>
           <span style="background:#efe5cf"></span>
         </span>
-        <span id="schema-switch-name" class="schema-switch-name">Медь и кость</span>
+        <span id="schema-switch-name" class="schema-switch-name">Глина и бирюза</span>
         <span id="schema-switch-pips" class="schema-pips">
           <i class="on"></i><i></i><i></i><i></i><i></i>
         </span>
@@ -1308,7 +1371,7 @@
           <circle cx="12" cy="12" r="9"/>
           <path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor" opacity="0.35"/>
         </svg>
-        <span id="label-material" class="btn-label-hide-xs">Медь и кость</span>
+        <span id="label-material" class="btn-label-hide-xs">Глина и бирюза</span>
       </button>
 
       <button id="btn-play" class="dock-btn primary" title="Пауза / Старт">
@@ -1339,6 +1402,29 @@
     (function () {
       'use strict';
 
+      // ------------------------------------------------------------
+      // Language: Russian (default for ru browsers) or English; switching reloads the page
+      // ------------------------------------------------------------
+      const LANG_KEY = 'granula_lang';
+      const lang = (() => {
+        try {
+          const q = new URLSearchParams(location.search).get('lang');
+          if (q === 'ru' || q === 'en') return q;
+          const v = localStorage.getItem(LANG_KEY);
+          if (v === 'ru' || v === 'en') return v;
+        } catch (_) {}
+        return (navigator.language || 'ru').toLowerCase().startsWith('ru') ? 'ru' : 'en';
+      })();
+      function L(ru, en) { return lang === 'en' ? en : ru; }
+      function uiLocale() { return lang === 'en' ? 'en-US' : 'ru-RU'; }
+      function grainsWord(n) {
+        if (lang === 'en') return n === 1 ? 'grain' : 'grains';
+        const m10 = n % 10, m100 = n % 100;
+        if (m10 === 1 && m100 !== 11) return 'зерно';
+        if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'зерна';
+        return 'зёрен';
+      }
+
       const GRID_SIZE = 512;
       const canvas = document.getElementById('gl-canvas');
       const gl = canvas.getContext('webgl2', {
@@ -1349,77 +1435,144 @@
       });
 
       if (!gl) {
-        document.body.innerHTML = '<div style="padding:32px;color:#f5f2eb;font-family:sans-serif;text-align:center;">Требуется браузер с поддержкой WebGL2 (iOS 15+, Safari, Chrome, Firefox).</div>';
+        document.body.innerHTML = '<div style="padding:32px;color:#f5f2eb;font-family:sans-serif;text-align:center;">' +
+          L('Требуется браузер с поддержкой WebGL2 (iOS 15+, Safari, Chrome, Firefox).', 'A browser with WebGL2 is required (iOS 15+, Safari, Chrome, Firefox).') + '</div>';
         return;
       }
+
+      function applyStaticLanguage() {
+        document.documentElement.lang = lang;
+        const langBtn = document.getElementById('lang-toggle-btn');
+        langBtn.textContent = lang === 'en' ? 'RU' : 'EN';
+        langBtn.title = lang === 'en' ? 'Русский интерфейс' : 'English interface';
+        if (lang !== 'en') return;
+        document.title = 'Granula — Textured Abelian Sandpile';
+        const set = (sel, text, attrs) => {
+          document.querySelectorAll(sel).forEach((el) => {
+            if (text !== null) el.textContent = text;
+            Object.entries(attrs || {}).forEach(([k, v]) => el.setAttribute(k, v));
+          });
+        };
+        set('#reset-view-btn', 'Overview', { title: 'Return the camera to the centre' });
+        set('#drops-hud-pill', null, { title: 'Drops by touch type (click to configure)' });
+        set('#reset-drops-btn', null, { title: 'Reset touch counter', 'aria-label': 'Reset touch counter' });
+        set('#game-hud-pill', null, { title: 'Missions, 30 s Blitz and badges' });
+        set('#game-close-btn', null, { 'aria-label': 'Close panel' });
+        set('.game-tab[data-gtab="missions"]', 'Missions');
+        set('.game-tab[data-gtab="blitz"]', 'Blitz 30 s');
+        set('.game-tab[data-gtab="badges"]', 'Badges');
+        set('.zoom-rail', null, { 'aria-label': 'Zoom and mode' });
+        set('#zoom-in-btn', null, { title: 'Zoom in (+)' });
+        set('#zoom-out-btn', null, { title: 'Zoom out (−)' });
+        set('#mode-toggle-btn', null, { title: 'Toggle: pour grains / move camera' });
+        set('#recenter-btn', null, { title: 'Centre the tablet (0)', 'aria-label': 'Centre the tablet' });
+        set('#sound-toggle-btn', null, { title: 'Grain and avalanche sound (on/off)', 'aria-label': 'Toggle sound' });
+        set('#hint-toast', 'Tap — drop grains · Pinch or wheel — zoom · Shift+wheel — pan');
+        set('#paused-badge', 'Paused · press ▶ or Space');
+        set('.quick-bar', null, { 'aria-label': 'Quick grain amounts and colour scheme switch' });
+        set('#quick-grain-toggles', null, { 'aria-label': 'Grain amounts: 1, 4, 16, 32, 64, 128' });
+        set('#btn-schema-toggle', null, { title: 'Next colour scheme (5 palettes, key C)' });
+        set('.dock', null, { 'aria-label': 'Simulation controls' });
+        set('#btn-rule', null, { title: 'Automaton rule' });
+        set('#btn-material', null, { title: 'Textured palette' });
+        set('#btn-play', null, { title: 'Pause / Play' });
+        set('#btn-drop', null, { title: 'Grains per touch' });
+        set('#btn-preset', null, { title: 'Presets and reset' });
+        set('#btn-preset .btn-label-hide-xs', 'Presets');
+        set('#inspector-text', '0 grains');
+      }
+      applyStaticLanguage();
+      document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+        try { localStorage.setItem(LANG_KEY, lang === 'en' ? 'ru' : 'en'); } catch (_) {}
+        const url = new URL(location.href);
+        url.searchParams.set('lang', lang === 'en' ? 'ru' : 'en');
+        location.replace(url.toString());
+      });
 
       // ------------------------------------------------------------
       // App State
       // ------------------------------------------------------------
       const RULES = [
-        { id: 0, short: 'BTW 4', name: 'Абелева куча (BTW 4)', desc: 'Порог 4 · классика из видео' },
-        { id: 1, short: 'BTW Гекс', name: 'Гексагональная (6)', desc: 'Порог 6 · шестиугольные соты' },
-        { id: 2, short: 'Манна', name: 'Стохастическая (Манна)', desc: 'Порог 2 · случайный сброс' },
-        { id: 3, short: 'Лавина', name: 'Направленная лавина', desc: 'Порог 2 · каскад вниз и вправо' }
+        { id: 0, short: 'BTW 4', name: L('Абелева куча (BTW 4)', 'Abelian sandpile (BTW 4)'), desc: L('Порог 4 · классика из видео', 'Threshold 4 · the classic') },
+        { id: 1, short: L('BTW Гекс', 'BTW Hex'), name: L('Гексагональная (6)', 'Hexagonal (6)'), desc: L('Порог 6 · шестиугольные соты', 'Threshold 6 · honeycomb') },
+        { id: 2, short: L('Манна', 'Manna'), name: L('Стохастическая (Манна)', 'Stochastic (Manna)'), desc: L('Порог 2 · случайный сброс', 'Threshold 2 · random toppling') },
+        { id: 3, short: L('Лавина', 'Directed'), name: L('Направленная лавина', 'Directed avalanche'), desc: L('Порог 2 · каскад вниз и вправо', 'Threshold 2 · cascades down and right') }
       ];
 
+      // Each palette: tiers 0..3 rise monotonically in lightness so the fractal reads at any zoom
+      // and tier 3 (one grain from toppling) is always the most salient colour. Finals vary by palette.
+      // hot: toppling glow (low, mid, peak); topple colours stay distinct from every tier colour.
       const PALETTES = [
         {
           id: 0,
-          short: 'Медь и кость',
-          name: 'Медь, малахит и кость',
-          desc: 'Обсидиан · кованая медь · малахит · слоновая кость',
-          dots: ['#16181c', '#c87444', '#2c8266', '#efe5cf'],
-          names: ['Обсидиан', 'Медь', 'Малахит', 'Слоновая кость', 'Расплав'],
-          accent: '#df8e58',
-          accentSoft: 'rgba(223, 142, 88, 0.20)',
-          accentGlow: 'rgba(223, 142, 88, 0.36)'
+          short: L('Глина и бирюза', 'Clay & Teal'),
+          name: L('Глина, бирюза и песчаник', 'Clay, teal and sandstone'),
+          desc: L('Обсидиан · глубокая бирюза · обожжённая глина · тёплый песчаник', 'Obsidian · deep teal · fired clay · warm sandstone'),
+          dots: ['#141316', '#1d5c58', '#cf6d4a', '#f0cf94'],
+          hot: ['#ff8a4c', '#ffd27a', '#fff6e2'],
+          names: L(['Обсидиан', 'Бирюза', 'Глина', 'Песчаник', 'Расплав'], ['Obsidian', 'Teal', 'Clay', 'Sandstone', 'Molten']),
+          accent: '#e0875f',
+          accentSoft: 'rgba(224, 135, 95, 0.20)',
+          accentGlow: 'rgba(224, 135, 95, 0.36)'
         },
         {
           id: 1,
-          short: 'Минералы',
-          name: 'Лазурит, янтарь и мрамор',
-          desc: 'Графит · лазурит · балтийский янтарь · каррарский мрамор',
-          dots: ['#14161b', '#26538d', '#d48b28', '#eceae4'],
-          names: ['Графит', 'Лазурит', 'Янтарь', 'Мрамор', 'Золото'],
-          accent: '#e09d3e',
-          accentSoft: 'rgba(224, 157, 62, 0.20)',
-          accentGlow: 'rgba(224, 157, 62, 0.36)'
+          short: L('Минералы', 'Minerals'),
+          name: L('Лазурит, нефрит и розовый кварц', 'Lapis, jade and rose quartz'),
+          desc: L('Графит · лазурит · нефрит · розовый кварц', 'Graphite · lapis lazuli · jade · rose quartz'),
+          dots: ['#121520', '#2a4c9c', '#3a9c78', '#f2b8c6'],
+          hot: ['#ff6f9e', '#ffc2d6', '#fff4f8'],
+          names: L(['Графит', 'Лазурит', 'Нефрит', 'Розовый кварц', 'Искра'], ['Graphite', 'Lapis', 'Jade', 'Rose quartz', 'Spark']),
+          accent: '#ec9bb0',
+          accentSoft: 'rgba(236, 155, 176, 0.20)',
+          accentGlow: 'rgba(236, 155, 176, 0.36)'
         },
         {
           id: 2,
-          short: 'Монохром',
-          name: 'Базальт, олово и фарфор',
-          desc: 'Базальт · матовое олово · серебро · тёплый фарфор',
-          dots: ['#111214', '#5b616a', '#9ea5ae', '#f2efe9'],
-          names: ['Базальт', 'Олово', 'Серебро', 'Фарфор', 'Платина'],
+          short: L('Монохром', 'Monochrome'),
+          name: L('Базальт, олово и фарфор', 'Basalt, pewter and porcelain'),
+          desc: L('Базальт · матовое олово · серебро · тёплый фарфор', 'Basalt · matte pewter · silver · warm porcelain'),
+          dots: ['#101113', '#4b5058', '#9097a1', '#f2efe9'],
+          hot: ['#6fa8ff', '#bcd8ff', '#f4f9ff'],
+          names: L(['Базальт', 'Олово', 'Серебро', 'Фарфор', 'Платина'], ['Basalt', 'Pewter', 'Silver', 'Porcelain', 'Platinum']),
           accent: '#a9b7c8',
           accentSoft: 'rgba(169, 183, 200, 0.20)',
           accentGlow: 'rgba(169, 183, 200, 0.34)'
         },
         {
           id: 3,
-          short: 'Неон и нефрит',
-          name: 'Кибер-нефрит и плазма',
-          desc: 'Бездна · кибер-нефрит · плазма · сияющий жемчуг',
-          dots: ['#0b0d18', '#00bfa5', '#e83e8c', '#f0f4ff'],
-          names: ['Бездна', 'Нефрит', 'Плазма', 'Жемчуг', 'Разряд'],
-          accent: '#18dec2',
-          accentSoft: 'rgba(24, 222, 194, 0.20)',
-          accentGlow: 'rgba(24, 222, 194, 0.38)'
+          short: L('Неон', 'Neon'),
+          name: L('Ультрафиолет, плазма и неон', 'Ultraviolet, plasma and neon'),
+          desc: L('Бездна · ультрафиолет · плазма · неоновый циан', 'Void · ultraviolet · plasma · neon cyan'),
+          dots: ['#0a0b1a', '#4a25b8', '#e23d82', '#5ee6f5'],
+          hot: ['#ffd84a', '#fff1a0', '#ffffff'],
+          names: L(['Бездна', 'Ультрафиолет', 'Плазма', 'Неон', 'Разряд'], ['Void', 'Ultraviolet', 'Plasma', 'Neon', 'Discharge']),
+          accent: '#4fe6f5',
+          accentSoft: 'rgba(79, 230, 245, 0.18)',
+          accentGlow: 'rgba(79, 230, 245, 0.36)'
         },
         {
           id: 4,
-          short: 'Кинцуги',
-          name: 'Кинцуги: лак, киноварь и золото',
-          desc: 'Уруси-лак · киноварь · сусальное золото · бумага васи',
-          dots: ['#120d0c', '#c83625', '#e5b543', '#f5ecda'],
-          names: ['Уруси-лак', 'Киноварь', 'Золото', 'Бумага васи', 'Лава'],
+          short: L('Кинцуги', 'Kintsugi'),
+          name: L('Кинцуги: лак, киноварь и золото', 'Kintsugi: lacquer, cinnabar and gold'),
+          desc: L('Уруси-лак · бычья кровь · киноварь · сусальное золото', 'Urushi lacquer · oxblood · cinnabar · gold leaf'),
+          dots: ['#120c0b', '#7a1d16', '#d64a2b', '#f2c04c'],
+          hot: ['#ffb070', '#ffe2b0', '#fffaf0'],
+          names: L(['Уруси-лак', 'Бычья кровь', 'Киноварь', 'Золото', 'Лава'], ['Urushi', 'Oxblood', 'Cinnabar', 'Gold', 'Lava']),
           accent: '#ebb948',
           accentSoft: 'rgba(235, 185, 72, 0.22)',
           accentGlow: 'rgba(235, 185, 72, 0.40)'
         }
       ];
+
+      function hexToRgb01(hex) {
+        const v = parseInt(hex.slice(1), 16);
+        return [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255];
+      }
+      PALETTES.forEach((p) => {
+        p.tierRgb = new Float32Array([].concat(...p.dots.map(hexToRgb01)));
+        p.hotRgb = new Float32Array([].concat(...p.hot.map(hexToRgb01)));
+      });
 
       const QUICK_DROP_PRESETS = [1, 4, 16, 32, 64, 128];
 
@@ -1437,12 +1590,12 @@
       ];
 
       const PRESETS = [
-        { id: 'center65k', name: '65 536 зёрен в центр', desc: 'Классический фрактальный узор' },
-        { id: 'center262k', name: '262 144 зерна в центр', desc: 'Крупный узор с тонкими швами' },
-        { id: 'center1m', name: '1 048 576 зёрен в центр', desc: 'Плотные вложенные треугольники' },
-        { id: 'identity', name: 'Единичный элемент группы', desc: 'Фрактал S(6 − S(6)) на всей сетке' },
-        { id: 'clear', name: 'Пустое поле (0 зёрен)', desc: 'Начните сыпать вручную в любую точку' },
-        { id: 'random3', name: 'Критическое поле', desc: 'Случайная насыщенность 2–3 зерна' }
+        { id: 'center65k', name: L('65 536 зёрен в центр', '65,536 grains in the centre'), desc: L('Классический фрактальный узор', 'Classic fractal pattern') },
+        { id: 'center262k', name: L('262 144 зерна в центр', '262,144 grains in the centre'), desc: L('Крупный узор с тонкими швами', 'Large pattern with fine seams') },
+        { id: 'center1m', name: L('1 048 576 зёрен в центр', '1,048,576 grains in the centre'), desc: L('Плотные вложенные треугольники', 'Dense nested triangles') },
+        { id: 'identity', name: L('Единичный элемент группы', 'Group identity element'), desc: L('Фрактал S(6 − S(6)) на всей сетке', 'Fractal S(6 − S(6)) on the grid') },
+        { id: 'clear', name: L('Пустое поле (0 зёрен)', 'Empty field (0 grains)'), desc: L('Начните сыпать вручную в любую точку', 'Start pouring anywhere by hand') },
+        { id: 'random3', name: L('Критическое поле', 'Critical field'), desc: L('Случайная насыщенность 2–3 зерна', 'Random 2–3 grains per cell') }
       ];
 
       const state = {
@@ -1490,11 +1643,12 @@
       }
 
       function describeDropAmount(n) {
-        if (n === 1) return '1 зерно за касание — точечный запуск лавины';
-        if (n <= 4) return `${n} зерна за касание — мгновенный локальный обвал`;
-        if (n <= 64) return `${n} зёрен за касание — плавное рисование при удержании`;
-        if (n < 1000) return `${n} зёрен за касание — локальная волна`;
-        return `${n.toLocaleString('ru-RU')} зёрен за касание — крупный фрактал одним тапом`;
+        const head = `${n.toLocaleString(uiLocale())} ${grainsWord(n)} ${L('за касание', 'per touch')}`;
+        if (n === 1) return `${head} — ${L('точечный запуск лавины', 'pinpoint avalanche trigger')}`;
+        if (n <= 4) return `${head} — ${L('мгновенный локальный обвал', 'instant local collapse')}`;
+        if (n <= 64) return `${head} — ${L('плавное рисование при удержании', 'smooth drawing while held')}`;
+        if (n < 1000) return `${head} — ${L('локальная волна', 'local wave')}`;
+        return `${head} — ${L('крупный фрактал одним тапом', 'a large fractal in one tap')}`;
       }
 
       function syncQuickGrainToggles() {
@@ -1548,12 +1702,15 @@
         precision highp usampler2D;
 
         uniform usampler2D u_state;
+        uniform usampler2D u_odo;
         uniform int u_gridSize;
         uniform int u_rule;
         uniform uint u_seed;
 
         in vec2 v_uv;
-        out uvec4 outColor;
+        layout(location = 0) out uvec4 outColor;
+        // Odometer: cumulative topplings per cell, used to measure avalanche size exactly
+        layout(location = 1) out uvec4 outOdo;
 
         uint getCell(ivec2 p) {
           if (p.x < 0 || p.y < 0 || p.x >= u_gridSize || p.y >= u_gridSize) {
@@ -1632,7 +1789,39 @@
             next = (self % 2u) + nN + nW;
           }
 
+          uint topples = (u_rule == 0) ? self / 4u
+                       : (u_rule == 1) ? self / 6u
+                       : (u_rule == 2) ? (self >= 2u ? 1u : 0u)
+                       : self / 2u;
           outColor = uvec4(next, 0u, 0u, 1u);
+          outOdo = uvec4(texelFetch(u_odo, p, 0).r + topples, 0u, 0u, 1u);
+        }
+      `;
+
+      // Reduction: each output texel summarises a 32x32 block of the grid
+      // r = sum of odometer (wrapping uint), g = cells currently unstable
+      const RED_BLOCK = 32;
+      const RED_SIZE = 16;
+      const REDUCE_FS = `#version 300 es
+        precision highp float;
+        precision highp int;
+        precision highp usampler2D;
+        uniform usampler2D u_state;
+        uniform usampler2D u_odo;
+        uniform uint u_threshold;
+        out uvec4 outColor;
+        void main() {
+          ivec2 b = ivec2(gl_FragCoord.xy) * ${RED_BLOCK};
+          uint odo = 0u;
+          uint unstable = 0u;
+          for (int y = 0; y < ${RED_BLOCK}; y++) {
+            for (int x = 0; x < ${RED_BLOCK}; x++) {
+              ivec2 q = b + ivec2(x, y);
+              odo += texelFetch(u_odo, q, 0).r;
+              unstable += texelFetch(u_state, q, 0).r >= u_threshold ? 1u : 0u;
+            }
+          }
+          outColor = uvec4(odo, unstable, 0u, 1u);
         }
       `;
 
@@ -1652,6 +1841,8 @@
         uniform float u_time;
         uniform vec2 u_dropPos;
         uniform float u_dropAge;
+        uniform vec3 u_tier[4];
+        uniform vec3 u_hot[3];
 
         in vec2 v_uv;
         out vec4 fragColor;
@@ -1748,199 +1939,80 @@
             1.0
           ));
 
-          // Active unstable avalanche cell: molten incandescent gradient scaled by log2(grains)
+          // Active unstable avalanche cell: incandescent gradient scaled by log2(grains)
           if (g >= threshold) {
             float heat = clamp(log2(float(g)) / 15.0, 0.0, 1.0);
             float pulse = 0.94 + 0.06 * sin(u_time * 7.5 + cellRand * 6.2831);
-            vec3 cLow = (palette == 2) ? vec3(0.76, 0.86, 0.98)
-                      : (palette == 3) ? vec3(0.18, 0.96, 0.92)
-                      : (palette == 4) ? vec3(0.96, 0.26, 0.14)
-                      : vec3(0.98, 0.64, 0.24);
-            vec3 cMid = (palette == 2) ? vec3(0.92, 0.96, 1.00)
-                      : (palette == 3) ? vec3(0.98, 0.36, 0.82)
-                      : (palette == 4) ? vec3(1.00, 0.80, 0.26)
-                      : vec3(1.00, 0.84, 0.44);
-            vec3 cHot = (palette == 3) ? vec3(0.96, 0.99, 1.00) : vec3(1.0, 0.98, 0.90);
-            vec3 molten = mix(cLow, cMid, smoothstep(0.0, 0.45, heat));
-            molten = mix(molten, cHot, smoothstep(0.45, 1.0, heat));
+            vec3 molten = mix(u_hot[0], u_hot[1], smoothstep(0.0, 0.45, heat));
+            molten = mix(molten, u_hot[2], smoothstep(0.45, 1.0, heat));
             float coreGlow = 1.0 + 0.16 * (1.0 - length(centered) * 1.4) * detailBlend;
             return molten * pulse * coreGlow;
           }
 
           uint tier = mapTier(g);
-          vec3 col = vec3(0.06);
+          vec3 base = u_tier[int(tier)];
 
-          // Overhead gallery spotlight across the tablet for rich overview depth
-          float spot = 0.88 + 0.20 * exp(-2.2 * dot(gridUV - vec2(0.46, 0.54), gridUV - vec2(0.46, 0.54)));
+          // Overhead gallery spotlight across the tablet for overview depth
+          float spot = 0.92 + 0.12 * exp(-2.2 * dot(gridUV - vec2(0.46, 0.54), gridUV - vec2(0.46, 0.54)));
 
-          if (palette == 0) {
-            // PALETTE 0: Obsidian, Hammered Copper, Banded Malachite, Carved Ivory
-            if (tier == 0u) {
-              // Volcanic Obsidian with subtle conchoidal ripple & satin sheen
-              float ripple = fbm(worldTex * 1.6);
-              float micro = noise2(microUV * 2.8);
-              vec3 nObs = normalize(N + vec3((ripple - 0.5) * 0.16, (micro - 0.5) * 0.12, 0.0));
-              float spec = pow(max(dot(nObs, H), 0.0), 42.0);
-              vec3 base = mix(vec3(0.042, 0.048, 0.060), vec3(0.088, 0.098, 0.118), ripple);
-              col = base + vec3(0.10, 0.12, 0.15) * spec * (0.35 + 0.45 * detailBlend);
-            } else if (tier == 1u) {
-              // Hammered & Brushed Burnished Copper
-              float brush = noise2(vec2(microUV.x * 1.1, microUV.y * 13.0));
-              float hammer = fbm(worldTex * 2.6 + localUV * 0.5);
-              vec3 nCop = normalize(N + vec3(
-                (brush - 0.5) * (0.14 + 0.18 * detailBlend),
-                (hammer - 0.5) * (0.20 + 0.22 * detailBlend),
-                0.0
-              ));
-              float diff = max(dot(nCop, L), 0.0);
-              float rim  = max(dot(nCop, L2), 0.0);
-              float spec = pow(max(dot(nCop, H), 0.0), 26.0);
-              vec3 copDark = vec3(0.38, 0.16, 0.08);
-              vec3 copMid  = vec3(0.82, 0.45, 0.24);
-              vec3 copHi   = vec3(1.00, 0.78, 0.58);
-              col = mix(copDark, copMid, 0.40 + 0.60 * diff);
-              col += vec3(0.18, 0.09, 0.05) * rim * 0.5;
-              col = mix(col, copHi, spec * (0.38 + 0.36 * detailBlend));
-              col *= 0.94 + 0.12 * (cellRand - 0.5);
-            } else if (tier == 2u) {
-              // Botryoidal Banded Malachite Stone
-              float warp = fbm(worldTex * 1.45);
-              float vein = worldTex.x * 1.7 + worldTex.y * 1.3 + 2.4 * warp;
-              float bands = 0.5 + 0.5 * sin(vein * 4.2);
-              float fine = 0.5 + 0.5 * sin(vein * 11.5 + 1.3);
-              vec3 malDeep  = vec3(0.035, 0.19, 0.15);
-              vec3 malRich  = vec3(0.11, 0.47, 0.35);
-              vec3 malBright = vec3(0.34, 0.76, 0.58);
-              vec3 stone = mix(malDeep, malRich, smoothstep(0.12, 0.86, bands));
-              stone = mix(stone, malBright, smoothstep(0.62, 0.97, fine) * 0.58);
-              float diff = max(dot(N, L), 0.0);
-              float spec = pow(max(dot(N, H), 0.0), 44.0);
-              col = stone * (0.76 + 0.32 * diff) + vec3(0.68, 0.95, 0.85) * spec * (0.22 + 0.26 * detailBlend);
-            } else {
-              // Carved Warm Ivory with Schreger cross-hatch & satin glow
-              float g1 = noise2(vec2(microUV.x * 9.0 + microUV.y * 2.0, microUV.y * 2.2));
-              float g2 = noise2(vec2(microUV.x * 2.2, microUV.y * 9.0 - microUV.x * 2.0));
-              float schreger = 0.5 * (g1 + g2);
-              float warmVar = fbm(worldTex * 1.3);
-              vec3 ivDeep = vec3(0.79, 0.72, 0.58);
-              vec3 ivMid  = vec3(0.95, 0.90, 0.80);
-              vec3 ivHi   = vec3(1.00, 0.98, 0.93);
-              float diff = max(dot(N, L), 0.0);
-              float spec = pow(max(dot(N, H), 0.0), 22.0);
-              col = mix(ivDeep, ivMid, 0.38 + 0.52 * diff + (warmVar - 0.5) * 0.14 + (schreger - 0.5) * 0.16 * detailBlend);
-              col = mix(col, ivHi, spec * (0.20 + 0.22 * detailBlend));
-            }
-          } else if (palette == 1) {
-            // PALETTE 1: Graphite, Lapis Lazuli, Baltic Amber, Carrara Marble
-            if (tier == 0u) {
-              float gTex = fbm(worldTex * 2.0);
-              col = mix(vec3(0.045, 0.052, 0.068), vec3(0.095, 0.105, 0.130), gTex);
-            } else if (tier == 1u) {
-              float swirl = fbm(worldTex * 1.8);
-              float pyrite = smoothstep(0.87, 0.96, noise2(microUV * 3.4 + worldTex * 0.5));
-              vec3 lapis = mix(vec3(0.06, 0.16, 0.42), vec3(0.18, 0.40, 0.76), swirl);
-              float diff = max(dot(N, L), 0.0);
-              col = lapis * (0.78 + 0.30 * diff);
-              col = mix(col, vec3(0.98, 0.84, 0.38), pyrite * (0.45 + 0.55 * detailBlend));
-              col += vec3(0.35, 0.55, 0.92) * pow(max(dot(N, H), 0.0), 28.0) * (0.18 + 0.22 * detailBlend);
-            } else if (tier == 2u) {
-              float glow = fbm(worldTex * 1.5);
-              float diff = max(dot(N, L), 0.0);
-              float spec = pow(max(dot(N, H), 0.0), 46.0);
-              col = mix(vec3(0.50, 0.22, 0.03), vec3(0.95, 0.62, 0.14), 0.30 + 0.70 * glow) * (0.80 + 0.28 * diff);
-              col += vec3(1.0, 0.94, 0.76) * spec * (0.28 + 0.36 * detailBlend);
-            } else {
-              float vein = abs(sin((worldTex.x + worldTex.y) * 2.6 + fbm(worldTex * 2.0) * 4.2));
-              float veinMask = smoothstep(0.09, 0.0, vein - 0.015);
-              vec3 marble = mix(vec3(0.94, 0.93, 0.91), vec3(0.60, 0.62, 0.67), veinMask * 0.58);
-              float diff = max(dot(N, L), 0.0);
-              float spec = pow(max(dot(N, H), 0.0), 32.0);
-              col = marble * (0.84 + 0.20 * diff) + vec3(0.12) * spec * (0.2 + 0.3 * detailBlend);
-            }
-          } else if (palette == 2) {
-            // PALETTE 2: Basalt, Pewter, Sterling Silver, Matte Porcelain
-            if (tier == 0u) {
-              col = mix(vec3(0.04, 0.044, 0.050), vec3(0.085, 0.090, 0.102), fbm(worldTex * 2.0));
-            } else if (tier == 1u) {
-              float brush = noise2(vec2(microUV.x * 1.4, microUV.y * 12.0));
-              float diff = max(dot(N, L), 0.0);
-              col = mix(vec3(0.24, 0.27, 0.32), vec3(0.45, 0.49, 0.55), 0.35 + 0.52 * diff + (brush - 0.5) * 0.16 * detailBlend);
-            } else if (tier == 2u) {
-              float diff = max(dot(N, L), 0.0);
-              float spec = pow(max(dot(N, H), 0.0), 36.0);
-              col = mix(vec3(0.50, 0.54, 0.59), vec3(0.80, 0.83, 0.88), 0.35 + 0.55 * diff) + vec3(0.28) * spec * (0.35 + 0.45 * detailBlend);
-            } else {
-              float diff = max(dot(N, L), 0.0);
-              col = mix(vec3(0.86, 0.84, 0.81), vec3(0.98, 0.97, 0.95), 0.38 + 0.52 * diff);
-            }
-          } else if (palette == 3) {
-            // PALETTE 3: Cyber Void Indigo, Neon Jade, Plasma Magenta, Luminous Pearl
-            if (tier == 0u) {
-              float nebula = fbm(worldTex * 1.9);
-              float spec = pow(max(dot(N, H), 0.0), 36.0);
-              col = mix(vec3(0.032, 0.038, 0.078), vec3(0.072, 0.085, 0.155), nebula) + vec3(0.08, 0.18, 0.28) * spec * 0.35;
-            } else if (tier == 1u) {
-              float wave = fbm(worldTex * 2.2);
-              float diff = max(dot(N, L), 0.0);
-              float spec = pow(max(dot(N, H), 0.0), 38.0);
-              vec3 jadeDeep = vec3(0.015, 0.24, 0.28);
-              vec3 jadeBright = vec3(0.04, 0.78, 0.68);
-              col = mix(jadeDeep, jadeBright, 0.32 + 0.58 * diff + (wave - 0.5) * 0.22);
-              col += vec3(0.55, 1.00, 0.94) * spec * (0.28 + 0.34 * detailBlend);
-            } else if (tier == 2u) {
-              float swirl = fbm(worldTex * 1.7 + vec2(0.0, u_time * 0.04));
-              float diff = max(dot(N, L), 0.0);
-              float rim = max(dot(N, L2), 0.0);
-              float spec = pow(max(dot(N, H), 0.0), 34.0);
-              vec3 magDeep = vec3(0.42, 0.06, 0.28);
-              vec3 magBright = vec3(0.94, 0.26, 0.58);
-              col = mix(magDeep, magBright, 0.35 + 0.55 * diff + (swirl - 0.5) * 0.20);
-              col += vec3(0.32, 0.88, 1.0) * rim * 0.18 + vec3(1.0, 0.76, 0.92) * spec * (0.26 + 0.32 * detailBlend);
-            } else {
-              float sheen = fbm(worldTex * 1.5);
-              float diff = max(dot(N, L), 0.0);
-              float spec = pow(max(dot(N, H), 0.0), 42.0);
-              col = mix(vec3(0.80, 0.86, 0.95), vec3(0.97, 0.98, 1.00), 0.42 + 0.48 * diff + (sheen - 0.5) * 0.14);
-              col += vec3(0.65, 0.95, 1.0) * spec * (0.24 + 0.26 * detailBlend);
-            }
-          } else {
-            // PALETTE 4: Kintsugi — Urushi Black Lacquer, Cinnabar Vermilion, Gold Leaf, Warm Washi
-            if (tier == 0u) {
-              float lac = fbm(worldTex * 1.8);
-              float crack = abs(sin((worldTex.x * 2.1 - worldTex.y * 1.6) + lac * 4.6));
-              float goldSeam = smoothstep(0.032, 0.0, crack - 0.005);
-              float spec = pow(max(dot(N, H), 0.0), 52.0);
-              vec3 urushi = mix(vec3(0.055, 0.038, 0.035), vec3(0.105, 0.072, 0.064), lac);
-              col = mix(urushi, vec3(0.88, 0.68, 0.24), goldSeam * (0.45 + 0.35 * detailBlend)) + vec3(0.18, 0.14, 0.12) * spec * 0.45;
-            } else if (tier == 1u) {
-              float grain = fbm(worldTex * 2.4);
-              float diff = max(dot(N, L), 0.0);
-              float spec = pow(max(dot(N, H), 0.0), 30.0);
-              vec3 cinDeep = vec3(0.42, 0.08, 0.06);
-              vec3 cinMid = vec3(0.82, 0.21, 0.14);
-              col = mix(cinDeep, cinMid, 0.38 + 0.56 * diff + (grain - 0.5) * 0.16);
-              col += vec3(1.0, 0.68, 0.48) * spec * (0.20 + 0.26 * detailBlend);
-            } else if (tier == 2u) {
-              float leaf = fbm(worldTex * 3.1 + localUV * 0.4);
-              float fleck = noise2(microUV * 4.5);
-              vec3 nGold = normalize(N + vec3((leaf - 0.5) * 0.22, (fleck - 0.5) * 0.22, 0.0));
-              float diff = max(dot(nGold, L), 0.0);
-              float spec = pow(max(dot(nGold, H), 0.0), 28.0);
-              vec3 gDark = vec3(0.54, 0.36, 0.08);
-              vec3 gMid = vec3(0.92, 0.72, 0.24);
-              vec3 gHi = vec3(1.00, 0.94, 0.68);
-              col = mix(gDark, gMid, 0.36 + 0.62 * diff);
-              col = mix(col, gHi, spec * (0.42 + 0.36 * detailBlend));
-            } else {
-              float fiber = noise2(vec2(microUV.x * 7.5, microUV.y * 2.4)) * 0.5 + fbm(worldTex * 1.4) * 0.5;
-              float diff = max(dot(N, L), 0.0);
-              col = mix(vec3(0.86, 0.80, 0.68), vec3(0.98, 0.95, 0.88), 0.42 + 0.48 * diff + (fiber - 0.5) * 0.14);
-            }
+          // Material micro-texture: per-palette surface character on a shared lighting model
+          float tex = fbm(worldTex * 1.7 + float(palette) * 3.1);
+          vec3 nM = N;
+          float specPow = 34.0;
+          float specAmt = 0.16 + 0.22 * detailBlend;
+          float texAmt = 0.14;
+
+          if (palette == 0 && tier == 2u) {
+            // Fired clay with hammered sheen
+            float hammer = fbm(worldTex * 2.6 + localUV * 0.5);
+            nM = normalize(N + vec3((hammer - 0.5) * (0.20 + 0.20 * detailBlend), (tex - 0.5) * 0.16, 0.0));
+            specPow = 24.0;
+          } else if (palette == 1 && tier == 1u) {
+            // Lapis with pyrite flecks
+            float pyrite = smoothstep(0.87, 0.96, noise2(microUV * 3.4 + worldTex * 0.5));
+            base = mix(base, vec3(0.98, 0.84, 0.38), pyrite * (0.40 + 0.50 * detailBlend));
+          } else if (palette == 1 && tier == 3u) {
+            // Rose quartz with milky veins
+            float vein = abs(sin((worldTex.x + worldTex.y) * 2.6 + fbm(worldTex * 2.0) * 4.2));
+            base = mix(base, vec3(0.99, 0.93, 0.95), smoothstep(0.09, 0.0, vein - 0.015) * 0.55);
+          } else if (palette == 2 && tier == 1u) {
+            float brush = noise2(vec2(microUV.x * 1.4, microUV.y * 12.0));
+            base *= 0.92 + (brush - 0.5) * 0.16 * detailBlend + 0.08;
+            texAmt = 0.06;
+          } else if (palette == 3 && tier >= 1u) {
+            // Slowly drifting plasma
+            tex = fbm(worldTex * 1.7 + vec2(0.0, u_time * 0.05));
+            texAmt = 0.22;
+          } else if (palette == 4 && tier == 0u) {
+            // Urushi lacquer with gold kintsugi seams
+            float crack = abs(sin((worldTex.x * 2.1 - worldTex.y * 1.6) + tex * 4.6));
+            float seam = smoothstep(0.032, 0.0, crack - 0.005);
+            base = mix(base, vec3(0.80, 0.60, 0.20), seam * (0.30 + 0.30 * detailBlend));
+          } else if (palette == 4 && tier == 3u) {
+            // Gold leaf flecks
+            float leaf = fbm(worldTex * 3.1 + localUV * 0.4);
+            float fleck = noise2(microUV * 4.5);
+            nM = normalize(N + vec3((leaf - 0.5) * 0.22, (fleck - 0.5) * 0.22, 0.0));
+            specPow = 26.0;
+            specAmt += 0.12;
           }
 
+          float diff = max(dot(nM, L), 0.0);
+          float rim = max(dot(nM, L2), 0.0);
+          float spec = pow(max(dot(nM, H), 0.0), specPow);
+          vec3 col;
+          if (tier == 0u) {
+            // Background stays deep: low-contrast texture, faint satin sheen
+            col = base * (0.85 + 0.30 * tex) + vec3(0.05) * spec * (0.3 + 0.4 * detailBlend);
+          } else {
+            col = base * (0.80 + 0.26 * diff + (tex - 0.5) * texAmt);
+            col += base * 0.10 * rim;
+            col += mix(vec3(1.0), base, 0.45) * spec * specAmt;
+          }
+          col *= 0.98 + 0.04 * (cellRand - 0.5);
           col *= spot;
 
-          // Subtle neighbor ambient occlusion & avalanche ember bleed
+          // Neighbour ambient occlusion & avalanche ember bleed
           float avgNeighborH = 0.25 * (hN + hS + hE + hW);
           float ao = 1.0 - clamp((avgNeighborH - hC) * 0.28, 0.0, 0.24);
           col *= ao;
@@ -1948,8 +2020,7 @@
           float hotNeighbors = float(gN >= threshold) + float(gS >= threshold) +
                                float(gE >= threshold) + float(gW >= threshold);
           if (hotNeighbors > 0.0) {
-            vec3 bleed = (palette == 2) ? vec3(0.55, 0.72, 0.95) : (palette == 3) ? vec3(0.20, 0.92, 0.95) : (palette == 4) ? vec3(1.00, 0.38, 0.18) : vec3(0.95, 0.52, 0.16);
-            col += bleed * (0.055 * hotNeighbors);
+            col += u_hot[0] * (0.06 * hotNeighbors);
           }
 
           // Micro-zoom details: chamfered inlaid tile seams + 3D hemispherical sand-seed beads!
@@ -2042,8 +2113,8 @@
             float distOut = length(gridUV - clamped);
             float slabShadow = exp(-distOut * 28.0);
             float hairline = smoothstep(0.0045 / u_zoom, 0.0, distOut);
-            vec3 bg = vec3(0.032, 0.035, 0.042) * (1.0 - 0.42 * slabShadow);
-            bg += vec3(0.18, 0.14, 0.11) * hairline * 0.65;
+            vec3 bg = mix(vec3(0.030, 0.031, 0.036), u_tier[0] * 0.55, 0.5) * (1.0 - 0.42 * slabShadow);
+            bg += u_tier[2] * hairline * 0.35;
             fragColor = vec4(bg, 1.0);
             return;
           }
@@ -2074,14 +2145,15 @@
             float thickness = (0.0045 / max(0.75, sqrt(u_zoom))) * (1.0 - t * 0.5);
             float ring = smoothstep(thickness, 0.0, abs(dist - radius));
             float fade = (1.0 - t) * (1.0 - t);
-            vec3 ringCol = (u_palette == 2) ? vec3(0.85, 0.92, 1.0) : (u_palette == 3) ? vec3(0.25, 0.98, 0.90) : (u_palette == 4) ? vec3(1.0, 0.82, 0.36) : vec3(1.0, 0.78, 0.42);
+            vec3 ringCol = u_hot[1];
             color += ringCol * ring * fade * 0.72;
           }
 
-          // Subtle filmic tone curve + gallery vignette
+          // Gallery vignette + highlight-only shoulder: darks stay deep, hues keep their saturation
           float vig = 1.0 - 0.16 * dot(v_uv - 0.5, v_uv - 0.5);
           color *= vig;
-          color = color / (color + vec3(0.14)) * 1.12;
+          vec3 over = max(color - 0.72, 0.0);
+          color = min(color, 0.72) + 0.28 * (1.0 - exp(-over / 0.28));
           fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
         }
       `;
@@ -2138,12 +2210,68 @@
       }
 
       const textures = [makeStateTexture(), makeStateTexture()];
-      const fbos = textures.map((tex) => {
+      const odoTextures = [makeStateTexture(), makeStateTexture()];
+      const fbos = textures.map((tex, i) => {
         const fbo = gl.createFramebuffer();
         gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
         gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, odoTextures[i], 0);
+        gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
+        gl.readBuffer(gl.COLOR_ATTACHMENT0);
         return fbo;
       });
+
+      const reduceProg = createProgram(QUAD_VS, REDUCE_FS);
+      const reduceTex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, reduceTex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32UI, RED_SIZE, RED_SIZE, 0, gl.RGBA_INTEGER, gl.UNSIGNED_INT, null);
+      const reduceFbo = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, reduceFbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, reduceTex, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      const reduceBuf = new Uint32Array(RED_SIZE * RED_SIZE * 4);
+      const prevOdo = new Uint32Array(RED_SIZE * RED_SIZE);
+      let odoBaselineValid = false;
+
+      function clearOdometer() {
+        const zeros = new Uint32Array(GRID_SIZE * GRID_SIZE);
+        odoTextures.forEach((t) => {
+          gl.bindTexture(gl.TEXTURE_2D, t);
+          gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, GRID_SIZE, GRID_SIZE, gl.RED_INTEGER, gl.UNSIGNED_INT, zeros);
+        });
+        odoBaselineValid = false;
+      }
+
+      // Returns { topples, active } since the previous call over the whole grid
+      function measureActivity() {
+        gl.useProgram(reduceProg);
+        gl.bindVertexArray(vao);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, reduceFbo);
+        gl.viewport(0, 0, RED_SIZE, RED_SIZE);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, odoTextures[curIdx]);
+        gl.uniform1i(gl.getUniformLocation(reduceProg, 'u_state'), 0);
+        gl.uniform1i(gl.getUniformLocation(reduceProg, 'u_odo'), 1);
+        gl.uniform1ui(gl.getUniformLocation(reduceProg, 'u_threshold'), state.ruleId === 1 ? 6 : (state.ruleId >= 2 ? 2 : 4));
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        gl.readPixels(0, 0, RED_SIZE, RED_SIZE, gl.RGBA_INTEGER, gl.UNSIGNED_INT, reduceBuf);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.activeTexture(gl.TEXTURE0);
+        let topples = 0;
+        let active = 0;
+        for (let i = 0; i < RED_SIZE * RED_SIZE; i++) {
+          const o = reduceBuf[i * 4];
+          if (odoBaselineValid) topples += (o - prevOdo[i]) >>> 0;
+          prevOdo[i] = o;
+          active += reduceBuf[i * 4 + 1];
+        }
+        odoBaselineValid = true;
+        return { topples, active };
+      }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 
       let curIdx = 0;
@@ -2172,11 +2300,15 @@
         gl.uniform1i(gl.getUniformLocation(simProg, 'u_rule'), state.ruleId);
 
         const stateLoc = gl.getUniformLocation(simProg, 'u_state');
+        const odoLoc = gl.getUniformLocation(simProg, 'u_odo');
         const seedLoc = gl.getUniformLocation(simProg, 'u_seed');
 
         for (let i = 0; i < count; i++) {
           const nextIdx = 1 - curIdx;
           gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[nextIdx]);
+          gl.activeTexture(gl.TEXTURE1);
+          gl.bindTexture(gl.TEXTURE_2D, odoTextures[curIdx]);
+          gl.uniform1i(odoLoc, 1);
           gl.activeTexture(gl.TEXTURE0);
           gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
           gl.uniform1i(stateLoc, 0);
@@ -2246,6 +2378,18 @@
           }
           state.totalGrains = sum;
           uploadGrid(arr);
+        } else if (presetId === 'blitz') {
+          // Just below the critical density (~2.08 grains/cell): one grain usually starts a
+          // small avalanche, aimed taps on bright clusters start large ones
+          let sum = 0;
+          for (let i = 0; i < arr.length; i++) {
+            const r = Math.random();
+            const v = r < 0.40 ? 3 : (r < 0.75 ? 2 : (r < 0.93 ? 1 : 0));
+            arr[i] = v;
+            sum += v;
+          }
+          state.totalGrains = sum;
+          uploadGrid(arr);
         } else if (presetId === 'identity') {
           // Compute identity element S(6 - S(6)) on 192x192 center patch for fast crisp result
           state.ruleId = 0;
@@ -2279,6 +2423,8 @@
           uploadGrid(s6);
           state.totalGrains = sum;
         }
+        clearOdometer();
+        if (typeof onPresetApplied === 'function') onPresetApplied();
         state.playing = true;
         updatePlayButton();
         updateHUD();
@@ -2328,9 +2474,26 @@
         updateHUD();
       }
 
+      // Keep the tablet on screen: when it fits along an axis it is centred on that axis,
+      // otherwise the view may pan only slightly past its edges.
       function clampCamera() {
-        state.camX = Math.max(-0.1, Math.min(1.1, state.camX));
-        state.camY = Math.max(-0.1, Math.min(1.1, state.camY));
+        const w = window.innerWidth || 1;
+        const h = window.innerHeight || 1;
+        const minDim = Math.min(w, h);
+        const margin = 0.04;
+        const hx = (w / minDim) / (2 * state.zoom);
+        const hy = (h / minDim) / (2 * state.zoom);
+        state.camX = hx >= 0.5 - margin ? 0.5 : Math.max(hx - margin, Math.min(1 - hx + margin, state.camX));
+        state.camY = hy >= 0.5 - margin ? 0.5 : Math.max(hy - margin, Math.min(1 - hy + margin, state.camY));
+      }
+
+      function gridToScreen(gx, gy) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const minDim = Math.min(w, h);
+        const u = ((gx - state.camX) * state.zoom) / (w / minDim) + 0.5;
+        const v = ((gy - state.camY) * state.zoom) / (h / minDim) + 0.5;
+        return { x: u * w, y: (1 - v) * h };
       }
 
       function resetCamera() {
@@ -2367,7 +2530,11 @@
         state.pourStartTime = nowMs;
         state.lastPourTime = nowMs;
         const { cx, cy } = screenToGrid(clientX, clientY);
-        dropGrainsAt(cx, cy, state.dropAmount, true, 'tap');
+        dropGrainsAt(cx, cy, tapAmount(), true, 'tap');
+      }
+
+      function tapAmount() {
+        return (typeof gameRuntime !== 'undefined' && gameRuntime.blitzActive) ? 1 : state.dropAmount;
       }
 
       function dismissHint() {
@@ -2394,8 +2561,7 @@
         const tier = g >= 4 ? 4 : g;
         const swatch = document.getElementById('inspector-swatch');
         swatch.style.background = pal.dots[Math.min(3, tier)];
-        const grainWord = g === 1 ? 'зерно' : (g >= 2 && g <= 4 ? 'зерна' : 'зёрен');
-        document.getElementById('inspector-text').textContent = `${g} ${grainWord} · ${pal.names[tier]}`;
+        document.getElementById('inspector-text').textContent = `${g} ${grainsWord(g)} · ${pal.names[tier]}`;
         inspector.classList.add('visible');
       }
 
@@ -2491,7 +2657,7 @@
           } else if (state.pouring) {
             state.pourNormX = e.clientX;
             state.pourNormY = e.clientY;
-            if (state.dragDropAmount > 0) {
+            if (state.dragDropAmount > 0 && !gameRuntime.blitzActive) {
               const { cx, cy } = screenToGrid(e.clientX, e.clientY);
               if (cx !== state.lastDropCellX || cy !== state.lastDropCellY) {
                 dropGrainsAt(cx, cy, state.dragDropAmount, false, 'drag');
@@ -2516,7 +2682,7 @@
           cancelPendingTouch();
           if (!isCancel && !wasPinchGesture && !state.panMode && activePointers.size === 0) {
             const { cx, cy } = screenToGrid(pt.curX, pt.curY);
-            dropGrainsAt(cx, cy, state.dropAmount, true, 'tap');
+            dropGrainsAt(cx, cy, tapAmount(), true, 'tap');
           }
         }
         if (activePointers.size === 0) {
@@ -2531,12 +2697,29 @@
       canvas.addEventListener('pointercancel', endPointer);
       canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
+      // Wheel: Ctrl/pinch or a vertical mouse wheel zooms; horizontal or Shift scroll pans
       canvas.addEventListener('wheel', (e) => {
         e.preventDefault();
         dismissHint();
-        const factor = Math.exp(-e.deltaY * 0.0022);
-        zoomAt(factor, e.clientX, e.clientY);
+        const unit = e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? window.innerHeight : 1);
+        const dx = e.deltaX * unit;
+        const dy = e.deltaY * unit;
+        if (e.ctrlKey) {
+          zoomAt(Math.exp(-dy * 0.01), e.clientX, e.clientY);
+        } else if (e.shiftKey || Math.abs(dx) > Math.abs(dy) * 0.5) {
+          const minDim = Math.min(window.innerWidth, window.innerHeight);
+          const px = e.shiftKey && dx === 0 ? dy : dx;
+          const py = e.shiftKey && dx === 0 ? 0 : dy;
+          state.camX += px / (minDim * state.zoom);
+          state.camY -= py / (minDim * state.zoom);
+          clampCamera();
+          updateHUD();
+        } else {
+          zoomAt(Math.exp(-dy * 0.0022), e.clientX, e.clientY);
+        }
       }, { passive: false });
+
+      window.addEventListener('resize', () => { clampCamera(); });
 
       // ------------------------------------------------------------
       // Minimal UI & Popover Menus
@@ -2557,7 +2740,7 @@
       }
 
       const SUB_TOUCH_OPTIONS = [
-        { value: 0, label: 'Выкл' },
+        { value: 0, label: L('Выкл', 'Off') },
         { value: 1, label: '+1' },
         { value: 4, label: '+4' },
         { value: 16, label: '+16' },
@@ -2565,6 +2748,12 @@
         { value: 64, label: '+64' },
         { value: 128, label: '+128' }
       ];
+
+      function popStatsText() {
+        const d = state.dropStats;
+        const total = d.tap + d.drag + d.hold;
+        return `${L('Сбросов', 'Drops')}: ${total} (${L('тап', 'tap')} ${d.tap} · ${L('вед.', 'drag')} ${d.drag} · ${L('удерж.', 'hold')} ${d.hold})`;
+      }
 
       function renderDropMenuHTML() {
         const logPos = Math.round((Math.log10(Math.max(1, state.dropAmount)) / 6) * 1000);
@@ -2586,29 +2775,29 @@
         const totalDrops = state.dropStats.tap + state.dropStats.drag + state.dropStats.hold;
 
         return `
-          <div class="pop-title">Тап (одиночное касание)</div>
+          <div class="pop-title">${L('Тап (одиночное касание)', 'Tap (single touch)')}</div>
           <div class="seed-grid">${chips}</div>
           <div class="seed-custom-box">
             <div class="seed-custom-row">
-              <span class="seed-custom-label">Точное число</span>
-              <input id="seed-custom-input" class="seed-num-input" type="number" min="1" max="1000000" step="1" value="${state.dropAmount}" aria-label="Точное число зёрен" />
+              <span class="seed-custom-label">${L('Точное число', 'Exact amount')}</span>
+              <input id="seed-custom-input" class="seed-num-input" type="number" min="1" max="1000000" step="1" value="${state.dropAmount}" aria-label="${L('Точное число зёрен', 'Exact grain amount')}" />
             </div>
-            <input id="seed-custom-slider" class="seed-slider" type="range" min="0" max="1000" value="${logPos}" aria-label="Шкала количества зёрен" />
+            <input id="seed-custom-slider" class="seed-slider" type="range" min="0" max="1000" value="${logPos}" aria-label="${L('Шкала количества зёрен', 'Grain amount scale')}" />
             <div id="seed-hint-text" class="seed-hint">${describeDropAmount(state.dropAmount)}</div>
           </div>
           <div class="touch-modes-box">
             <div class="touch-mode-row">
-              <span class="touch-mode-label">Ведение</span>
+              <span class="touch-mode-label">${L('Ведение', 'Drag')}</span>
               <div class="touch-mode-chips">${dragChips}</div>
             </div>
             <div class="touch-mode-row">
-              <span class="touch-mode-label">Удержание</span>
+              <span class="touch-mode-label">${L('Удержание', 'Hold')}</span>
               <div class="touch-mode-chips">${holdChips}</div>
             </div>
           </div>
           <div class="touch-stats-bar">
-            <span id="pop-touch-stats">Сбросов: ${totalDrops} (тап ${state.dropStats.tap} · вед. ${state.dropStats.drag} · удерж. ${state.dropStats.hold})</span>
-            <button id="pop-reset-stats-btn" class="touch-stats-reset" type="button">Сбросить</button>
+            <span id="pop-touch-stats">${popStatsText()}</span>
+            <button id="pop-reset-stats-btn" class="touch-stats-reset" type="button">${L('Сбросить', 'Reset')}</button>
           </div>
         `;
       }
@@ -2659,7 +2848,7 @@
 
         let html = '';
         if (type === 'rule') {
-          html = '<div class="pop-title">Правило автомата</div>';
+          html = `<div class="pop-title">${L('Правило автомата', 'Automaton rule')}</div>`;
           RULES.forEach((r) => {
             const sel = r.id === state.ruleId ? 'selected' : '';
             html += `<button class="pop-item ${sel}" data-action="rule" data-id="${r.id}">
@@ -2670,7 +2859,7 @@
             </button>`;
           });
         } else if (type === 'material') {
-          html = '<div class="pop-title">Фактурная палитра</div>';
+          html = `<div class="pop-title">${L('Фактурная палитра', 'Textured palette')}</div>`;
           PALETTES.forEach((p) => {
             const sel = p.id === state.paletteId ? 'selected' : '';
             const dots = p.dots.map((c) => `<span style="background:${c}"></span>`).join('');
@@ -2685,7 +2874,7 @@
         } else if (type === 'drop') {
           html = renderDropMenuHTML();
         } else if (type === 'preset') {
-          html = '<div class="pop-title">Пресеты и сброс</div>';
+          html = `<div class="pop-title">${L('Пресеты и сброс', 'Presets and reset')}</div>`;
           PRESETS.forEach((pr) => {
             html += `<button class="pop-item" data-action="preset" data-id="${pr.id}">
               <div class="pop-item-main">
@@ -2778,11 +2967,25 @@
           icon.innerHTML = '<polygon points="7 4 20 12 7 20 7 4"/>';
           dot.classList.add('idle');
         }
+        btnPlay.classList.toggle('paused', !state.playing);
+        document.getElementById('paused-badge').classList.toggle('visible', !state.playing);
       }
 
-      btnPlay.addEventListener('click', () => {
+      function togglePlaying() {
         state.playing = !state.playing;
         updatePlayButton();
+      }
+      btnPlay.addEventListener('click', togglePlaying);
+      document.getElementById('paused-badge').addEventListener('click', togglePlaying);
+      document.getElementById('recenter-btn').addEventListener('click', resetCamera);
+
+      // A clicked button must not keep focus: Space would then both "click" it and toggle pause
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest && e.target.closest('button');
+        if (b) b.blur();
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.key === ' ' && e.target && e.target.tagName === 'BUTTON') e.preventDefault();
       });
 
       modeToggleBtn.addEventListener('click', () => {
@@ -2810,17 +3013,17 @@
 
       function updateHUD() {
         document.getElementById('grain-count').textContent =
-          state.totalGrains.toLocaleString('ru-RU') + ' зёрен';
+          state.totalGrains.toLocaleString(uiLocale()) + ' ' + grainsWord(state.totalGrains);
         document.getElementById('zoom-readout').textContent =
           state.zoom >= 10 ? `${Math.round(state.zoom)}×` : `${state.zoom.toFixed(1)}×`;
 
         const totalDrops = state.dropStats.tap + state.dropStats.drag + state.dropStats.hold;
-        document.getElementById('drops-total-stat').textContent = `Сбросов: ${totalDrops}`;
+        document.getElementById('drops-total-stat').textContent = `${L('Сбросов', 'Drops')}: ${totalDrops}`;
         document.getElementById('drops-breakdown').textContent =
-          `Тап ${state.dropStats.tap} · Вед. ${state.dropStats.drag} · Удерж. ${state.dropStats.hold}`;
+          `${L('Тап', 'Tap')} ${state.dropStats.tap} · ${L('Вед.', 'Drag')} ${state.dropStats.drag} · ${L('Удерж.', 'Hold')} ${state.dropStats.hold}`;
         const popStats = document.getElementById('pop-touch-stats');
         if (popStats) {
-          popStats.textContent = `Сбросов: ${totalDrops} (тап ${state.dropStats.tap} · вед. ${state.dropStats.drag} · удерж. ${state.dropStats.hold})`;
+          popStats.textContent = popStatsText();
         }
 
         const moved = Math.abs(state.zoom - 1.05) > 0.15 ||
@@ -2903,76 +3106,77 @@
       // ------------------------------------------------------------
       // Gamification Add-On: XP, Ranks, Missions, Badges & 30s Blitz
       // ------------------------------------------------------------
-      const GAME_STORAGE_KEY = 'granula_gamification_v1';
+      // v2: XP comes from measured avalanches, not from raw drop count (v1 progress is not carried over)
+      const GAME_STORAGE_KEY = 'granula_gamification_v2';
       const RANKS = [
-        { minLv: 1, title: 'Ученик' },
-        { minLv: 3, title: 'Ремесленник' },
-        { minLv: 5, title: 'Алхимик' },
-        { minLv: 8, title: 'Геометр' },
-        { minLv: 12, title: 'Мастер лавин' },
-        { minLv: 16, title: 'Архитектор фракталов' }
+        { minLv: 1, title: L('Ученик', 'Apprentice') },
+        { minLv: 3, title: L('Ремесленник', 'Artisan') },
+        { minLv: 5, title: L('Алхимик', 'Alchemist') },
+        { minLv: 8, title: L('Геометр', 'Geometer') },
+        { minLv: 12, title: L('Мастер лавин', 'Avalanche master') },
+        { minLv: 16, title: L('Архитектор фракталов', 'Fractal architect') }
       ];
 
       const MISSIONS = [
         {
           id: 'm_spark',
-          name: 'Первая искра',
-          desc: 'Сделайте 3 сброса зёрен в любую точку поля',
+          name: L('Первая искра', 'First spark'),
+          desc: L('Сделайте 3 сброса зёрен в любую точку поля', 'Drop grains 3 times anywhere on the field'),
           xp: 50,
           target: 3,
           progress: (g) => g.totalDrops
         },
         {
           id: 'm_precision',
-          name: 'Точность хирурга',
-          desc: 'Приблизьте поле (≥ 3×) и сбросьте пресет 1 или 4',
+          name: L('Точность хирурга', 'Surgical precision'),
+          desc: L('Приблизьте поле (≥ 3×) и сбросьте пресет 1 или 4', 'Zoom in (≥ 3×) and drop 1 or 4 grains'),
           xp: 80,
           target: 1,
           progress: (g) => g.precisionDrops
         },
         {
           id: 'm_128',
-          name: 'Резонанс 128',
-          desc: 'Используйте пресет 128 зёрен 5 раз подряд',
+          name: L('Резонанс 128', 'Resonance 128'),
+          desc: L('Используйте пресет 128 зёрен 5 раз', 'Drop 128 grains 5 times'),
           xp: 110,
           target: 5,
           progress: (g) => g.drops128
         },
         {
           id: 'm_hex',
-          name: 'Гекса-архитектор',
-          desc: 'Переключитесь на BTW Гекс и сбросьте 500+ зёрен',
+          name: L('Гекса-архитектор', 'Hex architect'),
+          desc: L('Переключитесь на BTW Гекс и сбросьте 500+ зёрен', 'Switch to BTW Hex and drop 500+ grains'),
           xp: 120,
           target: 500,
           progress: (g) => g.hexGrains
         },
         {
           id: 'm_palettes',
-          name: 'Палитра алхимика',
-          desc: 'Испробуйте все 5 цветовых схем (включая Неон и Кинцуги)',
+          name: L('Палитра алхимика', 'Alchemist palette'),
+          desc: L('Испробуйте все 5 цветовых схем (включая Неон и Кинцуги)', 'Try all 5 colour schemes (including Neon and Kintsugi)'),
           xp: 140,
           target: 5,
           progress: (g) => g.visitedPalettes.length
         },
         {
           id: 'm_mega',
-          name: 'Гранд-лавина',
-          desc: 'Зафиксируйте 60+ одновременно обрушивающихся клеток',
+          name: L('Гранд-лавина', 'Grand avalanche'),
+          desc: L('Вызовите одним касанием лавину из 10 000+ обрушений', 'Trigger an avalanche of 10,000+ topplings with one touch'),
           xp: 200,
-          target: 60,
-          progress: (g) => g.peakAvalanche
+          target: 10000,
+          progress: (g) => g.bestAvalanche
         }
       ];
 
       const BADGES = [
-        { id: 'b_spark', icon: '✦', name: 'Первая искра', desc: 'Первый сброс на планшет', check: (g) => g.totalDrops >= 1 },
-        { id: 'b_precision', icon: '◎', name: 'Микроскоп', desc: 'Точечный сброс при зуме ≥ 3×', check: (g) => g.precisionDrops >= 1 },
-        { id: 'b_128', icon: '⚡', name: 'Шторм 128', desc: '5 сбросов пресетом 128', check: (g) => g.drops128 >= 5 },
-        { id: 'b_hex', icon: '⬡', name: 'Повелитель сот', desc: '500+ зёрен в гекс-режиме', check: (g) => g.hexGrains >= 500 },
-        { id: 'b_palettes', icon: '◈', name: 'Алхимик палитр', desc: 'Открыты все 5 цветовых схем', check: (g) => g.visitedPalettes.length >= 5 },
-        { id: 'b_combo', icon: '🔥', name: 'Мастер комбо', desc: 'Достигнуто комбо ×4', check: (g) => g.maxCombo >= 4 },
-        { id: 'b_sound', icon: '♪', name: 'Звук песка', desc: 'Включён процедурный синтезатор', check: (g) => g.usedSound },
-        { id: 'b_blitz', icon: '★', name: 'Чемпион блица', desc: 'Набрано 500+ очков в Блице 30с', check: (g) => g.bestBlitz >= 500 }
+        { id: 'b_spark', icon: '✦', name: L('Первая искра', 'First spark'), desc: L('Первый сброс на планшет', 'First drop on the tablet'), check: (g) => g.totalDrops >= 1 },
+        { id: 'b_precision', icon: '◎', name: L('Микроскоп', 'Microscope'), desc: L('Точечный сброс при зуме ≥ 3×', 'Pinpoint drop at zoom ≥ 3×'), check: (g) => g.precisionDrops >= 1 },
+        { id: 'b_128', icon: '⚡', name: L('Шторм 128', 'Storm 128'), desc: L('5 сбросов пресетом 128', '5 drops of 128 grains'), check: (g) => g.drops128 >= 5 },
+        { id: 'b_hex', icon: '⬡', name: L('Повелитель сот', 'Lord of the hive'), desc: L('500+ зёрен в гекс-режиме', '500+ grains in hex mode'), check: (g) => g.hexGrains >= 500 },
+        { id: 'b_palettes', icon: '◈', name: L('Алхимик палитр', 'Palette alchemist'), desc: L('Открыты все 5 цветовых схем', 'All 5 colour schemes opened'), check: (g) => g.visitedPalettes.length >= 5 },
+        { id: 'b_combo', icon: '🔥', name: L('Мастер комбо', 'Combo master'), desc: L('Достигнуто комбо ×4', 'Reached combo ×4'), check: (g) => g.maxCombo >= 4 },
+        { id: 'b_sound', icon: '♪', name: L('Звук песка', 'Sound of sand'), desc: L('Включён процедурный синтезатор', 'Procedural synth switched on'), check: (g) => g.usedSound },
+        { id: 'b_blitz', icon: '★', name: L('Чемпион блица', 'Blitz champion'), desc: L('Набрано 5 000+ очков в Блице 30с', 'Scored 5,000+ in the 30 s Blitz'), check: (g) => g.bestBlitz >= 5000 }
       ];
 
       function defaultGameState() {
@@ -2983,6 +3187,7 @@
           drops128: 0,
           hexGrains: 0,
           peakAvalanche: 0,
+          bestAvalanche: 0,
           maxCombo: 1,
           bestBlitz: 0,
           usedSound: false,
@@ -3009,7 +3214,13 @@
         activeTab: 'missions',
         combo: 1,
         lastDropTs: 0,
+        lastGoodTs: 0,
+        lastTapXpTs: 0,
+        lastRewardTs: 0,
         liveAvalanche: 0,
+        pendingDrop: null,
+        aval: null,
+        blitzBest: 0,
         blitzActive: false,
         blitzEndsAt: 0,
         blitzScore: 0,
@@ -3019,7 +3230,6 @@
         toastTimer: null
       };
 
-      const sampleBuf = new Uint32Array(32 * 32);
 
       function saveGameState() {
         try {
@@ -3030,11 +3240,11 @@
       function getLevelInfo(xp) {
         let level = 1;
         let rem = xp;
-        let need = 120;
+        let need = 200;
         while (rem >= need) {
           rem -= need;
           level++;
-          need = Math.round(120 * Math.pow(1.25, level - 1));
+          need = Math.round(200 * Math.pow(1.4, level - 1));
         }
         let rank = RANKS[0].title;
         for (const r of RANKS) {
@@ -3060,7 +3270,7 @@
         game.xp += amount;
         const after = getLevelInfo(game.xp);
         if (after.level > before) {
-          showGameToast(`Новый уровень ${after.level} · ${after.rank}`);
+          showGameToast(`${L('Новый уровень', 'New level')} ${after.level} · ${after.rank}`);
           playRewardChime();
         }
       }
@@ -3071,7 +3281,7 @@
           if (!game.completedMissions.includes(m.id) && m.progress(game) >= m.target) {
             game.completedMissions.push(m.id);
             awardXP(m.xp);
-            showGameToast(`Миссия выполнена: ${m.name} (+${m.xp} XP)`);
+            showGameToast(`${L('Миссия выполнена', 'Mission complete')}: ${m.name} (+${m.xp} XP)`);
             playRewardChime();
             changed = true;
           }
@@ -3080,7 +3290,7 @@
           if (!game.unlockedBadges.includes(b.id) && b.check(game)) {
             game.unlockedBadges.push(b.id);
             awardXP(35);
-            showGameToast(`Награда: ${b.icon} ${b.name}`);
+            showGameToast(`${L('Награда', 'Badge')}: ${b.icon} ${b.name}`);
             playRewardChime();
             changed = true;
           }
@@ -3103,97 +3313,193 @@
         updateGameHUD();
       }
 
-      function onGameDrop(amount, touchKind) {
+      // A drop only records where and how grains landed; rewards come when its avalanche ends.
+      function onGameDrop(amount, touchKind, cx, cy) {
         const now = performance.now();
-        if (now - gameRuntime.lastDropTs < 1400) {
-          gameRuntime.combo = Math.min(5, +(gameRuntime.combo + 0.35).toFixed(2));
-        } else {
-          gameRuntime.combo = 1;
-        }
         gameRuntime.lastDropTs = now;
-        const comboInt = Math.floor(gameRuntime.combo);
-        if (comboInt > game.maxCombo) game.maxCombo = comboInt;
-
         game.totalDrops += 1;
-        if (state.zoom >= 3.0 && amount <= 4) {
-          game.precisionDrops += 1;
+        if (state.zoom >= 3.0 && amount <= 4) game.precisionDrops += 1;
+        if (amount === 128) game.drops128 += 1;
+        if (state.ruleId === 1) game.hexGrains += amount;
+
+        // Deliberate taps earn 1 XP; rapid tapping, dragging and holding earn nothing directly
+        if (touchKind === 'tap' && !gameRuntime.blitzActive && now - gameRuntime.lastTapXpTs > 700) {
+          gameRuntime.lastTapXpTs = now;
+          awardXP(1);
         }
-        if (amount === 128) {
-          game.drops128 += 1;
-        }
-        if (state.ruleId === 1) {
-          game.hexGrains += amount;
+        if (gameRuntime.blitzActive && touchKind === 'tap') gameRuntime.blitzDrops += 1;
+
+        const drop = { ts: now, cx, cy, kind: touchKind };
+        if (gameRuntime.aval) {
+          gameRuntime.aval.drops += 1;
+        } else {
+          gameRuntime.pendingDrop = drop;
         }
 
-        const baseXp = touchKind === 'tap' ? 4 : 1;
-        awardXP(baseXp * comboInt);
-
-        if (gameRuntime.blitzActive) {
-          gameRuntime.blitzDrops += 1;
-          gameRuntime.blitzScore += Math.round((8 + Math.log2(Math.max(1, amount)) * 3) * comboInt);
-        }
-
-        playGrainTone(amount, comboInt);
+        playGrainTone(amount, Math.floor(gameRuntime.combo));
         evaluateProgression();
         saveGameState();
         updateGameHUD();
         if (gameRuntime.panelOpen) renderGamePanel();
       }
 
-      function sampleAvalancheActivity() {
-        const half = 16;
-        const cx = state.lastDropCellX >= 0 ? state.lastDropCellX : (GRID_SIZE >> 1);
-        const cy = state.lastDropCellY >= 0 ? state.lastDropCellY : (GRID_SIZE >> 1);
-        const sx = Math.max(0, Math.min(GRID_SIZE - 32, cx - half));
-        const sy = Math.max(0, Math.min(GRID_SIZE - 32, cy - half));
-        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
-        gl.readPixels(sx, sy, 32, 32, gl.RED_INTEGER, gl.UNSIGNED_INT, sampleBuf);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      function onPresetApplied() {
+        // Settling of a preset is not the player's avalanche
+        gameRuntime.aval = { fromDrop: false, size: 0, peak: 0, drops: 0, startTs: performance.now() };
+        gameRuntime.pendingDrop = null;
+      }
 
-        const threshold = state.ruleId === 1 ? 6 : (state.ruleId >= 2 ? 2 : 4);
-        let active = 0;
-        for (let i = 0; i < sampleBuf.length; i++) {
-          if (sampleBuf[i] >= threshold) active++;
+      function showAvalanchePop(cx, cy, text, cls) {
+        const pos = gridToScreen((cx + 0.5) / GRID_SIZE, (cy + 0.5) / GRID_SIZE);
+        if (pos.x < 0 || pos.y < 0 || pos.x > window.innerWidth || pos.y > window.innerHeight) return;
+        const el = document.createElement('div');
+        el.className = 'aval-pop ' + (cls || '');
+        el.textContent = text;
+        el.style.left = pos.x + 'px';
+        el.style.top = pos.y + 'px';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1500);
+      }
+
+      function setCombo(value) {
+        gameRuntime.combo = Math.max(1, Math.min(5, value));
+        const c = Math.floor(gameRuntime.combo);
+        if (c > game.maxCombo) game.maxCombo = c;
+      }
+
+      const GOOD_AVALANCHE = 32;
+
+      function finishAvalanche(a) {
+        if (!a.fromDrop) return;
+        const now = performance.now();
+        const size = a.size;
+        const tap = a.kind === 'tap';
+
+        if (tap) {
+          if (size >= GOOD_AVALANCHE) {
+            setCombo(now - gameRuntime.lastGoodTs < 6000 ? gameRuntime.combo + 1 : 2);
+            gameRuntime.lastGoodTs = now;
+          } else {
+            setCombo(1);
+          }
         }
+        const combo = Math.floor(gameRuntime.combo);
+
+        if (size > game.bestAvalanche && a.drops <= 1) game.bestAvalanche = size;
+        if (a.peak > game.peakAvalanche) game.peakAvalanche = a.peak;
+
+        let label = size.toLocaleString(uiLocale());
+        if (gameRuntime.blitzActive) {
+          const pts = size * combo;
+          gameRuntime.blitzScore += pts;
+          if (size > gameRuntime.blitzBest) gameRuntime.blitzBest = size;
+          label = '+' + pts.toLocaleString(uiLocale()) + (combo > 1 ? ' ×' + combo : '');
+        } else {
+          // Log-scaled XP for bigger avalanches; spacing taps out keeps the full reward
+          const fresh = Math.max(0.25, Math.min(1, (a.startTs - gameRuntime.lastRewardTs) / 1500));
+          const xp = Math.floor(Math.max(0, Math.floor(Math.log2(size + 1)) - 3) * fresh);
+          gameRuntime.lastRewardTs = a.startTs;
+          if (xp > 0) {
+            awardXP(xp);
+            label += ' · +' + xp + ' XP';
+          }
+          if (combo > 1) label += ' ×' + combo;
+        }
+        const cls = size >= 5000 ? 'huge' : (size >= 400 ? 'big' : (size < GOOD_AVALANCHE ? 'dud' : ''));
+        showAvalanchePop(a.cx, a.cy, label, cls);
+
+        evaluateProgression();
+        saveGameState();
+        updateGameHUD();
+        if (gameRuntime.panelOpen) renderGamePanel();
+      }
+
+      // Called every few frames: exact topple count from the odometer reduction
+      function sampleAvalancheActivity() {
+        const { topples, active } = measureActivity();
+        const now = performance.now();
         gameRuntime.liveAvalanche = active;
-        if (active > game.peakAvalanche) {
-          game.peakAvalanche = active;
-          evaluateProgression();
-          saveGameState();
-        }
-        if (gameRuntime.blitzActive && active > 0) {
-          gameRuntime.blitzScore += Math.round(active * 0.45 * Math.floor(gameRuntime.combo));
+        document.getElementById('status-dot').classList.toggle('live', active > 0);
+
+        // A drop is judged by the first sample after it: either it starts (or joins) an avalanche or it is a dud
+        let a = gameRuntime.aval;
+        const pd = gameRuntime.pendingDrop;
+        gameRuntime.pendingDrop = null;
+        if (topples > 0 || active > 0) {
+          if (!a) {
+            a = gameRuntime.aval = {
+              fromDrop: !!pd,
+              kind: pd ? pd.kind : null,
+              cx: pd ? pd.cx : 0,
+              cy: pd ? pd.cy : 0,
+              size: 0,
+              peak: 0,
+              drops: pd ? 1 : 0,
+              startTs: pd ? pd.ts : now
+            };
+          }
+          a.size += topples;
+          if (active > a.peak) a.peak = active;
+          if (active === 0) {
+            // Whole avalanche resolved between two samples
+            gameRuntime.aval = null;
+            finishAvalanche(a);
+          }
+        } else if (a) {
+          gameRuntime.aval = null;
+          finishAvalanche(a);
+        } else if (pd && pd.kind === 'tap') {
+          // The drop toppled nothing: a dud breaks the combo
+          setCombo(1);
+          if (gameRuntime.blitzActive) showAvalanchePop(pd.cx, pd.cy, '0', 'dud');
+          updateGameHUD();
         }
       }
 
       function startBlitz() {
-        applyPreset('random3');
+        if (state.ruleId !== 0) {
+          state.ruleId = 0;
+          document.getElementById('label-rule').textContent = RULES[0].short;
+        }
+        applyPreset('blitz');
+        // Zoom in so single cells can be aimed at; every tap is 1 grain
+        gameRuntime.blitzPrevDrop = state.dropAmount;
+        setDropAmount(1);
+        state.camX = 0.5;
+        state.camY = 0.5;
+        state.zoom = 3.2;
+        clampCamera();
+        updateHUD();
         gameRuntime.blitzActive = true;
         gameRuntime.blitzEndsAt = performance.now() + 30000;
         gameRuntime.blitzScore = 0;
         gameRuntime.blitzDrops = 0;
+        gameRuntime.blitzBest = 0;
         gameRuntime.blitzLastResult = null;
         gameRuntime.combo = 1;
+        // The critical field is already stable; nothing from the reset counts
+        gameRuntime.aval = null;
         setGamePanelOpen(false);
-        showGameToast('Блиц 30с начался! Вызывайте максимальные лавины');
+        showGameToast(L('Блиц 30с! По 1 зерну за тап — ищите светлые клетки', 'Blitz 30 s! 1 grain per tap — aim at the brightest cells'));
         updateGameHUD();
       }
 
       function stopBlitz(completed) {
         if (!gameRuntime.blitzActive) return;
         gameRuntime.blitzActive = false;
+        if (gameRuntime.blitzPrevDrop) setDropAmount(gameRuntime.blitzPrevDrop);
         const score = gameRuntime.blitzScore;
         const isRecord = completed && score > game.bestBlitz;
         if (isRecord) {
           game.bestBlitz = score;
         }
         if (completed) {
-          const bonusXp = Math.min(250, Math.max(20, Math.round(score / 12)));
+          const bonusXp = Math.min(250, Math.max(10, Math.round(Math.log2(score + 1) * 12)));
           awardXP(bonusXp);
-          gameRuntime.blitzLastResult = { score, drops: gameRuntime.blitzDrops, isRecord, bonusXp };
+          gameRuntime.blitzLastResult = { score, drops: gameRuntime.blitzDrops, best: gameRuntime.blitzBest, isRecord, bonusXp };
           evaluateProgression();
           saveGameState();
-          showGameToast(isRecord ? `Новый рекорд блица: ${score}! (+${bonusXp} XP)` : `Блиц завершён: ${score} (+${bonusXp} XP)`);
+          showGameToast(isRecord ? `${L('Новый рекорд блица', 'New Blitz record')}: ${score.toLocaleString(uiLocale())}! (+${bonusXp} XP)` : `${L('Блиц завершён', 'Blitz over')}: ${score.toLocaleString(uiLocale())} (+${bonusXp} XP)`);
           playRewardChime();
           gameRuntime.activeTab = 'blitz';
           setGamePanelOpen(true);
@@ -3212,13 +3518,13 @@
         if (gameRuntime.blitzActive) {
           const leftSec = Math.max(0, Math.ceil((gameRuntime.blitzEndsAt - performance.now()) / 1000));
           pill.classList.add('blitz-active');
-          lvBadge.textContent = `⏱ ${leftSec}с`;
-          statEl.textContent = `${gameRuntime.blitzScore.toLocaleString('ru-RU')} очк.`;
+          lvBadge.textContent = `⏱ ${leftSec}${L('с', 's')}`;
+          statEl.textContent = `${gameRuntime.blitzScore.toLocaleString(uiLocale())} ${L('очк.', 'pts')}`;
           fillEl.style.width = `${Math.round((leftSec / 30) * 100)}%`;
         } else {
           pill.classList.remove('blitz-active');
-          lvBadge.textContent = `Ур. ${info.level}`;
-          statEl.textContent = `${game.xp.toLocaleString('ru-RU')} XP`;
+          lvBadge.textContent = `${L('Ур.', 'Lv.')} ${info.level}`;
+          statEl.textContent = `${game.xp.toLocaleString(uiLocale())} XP`;
           fillEl.style.width = `${info.pct}%`;
         }
 
@@ -3230,7 +3536,7 @@
         const panelSub = document.getElementById('game-panel-sub');
         if (rankTitle) rankTitle.textContent = `Granula · ${info.rank}`;
         if (panelSub) {
-          panelSub.textContent = `Уровень ${info.level} · ${info.into} / ${info.need} XP · Рекорд блица: ${game.bestBlitz.toLocaleString('ru-RU')}`;
+          panelSub.textContent = `${L('Уровень', 'Level')} ${info.level} · ${info.into} / ${info.need} XP · ${L('Рекорд блица', 'Blitz record')}: ${game.bestBlitz.toLocaleString(uiLocale())}`;
         }
       }
 
@@ -3265,33 +3571,33 @@
           const resultHtml = res
             ? `<div class="mission-card done">
                 <div class="mission-top">
-                  <span class="mission-name">${res.isRecord ? '★ Новый рекорд!' : 'Результат раунда'}</span>
+                  <span class="mission-name">${res.isRecord ? L('★ Новый рекорд!', '★ New record!') : L('Результат раунда', 'Round result')}</span>
                   <span class="mission-xp">+${res.bonusXp} XP</span>
                 </div>
-                <div class="mission-desc">Счёт: ${res.score.toLocaleString('ru-RU')} · Сбросов: ${res.drops}</div>
+                <div class="mission-desc">${L('Счёт', 'Score')}: ${res.score.toLocaleString(uiLocale())} · ${L('Тапов', 'Taps')}: ${res.drops} · ${L('Лучшая лавина', 'Best avalanche')}: ${(res.best || 0).toLocaleString(uiLocale())}</div>
               </div>`
             : '';
 
           body.innerHTML = `
             <div class="blitz-card">
-              <div class="mission-name">Режим «Лавина 30с»</div>
-              <div class="mission-desc">Поле переходит в критическое состояние. Вызывайте цепные лавины и удерживайте комбо-множитель до ×5, чтобы набрать максимум очков за 30 секунд.</div>
+              <div class="mission-name">${L('Режим «Лавина 30с»', '“Avalanche 30 s” mode')}</div>
+              <div class="mission-desc">${L('Поле переходит в критическое состояние. Каждый тап — ровно 1 зерно, удержание и ведение отключены. Очки = размер лавины × комбо. Лавина от 32 обрушений повышает комбо до ×5, пустой тап сбрасывает его. Цельтесь в самые светлые клетки: им не хватает одного зерна.', 'The field turns critical. Every tap drops exactly 1 grain; hold and drag are off. Score = avalanche size × combo. An avalanche of 32+ topplings raises the combo up to ×5, a dud tap resets it. Aim at the brightest cells: they are one grain from toppling.')}</div>
               <div class="blitz-metrics">
                 <div class="blitz-metric">
-                  <div class="blitz-metric-val">${leftSec}с</div>
-                  <div class="blitz-metric-lbl">Время</div>
+                  <div class="blitz-metric-val">${leftSec}${L('с', 's')}</div>
+                  <div class="blitz-metric-lbl">${L('Время', 'Time')}</div>
                 </div>
                 <div class="blitz-metric">
-                  <div class="blitz-metric-val">${(gameRuntime.blitzActive ? gameRuntime.blitzScore : game.bestBlitz).toLocaleString('ru-RU')}</div>
-                  <div class="blitz-metric-lbl">${gameRuntime.blitzActive ? 'Счёт' : 'Рекорд'}</div>
+                  <div class="blitz-metric-val">${(gameRuntime.blitzActive ? gameRuntime.blitzScore : game.bestBlitz).toLocaleString(uiLocale())}</div>
+                  <div class="blitz-metric-lbl">${gameRuntime.blitzActive ? L('Счёт', 'Score') : L('Рекорд', 'Record')}</div>
                 </div>
                 <div class="blitz-metric">
                   <div class="blitz-metric-val">${gameRuntime.liveAvalanche}</div>
-                  <div class="blitz-metric-lbl">Лавина</div>
+                  <div class="blitz-metric-lbl">${L('Лавина сейчас', 'Live avalanche')}</div>
                 </div>
               </div>
               <button id="blitz-action-btn" class="blitz-btn ${gameRuntime.blitzActive ? 'secondary' : ''}" type="button">
-                ${gameRuntime.blitzActive ? 'Остановить раунд' : 'Запустить Блиц 30с'}
+                ${gameRuntime.blitzActive ? L('Остановить раунд', 'Stop round') : L('Запустить Блиц 30с', 'Start Blitz 30 s')}
               </button>
             </div>
             ${resultHtml}
@@ -3310,9 +3616,9 @@
           body.innerHTML = `
             <div class="badge-grid">${grid}</div>
             <div class="game-footer-row">
-              <span>Открыто: ${game.unlockedBadges.length}/${BADGES.length} · Пик лавины: ${game.peakAvalanche}</span>
+              <span>${L('Открыто', 'Unlocked')}: ${game.unlockedBadges.length}/${BADGES.length} · ${L('Рекорд лавины', 'Best avalanche')}: ${game.bestAvalanche.toLocaleString(uiLocale())}</span>
               <button id="game-reset-progress-btn" class="touch-stats-reset" type="button">
-                ${gameRuntime.resetConfirmArmed ? 'Подтвердить сброс?' : 'Сбросить прогресс'}
+                ${gameRuntime.resetConfirmArmed ? L('Подтвердить сброс?', 'Confirm reset?') : L('Сбросить прогресс', 'Reset progress')}
               </button>
             </div>
           `;
@@ -3392,7 +3698,7 @@
             saveGameState();
             updateGameHUD();
             renderGamePanel();
-            showGameToast('Игровой прогресс сброшен');
+            showGameToast(L('Игровой прогресс сброшен', 'Game progress reset'));
           }
         }
       });
@@ -3407,8 +3713,9 @@
           setDropAmount(nextPreset);
         } else if (e.key === ' ') {
           e.preventDefault();
-          state.playing = !state.playing;
-          updatePlayButton();
+          togglePlaying();
+        } else if (e.key === '0' || e.key === 'Home') {
+          resetCamera();
         }
       });
 
@@ -3420,7 +3727,7 @@
         state.frameCount++;
 
         // Continuous pour on long-press using configured holdDropAmount
-        if (state.pouring && state.holdDropAmount > 0 && !wasPinchGesture) {
+        if (state.pouring && state.holdDropAmount > 0 && !wasPinchGesture && !gameRuntime.blitzActive) {
           const nowMs = performance.now();
           const heldMs = nowMs - state.pourStartTime;
           const intervalMs = state.holdDropAmount <= 4 ? 110 : 55;
@@ -3433,12 +3740,12 @@
 
         if (state.playing) {
           runSimSteps(state.stepsPerFrame);
-          if (state.frameCount % 12 === 0) {
+          if (state.frameCount % 3 === 0) {
             sampleAvalancheActivity();
           }
         }
 
-        if (gameRuntime.combo > 1 && performance.now() - gameRuntime.lastDropTs > 2200) {
+        if (gameRuntime.combo > 1 && performance.now() - gameRuntime.lastGoodTs > 6000) {
           gameRuntime.combo = 1;
           updateGameHUD();
         }
@@ -3471,6 +3778,9 @@
         gl.uniform1f(gl.getUniformLocation(dispProg, 'u_time'), timeSec);
         gl.uniform2f(gl.getUniformLocation(dispProg, 'u_dropPos'), state.dropRippleX, state.dropRippleY);
         gl.uniform1f(gl.getUniformLocation(dispProg, 'u_dropAge'), dropAge);
+        const palNow = PALETTES[state.paletteId];
+        gl.uniform3fv(gl.getUniformLocation(dispProg, 'u_tier'), palNow.tierRgb);
+        gl.uniform3fv(gl.getUniformLocation(dispProg, 'u_hot'), palNow.hotRgb);
 
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         requestAnimationFrame(render);
