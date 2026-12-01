@@ -134,9 +134,10 @@ criteria: "GRN-AC-16": {
 }
 criteria: "GRN-AC-17": {
 	"owner-ref": "GRN-REQ-17"
-	inputs: ["zoom + 3 times", "Shift+wheel deltaY 200", "wheel deltaX -200", "pan mode drag of 80 px"]
-	action:            "Zoom in; Shift+wheel; horizontal wheel; enable pan mode; drag; disable pan mode."
-	"expected-result": "PASS when each wheel changes camX, the pan drag lowers camX while tap drops and gridSum stay unchanged, and pan mode toggles on and off. FAIL otherwise."
+	"source-refs": ["GRN-REQ-17", "GRN-IN-93"]
+	inputs: ["zoom + 3 times", "Shift+wheel deltaY 200", "wheel deltaX -200", "pan mode drag of 80 px", "390x844 touch viewport: two-finger drags of 150 px down, 300 px up and 2000 px up at zoom 1.05", "key 0"]
+	action:            "Zoom in; Shift+wheel; horizontal wheel; enable pan mode; drag; disable pan mode. On the phone viewport: two-finger drags; read camera, GRID edges, taps and gridSum; press 0."
+	"expected-result": "PASS when each wheel changes camX, the pan drag lowers camX while tap drops and gridSum stay unchanged, and pan mode toggles on and off; on the phone the drag down raises camY, the drag up lowers it, zoom stays, no GRAIN is added, the GRID stays inside the viewport after the long drag, and 0 restores camera (0.5, 0.5) at zoom 1.05. FAIL otherwise."
 }
 criteria: "GRN-AC-18": {
 	"owner-ref": "GRN-REQ-18", "source-refs": ["GRN-REQ-18", "GRN-IN-12"]
@@ -225,27 +226,29 @@ let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
 // Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5). Run-5: the criteria of RUN5 on patch 1.3.1 candidate e7924a7
 // (checks.cue run-5; run-4 on 5f3376b predates the WebKit fix); the other criteria keep their run-3 checks, since 1.3.1 changes none of the code they exercise.
 let RUN5 = ["01", "02", "04", "05", "06", "09", "10", "11", "13", "14", "15", "18", "19", "21", "22", "26", "27", "28", "31"]
-let RUN = {for n in list.Concat([REQ_O1, REQ_O2]) {"\(n)": [if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
+// Run-9: the criteria of RUN9 on patch 1.3.2 (checks.cue run-9) replace their earlier checks.
+let RUN9 = ["16", "17", "18", "26"]
+let RUN = {for n in list.Concat([REQ_O1, REQ_O2]) {"\(n)": [if list.Contains(RUN9, n) {"run-9"}, if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
 
 acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 	"contract-ref":  C
 	"scope-ref":     "GRN-SCOPE-ACCEPTANCE"
 	"acceptance-refs": []
 	"activation-conditions": ["VALIDATION GRN-VAL-AC01 by the OWNER"]
-	"candidate-ref":         "qobeat/granula.alxevt.com@e7924a715d0ef009c18cf0b2d0944bc2a62b6c6b"
+	"candidate-ref":         "qobeat/granula.alxevt.com@bb4fb006ca0d1fc21c5204b6bff52b4f9355fde0"
 }
 acceptanceIndex: "GRN-ACC-01": {
 	"capability-ref": "simulation"
 	"check-refs": [for n in REQ_O1 {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-9 on bb4fb00, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on 1.3.2."
 	"criteria-refs": list.Concat([[for n in REQ_O1 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-02": {
 	"capability-ref": "game-layer"
 	"check-refs": [for n in REQ_O2 {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-9 on bb4fb00, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on 1.3.2."
 	"criteria-refs": list.Concat([[for n in REQ_O2 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-03": {
