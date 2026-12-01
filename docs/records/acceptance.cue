@@ -43,13 +43,13 @@ criteria: "GRN-AC-02": {
 	"expected-result": "PASS when after the click gridSum is 64 and the HUD total is 64, after settling gridSum is still 64 and the HUD reads 64 grains. FAIL otherwise."
 }
 criteria: "GRN-AC-03": {
-	"owner-ref": "GRN-REQ-03", "source-refs": ["GRN-REQ-03", "GRN-IN-08", "GRN-IN-09", "GRN-IN-25"], "statement-form": "SCALAR", method: "ANALYSIS"
+	"owner-ref": "GRN-REQ-03", "source-refs": ["GRN-REQ-03", "GRN-IN-08", "GRN-IN-09", "GRN-IN-25", "GRN-IN-47"], "statement-form": "SCALAR", method: "ANALYSIS"
 	inputs: ["__granulaTest.palettes(): tier colours dots[0..3] and toppling colours hot[0..2] of the 5 PALETTES"]
 	action:            "Compute the WCAG relative luminance of each tier, the brightest channel and channel spread of tier 0, the sRGB Euclidean distance of each hot colour to each tier, and count tier-3 colours with a channel below 225."
-	"expected-result": "PASS when each PALETTE rises strictly from tier 0 to 3, tier 0 is below 0.05 with brightest channel at least 40 and spread at least 8, every distance is at least 60 and the count is at least 3. FAIL otherwise."
+	"expected-result": "PASS when each PALETTE rises strictly from tier 0 to 3, tier 0 is from 0.03 to 0.05 with brightest channel at least 40 and spread at least 8, tier 3 is at most 0.82, every distance is at least 60 and the count is at least 3. FAIL otherwise."
 	scale:             "luminance 0..1; sRGB distance 0..441; count of PALETTES"
 	meter:             "The computation of the action on palettes()."
-	goal:              "5 of 5 PALETTES rising; 5 of 5 tinted tier 0; minimum distance at least 60; at least 3 PALETTES with a non-white tier 3."
+	goal:              "5 of 5 PALETTES rising; 5 of 5 lifted, tinted tier 0; 5 of 5 tier 3 at most 0.82; minimum distance at least 60; at least 3 PALETTES with a non-white tier 3."
 }
 criteria: "GRN-AC-04": {
 	"owner-ref": "GRN-REQ-04", "source-refs": ["GRN-REQ-04", "GRN-IN-10"]
@@ -65,10 +65,10 @@ criteria: "GRN-AC-05": {
 	"expected-result": "PASS when scrollWidth does not exceed innerWidth, no button lies outside the viewport, 0 page errors, and the no-WebGL2 notice shows in English and in Russian. FAIL otherwise."
 }
 criteria: "GRN-AC-06": {
-	"owner-ref": "GRN-REQ-06", "source-refs": ["GRN-REQ-06", "GRN-IN-11", "GRN-IN-30"]
+	"owner-ref": "GRN-REQ-06", "source-refs": ["GRN-REQ-06", "GRN-IN-11", "GRN-IN-30", "GRN-IN-47"]
 	inputs: ["?test&lang=en", "Rule, Material, Drop and Presets menus", "game panel tabs Missions, Blitz, Badges", "before the switch: rule BTW Hex, palette Neon, drop menu chip 128, zoom + once, one click on CELL (300,300), settle", "RU/EN button"]
-	action:            "Read visible leaf texts, titles and aria-labels except the RU/EN control in the main view, each open menu and each game tab; set the inputs before the switch and read gridSum, CELL (256,256), ruleId, paletteId, dropAmount and zoom; click RU/EN, wait for the reload and read them again."
-	"expected-result": "PASS when html lang is en, no Cyrillic word appears, and after the toggle the URL has lang=ru, html lang is ru, localStorage granula_lang is ru and the 6 values read before and after are equal. FAIL otherwise."
+	action:            "Read visible leaf texts, titles and aria-labels except the RU/EN control in the main view, each open menu and each game tab; set the inputs before the switch, set a window marker and read gridSum, CELL (256,256), ruleId, paletteId, dropAmount and zoom; click RU/EN and read them again."
+	"expected-result": "PASS when html lang is en, no Cyrillic word appears, and after the toggle the window marker is still set (no reload), the URL has lang=ru, html lang is ru, localStorage granula_lang is ru, the game segment hint reads in Russian and the 6 values read before and after are equal. FAIL otherwise."
 }
 criteria: "GRN-AC-07": {
 	"owner-ref": "GRN-REQ-07", "source-refs": ["GRN-REQ-07"]
@@ -121,10 +121,10 @@ criteria: "GRN-AC-14": {
 	"expected-result": "PASS when hold drops are at least 1, gridSum equals 1 + 32 x hold drops and the hold at 0 adds none. FAIL otherwise."
 }
 criteria: "GRN-AC-15": {
-	"owner-ref": "GRN-REQ-15", "source-refs": ["GRN-REQ-15", "GRN-IN-41"]
-	inputs: ["HUD reset button", "3 clicks on the GRID", "HUD counter"]
-	action:            "Reset; click the GRID 3 times; read the HUD; reset from the HUD; click once; click the counter; read the drop menu."
-	"expected-result": "PASS when the HUD reads Drops: 3 with Tap 3, the HUD reset gives Drops: 0 with no menu open, the counter opens the drop menu, and the menu holds no Reset button or drop counter. FAIL otherwise."
+	"owner-ref": "GRN-REQ-15", "source-refs": ["GRN-REQ-15", "GRN-IN-41", "GRN-IN-50"]
+	inputs: ["HUD reset button", "3 clicks on the GRID", "HUD counter", "drop button"]
+	action:            "Reset; click the GRID 3 times; read the HUD; reset from the HUD; click once; click the counter and read the menu state; click the drop button; read the drop menu."
+	"expected-result": "PASS when the HUD reads Drops: 3 with Tap 3, the HUD reset gives Drops: 0 with no menu open, the counter click opens no menu, the drop button opens the drop menu, and the menu holds no Reset button or drop counter. FAIL otherwise."
 }
 criteria: "GRN-AC-16": {
 	"owner-ref": "GRN-REQ-16", "source-refs": ["GRN-REQ-16", "GRN-IN-12"]
@@ -145,16 +145,16 @@ criteria: "GRN-AC-18": {
 	"expected-result": "PASS when every action leaves zoom 1.05 and camera (0.5, 0.5). FAIL otherwise."
 }
 criteria: "GRN-AC-19": {
-	"owner-ref": "GRN-REQ-19"
-	inputs: ["Material menu items 1, 2, 3, 4, 0", "schema switch button", "C key 4 times"]
-	action:            "Choose each palette in the menu reading paletteId and both labels; click the switch; press C; read the pip; press C 3 times."
-	"expected-result": "PASS when each item sets paletteId with equal labels and 5 distinct names, the switch gives 1, C gives 2 with pip 2, and 3 more C give 0. FAIL otherwise."
+	"owner-ref": "GRN-REQ-19", "source-refs": ["GRN-REQ-19", "GRN-IN-47", "GRN-IN-50"]
+	inputs: ["Material menu items 1, 2, 3, 4, 0", "palette button of the dock", "C key 5 times"]
+	action:            "Choose each palette in the menu from the palette button, reading paletteId, the button label and the colours of the button squares; press C; press C 4 more times."
+	"expected-result": "PASS when each item sets paletteId with the button label equal to its name, the 5 names differ, the button shows 4 squares equal to dots[0..3] of the palette, C gives 1 and 4 more C give 0. FAIL otherwise."
 }
 criteria: "GRN-AC-20": {
-	"owner-ref": "GRN-REQ-20"
-	inputs: ["Presets center65k, center262k, center1m, identity, random3, clear"]
-	action:            "Apply the preset and read gridSum in the same task; read state()."
-	"expected-result": "PASS when totalGrains equals gridSum, and gridSum is 65536, 262144, 1048576, above 0 under BTW 4, between 524288 and 786432, and 0 respectively. FAIL otherwise."
+	"owner-ref": "GRN-REQ-20", "source-refs": ["GRN-REQ-20", "GRN-IN-51"]
+	inputs: ["Presets center65k, center262k, center1m, twoPiles, identity, random3, maxStable, hex65k, mannaRice, directedSlope, clear"]
+	action:            "Apply each preset from the Presets menu and read gridSum in the same task; read state() ruleId, mannaSpread and directedDir."
+	"expected-result": "PASS when totalGrains equals gridSum each time; gridSum is 65536, 262144, 1048576, 65536, above 0, from 524288 to 786432, 786432, 65536, from 165000 to 181000, from 190000 to 203000 and 0; and ruleId is 0 for the first 7, 1 for hex65k, 2 with spread 2 for mannaRice, 3 with direction 0 for directedSlope and still 3 after clear. FAIL otherwise."
 }
 criteria: "GRN-AC-21": {
 	"owner-ref": "GRN-REQ-21"
@@ -193,16 +193,16 @@ criteria: "GRN-AC-26": {
 	"expected-result": "PASS when the inspector has its visible class and its text starts with the CELL value followed by grain. FAIL otherwise."
 }
 criteria: "GRN-AC-27": {
-	"owner-ref": "GRN-REQ-27", "source-refs": ["GRN-REQ-27", "GRN-IN-26"]
-	inputs: ["the 16 controls: btn-rule, btn-material, btn-drop, btn-preset, btn-schema-toggle, zoom-in-btn, zoom-out-btn, mode-toggle-btn, recenter-btn, lang-toggle-btn, sound-toggle-btn, reset-view-btn, drops-hud-pill, reset-drops-btn, game-hud-pill, grain-count", "mouse hover on the drop button"]
-	action:            "Read data-tip, data-tip-code and title of each control; hover the drop button and read #tip-balloon; move the mouse away."
-	"expected-result": "PASS when each control has a hint of at least 15 characters, no native title, and a code list of GRN-AC-NN ids; the balloon shows and ends with Test: GRN-AC-11, and hides after the mouse leaves. FAIL otherwise."
+	"owner-ref": "GRN-REQ-27", "source-refs": ["GRN-REQ-27", "GRN-IN-26", "GRN-IN-47", "GRN-IN-48", "GRN-IN-53"]
+	inputs: ["the 17 controls: btn-rule, btn-material, btn-drop, btn-preset, zoom-in-btn, zoom-out-btn, mode-toggle-btn, recenter-btn, lang-toggle-btn, sound-toggle-btn, reset-view-btn, drops-hud-pill, reset-drops-btn, game-hud-pill, grain-count, zoom-readout, cell-inspector", "mouse hover on the drop button", "Rule, Presets, Material and drop menus, game panel"]
+	action:            "Read data-tip, data-tip-code, data-tip-area and title of each control; hover the drop button and read #tip-balloon; move the mouse away; open each menu and the game panel and read the bold code of its first title."
+	"expected-result": "PASS when each control has a hint of at least 15 characters, no native title, a code list of GRN-AC-NN ids and an area code among Game, Rule, Palette, Grains, Presets, View and Settings; the balloon starts with Grains in bold, ends with Test: GRN-AC-11 and hides after the mouse leaves; and the menu and panel titles start with Rule, Presets, Palette, Grains and Game in bold. FAIL otherwise."
 }
 criteria: "GRN-AC-28": {
-	"owner-ref": "GRN-REQ-28", "source-refs": ["GRN-REQ-28", "GRN-IN-27"]
+	"owner-ref": "GRN-REQ-28", "source-refs": ["GRN-REQ-28", "GRN-IN-27", "GRN-IN-50", "GRN-IN-51"]
 	inputs: ["viewports 640x480, 390x844 and 1280x800"]
-	action:            "At each viewport read the children of .hud-top, the bounds of its bar and the content of .quick-bar."
-	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #cell-inspector and #game-hud-pill, centred within 2 px and inside the viewport, and .quick-bar holds #drops-hud-pill with no .quick-chip on the page. FAIL otherwise."
+	action:            "At each viewport read the children of .hud-top, the bounds of its bar, the content of .quick-bar and the order of the dock buttons."
+	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #cell-inspector and #game-hud-pill, centred within 2 px and inside the viewport; .quick-bar holds #btn-drop and #drops-hud-pill; the dock holds #btn-rule, #btn-preset and #btn-material in that order; and no .quick-chip or #btn-schema-toggle is on the page. FAIL otherwise."
 }
 criteria: "GRN-AC-29": {
 	"owner-ref": "GRN-REQ-29", "source-refs": ["GRN-REQ-29", "GRN-IN-32"]

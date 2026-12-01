@@ -195,3 +195,16 @@ lifecycle: "GRN-LR-12": {
 	"recorded-at": "2026-12-01T12:02:04Z"
 	"reason": "Rule settings for Directed and Manna, and a drop menu of Tap, Drag and Hold rows with off by a second click, no + sign and no exact amount. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }
+lifecycle: "GRN-LR-15": {
+	"subject-ref": "requirements.cue GRN-REQ-03, GRN-REQ-06, GRN-REQ-15, GRN-REQ-19, GRN-REQ-20, GRN-REQ-27, GRN-REQ-28 revision 0.0.7; acceptance.cue GRN-AC-03, GRN-AC-06, GRN-AC-15, GRN-AC-19, GRN-AC-20, GRN-AC-27, GRN-AC-28."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-12"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-47", "GRN-IN-48", "GRN-IN-50", "GRN-IN-51", "GRN-IN-53"]
+	"evidence-refs": ["trace.json#grn_ui15_records", "trace.json#grn_ui15_checks"]
+	"recorded-at": "2026-12-01T12:43:31Z"
+	"reason": "Balanced palettes with 4 swatches, an in-place language switch, bold area codes in balloons and titles, one drop control above the dock and one palette control in it, and 11 presets that set their rule. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+}

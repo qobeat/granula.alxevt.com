@@ -128,10 +128,10 @@ requirements: "GRN-REQ-02": {
 }
 requirements: "GRN-REQ-03": {
 	slug: "palette-legibility", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Quality. Gist: legible palettes. Scale: per PALETTE, relative luminance order of tiers 0 to 3, brightest channel and channel spread of tier 0, sRGB distance of each toppling colour to each tier colour, count of PALETTES whose tier 3 has a channel below 225. Meter: GRN-AC-03. Goal: 5 PALETTES strictly rising, tier 0 luminance below 0.05 with brightest channel at least 40 and spread at least 8 (a tinted tone of the PALETTE, not black), every distance at least 60, at least 3 PALETTES with a non-white tier 3 (OWNER GRN-IN-08, GRN-IN-09, GRN-IN-25). Fail: any palette outside Goal."
+	statement:                "Type: Quality. Gist: legible, balanced palettes. Scale: per PALETTE, relative luminance order of tiers 0 to 3, luminance, brightest channel and channel spread of tier 0, luminance of tier 3, sRGB distance of each toppling colour to each tier colour, count of PALETTES whose tier 3 has a channel below 225. Meter: GRN-AC-03. Goal: 5 PALETTES strictly rising, tier 0 luminance from 0.03 to 0.05 with brightest channel at least 40 and spread at least 8 (a lifted, tinted tone of the PALETTE, not black), tier 3 luminance at most 0.82, every distance at least 60, at least 3 PALETTES with a non-white tier 3 (OWNER GRN-IN-08, GRN-IN-09, GRN-IN-25, GRN-IN-47). Fail: any palette outside Goal."
 	"goal-rationale":         "Monotonic lightness keeps the fractal legible; a distinct toppling colour shows where GRAINS are still moving."
 	"iso-rationale":          "ISO/IEC 25010 user interface aesthetics and appropriateness recognizability."
-	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
+	revision: "0.0.7", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-15"
 }
 requirements: "GRN-REQ-05": {
 	slug: "device-support", "parent-id": "GRN-O1", criticality: "HIGH", "req-type": "CROSSCUTTING"
@@ -141,10 +141,10 @@ requirements: "GRN-REQ-05": {
 }
 requirements: "GRN-REQ-06": {
 	slug: "bilingual-ui", "parent-id": "GRN-O1", criticality: "MEDIUM", "req-type": "CROSSCUTTING"
-	statement:                "Type: Function. Gist: language. Must: Present every user interface text, title and aria-label in Russian or English, except that the language control names the other language in that language; default from the browser language, switch with the RU/EN control or ?lang=ru|en, remember the choice in localStorage and set html lang; a switch with the RU/EN control keeps the GRID, TOPPLE RULE, PALETTE, DROP AMOUNTS, drop counter and camera (OWNER GRN-IN-11, GRN-IN-30)."
+	statement:                "Type: Function. Gist: language. Must: Present every user interface text, title and aria-label in Russian or English, except that the language control names the other language in that language; default from the browser language, switch with the RU/EN control or ?lang=ru|en, remember the choice in localStorage and set html lang; a switch with the RU/EN control swaps the texts in place without reloading the page, so it keeps the GRID, TOPPLE RULE, PALETTE, DROP AMOUNTS, drop counter and camera (OWNER GRN-IN-11, GRN-IN-30, GRN-IN-47)."
 	"goal-rationale":         "The pack ships a Russian UI; the OWNER asked for an English interface; a language switch must not restart the sandpile."
 	"iso-rationale":          "ISO/IEC 25010 learnability and inclusivity."
-	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
+	revision: "0.0.7", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-15"
 }
 requirements: "GRN-REQ-09": {
 	slug: "rule-menu", "parent-id": "GRN-O1", criticality: "MEDIUM"
@@ -189,10 +189,10 @@ requirements: "GRN-REQ-14": {
 }
 requirements: "GRN-REQ-15": {
 	slug: "drop-counter", "parent-id": "GRN-O1", criticality: "LOW"
-	statement:                "Type: Function. Gist: drop counter. Must: The drop counter, in the bar above the dock, counts tap, drag and hold drops; clicking it opens the drop menu; its reset button zeroes the counts without opening a menu; the drop menu holds no second counter (OWNER GRN-IN-27, GRN-IN-41)."
+	statement:                "Type: Function. Gist: drop counter. Must: The drop counter, in the bar above the dock beside the drop button, counts tap, drag and hold drops; its reset button zeroes the counts; clicking the counter opens no menu, the drop button opens the drop menu; the drop menu holds no second counter (OWNER GRN-IN-27, GRN-IN-41, GRN-IN-50)."
 	"goal-rationale":         "The counter shows how the pile was built."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
-	revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-12"
+	revision: "0.0.7", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-15"
 }
 requirements: "GRN-REQ-16": {
 	slug: "zoom-controls", "parent-id": "GRN-O1", criticality: "MEDIUM"
@@ -214,16 +214,17 @@ requirements: "GRN-REQ-18": {
 }
 requirements: "GRN-REQ-19": {
 	slug: "palette-switch", "parent-id": "GRN-O1", criticality: "LOW"
-	statement:                "Type: Function. Gist: choose palette. Must: The Material menu, the schema switch button and the C key select each of the 5 PALETTES; the dock label, the switch name and its position pip follow the selection."
+	statement:                "Type: Function. Gist: choose palette. Must: The Material menu, opened by the palette button of the dock, and the C key select each of the 5 PALETTES; the palette button shows the name and the 4 tier colours of the selected PALETTE as squares, tier 0 (empty CELLS) included (OWNER GRN-IN-47, GRN-IN-50)."
 	"goal-rationale":         "The pack README names 5 colour schemas."
 	"iso-rationale":          "ISO/IEC 25010 functional completeness."
+	revision: "0.0.7", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-15"
 }
 requirements: "GRN-REQ-20": {
 	slug: "presets", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: start states. Must: The Presets menu resets the GRID to each of 6 PRESETS (65 536, 262 144 or 1 048 576 GRAINS in the centre, the identity element under BTW 4, an empty GRID, a random field of 2 or 3 GRAINS per CELL) and sets the HUD total to the GRID sum."
+	statement:                "Type: Function. Gist: start states. Must: The Presets menu holds 11 PRESETS, each a known pattern or real-life case with a one-line description and the rule it sets; choosing one resets the GRID, sets its TOPPLE RULE and rule setting and sets the HUD total to the GRID sum: on BTW 4 65 536, 262 144 or 1 048 576 GRAINS in the centre, two piles of 32 768, the identity element, a random field of 2 or 3 GRAINS per CELL and 3 in every CELL; on Hex 65 536 in the centre; on Manna spread 2 a random field of 0 or 1; on Directed down-right a random field of 0 or 1; and an empty GRID that keeps the rule (OWNER GRN-IN-51)."
 	"goal-rationale":         "PRESETS start the classic experiments in one action."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
-	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
+	revision: "0.0.7", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-15"
 }
 requirements: "GRN-REQ-26": {
 	slug: "cell-inspector", "parent-id": "GRN-O1", criticality: "LOW"
@@ -232,14 +233,14 @@ requirements: "GRN-REQ-26": {
 	"iso-rationale":          "ISO/IEC 25010 appropriateness recognizability."
 }
 requirements: "GRN-REQ-27": {
-	slug: "control-hints", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
-	statement:                "Type: Function. Gist: control hints. Must: Every control of the dock, the bar above it, the zoom rail and the top bar shows a hint balloon on mouse hover, keyboard focus or a long press, which explains the control and ends with the codes of the acceptance criteria that test it (Test: GRN-AC-NN); a long press shows the hint without activating the control (OWNER GRN-IN-24, GRN-IN-26)."
+	slug: "control-hints", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.7", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-15"
+	statement:                "Type: Function. Gist: control hints. Must: Every control of the dock, the bar above it, the zoom rail and the top bar, the zoom readout and the cell inspector included, shows a hint balloon on mouse hover, keyboard focus or a long press; the balloon starts with the bold area code of the control (Game, Rule, Palette, Grains, Presets, View or Settings, in the interface language), explains the control and ends with the codes of the acceptance criteria that test it (Test: GRN-AC-NN); the menu or panel a control opens starts its title with the same bold code; a long press shows the hint without activating the control (OWNER GRN-IN-24, GRN-IN-26, GRN-IN-47, GRN-IN-48, GRN-IN-53)."
 	"goal-rationale":         "The OWNER maps each control to its test while validating; visitors learn a control without trying it."
 	"iso-rationale":          "ISO/IEC 25010 appropriateness recognizability and learnability."
 }
 requirements: "GRN-REQ-28": {
-	slug: "control-layout", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
-	statement:                "Type: Function. Gist: control layout. Must: The top of the page holds one control, centred: GRAIN total and zoom, the cell inspector and the game segment; the bar above the dock holds the drop counter and the palette switch (OWNER GRN-IN-27)."
+	slug: "control-layout", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.7", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-15"
+	statement:                "Type: Function. Gist: control layout. Must: The top of the page holds one control, centred: GRAIN total and zoom, the cell inspector and the game segment; the bar above the dock holds the drop button and the drop counter; the dock holds Rule, Presets and the palette button in that order; no control appears twice (OWNER GRN-IN-27, GRN-IN-50, GRN-IN-51)."
 	"goal-rationale":         "One top control mirrors the centred dock and leaves the field free."
 	"iso-rationale":          "ISO/IEC 25010 user interface aesthetics."
 }
