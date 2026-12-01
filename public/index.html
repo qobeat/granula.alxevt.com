@@ -555,6 +555,12 @@
       color: #ffd7b5;
     }
 
+    .grid-size-row {
+      padding: 4px 6px 2px;
+      border-bottom: 1px solid var(--glass-border);
+      margin-bottom: 4px;
+    }
+
     .rule-settings {
       display: flex;
       gap: 6px;
@@ -1603,7 +1609,8 @@
         return 'зёрен';
       }
 
-      const GRID_SIZE = 512;
+      // GRID side in CELLS; setGridSize() changes it (OWNER GRN-IN-62, GRN-IN-64)
+      let GRID_SIZE = 512;
       const canvas = document.getElementById('gl-canvas');
       const gl = canvas.getContext('webgl2', {
         antialias: false,
@@ -1617,6 +1624,17 @@
           L('Требуется браузер с поддержкой WebGL2 (iOS 15+, Safari, Chrome, Firefox).', 'A browser with WebGL2 is required (iOS 15+, Safari, Chrome, Firefox).') + '</div>';
         return;
       }
+
+      // GRID sizes the device can run: within MAX_TEXTURE_SIZE, and phones stop at 1024 to keep the frame rate (GRN-REQ-49)
+      const GRID_SIZES = [256, 512, 1024, 2048];
+      const GRID_STORAGE_KEY = 'granula_grid_v1';
+      const GRID_SIZE_CAP = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE) || 2048,
+        window.matchMedia && window.matchMedia('(pointer: coarse)').matches ? 1024 : 2048);
+      const gridSizesAllowed = GRID_SIZES.filter((n) => n <= GRID_SIZE_CAP);
+      try {
+        const saved = parseInt(localStorage.getItem(GRID_STORAGE_KEY), 10);
+        if (gridSizesAllowed.includes(saved)) GRID_SIZE = saved;
+      } catch (_) {}
 
       // English texts of the static markup; the Russian ones are read from the markup on the first call
       const STATIC_EN = [
@@ -1871,6 +1889,7 @@
         stepsPerFrame: 48,
         totalGrains: 65536,
         occupied: 0,
+        presetId: 'center65k',
         dropAmount: 64,
         dragDropAmount: 16,
         holdDropAmount: 32,
@@ -2077,7 +2096,7 @@
       // Reduction: each output texel summarises a 32x32 block of the grid
       // r = sum of odometer (wrapping uint), g = cells currently unstable, b = occupied cells (at least 1 grain)
       const RED_BLOCK = 32;
-      const RED_SIZE = 16;
+      let RED_SIZE = GRID_SIZE / RED_BLOCK;
       const REDUCE_FS = `#version 300 es
         precision highp float;
         precision highp int;
@@ -2490,31 +2509,44 @@
         return tex;
       }
 
-      const textures = [makeStateTexture(), makeStateTexture()];
-      const odoTextures = [makeStateTexture(), makeStateTexture()];
-      const fbos = textures.map((tex, i) => {
-        const fbo = gl.createFramebuffer();
-        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, odoTextures[i], 0);
-        gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
-        gl.readBuffer(gl.COLOR_ATTACHMENT0);
-        return fbo;
-      });
-
+      // GRID textures, framebuffers and the reduction target; allocGridResources() rebuilds them for a new GRID_SIZE
+      const textures = [null, null];
+      const odoTextures = [null, null];
+      const fbos = [null, null];
       const reduceProg = createProgram(QUAD_VS, REDUCE_FS);
-      const reduceTex = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, reduceTex);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32UI, RED_SIZE, RED_SIZE, 0, gl.RGBA_INTEGER, gl.UNSIGNED_INT, null);
+      let reduceTex = null;
       const reduceFbo = gl.createFramebuffer();
-      gl.bindFramebuffer(gl.FRAMEBUFFER, reduceFbo);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, reduceTex, 0);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      const reduceBuf = new Uint32Array(RED_SIZE * RED_SIZE * 4);
-      const prevOdo = new Uint32Array(RED_SIZE * RED_SIZE);
+      let reduceBuf = null;
+      let prevOdo = null;
       let odoBaselineValid = false;
+      function allocGridResources() {
+        [...textures, ...odoTextures, reduceTex].forEach((t) => { if (t) gl.deleteTexture(t); });
+        fbos.forEach((f) => { if (f) gl.deleteFramebuffer(f); });
+        RED_SIZE = GRID_SIZE / RED_BLOCK;
+        for (let i = 0; i < 2; i++) {
+          textures[i] = makeStateTexture();
+          odoTextures[i] = makeStateTexture();
+          const fbo = gl.createFramebuffer();
+          gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, textures[i], 0);
+          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, odoTextures[i], 0);
+          gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
+          gl.readBuffer(gl.COLOR_ATTACHMENT0);
+          fbos[i] = fbo;
+        }
+        reduceTex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, reduceTex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32UI, RED_SIZE, RED_SIZE, 0, gl.RGBA_INTEGER, gl.UNSIGNED_INT, null);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, reduceFbo);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, reduceTex, 0);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        reduceBuf = new Uint32Array(RED_SIZE * RED_SIZE * 4);
+        prevOdo = new Uint32Array(RED_SIZE * RED_SIZE);
+        odoBaselineValid = false;
+      }
+      allocGridResources();
 
       function clearOdometer() {
         const zeros = new Uint32Array(GRID_SIZE * GRID_SIZE);
@@ -2744,6 +2776,20 @@
         clearOdometer();
         if (typeof onPresetApplied === 'function') onPresetApplied();
         updateHUD();
+      }
+
+      // Change the GRID side: rebuild the textures, refill with the current preset and frame the camera (OWNER GRN-IN-62, GRN-IN-64)
+      function setGridSize(n) {
+        if (n === GRID_SIZE || !gridSizesAllowed.includes(n) || labRuntime.open) return;
+        GRID_SIZE = n;
+        try { localStorage.setItem(GRID_STORAGE_KEY, String(n)); } catch (_) {}
+        curIdx = 0;
+        allocGridResources();
+        gameRuntime.aval = null;
+        gameRuntime.pendingDrop = null;
+        applyPreset(state.presetId);
+        syncGrainTotal();
+        resetCamera();
       }
 
       // ------------------------------------------------------------
@@ -3163,6 +3209,7 @@
           html = renderLabsMenuHTML();
         } else if (type === 'preset') {
           html = popTitle('presets', L('узоры и сброс', 'patterns and reset'));
+          html += renderGridSizeHTML();
           PRESETS.forEach((pr) => {
             html += `<button class="pop-item" data-action="preset" data-id="${pr.id}">
               <div class="pop-item-main">
@@ -3179,6 +3226,12 @@
         if (type === 'drop') {
           bindDropControls();
         }
+      }
+
+      // Field size row of the Presets menu: one chip per allowed size; a change refills the field with the current preset (GRN-REQ-49)
+      function renderGridSizeHTML() {
+        const chips = gridSizesAllowed.map((n) => `<button id="grid-size-${n}" class="mini-chip grid-size-chip ${n === GRID_SIZE ? 'selected' : ''}" data-action="grid-size" data-val="${n}">${n}</button>`).join('');
+        return `<div class="grid-size-row" id="grid-size-row"><span class="pop-item-desc">${L('Размер поля, клеток', 'Field size, cells')}</span><div class="rule-settings">${chips}</div></div>`;
       }
 
       // Settings of the current rule, shown under the rule list; BTW 4 and Hex have none (GRN-REQ-29, GRN-REQ-30)
@@ -3207,6 +3260,13 @@
             c.classList.toggle('selected', parseInt(c.dataset.val, 10) === val);
           });
           updateRuleLabel();
+          return;
+        }
+
+        const sizeChip = e.target.closest('.grid-size-chip');
+        if (sizeChip) {
+          setGridSize(parseInt(sizeChip.dataset.val, 10));
+          popover.querySelectorAll('.grid-size-chip').forEach((c) => c.classList.toggle('selected', parseInt(c.dataset.val, 10) === GRID_SIZE));
           return;
         }
 
@@ -3242,6 +3302,7 @@
         } else if (action === 'palette') {
           applyPalette(parseInt(id, 10));
         } else if (action === 'preset') {
+          state.presetId = id;
           applyPreset(id);
         } else if (action === 'lab-scenario') {
           openScenario(id);
@@ -4143,7 +4204,7 @@
       // Healthy, infected, recovered, vaccinated, quarantined, no household
       const EPI_COLORS = ['#3d8b6e', '#ff5b4f', '#5d6472', '#4aa3ff', '#f2b441', '#0d1117'];
       const epiColRgb = new Float32Array([].concat(...EPI_COLORS.map(hexToRgb01)));
-      const epiReduceBuf = new Uint32Array(RED_SIZE * RED_SIZE * 4);
+      let epiReduceBuf = new Uint32Array(RED_SIZE * RED_SIZE * 4);
 
       const LAB_STORAGE_KEY = 'granula_labs_v1';
       let labProgress = { v: 1, stars: {}, best: {} };
@@ -4320,6 +4381,7 @@
         gl.uniform1i(gl.getUniformLocation(epiReduceProg, 'u_state'), 0);
         gl.uniform1i(gl.getUniformLocation(epiReduceProg, 'u_odo'), 1);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        if (epiReduceBuf.length !== RED_SIZE * RED_SIZE * 4) epiReduceBuf = new Uint32Array(RED_SIZE * RED_SIZE * 4);
         gl.readPixels(0, 0, RED_SIZE, RED_SIZE, gl.RGBA_INTEGER, gl.UNSIGNED_INT, epiReduceBuf);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.activeTexture(gl.TEXTURE0);
@@ -4992,6 +5054,7 @@
       // ------------------------------------------------------------
       const TIPS = {
         '#grain-count': [T('Сколько зёрен сейчас на всём поле. Точка мигает, пока идёт лавина.', 'Grains now on the whole field. The dot pulses while an avalanche runs.'), 'GRN-AC-16'],
+        '#grid-size-row': [T('Сторона поля в клетках. Смена размера заново кладёт текущий узор. На телефоне до 1024.', 'Field side in cells. A new size lays the current pattern again. Phones go up to 1024.'), 'GRN-AC-49'],
         '#occupied-pct': [T('Доля клеток поля, где есть хотя бы одно зерно.', 'Share of the field cells that hold at least one grain.'), 'GRN-AC-48'],
         '#zoom-readout': [T('Текущий масштаб: 1× — всё поле на экране.', 'Current zoom: 1× shows the whole field.'), 'GRN-AC-16'],
         '#cell-inspector': [T('Клетка под указателем: сколько в ней зёрен и название её цвета в текущей палитре (например, Бездна — пустая клетка Неона). Чем больше зёрен, тем светлее цвет.', 'The cell under the pointer: its grains and the name of its colour in the current palette (for example, Void is an empty Neon cell). More grains, lighter colour.'), 'GRN-AC-26'],
@@ -5016,7 +5079,7 @@
       };
       localize(TIPS);
       const TIP_AREAS = {
-        '#grain-count': 'view', '#occupied-pct': 'view', '#zoom-readout': 'view', '#cell-inspector': 'view', '#reset-view-btn': 'view', '#zoom-in-btn': 'view', '#zoom-out-btn': 'view',
+        '#grain-count': 'view', '#occupied-pct': 'view', '#grid-size-row': 'presets', '#zoom-readout': 'view', '#cell-inspector': 'view', '#reset-view-btn': 'view', '#zoom-in-btn': 'view', '#zoom-out-btn': 'view',
         '#mode-toggle-btn': 'view', '#recenter-btn': 'view', '#game-hud-pill': 'game', '#btn-rule': 'rule',
         '#btn-material': 'palette', '#drops-hud-pill': 'grains', '#reset-drops-btn': 'grains',
         '#btn-drop': 'grains', '#drop-row-tap': 'grains', '#drop-row-drag': 'grains', '#drop-row-hold': 'grains',
