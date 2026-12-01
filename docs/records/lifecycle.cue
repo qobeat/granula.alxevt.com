@@ -154,7 +154,7 @@ lifecycle: "GRN-LR-10": {
 }
 
 lifecycle: "GRN-LR-13": {
-	"subject-ref": "TXT: README.md 0.0.4, AGENTS.md authority order, agent-core.txt 0.0.3, project-contract.txt 0.0.5, project-model.txt 0.0.4, new change-contract.txt 0.0.1, new docs/protocols/change.txt 0.0.1. New docs/templates/thread-task-report.txt. Records: project.cue fileBindings CHANGE-CONTRACT, CHANGE-PROTOCOL, THREAD-TASK-REPORT, the PROJECT-MODEL purpose, dependencies GRN-DEP-CF-RUNBOOK and threadTaskReportBinding; governance.cue #WORK_AGENTS and the thread report definitions."
+	"subject-ref": "TXT: README.md 0.0.4, AGENTS.md authority order, agent-core.txt 0.0.3, project-contract.txt 0.0.5, project-model.txt 0.0.4, new change-contract.txt 0.0.1, new docs/protocols/change.txt 0.0.1, the change-contract reference lines of product-contract.txt and product-acceptance.txt 0.0.5. New docs/templates/thread-task-report.txt. Records: project.cue fileBindings CHANGE-CONTRACT, CHANGE-PROTOCOL, THREAD-TASK-REPORT, the PROJECT-MODEL purpose, dependencies GRN-DEP-CF-RUNBOOK and threadTaskReportBinding; governance.cue #WORK_AGENTS and the thread report definitions."
 	"subject-revision": "the revision named per subject in subject-ref"
 	"previous-record-ref": "GRN-LR-09"
 	"previous-state": "APPROVED"
