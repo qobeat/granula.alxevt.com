@@ -1,5 +1,6 @@
-# file-id: GRN-AGENT-CORE; file-version: 0.0.2; project-id: GRN
-# file-purpose: Bind the GRN RULES that every ROLE reads: AUTHORITY, shared ROLE RULES, REPOSITORY WORK, authoring, DELIVERY and TRACE.
+# file-id: GRN-AGENT-CORE; file-version: 0.0.3; project-id: GRN
+# file-purpose: Bind the GRN RULES that every ROLE reads: AUTHORITY, shared ROLE RULES, authoring, DELIVERY and TRACE.
+# REPOSITORY and CHANGE RULES: change-contract.txt.
 
 ## AUTHORITY
 
@@ -27,17 +28,6 @@ Have the PO record each VALIDATION result as a gm #CHECK_RESULT in docs/records/
 Have only the DEV-LEAD write project-works.txt.
 RATIONALE-BASIS: FEASIBLE, NECESSARY (OWNER GRN-IN-03: governance model of qobeat/gpt-cursor-mcp); SWEBOK:software-engineering-management; ISO/IEC/IEEE 12207:2017;
   EIP-DESPAT:ProcessManager.
-
-## REPOSITORY WORK
-
-Before an AUTHORIZED REPOSITORY write, record time, BRANCH, local HEAD, fetched remote REVISION and tracked worktree STATE.
-Claim github_sync PASS only after fetch establishes a synchronized checkout whose `git status` lists no tracked CHANGE.
-Preserve external advancement and unrelated edits. Use one writer per affected FILE.
-Do not force-push `main`, rewrite published history or discard existing DATA.
-Deliver each CHANGE through a PULL REQUEST into `main`; a merge into `main` deploys production (system-contract.txt GRN-ADR-02).
-Before a push that changes a *.cue FILE, run `cue vet -c <gm checkout>/references/schemas/*.cue docs/records/*.cue`.
-Use the CUE VERSION and GEMS MODEL REFERENCE of docs/records/project.cue; push only on exit 0, else record the CHECK as NOT-RUN.
-RATIONALE-BASIS: FEASIBLE, NECESSARY (system-contract.txt GRN-ADR-02); SWEBOK:software-configuration-management; ISO/IEC/IEEE 828:2012; AZ-DESPAT:gatekeeper.
 
 ## Authoring and DELIVERY
 
