@@ -1,0 +1,52 @@
+package gmdefinitions
+
+// GRN PROJECT MANIFEST records bound by project-contract.txt: FILE_BINDING, CONFIGURATION_VALUE, DEPENDENCY, BASELINE.
+
+let GM = "@gm/references/"
+fileBindings: [K=string]: #FILE_BINDING & {"binding-key": K, "activation-condition": *"Always; the file at main HEAD governs." | string, direction: *"INBOUND" | "OUTBOUND" | "BOTH"}
+fileBindings: {
+	"PROJECT-CONTRACT": {"document-type": "PROJECT_CONTRACT", path: "docs/contracts/project-contract.txt", area: "NORMATIVE", purpose: "PROJECT MANIFEST.", consumers: ["every ROLE"], "template-ref": GM + "templates/project-contract.txt", "schema-ref": GM + "schemas/project-contract.cue"}
+	"PRODUCT-CONTRACT": {"document-type": "PRODUCT_CONTRACT", path: "docs/contracts/product-contract.txt", area: "NORMATIVE", purpose: "NEED, OBJECTIVES, REQUIREMENTS index, capabilities.", consumers: ["OWNER", "PO", "PM", "ARCHITECT", "DEV-LEAD"], "template-ref": GM + "templates/product-contract.txt", "schema-ref": GM + "schemas/product-contract.cue"}
+	"REQUIREMENTS": {"document-type": "RECORD_CARRIER", path: "docs/records/requirements.cue", area: "NORMATIVE", purpose: "NEED, OBJECTIVE and REQUIREMENT records and the GRN-CRITICALITY ENUM_DEFINITION.", consumers: ["PRODUCT-CONTRACT", "DEV-LEAD"], "schema-ref": GM + "schemas/product-contract.cue"}
+	"PRODUCT-ACCEPTANCE": {"document-type": "PRODUCT_ACCEPTANCE", path: "docs/contracts/product-acceptance.txt", area: "NORMATIVE", purpose: "Acceptance scope, index, decisions and lookup checks.", consumers: ["OWNER", "DEV-LEAD", "REVIEWER"], "template-ref": GM + "templates/product-acceptance.txt", "schema-ref": GM + "schemas/product-acceptance.cue"}
+	"CRITERIA": {"document-type": "RECORD_CARRIER", path: "docs/records/acceptance.cue", area: "NORMATIVE", purpose: "CRITERION records (FIXTURE INSTRUCTIONS), SCOPE and ACCEPTANCE_INDEX.", consumers: ["PRODUCT-ACCEPTANCE", "DEV-LEAD"], "schema-ref": GM + "schemas/product-acceptance.cue"}
+	"CHECK-RESULTS": {"document-type": "RECORD_CARRIER", path: "docs/records/checks.cue", area: "BEHAVIOUR", purpose: "VERIFICATION CHECK_RESULT records per criterion and candidate.", consumers: ["PRODUCT-ACCEPTANCE", "REVIEWER"], "schema-ref": GM + "schemas/common.cue"}
+	"VALIDATIONS": {"document-type": "RECORD_CARRIER", path: "docs/records/validations.cue", area: "BEHAVIOUR", purpose: "The OWNER's VALIDATION CHECK_RESULT records.", consumers: ["PRODUCT-ACCEPTANCE"], "schema-ref": GM + "schemas/common.cue"}
+	"LIFECYCLE": {"document-type": "RECORD_CARRIER", path: "docs/records/lifecycle.cue", area: "BEHAVIOUR", purpose: "LIFECYCLE_RECORD history.", consumers: ["PRODUCT-CONTRACT", "SYSTEM-CONTRACT"], "schema-ref": GM + "schemas/worklog.cue"}
+	"SYSTEM-CONTRACT": {"document-type": "SYSTEM_CONTRACT", path: "docs/contracts/system-contract.txt", area: "NORMATIVE", purpose: "DESIGN, ALLOCATION, ADR, ARCHETYPE.", consumers: ["ARCHITECT", "REVIEWER"], "template-ref": GM + "templates/system-contract.txt", "schema-ref": GM + "schemas/system-contract.cue"}
+	"SYSTEM-COMPONENTS": {"document-type": "SYSTEM_COMPONENTS", path: "docs/contracts/system-components.txt", area: "NORMATIVE", purpose: "COMPONENTS, SPECS, INTERFACES, DATA CONTRACTS.", consumers: ["DEV-LEAD", "DEVELOPER"], "template-ref": GM + "templates/system-components.txt", "schema-ref": GM + "schemas/system-components.cue"}
+	"SYSTEM-RECORDS": {"document-type": "RECORD_CARRIER", path: "docs/records/system.cue", area: "NORMATIVE", purpose: "Records of SYSTEM-CONTRACT and SYSTEM-COMPONENTS.", consumers: ["SYSTEM-CONTRACT", "SYSTEM-COMPONENTS"], "schema-ref": GM + "schemas/system-components.cue"}
+	"PROJECT-RECORDS": {"document-type": "RECORD_CARRIER", path: "docs/records/project.cue", area: "NORMATIVE", purpose: "Records of PROJECT-CONTRACT.", consumers: ["PROJECT-CONTRACT"], "schema-ref": GM + "schemas/project-contract.cue"}
+	"PRODUCT-MODEL": {"document-type": "PRODUCT_MODEL", path: "docs/contracts/product-model.txt", area: "NORMATIVE", purpose: "Concepts, states and rules of the sandpile and game.", consumers: ["ARCHITECT"], "template-ref": GM + "templates/product-model.txt", "schema-ref": GM + "schemas/product-model.cue"}
+	"PROJECT-MODEL": {"document-type": "PROJECT_MODEL", path: "docs/contracts/project-model.txt", area: "NORMATIVE", purpose: "How GRN work flows from OWNER INPUT to production.", consumers: ["PM"], "template-ref": GM + "templates/project-model.txt", "schema-ref": GM + "schemas/project-model.cue"}
+	"TERMINOLOGY": {"document-type": "TERMINOLOGY", path: "docs/contracts/terminology.txt", area: "NORMATIVE", purpose: "GRN TERMS over gm TERMINOLOGY.", consumers: ["every ROLE"], "template-ref": GM + "templates/terminology.txt"}
+	"INVARIANTS": {"document-type": "INVARIANTS", path: GM + "invariants.txt", area: "NORMATIVE", purpose: "Shared gm INVARIANTS; GRN adds AGENTS.md guardrails.", consumers: ["every ROLE"], direction: "OUTBOUND"}
+	"README": {"document-type": "README", path: "README.md", area: "REFERENCES", purpose: "Human entry point.", consumers: ["visitor", "OWNER"], "template-ref": GM + "templates/README.md"}
+	"PROJECT-PLAN": {"document-type": "PROJECT_PLAN", path: "docs/plans/project-plan.txt", area: "BEHAVIOUR", purpose: "Plan.", consumers: ["OWNER", "PM"], "template-ref": GM + "templates/project-plan.txt"}
+	"PROJECT-TASKS": {"document-type": "PROJECT_TASKS", path: "docs/plans/project-tasks.txt", area: "BEHAVIOUR", purpose: "TASKS.", consumers: ["PM", "DEV-LEAD"], "template-ref": GM + "templates/project-tasks.txt"}
+	"PROJECT-WORKS": {"document-type": "PROJECT_WORKS", path: "docs/plans/project-works.txt", area: "BEHAVIOUR", purpose: "WORKS.", consumers: ["DEV-LEAD"], "template-ref": GM + "templates/project-works.txt"}
+	"CURRENT-TASKS": {"document-type": "CURRENT_TASKS", path: "docs/plans/current-tasks.txt", area: "BEHAVIOUR", purpose: "Current TASKS view.", consumers: ["OWNER", "PM"], "template-ref": GM + "templates/current-tasks.txt"}
+	"TRACE": {path: "trace.json", area: "BEHAVIOUR", purpose: "NATIVE EVIDENCE: TRACE entries per ACTION.", consumers: ["REVIEWER", "AUDITOR"]}
+	"SITE": {path: "public/", area: "PRODUCTION", purpose: "IMPLEMENTATION served by the WORKER.", consumers: ["GRN-COMP-02"]}
+	"BUILD": {path: "wrangler.toml", area: "BUILD", purpose: "WORKER configuration for production and [env.staging].", consumers: ["GRN-COMP-03"]}
+}
+
+configurationValues: [K=string]: #CONFIGURATION_VALUE & {key: K}
+configurationValues: {
+	CRITICALITY_DOMAIN: {value: "GRN-CRITICALITY", "value-type": "ENUM_DEFINITION reference", scope: "Every GRN NEED, OBJECTIVE and REQUIREMENT", source: "docs/records/requirements.cue criticalityDomain", "constraint-ref": GM + "schemas/product-contract.cue #REQUIREMENT criticality"}
+	HOSTNAME: {value: "granula.alxevt.com", "value-type": "hostname", scope: "PRODUCTION", source: "OWNER GRN-IN-01"}
+	"STAGING HOSTNAME": {value: "granula-stage.alxevt.com", "value-type": "hostname", scope: "STAGING", source: "OWNER GRN-IN-07"}
+	"GEMS MODEL REFERENCE": {value: "qobeat/gm@890cb30a78d57e251972f1100729006010d96778", "value-type": "git revision", scope: "@gm/ references", source: "OWNER GRN-IN-05"}
+	"CUE VERSION": {value: "v0.14.1 or later with cue.mod language v0.14.0 for gm schemas", "value-type": "tool version", scope: "cue vet of docs/records/", source: "OWNER GRN-IN-18"}
+}
+
+dependencies: "GRN-DEP-GM": #DEPENDENCY & {
+	"dependency-id": "GRN-DEP-GM", "source-ref": "https://github.com/qobeat/gm", revision: "890cb30a78d57e251972f1100729006010d96778"
+	purpose: "gm INVARIANTS, TERMINOLOGY, TEMPLATES and SCHEMAS.", "consumer-refs": ["AGENTS.md", "docs/contracts/", "docs/records/"]
+	"entry-ref": "AGENTS.md", compatibility: "Records vet against the schemas at this revision.", "availability-condition": "qobeat/gm readable by the ACTOR."
+}
+
+baselines: "GRN-BL-1.1": #BASELINE & {
+	"baseline-id": "GRN-BL-1.1", "source-revision": "ad8ae5ff3d0b87619e07948aa80eeea3fac05259", "governing-revision": "product-contract.txt 0.0.2"
+	composition: ["public/", "wrangler.toml", "docs/"], scope: "PRODUCTION version 1.1.0 deployed from main", "acceptance-refs": []
+}

@@ -1,77 +1,72 @@
-# file-id: GRN-PROJECT-CONTRACT; file-version: 0.0.2; project-id: GRN
-# file-purpose: Resolve GRN PRODUCT, MODEL, REQUIREMENT, IMPLEMENTATION and EVIDENCE owners in both directions.
-
-# PROJECT MANIFEST
-Use this FILE as the front door to the CANDIDATE ARCHITECTURE.
-Resolve the OWNER's latest correction before earlier SOURCE CLAIMS.
+# PROJECT CONTRACT
+Template: @gm/references/templates/project-contract.txt. Records: docs/records/project.cue, vetted with cue against @gm/references/schemas/.
+Use this FILE as the front door (PROJECT MANIFEST). Resolve the OWNER's latest correction before earlier SOURCE CLAIMS.
 Treat a locator as a reference, not as IMPLEMENTATION or ACCEPTANCE EVIDENCE.
-Resolve a bare FILE name of a binding below through its PATH here.
 
-CONFIGURATION-VALUES:
-PROJECT: docs/contracts/product-contract.txt, PROJECT.
-PRODUCT-CONTRACT: docs/contracts/product-contract.txt.
-PRODUCT-ACCEPTANCE: docs/contracts/product-acceptance.txt (criteria).
-SYSTEM-CONTRACT: docs/contracts/system-contract.txt (DESIGN, allocation, ARCHITECTURE DECISIONS, ISO STANDARDS and patterns).
-SYSTEM-COMPONENTS: docs/contracts/system-components.txt (COMPONENTS, SPECS, INTERFACES and IMPLEMENTATION locations).
-PRODUCT-MODEL: docs/contracts/product-model.txt.
-PROJECT-MODEL: docs/contracts/project-model.txt.
-ENTRY: README.md.
-RESPONSIBILITIES: AGENTS.md, docs/contracts/agent-core.txt, docs/contracts/architect-and-dev-lead.txt.
-REQUIREMENTS: docs/contracts/product-contract.txt section 5.
-TERMINOLOGY: docs/contracts/terminology.txt.
-PROJECT-PLAN: docs/plans/project-plan.txt.
-PROJECT-TASKS: docs/plans/project-tasks.txt.
-WORK FILES (gm TEMPLATES and SCHEMAS of the same names): CURRENT-TASKS docs/plans/current-tasks.txt, PM; PROJECT-WORKS docs/plans/project-works.txt, DEV-LEAD;
-  GRN additions docs/records/governance.cue.
-NATIVE EVIDENCE: trace.json.
-GM REFERENCE NOTATION: @gm/<path> names <path> in qobeat/gm at GEMS MODEL REFERENCE; load it from there, never from a copy in this REPOSITORY (OWNER GRN-IN-05).
-TEMPLATES: @gm/references/templates/.
-TEMPLATE SCHEMAS: @gm/references/schemas/*.cue.
-RECORDS: docs/records/: LIFECYCLE_RECORDs in lifecycle.cue; the OWNER's VALIDATION results as gm #CHECK_RESULT in validations.cue;
-  all in package gmdefinitions over @gm/references/schemas/.
-FILE SIZE EXCEPTIONS (to the gm NORMATIVE FILE size limit): the CONTRACT STRUCTURE FILES, project-plan.txt and project-tasks.txt (inherited from GCM, OWNER GRN-IN-03);
-  public/index.html as IMPLEMENTATION, not NORMATIVE.
+SECTION 01: FILE METADATA
+  file-id: GRN-PROJECT-CONTRACT
+  file-version: 0.0.3
+  project-id: GRN
+  file-purpose: Resolve GRN PRODUCT, MODEL, REQUIREMENT, IMPLEMENTATION and EVIDENCE owners in both directions.
+  file-type: PROJECT_CONTRACT
+  normative-sources: OWNER GRN-IN-01 to GRN-IN-20; AGENTS.md
+  lifecycle-state: PROPOSED
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-06
 
-COMPONENTS: SYSTEM-COMPONENTS COMPONENT implementation-refs.
+SECTION 02: PROJECT AND AUTHORITY
+PROJECT: product-contract.txt SECTION 02 (project-id GRN).
+Authority, in order: OWNER INPUTS below; @gm/references/invariants.txt; AGENTS.md guardrails G1, G2; this manifest; agent-core.txt.
+ROLE BINDINGS (ROLES per @gm/references/terminology/roles.txt): OWNER and PO: Alex. PM, ARCHITECT, DEV-LEAD: the granula.alxevt.com
+  project coordinator Claude and the THREADS it dispatches. DEVELOPER, REVIEWER, AUDITOR, V&V: a SUBAGENT or THREAD of the DEV-LEAD.
+  ROLE RULES: AGENTS.md Roles.
+GUARDED-AREA (controlling ACTOR: the OWNER): @gm/references/invariants.txt CONFIGURATION-VALUES GUARDED-AREA,
+  plus DEPLOYMENT below and the Cloudflare RESOURCES it names (AGENTS.md G2).
+OWNER RULES: qobeat/b boot.txt, only when qobeat/gm AGENTS.md is unavailable.
 
-DEPLOYMENT (system-contract.txt GRN-ADR-02):
+SECTION 03: TOPOLOGY
+NORMATIVE: contracts in docs/contracts/, records in docs/records/ (package gmdefinitions over @gm/references/schemas/).
+BEHAVIOUR: plans in docs/plans/; LIFECYCLE, CHECK and VALIDATION records; trace.json.
+REFERENCES: README.md; @gm/ (never copied, OWNER GRN-IN-05). BUILD: wrangler.toml.
+STAGING and PRODUCTION: DEPLOYMENT below. TERMINOLOGY and INVARIANTS: gm shared owners plus terminology.txt and AGENTS.md.
+
+SECTION 04: FILES AND DEFINITIONS
+project.cue fileBindings (gm #FILE_BINDING), one per key: PROJECT-CONTRACT, PRODUCT-CONTRACT, REQUIREMENTS, PRODUCT-ACCEPTANCE,
+  CRITERIA, CHECK-RESULTS, VALIDATIONS, LIFECYCLE, SYSTEM-CONTRACT, SYSTEM-COMPONENTS, SYSTEM-RECORDS, PROJECT-RECORDS,
+  PRODUCT-MODEL, PROJECT-MODEL, TERMINOLOGY, INVARIANTS, README, PROJECT-PLAN, PROJECT-TASKS, PROJECT-WORKS, CURRENT-TASKS,
+  TRACE, SITE, BUILD. Responsibilities: AGENTS.md, agent-core.txt, architect-and-dev-lead.txt. GRN additions: governance.cue.
+FILE SIZE EXCEPTIONS to the gm NORMATIVE FILE size limit: project-plan.txt and project-tasks.txt (inherited from GCM, OWNER GRN-IN-03);
+  public/index.html is IMPLEMENTATION, not NORMATIVE. RECORDS live in CUE (gm INVARIANTS REQUIREMENTS), not in the TXT contracts.
+
+SECTION 05: CONFIGURATION-VALUES
+project.cue configurationValues (gm #CONFIGURATION_VALUE): CRITICALITY_DOMAIN GRN-CRITICALITY (requirements.cue), HOSTNAME,
+  STAGING HOSTNAME, GEMS MODEL REFERENCE, CUE VERSION.
+DEPLOYMENT (system-contract.txt GRN-ADR-02, GRN-ADR-04):
 REPOSITORY: qobeat/granula.alxevt.com, BRANCH main.
 CLOUDFLARE WORKER: granula, static assets from public/ per wrangler.toml.
 CLOUDFLARE BUILD: Workers Builds trigger "Production Deploy" on push to main; deploy command `npx wrangler@4.123.0 deploy`.
 HOSTNAME: granula.alxevt.com (Workers custom domain in zone alxevt.com).
 STAGING WORKER: granula-staging ([env.staging] of wrangler.toml), same static assets.
-STAGING BUILD: Workers Builds trigger "Deploy STAGING from staging" on push to BRANCH staging; deploy command `npx wrangler@4.123.0 deploy --env staging`.
+STAGING BUILD: Workers Builds trigger "Deploy STAGING from staging" on push to BRANCH staging; `npx wrangler@4.123.0 deploy --env staging`.
 STAGING HOSTNAME: granula-stage.alxevt.com (Workers custom domain in zone alxevt.com).
 DEPLOY RUNBOOK: anthropic-skills:cloudflare references/runbook.md (account constants and the seven steps).
 
-SOURCE BASELINES:
-GM: qobeat/gm `main`, unpinned; trace.json RECORDS each gm SHA read; read only: AGENTS.md BOOTSTRAP, references/invariants.txt, references/terminology/,
-  and for the WORK FILES @gm/references/schemas/ and @gm/references/templates/.
+SECTION 06: DEPENDENCIES
+project.cue dependencies GRN-DEP-GM: qobeat/gm at the GEMS MODEL REFERENCE; read only AGENTS.md BOOTSTRAP, references/invariants.txt,
+  references/terminology/, references/templates/ and references/schemas/; trace.json records each gm SHA read.
+GOVERNANCE SOURCE: qobeat/gpt-cursor-mcp main (GCM) governance model, copied without its MESSAGE subject (OWNER GRN-IN-03).
+INITIAL IMPLEMENTATION SOURCE: granula-site-pack.zip uploaded by the OWNER 2026-12-01.
+
+SECTION 07: BASELINES
+project.cue baselines GRN-BL-1.1: main at ad8ae5f, product version 1.1.0, product-contract.txt 0.0.2.
 GEMS MODEL REFERENCE: qobeat/gm@890cb30a78d57e251972f1100729006010d96778, the revision that @gm/ resolves to.
-GOVERNANCE SOURCE: qobeat/gpt-cursor-mcp `main` (GCM) governance model, copied without its MESSAGE subject (OWNER GRN-IN-03).
-INITIAL IMPLEMENTATION SOURCE: granula-site-pack.zip uploaded by the OWNER 2026-12-01 (index.html, README.md, publish helpers, GitHub Pages workflow).
-OWNER RULES: qobeat/b boot.txt, only when qobeat/gm AGENTS.md is unavailable.
+Candidate: the head commit of the open PULL REQUEST named in trace.json.
 
-ROLE BINDINGS (ROLES per @gm/references/terminology/roles.txt):
-OWNER: Alex.
-PO: Alex.
-PM, ARCHITECT, DEV-LEAD: the granula.alxevt.com project coordinator Claude and the THREADS it dispatches.
-DEVELOPER, REVIEWER, AUDITOR, V&V: a SUBAGENT or THREAD of the DEV-LEAD.
-ROLE RULES: AGENTS.md Roles.
-
-GUARDED-AREA (controlling ACTOR: the OWNER): @gm/references/invariants.txt CONFIGURATION-VALUES GUARDED-AREA,
-  plus DEPLOYMENT above and the Cloudflare RESOURCES it names (AGENTS.md G2).
-
-INBOUND LOOKUP:
-OWNER: PRODUCT-CONTRACT, PRODUCT-ACCEPTANCE, PROJECT-PLAN.
-PO, PM and ARCHITECT: PRODUCT-CONTRACT, PRODUCT-ACCEPTANCE, SYSTEM-CONTRACT, SYSTEM-COMPONENTS, both MODELS, PROJECT-PLAN, PROJECT-TASKS.
-DEV-LEAD and DEVELOPER: PROJECT-TASKS, PRODUCT-CONTRACT section 5, SYSTEM-COMPONENTS.
-REVIEWER: SYSTEM-CONTRACT, PRODUCT-ACCEPTANCE, current CANDIDATE EVIDENCE.
-
-REVERSE LOOKUP:
-OWNER RULES govern document authoring and EVIDENCE reporting.
-gm supplies MODEL and document STRUCTURE; GRN-ADL RULES and PULL REQUEST review govern IMPLEMENTATION.
-Each IMPLEMENTATION COMPONENT resolves its OBLIGATION through REQUIREMENTS, not through a MODEL inference.
+SECTION 08: LOOKUP IN BOTH DIRECTIONS
+INBOUND: OWNER: PRODUCT-CONTRACT, PRODUCT-ACCEPTANCE, PROJECT-PLAN. PO, PM and ARCHITECT: both contracts, PRODUCT-ACCEPTANCE,
+  SYSTEM-CONTRACT, SYSTEM-COMPONENTS, both MODELS, plans. DEV-LEAD and DEVELOPER: PROJECT-TASKS, REQUIREMENTS, CRITERIA, SYSTEM-COMPONENTS.
+  REVIEWER: SYSTEM-CONTRACT, PRODUCT-ACCEPTANCE, CHECK-RESULTS.
+OUTBOUND: gm supplies MODEL, TEMPLATES and SCHEMAS; OWNER RULES govern authoring and EVIDENCE reporting; each IMPLEMENTATION
+  COMPONENT resolves its OBLIGATION through REQUIREMENTS, not through a MODEL inference.
 
 OWNER INPUTS (quoted verbatim; times UTC; source: the granula.alxevt.com project THREAD "Finish granula.alxevt.com website"):
 GRN-IN-01 2026-12-01T00:54:41Z "finish this implementation" (with granula-site-pack.zip).
@@ -88,3 +83,14 @@ GRN-IN-10 2026-12-01T01:36:15Z "the levels are going up too fast now if i just d
 GRN-IN-11 2026-12-01T01:37:27Z "add English interface".
 GRN-IN-12 2026-12-01T01:41:32Z "visible problem: horizontal scrolling works strange now , when i played with zoom the drawing area move to right and i can't center it back".
 GRN-IN-13 2026-12-01T01:42:05Z "play button does not work, not sure why".
+OWNER INPUTS (source: the granula.alxevt.com project THREAD "Improve granula color scheme and gameplay", continued):
+GRN-IN-14 2026-12-01T02:20:11Z "i see white color as final in all schemas".
+GRN-IN-15 2026-12-01T02:29:20Z "как проиграть сначала или в обратном порядке?".
+GRN-IN-16 2026-12-01T02:42:12Z "not yet, what are open tasks? is governance mode working properly?".
+GRN-IN-17 2026-12-01T08:12:18Z "i approve all merges from all PRs".
+GRN-IN-18 2026-12-01T08:12:58Z "setup latest available cue in your local container".
+GRN-IN-19 2026-12-01T08:52:34Z "after redesign, which i approve, many controls behaviour broken. for example on screenshot selected 64 drops but it does not work.
+  create proper product contract and product acceptance files with tests and requirements . run them and fix all problems
+  design acceptance tests via".
+GRN-IN-20 2026-12-01T08:55:20Z "... via gm model contract
+  do line audit of project, product, system files that must be created for the product by the gm model".

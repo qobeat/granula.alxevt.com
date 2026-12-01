@@ -7,7 +7,7 @@ Terminal tasks stay registered. current-tasks.txt is the derived view of the TAS
 1. FILE METADATA
 Tag: GRN-PROJECT-TASKS
   file-id: GRN-PROJECT-TASKS
-  file-version: 0.0.2
+  file-version: 0.0.3
   project-id: GRN
   file-purpose: Own all GRN activities and tasks, open and terminal.
   file-type: PROJECT_TASKS
@@ -24,7 +24,9 @@ Tag: ACT-02
 Tag: ACT-03
   requirement-slug: push-to-deploy
 Tag: ACT-04
-  requirement-slug: game-layer
+  requirement-slug: avalanche-xp
+Tag: ACT-05
+  requirement-slug: tap-drop
 
 3. TASKS
 Common: session-id and thread-id: the "Finish granula.alxevt.com website" THREAD of the granula.alxevt.com project. Empty values are "".
@@ -81,7 +83,7 @@ Tag: GRN-T-06
 Tag: GRN-T-07
   endtime: ""
   state: null
-  directive: OWNER runs GRN-VAL-C01; the PO records the result in docs/records/validations.cue.
+  directive: OWNER runs GRN-VAL-C01 (from revision 0.0.3: GRN-VAL-AC01); the PO records the result in docs/records/validations.cue.
   actual-outcome: ""
   FailStatusInfo: ""
   activity-id: ACT-01
@@ -95,11 +97,28 @@ Tag: GRN-T-08
   activity-id: ACT-03
   intent-id: GRN-IN-07 "setup staging environment granula-stage.alxevt.com like it is done in lich.axlevt.com"
 Tag: GRN-T-09
-  endtime: ""
-  state: "in progress"
+  endtime: 2026-12-01T08:12:47Z
+  state: done
   directive: Product version 1.1.0: redesign the 5 PALETTES with non-white finals, measure AVALANCHES for the GAME LAYER, slow levelling,
     add the English UI, fix camera re-centring and pause (product-contract.txt GRN-REQ-02 to GRN-REQ-06; OWNER GRN-IN-08 to GRN-IN-13); deliver via staging and PR #3.
-  actual-outcome: PR #3 open; candidate 7197b2f deployed to granula-stage.alxevt.com; GRN-T-09/work-1 PASS. Waits for the OWNER merge into main.
+  actual-outcome: PR #3 merged into main as ad8ae5f under OWNER GRN-IN-17; production build success (trace.json#grn_merge_pr3).
   FailStatusInfo: ""
   activity-id: ACT-04
   intent-id: GRN-IN-08
+Tag: GRN-T-10
+  endtime: ""
+  state: "in progress"
+  directive: Product version 1.2.0: one singular REQUIREMENT and one FIXTURE criterion per control (requirements.cue, acceptance.cue);
+    run every criterion in a browser, fix each failure, record checks.cue; deliver via staging and a PULL REQUEST (OWNER GRN-IN-19, GRN-IN-20).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-05
+  intent-id: GRN-IN-19
+Tag: GRN-T-11
+  endtime: ""
+  state: "in progress"
+  directive: LINE-AUDIT of the project, product and system files gm requires against qobeat/gm@890cb30; fix every FINDING in scope (OWNER GRN-IN-20).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-05
+  intent-id: GRN-IN-20

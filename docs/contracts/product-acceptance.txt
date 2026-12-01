@@ -1,77 +1,38 @@
 # PRODUCT ACCEPTANCE
-Template: @gm/references/templates/product-acceptance.txt; records per @gm/references/schemas/product-acceptance.cue.
-Record convention: Tag is the record id. A Common line gives the mandatory field values shared by every record of its section.
-Section 7 holds the full VERIFICATION and VALIDATION CRITERIA (gm invariants); product-contract.txt section 7 indexes them.
-Section 7 is a GRN addition inherited from GCM: the gm template has no section for criterion definitions.
+Template: @gm/references/templates/product-acceptance.txt. Records: docs/records/acceptance.cue (criteria, scope, index) and
+docs/records/checks.cue (results), vetted with cue against @gm/references/schemas/.
+Each TEST criterion is a FIXTURE INSTRUCTION (inputs, action, expected-result); the REPOSITORY holds no automated TEST suite
+(@gm/references/invariants.txt NORMATIVE CONTENT). A DEV-LEAD THREAD executes the instructions in a browser and records each result.
 
-1. FILE METADATA
-Tag: GRN-PRODUCT-ACCEPTANCE
+SECTION 01: FILE METADATA
   file-id: GRN-PRODUCT-ACCEPTANCE
-  file-version: 0.0.2
+  file-version: 0.0.3
   project-id: GRN
   file-purpose: Map the GRN capabilities to criteria, checks, evidence and actual acceptance state.
   file-type: PRODUCT_ACCEPTANCE
   normative-sources: product-contract.txt; system-components.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-06
 
-2. PURPOSE AND BOUNDARY
-Tag: GRN-SCOPE-ACCEPTANCE
-  scope-id: GRN-SCOPE-ACCEPTANCE
-  purpose: Decide, per capability and candidate, whether qualifying evidence exists.
-  in-scope: public/ SITE; wrangler.toml; the Cloudflare WORKER, build trigger and custom domain named in project-contract.txt DEPLOYMENT.
-  out-of-scope: browser vendors' WebGL2 drivers; visitors' devices.
-  actors: OWNER (validation); DEV-LEAD (verification); REVIEWER.
-  environment: verification in headless Chromium with SwiftShader WebGL2 and on the HOSTNAME; validation by the OWNER on own devices.
-  activation-condition: CANDIDATE is the head commit of the PULL REQUEST or of main named in the check record.
+SECTION 02: PURPOSE AND BOUNDARY
+GRN-SCOPE-ACCEPTANCE (acceptance.cue scopes): decide, per capability and candidate commit, whether qualifying evidence exists.
+VERIFICATION environment: headless Chromium with SwiftShader WebGL2, viewport 640x480 unless stated, public/index.html?test&lang=en,
+the read-only hook window.__granulaTest (system.cue GRN-IF-03). VALIDATION: the OWNER's phone and desktop.
 
-ACCEPTANCE: NOT-RUN for runtime behaviour on the HOSTNAME until GRN-C06 and GRN-C07 record a result.
-A missing or unexecuted check stays NOT-RUN; a source inspection certifies no runtime CRITERION.
+SECTION 03: CAPABILITY ACCEPTANCE INDEX
+acceptance.cue acceptanceIndex (gm #ACCEPTANCE_INDEX), one row per capability:
+GRN-ACC-01 simulation: GRN-AC-01 to 03, 05, 06, 09 to 20, 26 (VERIFICATION); GRN-VAL-AC01 (VERIFICATION-AND-VALIDATION).
+GRN-ACC-02 game-layer: GRN-AC-04, 21 to 25 (VERIFICATION); GRN-VAL-AC01 (VERIFICATION-AND-VALIDATION).
+GRN-ACC-03 delivery: GRN-AC-07, GRN-AC-08 (VERIFICATION).
+Readiness and its basis are in each row; READY needs GRN-VAL-AC01 PASS by the OWNER, so no row is READY before it.
 
-3. CAPABILITY ACCEPTANCE INDEX
-Common: candidate-ref product version 1.0.0; contract-ref product-contract.txt 0.0.1; scope-ref GRN-SCOPE-ACCEPTANCE; acceptance-refs none recorded;
-readiness NOT-ASSESSED.
-Tag: GRN-ACC-01
-  capability-ref: GRN-CAP-01
-  criteria-refs: GRN-C01, GRN-C02, GRN-C03, GRN-C05
-Tag: GRN-ACC-02
-  capability-ref: GRN-CAP-02
-  criteria-refs: GRN-C04
-Tag: GRN-ACC-03
-  capability-ref: GRN-CAP-03
-  criteria-refs: GRN-C06, GRN-C07
+SECTION 04: DECISION AND EVIDENCE REFERENCES
+Lifecycle: lifecycle.cue GRN-LR-01 to GRN-LR-06. VERIFICATION results: checks.cue. VALIDATION: validations.cue (none recorded).
+Evidence of each run: trace.json entry naming the candidate commit. No ACCEPTANCE decision is recorded.
 
-4. DECISION AND EVIDENCE REFERENCES
-Lifecycle: docs/records/lifecycle.cue GRN-LR-01 (PROPOSED). Evidence: trace.json. VALIDATION: docs/records/validations.cue (none recorded).
+SECTION 05: LOOKUP CHECKS
+project-model.txt GRN-PMC-01 (one criterion and one allocation per REQUIREMENT) and GRN-PMC-02 (cue vet -c of docs/records/).
+product-model.txt GRN-MC-01 to GRN-MC-03 (model invariants through criteria).
 
-7. CRITERIA
-Common: performer DEV-LEAD unless stated; method TEST unless stated; evidence trace.json entry naming the criterion and candidate commit.
-Tag: GRN-C01
-  requirement-refs: GRN-REQ-01
-  criterion: The page creates a WebGL2 context, renders the default PRESET 65 536 GRAINS in the centre, and switching each of the 4 RULES raises no page error.
-Tag: GRN-C02
-  requirement-refs: GRN-REQ-02
-  criterion: Each DROP AMOUNT 1, 4, 16, 32, 64, 128 is selectable; a tap increases the drop counter; holding adds GRAINS repeatedly; zoom buttons change the view.
-Tag: GRN-C03
-  requirement-refs: GRN-REQ-03
-  criterion: Each of the 5 PALETTES and each of the 6 PRESETS is selectable and applies without a page error.
-Tag: GRN-C04
-  requirement-refs: GRN-REQ-04
-  criterion: After a tap that starts an AVALANCHE, XP rises and the AVALANCHE size shows at the tap point; after reload GAME STATE is restored;
-    with localStorage throwing, the simulation still renders; a Blitz tap adds 1 grain and its AVALANCHE adds size × combo to the score; Blitz ends after 30 s.
-Tag: GRN-C05
-  requirement-refs: GRN-REQ-05, GRN-REQ-06
-  criterion: At 1280x800 and 390x844, 0 page errors and no horizontal overflow; html lang is ru for ?lang=ru and en for ?lang=en with no Cyrillic
-    text visible in English; without WebGL2 the notice shows in the UI language; zooming out re-centres the GRID; Play and Space toggle pause.
-Tag: GRN-C06
-  requirement-refs: GRN-REQ-07
-  criterion: GET https://granula.alxevt.com/ returns 200, text/html, the Content-Security-Policy and X-Content-Type-Options of public/_headers;
-    the page requests no host other than granula.alxevt.com; GET /missing returns 404 with public/404.html.
-Tag: GRN-C07
-  requirement-refs: GRN-REQ-08
-  criterion: The newest Workers Builds build for the WORKER has build_outcome success and commit_hash equal to main HEAD.
-Tag: GRN-VAL-C01
-  requirement-refs: GRN-NEED-01
-  performer: OWNER
-  method: DEMONSTRATION
-  criterion: GRN-NEED-01 validation-directive on one phone and one desktop; the OWNER reports PASS or the failing step.
+SECTION 06: CONFIGURATION-VALUES
+HOSTNAME and STAGING HOSTNAME: project.cue configurationValues (read-only here).

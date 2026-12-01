@@ -50,3 +50,47 @@ lifecycle: "GRN-LR-03": {
 	"recorded-at": "2026-12-01T07:59:00Z"
 	"reason": "Revision 0.0.2 of these REQUIREMENTS states the OWNER requests of the thread 'Improve granula color scheme and gameplay'. The implementation in PR #3 was built before PO approval; the PO approves this revision by merging PR #3."
 }
+
+lifecycle: "GRN-LR-04": {
+	"subject-ref": "system-contract.txt GRN-ADR-01 to GRN-ADR-04 (docs/records/system.cue adrs)"
+	"subject-revision": "0.0.1"
+	"previous-record-ref": null
+	"previous-state": null
+	"requested-state": "APPROVED"
+	"recorded-state": "APPROVED"
+	"deciding-actor-refs": ["PO", "OWNER"]
+	"decision-source-refs": ["GRN-IN-06 and PR #1 merge a3dafea (GRN-ADR-01 to 03)", "GRN-IN-07 and PR #2 merge 40ac55f (GRN-ADR-04)"]
+	"evidence-refs": ["trace.json#grn_merge_pr1", "trace.json#grn_line_audit"]
+	"recorded-at": "2026-12-01T09:48:34Z"
+	"decided-at": "2026-12-01T02:09:24Z"
+	"reason": "The ADRs had no LIFECYCLE_RECORD (line audit finding); an OWNER REQUEST is direct APPROVAL inside its scope and the merges carried them. Recorded late; decided-at is the later merge."
+}
+
+lifecycle: "GRN-LR-05": {
+	"subject-ref": "product-contract.txt 0.0.2 GRN-REQ-02 to GRN-REQ-06; product-acceptance.txt 0.0.2 GRN-C04, GRN-C05"
+	"subject-revision": "0.0.2"
+	"previous-record-ref": "GRN-LR-03"
+	"previous-state": "PROPOSED"
+	"requested-state": "APPROVED"
+	"recorded-state": "APPROVED"
+	"deciding-actor-refs": ["PO"]
+	"decision-source-refs": ["GRN-IN-17", "PR #3 merged into main as ad8ae5f", "GRN-IN-19 \"after redesign, which i approve\""]
+	"evidence-refs": ["trace.json#grn_merge_pr3"]
+	"recorded-at": "2026-12-01T09:48:34Z"
+	"decided-at": "2026-12-01T08:12:47Z"
+	"reason": "GRN-LR-03 named the merge of PR #3 as the PO approval; the OWNER confirmed the redesign in GRN-IN-19."
+}
+
+lifecycle: "GRN-LR-06": {
+	"subject-ref": "requirements.cue GRN-REQ-01 to GRN-REQ-06 and GRN-REQ-09 to GRN-REQ-26 revision 0.0.3; acceptance.cue GRN-AC-01 to GRN-AC-26, GRN-VAL-AC01; contracts, models and system records of this revision"
+	"subject-revision": "0.0.3"
+	"previous-record-ref": "GRN-LR-05"
+	"previous-state": "APPROVED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-19", "GRN-IN-20"]
+	"evidence-refs": ["trace.json#grn_acceptance_rewrite", "trace.json#grn_line_audit"]
+	"recorded-at": "2026-12-01T09:48:34Z"
+	"reason": "Revision 0.0.3 splits the controls into singular REQUIREMENTS with one FIXTURE criterion each and brings the contracts into the gm sections. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+}

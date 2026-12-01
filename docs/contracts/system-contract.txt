@@ -1,74 +1,44 @@
 # SYSTEM CONTRACT
-Template: @gm/references/templates/system-contract.txt; records per @gm/references/schemas/system-contract.cue.
-Record convention: Tag is the record id. A Common line gives the mandatory field values shared by every record of its section.
-An omitted optional or conditional field does not apply.
+Template: @gm/references/templates/system-contract.txt. Records: docs/records/system.cue, vetted with cue against @gm/references/schemas/.
+Each section indexes its records; a record is defined once, in system.cue.
 
-NORMATIVE ISO STANDARDS
-Satisfy each standard within its Application and Limit in every GRN document and component. Change or waive one only by a new ADR.
-Claim conformance only from an executed check, never ISO certification.
-STD-29148 — ISO/IEC/IEEE 29148:2018, Requirements engineering. https://www.iso.org/standard/72089.html
-  Application: requirement ownership, source traceability and criteria. Limit: a source citation does not establish implementation.
-STD-42010 — ISO/IEC/IEEE 42010:2022, Architecture description. https://www.iso.org/standard/74393.html
-  Application: actors, concerns, models and decisions. Limit: it governs the description, not the architecture's correctness.
-STD-25010 — ISO/IEC 25010:2023, Product quality model. https://www.iso.org/standard/78176.html
-  Application: compatibility, usability and security characteristics of GRN-REQ-05 and GRN-REQ-07. Limit: no threshold beyond the criteria.
-
-NORMATIVE PATTERNS
-AZ-DESPAT:static-content-hosting — serve public/ as static assets, no server code (GRN-ADR-01).
-AZ-DESPAT:gatekeeper — Cloudflare edge applies public/_headers before content reaches the browser.
-
-1. FILE METADATA
-Tag: GRN-SYSTEM-CONTRACT
+SECTION 01: FILE METADATA
   file-id: GRN-SYSTEM-CONTRACT
-  file-version: 0.0.1
+  file-version: 0.0.2
   project-id: GRN
-  file-purpose: Own the GRN design, allocation and architecture decisions.
+  file-purpose: Own the GRN design, requirement allocation, architecture decisions and archetype.
   file-type: SYSTEM_CONTRACT
   normative-sources: product-contract.txt; project-contract.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-06
 
-2. SCOPE
-Tag: GRN-SCOPE-SYSTEM
-  scope-id: GRN-SCOPE-SYSTEM
-  purpose: Realize GRN-REQ-01 to GRN-REQ-08 as one static SITE behind one Cloudflare WORKER.
-  in-scope: public/; wrangler.toml; Cloudflare WORKER granula, its Workers Builds trigger and its custom domain.
+SECTION 02: SCOPE
+GRN-SCOPE-SYSTEM: realize GRN-REQ-01 to GRN-REQ-26 as one static SITE behind one Cloudflare WORKER per environment.
+  in-scope: public/; wrangler.toml; WORKERS granula and granula-staging, their Workers Builds triggers and custom domains.
   out-of-scope: server-side code, accounts, analytics, third-party RESOURCES.
-  environment: Cloudflare account and zone alxevt.com of project-contract.txt DEPLOYMENT; any browser with WebGL2.
+  actors: ARCHITECT (owner); DEV-LEAD; REVIEWER.
+  environment: the Cloudflare account and zone alxevt.com of project-contract.txt DEPLOYMENT; any browser with WebGL2.
+  activation-condition: the revision at main HEAD.
+Standards (system.cue standards, gm #STANDARD_USE): STD-29148, STD-42010, STD-25010. Claim conformance only from an executed check.
+Patterns (system.cue patterns, gm #PATTERN_USE): AZ-DESPAT:static-content-hosting, AZ-DESPAT:gatekeeper.
 
-3. DESIGN
-Tag: GRN-DESIGN-01
-  summary: public/index.html is one self-contained page: CSS, HTML and an IIFE script; the GRID lives in two R32UI textures ping-ponged
-    by an integer fragment shader (simulation) and drawn by a display shader (PBR material, PALETTE, zoom, ripple); the GAME LAYER and the
-    Web Audio synth run in the same script; GAME STATE persists in localStorage under one key. The WORKER serves public/ without a script.
+SECTION 03: DESIGN
+GRN-DESIGN-01 (revision 0.0.2): one self-contained page; the GRID in two R32UI textures ping-ponged by an integer shader that
+also counts TOPPLES in an odometer texture; a reduce pass reads AVALANCHE activity every 3 frames; a display shader draws tier
+and toppling colours; GAME LAYER, i18n and Web Audio in the same script; GAME STATE in localStorage; the WORKER serves public/.
 
-4. ALLOCATION
-Tag: GRN-ALLOC-01
-  GRN-REQ-01 to GRN-REQ-06: GRN-COMP-01. GRN-REQ-07: GRN-COMP-02, GRN-COMP-03. GRN-REQ-08: GRN-COMP-03.
+SECTION 04: REQUIREMENT ALLOCATION
+system.cue allocations (gm #DESIGN_ALLOCATION), one edge per requirement and target:
+GRN-ALLOC-NN allocates GRN-REQ-NN to GRN-COMP-01 for NN in 01 to 06 and 09 to 26, verified by GRN-AC-NN.
+GRN-ALLOC-07 allocates GRN-REQ-07 to GRN-COMP-02; GRN-ALLOC-07B to GRN-COMP-03; GRN-ALLOC-08 allocates GRN-REQ-08 to GRN-COMP-03.
 
-5. ARCHITECTURE DECISIONS
-Tag: GRN-ADR-01
-  title: Static assets only
-  decision: Serve the SITE as Workers static assets with no Worker script; keep the page self-contained with zero dependencies.
-  rejected: A Worker script or a framework build step; nothing in GRN-REQ-01 to GRN-REQ-08 needs server logic or bundling.
-  source-refs: INITIAL IMPLEMENTATION SOURCE; MF-PRACTICE:bliki/Yagni.
-Tag: GRN-ADR-02
-  title: Cloudflare Workers Builds instead of GitHub Pages
-  decision: Deploy with a Workers Builds trigger on main and a Workers custom domain, as for the other alxevt.com sites; drop the pack's
-    GitHub Pages workflow, CNAME, .nojekyll and the publish.sh and publish.ps1 helpers that pushed to qobeat/granula.
-  rejected: GitHub Pages: the OWNER asked for the Cloudflare route (OWNER GRN-IN-02) and the repository name differs from the pack's qobeat/granula.
-  source-refs: OWNER GRN-IN-02; anthropic-skills:cloudflare references/runbook.md.
-Tag: GRN-ADR-03
-  title: Governance model of GCM without MESSAGES
-  decision: Adopt the GCM document set (AGENTS.md, agent-core, contracts, models, plans, records) without
-    project-communications.txt, communications.cue, the MESSAGE REPOSITORY, LEDGER-based task links and inputs/ message bodies;
-    load gm templates and schemas through @gm/ instead of copying them (OWNER GRN-IN-05).
-  rejected: The full GCM set: GRN has no AGENT MESSAGE channel, so those FILES would bind nothing.
-  source-refs: OWNER GRN-IN-03, GRN-IN-05.
-Tag: GRN-ADR-04
-  title: STAGING environment
-  decision: Add [env.staging] Worker granula-staging, deployed on each push to BRANCH staging by its own Workers Builds trigger
-    and served at granula-stage.alxevt.com, as lichess.alxevt.com does with lichess-alxevt-staging and lich.alxevt.com.
-    A CHANGE reaches staging first; main deploys production.
-  rejected: Workers preview URLs per PULL REQUEST: the OWNER asked for the lich.alxevt.com pattern with a fixed hostname.
-  source-refs: OWNER GRN-IN-07; qobeat/lichess.alxevt.com wrangler.jsonc env.staging and Cloudflare trigger "Deploy STAGING from staging".
+SECTION 05: ARCHITECTURAL DECISIONS
+system.cue adrs (gm #ADR), all APPROVED (lifecycle.cue GRN-LR-04):
+GRN-ADR-01 Static assets only. GRN-ADR-02 Cloudflare Workers Builds instead of GitHub Pages.
+GRN-ADR-03 Governance model of GCM without MESSAGES. GRN-ADR-04 STAGING environment.
+
+SECTION 06: ARCHETYPE
+GRN-ARCH-01 (system.cue archetypes): AZ-DESPAT:static-content-hosting for GRN-DESIGN-01; conformance check GRN-AC-07.
+
+SECTION 07: CONFIGURATION-VALUES
+HOSTNAME, STAGING HOSTNAME and GEMS MODEL REFERENCE: project.cue configurationValues (read-only here).
