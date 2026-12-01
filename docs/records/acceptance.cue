@@ -199,10 +199,10 @@ criteria: "GRN-AC-27": {
 	"expected-result": "PASS when each control has a hint of at least 15 characters, no native title, a code list of GRN-AC-NN ids and an area code among Game, Rule, Palette, Grains, Presets, View and Settings; the balloon starts with Grains in bold, ends with Test: GRN-AC-11 and hides after the mouse leaves; and the menu and panel titles start with Rule, Presets, Palette, Grains and Game in bold. FAIL otherwise."
 }
 criteria: "GRN-AC-28": {
-	"owner-ref": "GRN-REQ-28", "source-refs": ["GRN-REQ-28", "GRN-IN-27", "GRN-IN-50", "GRN-IN-51"]
+	"owner-ref": "GRN-REQ-28", "source-refs": ["GRN-REQ-28", "GRN-IN-27", "GRN-IN-50", "GRN-IN-51", "GRN-IN-40"]
 	inputs: ["viewports 640x480, 390x844 and 1280x800"]
 	action:            "At each viewport read the children of .hud-top, the bounds of its bar, the content of .quick-bar and the order of the dock buttons."
-	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #cell-inspector and #game-hud-pill, centred within 2 px and inside the viewport; .quick-bar holds #btn-drop and #drops-hud-pill; the dock holds #btn-rule, #btn-preset and #btn-material in that order; and no .quick-chip or #btn-schema-toggle is on the page. FAIL otherwise."
+	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #cell-inspector and #game-hud-pill, centred within 2 px and inside the viewport; .quick-bar holds #btn-drop and #drops-hud-pill; the dock holds #btn-rule, #btn-preset, #btn-material and #btn-labs in that order (GRN-REQ-28 0.0.8); and no .quick-chip or #btn-schema-toggle is on the page. FAIL otherwise."
 }
 criteria: "GRN-AC-29": {
 	"owner-ref": "GRN-REQ-29", "source-refs": ["GRN-REQ-29", "GRN-IN-32"]
