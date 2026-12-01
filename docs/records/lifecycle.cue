@@ -181,3 +181,17 @@ lifecycle: "GRN-LR-11": {
 	"decided-at": "2026-12-01T11:55:29Z"
 	"reason": "GRN-LR-10 named the merge of its PULL REQUEST as the PO approval; the OWNER approved all merges in GRN-IN-17 and asked for production in GRN-IN-31."
 }
+
+lifecycle: "GRN-LR-20": {
+	"subject-ref": "requirements.cue GRN-NEED-01 0.0.3, new GRN-O4 0.0.1, new GRN-REQ-40 to GRN-REQ-47 0.0.1, GRN-REQ-10 and GRN-REQ-28 0.0.6, new capability labs; acceptance.cue new GRN-AC-40 to GRN-AC-47 and GRN-ACC-04, GRN-VAL-AC01 inputs; system.cue new GRN-ADR-10, GRN-ALLOC-40 to GRN-ALLOC-47 and GRN-DC-04 0.0.1, GRN-COMP-01 and GRN-SPEC-01 0.0.4, GRN-IF-01 and GRN-IF-03 0.0.3; product-contract.txt 0.0.6, product-acceptance.txt 0.0.6, product-model.txt 0.0.5, system-contract.txt 0.0.5, system-components.txt 0.0.5, terminology.txt 0.0.3."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-11"
+	"previous-state": "APPROVED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-36", "GRN-IN-40"]
+	"evidence-refs": ["trace.json#grn_labs_tuning", "trace.json#grn_labs_outbreak"]
+	"recorded-at": "2026-12-01T12:21:00Z"
+	"reason": "Step 1 of the approved LABS plan: the shared LAB foundation and the Outbreak LAB with 4 SCENARIOS and a LAB SANDBOX, shown on the STAGING HOSTNAME first. Production and approval only on the OWNER's OK (GRN-IN-36); the PO approves by merging its PULL REQUEST."
+}

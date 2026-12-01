@@ -96,3 +96,6 @@ GRN-IN-38 2026-12-01T11:21:52Z "Finish other unfinished tasks in Fable thread
   List all tasks in each thread and show the number of subagents working on each tasks
   Create report template for this and use it to report project activity".
 GRN-IN-39 2026-12-01T11:23:11Z "do not send same task to both threadss".
+OWNER INPUTS (source: the granula.alxevt.com project THREAD "Fable-Extra: New Gameplay"):
+GRN-IN-40 2026-12-01T11:53:16Z decision card "Утвердить четыре Labs и порядок: Outbreak, Blackout, Swarm, Wildfire?",
+  answer "Утвердить все четыре" (the Claude Doc "Granula gameplay for real-life problems: research and mode proposal").
