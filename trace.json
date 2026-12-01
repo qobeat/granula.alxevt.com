@@ -811,6 +811,18 @@
    "status": "PASS",
    "fail-state-info": "",
    "time-source": "container clock"
+  },
+  {
+   "id": "grn_release15_ob1_easier",
+   "start": "2026-12-01T21:01:00Z",
+   "type": "CHANGE",
+   "actor": "DEV-LEAD",
+   "action": "OWNER iPad test of One spark (21:00:37Z): works, a bit difficult to play; the screenshot shows the outbreak at the edge on day 20 with the DOSES spread inside it. A replay of the GRN-AC-44 plan shows every winning DOSE is a healthy HOUSEHOLD beside an infected one (at most 5 a day). One spark now outlines those HOUSEHOLDS in yellow, a day lasts 6 s, and the clock starts with the first DOSE; the how-to says so (GRN-REQ-43 0.0.3, GRN-LR-30).",
+   "criterion": "GRN-AC-41 to GRN-AC-44, GRN-AC-46 (run.js in the project files); screenshot of the outline; cue vet of docs/records",
+   "result": "5 of 5 PASS; outline visible around the front; cue vet OK",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "container clock"
   }
  ]
 }

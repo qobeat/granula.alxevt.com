@@ -379,3 +379,16 @@ lifecycle: "GRN-LR-18": {
 	"recorded-at": "2026-12-01T18:55:00Z"
 	"reason": "Patch 1.3.2: along an axis on which the GRID fits the screen a pan may move it while it stays wholly on screen, so a two-finger drag on a phone in portrait moves the field up and down; recentre, Overview, 0 and Home still centre it. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }
+lifecycle: "GRN-LR-30": {
+	"subject-ref": "OWNER iPad test of One spark (2026-12-01T21:00:37Z, a bit difficult to play): requirements.cue GRN-REQ-43 0.0.3; acceptance.cue GRN-AC-43."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-29"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-97"]
+	"evidence-refs": ["trace.json#grn_release15_ob1_easier"]
+	"recorded-at": "2026-12-01T21:15:00Z"
+	"reason": "The OWNER's screenshot shows the outbreak at the edge on day 20 with the DOSES spread inside it. The winning plan of GRN-AC-44 vaccinates only HOUSEHOLDS beside an infected one, at most 5 a day, so One spark now outlines them; a day lasts 6 seconds instead of 4 and the clock starts with the first DOSE, so the brief and the first move are not rushed."
+}
