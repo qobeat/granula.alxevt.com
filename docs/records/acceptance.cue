@@ -105,7 +105,7 @@ criteria: "GRN-AC-11": {
 criteria: "GRN-AC-12": {
 	"owner-ref": "GRN-REQ-12"
 	inputs: ["menu chips 256, 1000, 10000, 65536", "exact input 777, 5000000, 0", "slider value 500", "Presets > Empty field"]
-	action:            "Open the drop menu; click each chip; type each input value and leave the field; set the slider; clear and click the centre."
+	action:            "Open the drop menu; click each chip; clear the field, type each input value and leave the field; set the slider; clear and click the centre."
 	"expected-result": "PASS when dropAmount follows each chip, 777 shows +777, 5000000 clamps to 1000000, 0 clamps to 1, slider 500 gives 1000 and the tap adds 1000 GRAINS. FAIL otherwise."
 }
 criteria: "GRN-AC-13": {
@@ -204,26 +204,28 @@ criteria: "GRN-VAL-AC01": {
 let C = "docs/contracts/product-contract.txt 0.0.4"
 let REQ_O1 = ["01", "02", "03", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "26"]
 let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
+// Criteria re-run on candidate 76f470d (run-2) because its code or text changed; the others keep run-1 on fd26d7b.
+let RUN2 = ["02", "03", "10", "11", "12", "13", "14", "22", "26"]
 
 acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 	"contract-ref":  C
 	"scope-ref":     "GRN-SCOPE-ACCEPTANCE"
 	"acceptance-refs": []
 	"activation-conditions": ["VALIDATION GRN-VAL-AC01 by the OWNER"]
-	"candidate-ref":         "qobeat/granula.alxevt.com@fd26d7b687a053e5509eb04f792c3ae4b35445f9"
+	"candidate-ref":         "qobeat/granula.alxevt.com@76f470d5ec6224a508a863cf6ddffe4c2b50fb70"
 }
 acceptanceIndex: "GRN-ACC-01": {
 	"capability-ref": "simulation"
-	"check-refs": [for n in REQ_O1 {"GRN-AC-\(n)/run-1"}]
+	"check-refs": [for n in REQ_O1 for r in [if list.Contains(RUN2, n) {2}, if !list.Contains(RUN2, n) {1}] {"GRN-AC-\(n)/run-\(r)"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: see check-refs in checks.cue; VALIDATION GRN-VAL-AC01 not run by the OWNER."
+	"readiness-basis":  "VERIFICATION: check-refs in checks.cue; public/ of fd26d7b and 76f470d differs only in the run-2 paths; VALIDATION GRN-VAL-AC01 not recorded."
 	"criteria-refs": list.Concat([[for n in REQ_O1 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-02": {
 	"capability-ref": "game-layer"
-	"check-refs": [for n in REQ_O2 {"GRN-AC-\(n)/run-1"}]
+	"check-refs": [for n in REQ_O2 for r in [if list.Contains(RUN2, n) {2}, if !list.Contains(RUN2, n) {1}] {"GRN-AC-\(n)/run-\(r)"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: see check-refs in checks.cue; VALIDATION GRN-VAL-AC01 not run by the OWNER."
+	"readiness-basis":  "VERIFICATION: check-refs in checks.cue; public/ of fd26d7b and 76f470d differs only in the run-2 paths; VALIDATION GRN-VAL-AC01 not recorded."
 	"criteria-refs": list.Concat([[for n in REQ_O2 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-03": {

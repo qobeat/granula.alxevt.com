@@ -161,3 +161,57 @@ checks: "GRN-AC-08/run-1": {
 	"observed-result": "Workers Builds: granula concluded success at 2026-12-01T10:13:01Z on main HEAD 28a740f.", status: "PASS", "FailStatusInfo": ""
 	"observed-at": "2026-12-01T10:13:01Z", "recorded-at": "2026-12-01T10:13:23Z", "evidence-refs": ["trace.json#grn_prod_check_pr4"]
 }
+checks: "GRN-AC-02/run-2": {
+	"check-ref": "GRN-AC-02", "criterion-ref": "GRN-AC-02", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "76f470d5ec6224a508a863cf6ddffe4c2b50fb70", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-02 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-02 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-02 expected-result"
+	"observed-result": "paused, one click at cell (256,256): playing true, gridSum 64, totalGrains 64, HUD \"64 grains\"; after settle gridSum 64", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T10:35:15Z", "recorded-at": "2026-12-01T10:59:39Z", "evidence-refs": ["trace.json#grn_review_fixes"]
+}
+checks: "GRN-AC-03/run-2": {
+	"check-ref": "GRN-AC-03", "criterion-ref": "GRN-AC-03", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "76f470d5ec6224a508a863cf6ddffe4c2b50fb70", method: "ANALYSIS"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-03 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-03 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-03 expected-result"
+	"observed-result": "5 palettes rise strictly; tier-0 luminance 0.0038 to 0.0077; minimum hot-to-tier distance 68.1; 4 non-white tier-3 colours", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T10:35:24Z", "recorded-at": "2026-12-01T10:59:39Z", "evidence-refs": ["trace.json#grn_review_fixes"]
+}
+checks: "GRN-AC-10/run-2": {
+	"check-ref": "GRN-AC-10", "criterion-ref": "GRN-AC-10", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "76f470d5ec6224a508a863cf6ddffe4c2b50fb70", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-10 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-10 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-10 expected-result"
+	"observed-result": "playing after Play, Play, Space, badge, Play+Space: false, true, false, true, true; badge matches", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T10:36:16Z", "recorded-at": "2026-12-01T10:59:39Z", "evidence-refs": ["trace.json#grn_review_fixes"]
+}
+checks: "GRN-AC-11/run-2": {
+	"check-ref": "GRN-AC-11", "criterion-ref": "GRN-AC-11", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "76f470d5ec6224a508a863cf6ddffe4c2b50fb70", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-11 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-11 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-11 expected-result"
+	"observed-result": "chips 1 to 128 each set dropAmount, one active chip, label and gridSum N; G 6 times gave 1, 4, 16, 32, 64, 128", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T10:39:46Z", "recorded-at": "2026-12-01T10:59:39Z", "evidence-refs": ["trace.json#grn_review_fixes"]
+}
+checks: "GRN-AC-12/run-2": {
+	"check-ref": "GRN-AC-12", "criterion-ref": "GRN-AC-12", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "76f470d5ec6224a508a863cf6ddffe4c2b50fb70", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-12 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-12 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-12 expected-result"
+	"observed-result": "chips 256, 1000, 10000, 65536 set the amount; 777 gave 777; 5000000 gave 1000000; 0 gave 1; slider 500 gave 1000; one tap added 1000", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T10:41:44Z", "recorded-at": "2026-12-01T10:59:39Z", "evidence-refs": ["trace.json#grn_review_fixes"]
+}
+checks: "GRN-AC-13/run-2": {
+	"check-ref": "GRN-AC-13", "criterion-ref": "GRN-AC-13", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "76f470d5ec6224a508a863cf6ddffe4c2b50fb70", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-13 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-13 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-13 expected-result"
+	"observed-result": "drag 16 added 12 drag drops, Off added 0; Space mid-drag left playing false after the drag", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T10:53:50Z", "recorded-at": "2026-12-01T10:59:39Z", "evidence-refs": ["trace.json#grn_review_fixes"]
+}
+checks: "GRN-AC-14/run-2": {
+	"check-ref": "GRN-AC-14", "criterion-ref": "GRN-AC-14", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "76f470d5ec6224a508a863cf6ddffe4c2b50fb70", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-14 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-14 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-14 expected-result"
+	"observed-result": "hold 32 for 4 s: 3 hold drops, gridSum 97 = 1 + 32 x 3; Off added 0; Space during a hold left playing false after release", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T10:56:33Z", "recorded-at": "2026-12-01T10:59:39Z", "evidence-refs": ["trace.json#grn_review_fixes"]
+}
+checks: "GRN-AC-22/run-2": {
+	"check-ref": "GRN-AC-22", "criterion-ref": "GRN-AC-22", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "76f470d5ec6224a508a863cf6ddffe4c2b50fb70", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-22 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-22 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-22 expected-result"
+	"observed-result": "BTW 4, zoom 3.2, label +1; chip 16 left +1; one click +1 GRAIN; end: bestBlitz 2958 = score, amount 16, label +16; Stop ended a new BLITZ with amount 16", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T10:58:43Z", "recorded-at": "2026-12-01T10:59:39Z", "evidence-refs": ["trace.json#grn_review_fixes"]
+}
+checks: "GRN-AC-26/run-2": {
+	"check-ref": "GRN-AC-26", "criterion-ref": "GRN-AC-26", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "76f470d5ec6224a508a863cf6ddffe4c2b50fb70", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-26 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-26 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-26 expected-result"
+	"observed-result": "zoom 4.72, paused; inspector visible with \"3 grains · Sandstone\"; cell(256,256) = 3", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T10:49:57Z", "recorded-at": "2026-12-01T10:59:39Z", "evidence-refs": ["trace.json#grn_review_fixes"]
+}

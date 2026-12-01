@@ -17,7 +17,7 @@ Tag: GRN-CURRENT-VIEW
   view-kind: CURRENT-TASKS
   scope: every project-tasks.txt TASK whose state is null or "in progress"
   build-ref: product version 1.2.0 on main cd3f10f; plans of branch claude/project-thread-c5vxpg
-  generated-at: 2026-12-01T10:30:03Z
+  generated-at: 2026-12-01T11:00:16Z
 
 SECTION 03: SOURCE REVISIONS
 Tag: GRN-CURRENT-SRC-01
@@ -28,14 +28,6 @@ SECTION 04: ROWS
 Common: FailStatusInfo "".
 Tag: GRN-T-07
   state: null
-Tag: GRN-T-12
-  state: "in progress"
-Tag: GRN-T-16
-  state: "in progress"
-Tag: GRN-T-17
-  state: "in progress"
-Tag: GRN-T-18
-  state: "in progress"
 
 SECTION 05: ASSIGNMENTS
 Tag: GRN-T-07
@@ -45,27 +37,3 @@ Tag: GRN-T-07
   wait-time: UNKNOWN
   blocked-by: OWNER
   question: Has the OWNER run GRN-VAL-AC01 on granula.alxevt.com?
-Tag: GRN-T-12
-  pr: "-"
-  type: REFLECTION
-  who-work: "PM: not handed off"
-  thread: Finish granula product contract and audit
-  wait-time: 00:00:00
-Tag: GRN-T-16
-  pr: "-"
-  type: SPECIFICATION
-  who-work: "ARCHITECT: GRN-T-16/work-1"
-  thread: Finish granula product contract and audit
-  wait-time: 00:00:00
-Tag: GRN-T-17
-  pr: "-"
-  type: DESIGN
-  who-work: "ARCHITECT: GRN-T-17/work-1"
-  thread: Finish granula product contract and audit
-  wait-time: 00:00:00
-Tag: GRN-T-18
-  pr: "-"
-  type: IMPLEMENTATION
-  who-work: "DEVELOPER: GRN-T-18/work-1"
-  thread: Finish granula product contract and audit
-  wait-time: 00:00:00

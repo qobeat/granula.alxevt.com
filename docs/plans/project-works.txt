@@ -75,7 +75,7 @@ Tag: GRN-T-16/work-1
   execution-directive: docs/plans/project-tasks.txt GRN-T-16 directive; two ARCHITECT SUBAGENTS on disjoint FILE sets
   verification-directive: cue vet -c of docs/records/; FINDINGS F-19 to F-28, F-31, F-33, F-34, F-41, F-45, F-47 re-checked in the last LINE-AUDIT ROUND
   criteria: @gm/references/invariants.txt LINE-AUDIT AXES DEDUPLICATION and LEXICAL
-  status: null
+  status: PASS
   FailStatusInfo: ""
 Tag: GRN-T-17/work-1
   work-id: GRN-T-17/work-1
@@ -83,7 +83,7 @@ Tag: GRN-T-17/work-1
   execution-directive: docs/plans/project-tasks.txt GRN-T-17 directive
   verification-directive: project-model.txt GRN-PMC-03, GRN-PMC-04, GRN-PMC-05
   criteria: project-model.txt GRN-PINV-03
-  status: null
+  status: PASS
   FailStatusInfo: ""
 Tag: GRN-T-18/work-1
   work-id: GRN-T-18/work-1
@@ -91,5 +91,5 @@ Tag: GRN-T-18/work-1
   execution-directive: docs/plans/project-tasks.txt GRN-T-18 directive
   verification-directive: docs/records/acceptance.cue GRN-AC-02, GRN-AC-03, GRN-AC-10 to GRN-AC-14, GRN-AC-22, GRN-AC-26 on the candidate
   criteria: docs/records/acceptance.cue expected-result of each listed criterion
-  status: null
+  status: PASS
   FailStatusInfo: ""

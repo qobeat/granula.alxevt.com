@@ -125,11 +125,11 @@ Tag: GRN-T-11
   activity-id: ACT-06
   intent-id: GRN-IN-20
 Tag: GRN-T-12
-  endtime: ""
-  state: "in progress"
+  endtime: 2026-12-01T11:00:16Z
+  state: done
   directive: Render the activity-task report of @gm/references/templates/activity-task-report.txt for GRN: bind its SOURCES in project.cue
     activityTaskReportBinding, named by project-contract.txt; give project-plan.txt Release MILESTONES with task-refs; register these TASKS.
-  actual-outcome: ""
+  actual-outcome: project.cue activityTaskReportBinding and Release MILESTONES; report rendered from these records (project files activity-task-report-2026-12-01-final.txt).
   FailStatusInfo: ""
   activity-id: ACT-06
   intent-id: GRN-IN-22 "report progress status using references/templates/activity-task-report.txt"
@@ -161,28 +161,28 @@ Tag: GRN-T-15
   activity-id: ACT-05
   intent-id: GRN-IN-22 "add one more thread and 4 subagents to finish this work faster"
 Tag: GRN-T-16
-  endtime: ""
-  state: "in progress"
+  endtime: 2026-12-01T11:00:16Z
+  state: done
   directive: Give the project, product and system contracts and both MODELS one owner per fact along the gm NORMATIVE CONTENT boundaries;
     every other FILE links to that owner instead of restating it.
-  actual-outcome: ""
+  actual-outcome: One owner per fact; FINDINGS F-18 to F-48 and the 25 of the second ROUND fixed (trace.json#grn_dedup, #grn_audit_round2); cue vet exit 0.
   FailStatusInfo: ""
   activity-id: ACT-06
   intent-id: GRN-IN-23 "product/project/system contracts must not duplicate each other"
 Tag: GRN-T-17
-  endtime: ""
-  state: "in progress"
+  endtime: 2026-12-01T11:00:16Z
+  state: done
   directive: Route agent bootstrap from AGENTS.md to README.md How To Change for change agents and How To Run for run agents, with
     references only forward from the entry; test each route with a fresh agent as a FIXTURE INSTRUCTION; LINE-AUDIT the changed FILES.
-  actual-outcome: ""
+  actual-outcome: AGENTS.md routes to README How To Run or How To Change; GRN-PMC-03 to GRN-PMC-05 PASS (trace.json#grn_bootstrap_checks); gm PR #1 merged.
   FailStatusInfo: ""
   activity-id: ACT-06
   intent-id: GRN-IN-23 "bootstrap for change agents must go through how to change section of repo's readme"
 Tag: GRN-T-18
-  endtime: ""
-  state: "in progress"
+  endtime: 2026-12-01T11:00:16Z
+  state: done
   directive: DEVELOPER fixes the 4 defects GRN-T-15 confirmed in public/index.html; re-run GRN-AC-02, 03, 10 to 14, 22 and 26 on the candidate.
-  actual-outcome: ""
+  actual-outcome: 4 defects fixed; GRN-AC-02, 03, 10 to 14, 22, 26 PASS on 76f470d (checks.cue run-2, trace.json#grn_review_fixes).
   FailStatusInfo: ""
   activity-id: ACT-05
   intent-id: GRN-IN-19

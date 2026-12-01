@@ -485,6 +485,20 @@
    "status": "FAIL",
    "fail-state-info": "Resolved by the CHANGES recorded in grn_dedup.",
    "time-source": "audit scratch file modification time"
+  },
+  {
+   "id": "grn_review_fixes",
+   "start": "2026-12-01T10:35:15Z",
+   "type": "CHECK",
+   "actor": "V&V",
+   "action": "DEVELOPER fixed the 4 GRN-T-15 defects in public/index.html (GRN-T-18); an independent V&V SUBAGENT ran GRN-AC-02, 03, 10 to 14, 22 and 26 on candidate 76f470d in headless Chromium with SwiftShader WebGL2 (GRN-AC-13, 14, 22 in their revised text).",
+   "criterion": "docs/records/acceptance.cue expected-result of each listed criterion",
+   "inputs": "public/index.html?test&lang=en at 76f470d (public/ equal at 33fe978 and the PULL REQUEST head)",
+   "output": "AC-02 PASS; AC-03 PASS; AC-10 PASS; AC-11 PASS; AC-12 PASS; AC-13 PASS; AC-14 PASS; AC-22 PASS; AC-26 PASS; 0 page errors",
+   "result": "9 of 9 PASS; one #CHECK_RESULT each in docs/records/checks.cue (run-2). Staging build of the same tree (staging a47d2a1) succeeded at 10:31:51Z; GRN-AC-02 at the STAGING HOSTNAME NOT-RUN: the cloud proxy blocks *.alxevt.com.",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "observed-at of the first and last criterion, V&V report"
   }
  ]
 }

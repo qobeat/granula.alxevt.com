@@ -36,7 +36,7 @@ Run agents start here. Nothing in this section changes a REPOSITORY FILE; a chan
 | Run the criteria | The GRN-SCOPE-ACCEPTANCE environment | Run each GRN-AC-NN of [acceptance.cue](docs/records/acceptance.cue) as written | PASS or FAIL per criterion and commit |
 | Check the hosts | HTTPS access | GET <https://granula.alxevt.com/> and <https://granula-stage.alxevt.com/> | 200 `text/html` with the CSP of `public/_headers` |
 
-Browser criteria open `public/index.html?test` from any static server; control ids and `window.__granulaTest` are in that page.
+Browser criteria open `public/index.html` with the query that GRN-SCOPE-ACCEPTANCE names, from any static server; control ids and `window.__granulaTest` are in that page.
 
 ### Fast Start
 
