@@ -88,6 +88,53 @@
    "action": "Removed the references/ copies of gm templates and schemas; every gm FILE is now named by @gm/<path> at GEMS MODEL REFERENCE (OWNER GRN-IN-05).",
    "result": "AGENTS.md Load from gm; project-contract.txt GM REFERENCE NOTATION",
    "status": "PASS"
+  },
+  {
+   "id": "grn_merge_pr1",
+   "start": "2026-12-01T01:23:10Z",
+   "type": "CHANGE",
+   "actor": "DEV-LEAD",
+   "action": "Squash-merged PR #1 into main (OWNER GRN-IN-06)",
+   "result": "main a3dafea19c26b3cb6ad91bfdaefc97de1870a3ae",
+   "status": "PASS"
+  },
+  {
+   "id": "grn_prod_build",
+   "start": "2026-12-01T01:23:20Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "Workers Builds build ed852903-c8b2-457a-8c32-4ed0bbba945b, trigger source push_event",
+   "criterion": "GRN-C07",
+   "result": "status stopped, build_outcome success, commit_hash a3dafea19c26b3cb6ad91bfdaefc97de1870a3ae = main HEAD",
+   "status": "PASS"
+  },
+  {
+   "id": "grn_prod_domain",
+   "start": "2026-12-01T01:24:30Z",
+   "type": "CHANGE",
+   "actor": "DEV-LEAD",
+   "action": "PUT workers/domains granula.alxevt.com -> granula (production)",
+   "result": "domain id 4a35886bd7a229966ed9b6cb4630337b015f2f15; DNS AAAA 100:: proxied created by Cloudflare",
+   "status": "PASS"
+  },
+  {
+   "id": "grn_prod_http",
+   "start": "2026-12-01T01:25:00Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "curl https://granula.alxevt.com/ from the cloud container",
+   "criterion": "GRN-C06",
+   "result": "not reachable: the container's egress proxy refuses granula.alxevt.com (HTTP 403 connect_rejected)",
+   "status": "NOT-RUN"
+  },
+  {
+   "id": "grn_staging_setup",
+   "start": "2026-12-01T01:30:00Z",
+   "type": "CHANGE",
+   "actor": "DEV-LEAD",
+   "action": "Staging per GRN-ADR-04: placeholder Worker granula-staging; trigger 'Deploy STAGING from staging' on branch staging reusing repo connection 13a63965-0a8d-4738-bded-94ec524b15ce",
+   "result": "script_tag 9fb3c1ec08b8414285ddc17828412cb3; trigger_uuid 9bc99e4b-8e1d-41a0-b609-d83894ee77df",
+   "status": "PASS"
   }
  ]
 }

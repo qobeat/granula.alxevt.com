@@ -6,3 +6,8 @@ compatibility_date = "2026-08-16"
 [assets]
 directory = "./public"
 not_found_handling = "404-page"
+
+# STAGING: its own Worker, deployed by the Workers Builds trigger on branch `staging` with `--env staging`,
+# served at https://granula-stage.alxevt.com (system-contract.txt GRN-ADR-04; same pattern as lich.alxevt.com).
+[env.staging]
+name = "granula-staging"
