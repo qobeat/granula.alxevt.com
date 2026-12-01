@@ -590,6 +590,18 @@
       color: #ffd7b5;
     }
 
+    .rule-settings {
+      display: flex;
+      gap: 6px;
+      padding: 2px 4px 6px;
+    }
+
+    .rule-settings .mini-chip {
+      min-width: 44px;
+      height: 32px;
+      font-size: 15px;
+    }
+
     .touch-stats-bar {
       display: flex;
       align-items: center;
@@ -1459,9 +1471,32 @@
       const RULES = [
         { id: 0, short: 'BTW 4', name: L('Абелева куча (BTW 4)', 'Abelian sandpile (BTW 4)'), desc: L('Порог 4 · классика из видео', 'Threshold 4 · the classic') },
         { id: 1, short: L('BTW Гекс', 'BTW Hex'), name: L('Гексагональная (6)', 'Hexagonal (6)'), desc: L('Порог 6 · шестиугольные соты', 'Threshold 6 · honeycomb') },
-        { id: 2, short: L('Манна', 'Manna'), name: L('Стохастическая (Манна)', 'Stochastic (Manna)'), desc: L('Порог 2 · случайный сброс', 'Threshold 2 · random toppling') },
-        { id: 3, short: L('Лавина', 'Directed'), name: L('Направленная лавина', 'Directed avalanche'), desc: L('Порог 2 · каскад вниз и вправо', 'Threshold 2 · cascades down and right') }
+        { id: 2, short: L('Манна', 'Manna'), name: L('Стохастическая (Манна)', 'Stochastic (Manna)'), desc: L('Порог = разброс (2 или 3) · случайные соседи', 'Threshold = spread (2 or 3) · random neighbours') },
+        { id: 3, short: L('Каскад', 'Directed'), name: L('Направленный каскад', 'Directed cascade'), desc: L('Порог 2 · каскад в выбранную сторону', 'Threshold 2 · cascades the chosen way') }
       ];
+
+      // Per-rule settings (OWNER GRN-IN-32, GRN-ADR-05). Grid y grows upwards on screen, so sy -1 is screen-down.
+      // Directed: a toppling CELL sends 1 GRAIN to (x + sx, y) and 1 to (x, y + sy). Manna: threshold = spread,
+      // and a toppling CELL sends 1 GRAIN to each of `spread` distinct random neighbours of 4.
+      const DIRECTED_DIRS = [
+        { arrow: '↘', sx: 1, sy: -1, name: L('вниз и вправо', 'down and right') },
+        { arrow: '↙', sx: -1, sy: -1, name: L('вниз и влево', 'down and left') },
+        { arrow: '↖', sx: -1, sy: 1, name: L('вверх и влево', 'up and left') },
+        { arrow: '↗', sx: 1, sy: 1, name: L('вверх и вправо', 'up and right') }
+      ];
+      const MANNA_SPREADS = [2, 3];
+      function ruleThreshold(id) {
+        return id === 1 ? 6 : (id === 2 ? state.mannaSpread : (id === 3 ? 2 : 4));
+      }
+      function ruleLabel(id) {
+        const r = RULES[id];
+        if (id === 3) return `${r.short} ${DIRECTED_DIRS[state.directedDir].arrow}`;
+        if (id === 2 && state.mannaSpread !== 2) return `${r.short} ${state.mannaSpread}`;
+        return r.short;
+      }
+      function updateRuleLabel() {
+        document.getElementById('label-rule').textContent = ruleLabel(state.ruleId);
+      }
 
       // Tier 0 (empty CELLS) is a deep tone of the palette, not black (OWNER GRN-IN-25).
       // Each palette: tiers 0..3 rise monotonically in lightness so the fractal reads at any zoom
@@ -1565,6 +1600,8 @@
 
       const state = {
         ruleId: 0,
+        directedDir: 0,
+        mannaSpread: 2,
         paletteId: 0,
         panMode: false,
         stepsPerFrame: 48,
@@ -1674,6 +1711,8 @@
         uniform int u_gridSize;
         uniform int u_rule;
         uniform uint u_seed;
+        uniform ivec2 u_dir;
+        uniform uint u_spread;
 
         in vec2 v_uv;
         layout(location = 0) out uvec4 outColor;
@@ -1693,11 +1732,14 @@
           return h ^ (h >> 16u);
         }
 
-        // Returns 2 distinct directions in 0..3 for Manna stochastic toppling
-        void mannaDirs(ivec2 p, uint s, out uint d1, out uint d2) {
-          uint h = hash(p, s);
-          d1 = h & 3u;
-          d2 = (d1 + 1u + ((h >> 2u) % 3u)) & 3u;
+        // Directions 0 N (0,1), 1 S (0,-1), 2 E (1,0), 3 W (-1,0). Manna: does the toppling CELL q send a GRAIN in dir?
+        // Spread 2: 2 distinct random directions; spread 3: every direction but 1 random one.
+        bool mannaSends(ivec2 q, uint dir) {
+          uint h = hash(q, u_seed);
+          uint d1 = h & 3u;
+          if (u_spread == 3u) return dir != d1;
+          uint d2 = (d1 + 1u + ((h >> 2u) % 3u)) & 3u;
+          return dir == d1 || dir == d2;
         }
 
         void main() {
@@ -1725,41 +1767,25 @@
             sumN += getCell(p + ivec2(dx, 1)) / 6u;
             next = (self % 6u) + sumN;
           } else if (u_rule == 2) {
-            // Manna Stochastic (threshold 2, 2 random neighbors of 4)
-            uint rem = self >= 2u ? (self - 2u) : self;
+            // Manna (threshold = spread; 1 GRAIN to each of spread distinct random neighbours)
+            uint rem = self >= u_spread ? (self - u_spread) : self;
             uint gain = 0u;
-            uint d1, d2;
-            // Neighbor N (0,1) sends South (dir 1)
-            if (getCell(p + ivec2(0, 1)) >= 2u) {
-              mannaDirs(p + ivec2(0, 1), u_seed, d1, d2);
-              if (d1 == 1u || d2 == 1u) gain += 1u;
-            }
-            // Neighbor S (0,-1) sends North (dir 0)
-            if (getCell(p + ivec2(0, -1)) >= 2u) {
-              mannaDirs(p + ivec2(0, -1), u_seed, d1, d2);
-              if (d1 == 0u || d2 == 0u) gain += 1u;
-            }
-            // Neighbor E (1,0) sends West (dir 3)
-            if (getCell(p + ivec2(1, 0)) >= 2u) {
-              mannaDirs(p + ivec2(1, 0), u_seed, d1, d2);
-              if (d1 == 3u || d2 == 3u) gain += 1u;
-            }
-            // Neighbor W (-1,0) sends East (dir 2)
-            if (getCell(p + ivec2(-1, 0)) >= 2u) {
-              mannaDirs(p + ivec2(-1, 0), u_seed, d1, d2);
-              if (d1 == 2u || d2 == 2u) gain += 1u;
-            }
+            // The neighbour at (0,1) sends South (dir 1) to reach p; and so on for the other 3
+            if (getCell(p + ivec2(0, 1)) >= u_spread && mannaSends(p + ivec2(0, 1), 1u)) gain += 1u;
+            if (getCell(p + ivec2(0, -1)) >= u_spread && mannaSends(p + ivec2(0, -1), 0u)) gain += 1u;
+            if (getCell(p + ivec2(1, 0)) >= u_spread && mannaSends(p + ivec2(1, 0), 3u)) gain += 1u;
+            if (getCell(p + ivec2(-1, 0)) >= u_spread && mannaSends(p + ivec2(-1, 0), 2u)) gain += 1u;
             next = rem + gain;
           } else {
-            // Directed Avalanche (threshold 2 -> sends South & East)
-            uint nN = getCell(p + ivec2(0, 1)) / 2u;
-            uint nW = getCell(p + ivec2(-1, 0)) / 2u;
-            next = (self % 2u) + nN + nW;
+            // Directed cascade (threshold 2): sends to (x + sx, y) and (x, y + sy), so p receives from (-sx, 0) and (0, -sy)
+            uint nA = getCell(p - ivec2(u_dir.x, 0)) / 2u;
+            uint nB = getCell(p - ivec2(0, u_dir.y)) / 2u;
+            next = (self % 2u) + nA + nB;
           }
 
           uint topples = (u_rule == 0) ? self / 4u
                        : (u_rule == 1) ? self / 6u
-                       : (u_rule == 2) ? (self >= 2u ? 1u : 0u)
+                       : (u_rule == 2) ? (self >= u_spread ? 1u : 0u)
                        : self / 2u;
           outColor = uvec4(next, 0u, 0u, 1u);
           outOdo = uvec4(texelFetch(u_odo, p, 0).r + topples, 0u, 0u, 1u);
@@ -1803,6 +1829,7 @@
         uniform int u_gridSize;
         uniform int u_rule;
         uniform int u_palette;
+        uniform uint u_threshold;
         uniform vec2 u_resolution;
         uniform vec2 u_cam;
         uniform float u_zoom;
@@ -1850,8 +1877,9 @@
         }
 
         uint mapTier(uint g) {
-          if (u_rule == 1 && g > 0u) return min(3u, (g + 1u) / 2u);
-          if (u_rule >= 2 && g == 1u) return 2u;
+          if (u_threshold == 6u && g > 0u) return min(3u, (g + 1u) / 2u);
+          if (u_threshold == 2u && g == 1u) return 2u;
+          if (u_threshold == 3u && g > 0u) return min(3u, g + 1u);
           return min(3u, g);
         }
 
@@ -1873,7 +1901,7 @@
           vec2 microUV = localUV * 5.0 + cellPos * 1.13;
           float cellRand = hash21(cellPos);
 
-          uint threshold = (u_rule == 1) ? 6u : ((u_rule >= 2) ? 2u : 4u);
+          uint threshold = u_threshold;
 
           // Neighbor heights for 3D stepped-terrace relief & micro-AO (works even at 1x overview!)
           uint gN = fetchSafe(cellIdx + ivec2(0, 1));
@@ -2224,7 +2252,7 @@
         gl.bindTexture(gl.TEXTURE_2D, odoTextures[curIdx]);
         gl.uniform1i(gl.getUniformLocation(reduceProg, 'u_state'), 0);
         gl.uniform1i(gl.getUniformLocation(reduceProg, 'u_odo'), 1);
-        gl.uniform1ui(gl.getUniformLocation(reduceProg, 'u_threshold'), state.ruleId === 1 ? 6 : (state.ruleId >= 2 ? 2 : 4));
+        gl.uniform1ui(gl.getUniformLocation(reduceProg, 'u_threshold'), ruleThreshold(state.ruleId));
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         gl.readPixels(0, 0, RED_SIZE, RED_SIZE, gl.RGBA_INTEGER, gl.UNSIGNED_INT, reduceBuf);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -2266,6 +2294,9 @@
         gl.viewport(0, 0, GRID_SIZE, GRID_SIZE);
         gl.uniform1i(gl.getUniformLocation(simProg, 'u_gridSize'), GRID_SIZE);
         gl.uniform1i(gl.getUniformLocation(simProg, 'u_rule'), state.ruleId);
+        const dir = DIRECTED_DIRS[state.directedDir];
+        gl.uniform2i(gl.getUniformLocation(simProg, 'u_dir'), dir.sx, dir.sy);
+        gl.uniform1ui(gl.getUniformLocation(simProg, 'u_spread'), state.mannaSpread);
 
         const stateLoc = gl.getUniformLocation(simProg, 'u_state');
         const odoLoc = gl.getUniformLocation(simProg, 'u_odo');
@@ -2361,7 +2392,7 @@
         } else if (presetId === 'identity') {
           // Compute identity element S(6 - S(6)) on 192x192 center patch for fast crisp result
           state.ruleId = 0;
-          document.getElementById('label-rule').textContent = RULES[0].short;
+          updateRuleLabel();
           const R = 96;
           const mid = GRID_SIZE >> 1;
           for (let y = mid - R; y < mid + R; y++) {
@@ -2823,6 +2854,7 @@
               </div>
             </button>`;
           });
+          html += renderRuleSettingsHTML();
         } else if (type === 'material') {
           html = `<div class="pop-title">${L('Фактурная палитра', 'Textured palette')}</div>`;
           PALETTES.forEach((p) => {
@@ -2858,6 +2890,19 @@
         }
       }
 
+      // Settings of the current rule, shown under the rule list; BTW 4 and Hex have none (GRN-REQ-29, GRN-REQ-30)
+      function renderRuleSettingsHTML() {
+        if (state.ruleId === 3) {
+          const chips = DIRECTED_DIRS.map((d, i) => `<button id="rule-dir-${i}" class="mini-chip rule-set-chip ${i === state.directedDir ? 'selected' : ''}" data-setting="dir" data-val="${i}" title="${d.name}" aria-label="${d.name}">${d.arrow}</button>`).join('');
+          return `<div class="pop-title">${L('Направление каскада', 'Cascade direction')}</div><div class="mini-chips rule-settings">${chips}</div>`;
+        }
+        if (state.ruleId === 2) {
+          const chips = MANNA_SPREADS.map((v) => `<button id="rule-spread-${v}" class="mini-chip rule-set-chip ${v === state.mannaSpread ? 'selected' : ''}" data-setting="spread" data-val="${v}">${v}</button>`).join('');
+          return `<div class="pop-title">${L('Разброс: соседей на обрушение', 'Spread: neighbours per toppling')}</div><div class="mini-chips rule-settings">${chips}</div>`;
+        }
+        return '';
+      }
+
       function resetDropStats() {
         state.dropStats.tap = 0;
         state.dropStats.drag = 0;
@@ -2870,6 +2915,18 @@
         const resetBtn = e.target.closest('#pop-reset-stats-btn');
         if (resetBtn) {
           resetDropStats();
+          return;
+        }
+
+        const ruleChip = e.target.closest('.rule-set-chip');
+        if (ruleChip) {
+          const val = parseInt(ruleChip.dataset.val, 10);
+          if (ruleChip.dataset.setting === 'dir' && DIRECTED_DIRS[val]) state.directedDir = val;
+          if (ruleChip.dataset.setting === 'spread' && MANNA_SPREADS.includes(val)) state.mannaSpread = val;
+          popover.querySelectorAll(`.rule-set-chip[data-setting="${ruleChip.dataset.setting}"]`).forEach((c) => {
+            c.classList.toggle('selected', parseInt(c.dataset.val, 10) === val);
+          });
+          updateRuleLabel();
           return;
         }
 
@@ -2908,8 +2965,14 @@
 
         if (action === 'rule') {
           state.ruleId = parseInt(id, 10);
-          document.getElementById('label-rule').textContent = RULES[state.ruleId].short;
+          updateRuleLabel();
           if (typeof onRuleChanged === 'function') onRuleChanged(state.ruleId);
+          if (state.ruleId === 2 || state.ruleId === 3) {
+            // A rule with settings keeps the menu open, so its settings show at once
+            state.openMenu = null;
+            openMenu('rule');
+            return;
+          }
         } else if (action === 'palette') {
           applyPalette(parseInt(id, 10));
         } else if (action === 'preset') {
@@ -3402,7 +3465,7 @@
       function startBlitz() {
         if (state.ruleId !== 0) {
           state.ruleId = 0;
-          document.getElementById('label-rule').textContent = RULES[0].short;
+          updateRuleLabel();
         }
         applyPreset('blitz');
         // Zoom in so single cells can be aimed at; every tap is 1 grain
@@ -3710,6 +3773,7 @@
         gl.uniform1i(gl.getUniformLocation(dispProg, 'u_gridSize'), GRID_SIZE);
         gl.uniform1i(gl.getUniformLocation(dispProg, 'u_rule'), state.ruleId);
         gl.uniform1i(gl.getUniformLocation(dispProg, 'u_palette'), state.paletteId);
+        gl.uniform1ui(gl.getUniformLocation(dispProg, 'u_threshold'), ruleThreshold(state.ruleId));
         gl.uniform2f(gl.getUniformLocation(dispProg, 'u_resolution'), canvas.width, canvas.height);
         gl.uniform2f(gl.getUniformLocation(dispProg, 'u_cam'), state.camX, state.camY);
         gl.uniform1f(gl.getUniformLocation(dispProg, 'u_zoom'), state.zoom);
@@ -3741,7 +3805,7 @@
           let bin = '';
           for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
           sessionStorage.setItem(CARRY_KEY, JSON.stringify({
-            grid: btoa(bin), big, ruleId: state.ruleId, paletteId: state.paletteId,
+            grid: btoa(bin), big, ruleId: state.ruleId, directedDir: state.directedDir, mannaSpread: state.mannaSpread, paletteId: state.paletteId,
             dropAmount: chosenDropAmount(), dragDropAmount: state.dragDropAmount, holdDropAmount: state.holdDropAmount,
             dropStats: state.dropStats, camX: state.camX, camY: state.camY, zoom: state.zoom
           }));
@@ -3763,7 +3827,9 @@
           for (let k = 0; k + 1 < (c.big || []).length; k += 2) grid[c.big[k]] = c.big[k + 1];
           for (let i = 0; i < grid.length; i++) sum += grid[i];
           state.ruleId = RULES[c.ruleId] ? c.ruleId : 0;
-          document.getElementById('label-rule').textContent = RULES[state.ruleId].short;
+          if (DIRECTED_DIRS[c.directedDir]) state.directedDir = c.directedDir;
+          if (MANNA_SPREADS.includes(c.mannaSpread)) state.mannaSpread = c.mannaSpread;
+          updateRuleLabel();
           applyPalette(PALETTES[c.paletteId] ? c.paletteId : 0);
           setDropAmount(c.dropAmount);
           if (SUB_TOUCH_OPTIONS.some((o) => o.value === c.dragDropAmount)) state.dragDropAmount = c.dragDropAmount;
@@ -3811,7 +3877,7 @@
         '#lang-toggle-btn': [L('Переключить язык интерфейса.', 'Switch the interface language.'), 'GRN-AC-06'],
         '#sound-toggle-btn': [L('Звук зёрен и лавин: вкл или выкл.', 'Sound of grains and avalanches: on or off.'), 'GRN-AC-24'],
         '#btn-schema-toggle': [L('Следующая цветовая схема (клавиша C).', 'Next colour scheme (C key).'), 'GRN-AC-19'],
-        '#btn-rule': [L('Правило обрушения клетки: BTW 4 отдаёт по зерну 4 соседям, Гекс — 6, Манна — 2 случайным, Направленная — вниз и вправо.', 'How a full cell topples: BTW 4 gives a grain to each of 4 neighbours, Hex to 6, Manna to 2 random ones, Directed down and right.'), 'GRN-AC-09'],
+        '#btn-rule': [L('Правило обрушения клетки: BTW 4 отдаёт по зерну 4 соседям, Гекс — 6, Манна — 2 или 3 случайным (разброс), Каскад — двум соседям в выбранную сторону.', 'How a full cell topples: BTW 4 gives a grain to each of 4 neighbours, Hex to 6, Manna to 2 or 3 random ones (spread), Directed to 2 neighbours the chosen way.'), 'GRN-AC-09, GRN-AC-29, GRN-AC-30'],
         '#btn-material': [L('Палитра: 5 цветовых схем. Чем светлее клетка, тем больше в ней зёрен.', 'Palette: 5 colour schemes. The lighter a cell, the more grains it holds.'), 'GRN-AC-19'],
         '#btn-drop': [L('Сколько зёрен падает за тап: 1–128 одним нажатием, точное число до 1 000 000, а также зёрна для ведения и удержания. Клавиша G перебирает 1–128.', 'Grains per tap: 1 to 128 in one click, an exact number up to 1,000,000, and the grains for drag and hold. The G key cycles 1 to 128.'), 'GRN-AC-11, GRN-AC-12, GRN-AC-13, GRN-AC-14'],
         '#btn-preset': [L('Пресеты: заполнить поле классическим узором или очистить его.', 'Presets: fill the field with a classic pattern or clear it.'), 'GRN-AC-20']
@@ -3913,13 +3979,13 @@
           },
           unstable() {
             const g = readGrid();
-            const th = state.ruleId === 1 ? 6 : (state.ruleId >= 2 ? 2 : 4);
+            const th = ruleThreshold(state.ruleId);
             let n = 0;
             for (let i = 0; i < g.length; i++) if (g[i] >= th) n++;
             return n;
           },
           settle(maxSteps) {
-            const th = state.ruleId === 1 ? 6 : (state.ruleId >= 2 ? 2 : 4);
+            const th = ruleThreshold(state.ruleId);
             for (let done = 0; done < (maxSteps || 20000); done += 200) {
               runSimSteps(200);
               const g = readGrid();
@@ -3931,7 +3997,7 @@
           },
           state() {
             return JSON.parse(JSON.stringify({
-              ruleId: state.ruleId, paletteId: state.paletteId, panMode: state.panMode,
+              ruleId: state.ruleId, directedDir: state.directedDir, mannaSpread: state.mannaSpread, paletteId: state.paletteId, panMode: state.panMode,
               dropAmount: state.dropAmount, dragDropAmount: state.dragDropAmount, holdDropAmount: state.holdDropAmount,
               zoom: state.zoom, camX: state.camX, camY: state.camY, totalGrains: state.totalGrains, dropStats: state.dropStats,
               lang, soundEnabled
