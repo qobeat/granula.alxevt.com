@@ -1186,6 +1186,31 @@
     }
     body.lab-mode .lab-top {
       display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .lab-legend {
+      max-width: calc(100vw - 28px);
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    .lab-legend[hidden],
+    #lab-chart[hidden] {
+      display: none;
+    }
+    .lab-legend .bio-dot,
+    .bio-share .bio-dot {
+      width: 9px;
+      height: 9px;
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+    .bio-share + .bio-share {
+      margin-left: 10px;
     }
     body.lab-mode .lab-dock {
       display: inline-flex;
@@ -1448,6 +1473,7 @@
       <span id="lab-stat" class="hud-stat"></span>
       <canvas id="lab-chart" width="96" height="24"></canvas>
     </div>
+    <div id="lab-legend" class="hud-pill lab-legend" hidden></div>
   </div>
 
   <div id="game-toast" class="game-toast" role="status" aria-live="polite"></div>
@@ -4129,6 +4155,8 @@
 
       window.addEventListener('keydown', (e) => {
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        // Escape closes an open menu or panel, as a press on the field does (GRN-T-61 sweep)
+        if (e.key === 'Escape') { closeFieldOverlays(); return; }
         if (e.key === 'c' || e.key === 'C' || e.key === 'с' || e.key === 'С') {
           applyPalette(state.paletteId + 1);
         } else if (e.key === 'g' || e.key === 'G' || e.key === 'п' || e.key === 'П') {
@@ -4395,12 +4423,18 @@
         gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
         gl.texSubImage2D(gl.TEXTURE_2D, 0, x, y, 1, 1, gl.RED_INTEGER, gl.UNSIGNED_INT, one);
       }
-      function labCellRead(x, y) {
-        const one = new Uint32Array(1);
+      // Reads the state channel of a GRID region; WebGL2 guarantees only RGBA_INTEGER for integer read-back, so RED_INTEGER is not used (GRN-IN-82)
+      function labReadRegion(x0, y0, w, h) {
+        const rgba = new Uint32Array(w * h * 4);
         gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
-        gl.readPixels(x, y, 1, 1, gl.RED_INTEGER, gl.UNSIGNED_INT, one);
+        gl.readPixels(x0, y0, w, h, gl.RGBA_INTEGER, gl.UNSIGNED_INT, rgba);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-        return one[0];
+        const out = new Uint32Array(w * h);
+        for (let i = 0; i < out.length; i++) out[i] = rgba[i * 4];
+        return out;
+      }
+      function labCellRead(x, y) {
+        return labReadRegion(x, y, 1, 1)[0];
       }
       function labInRegion(x, y) {
         const r = labRuntime.region;
@@ -4519,10 +4553,7 @@
 
       function labBorderInfected() {
         const r = labRuntime.region;
-        const buf = new Uint32Array(r.w * r.h);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
-        gl.readPixels(r.x0, r.y0, r.w, r.h, gl.RED_INTEGER, gl.UNSIGNED_INT, buf);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        const buf = labReadRegion(r.x0, r.y0, r.w, r.h);
         for (let x = 0; x < r.w; x++) {
           if ((buf[x] & 15) === EPI.I || (buf[(r.h - 1) * r.w + x] & 15) === EPI.I) return true;
         }
@@ -4706,6 +4737,8 @@
       function updateLabTop() {
         if (!labRuntime.open) return;
         if (labRuntime.labId === 'colonies') { updateBioTop(); return; }
+        document.getElementById('lab-legend').hidden = true;
+        labChart.hidden = false;
         const sc = labRuntime.sc;
         const c = labRuntime.counts;
         const hh = Math.max(1, labRuntime.households);
@@ -5194,7 +5227,7 @@
         menu: [T('Выбрать другую модель или лабораторию.', 'Choose another model or Lab.'), 'GRN-AC-50']
       };
       localize(BIO_TIP);
-      const bio = { model: null, step: 0, acc: 0, lastTs: 0, paused: false, strain: BIO.C, counts: [0, 0, 0, 0], dla: null, briefed: false };
+      const bio = { model: null, step: 0, acc: 0, lastTs: 0, paused: false, strain: BIO.C, counts: [0, 0, 0, 0], dla: null, briefed: false, hist: [], multi: false };
 
       function bioRegionArray(m) {
         const G = GRID_SIZE;
@@ -5230,6 +5263,8 @@
         bio.lastTs = 0;
         bio.cpu = null;
         bio.winner = 0;
+        bio.hist = [];
+        bio.multi = false;
         bioMeasure();
       }
 
@@ -5240,10 +5275,7 @@
         const r = labRuntime.region;
         const W = r.w, H = r.h;
         if (!bio.cpu) {
-          const buf = new Uint32Array(W * H);
-          gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
-          gl.readPixels(r.x0, r.y0, W, H, gl.RED_INTEGER, gl.UNSIGNED_INT, buf);
-          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+          const buf = labReadRegion(r.x0, r.y0, W, H);
           bio.cpu = Uint8Array.from(buf, (v) => v & 15);
           bio.cpuRand = bioRng(m.seed + 7 + bio.step);
         }
@@ -5362,13 +5394,17 @@
       function bioMeasure() {
         const r = labRuntime.region;
         if (!r) return;
-        const buf = new Uint32Array(r.w * r.h);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
-        gl.readPixels(r.x0, r.y0, r.w, r.h, gl.RED_INTEGER, gl.UNSIGNED_INT, buf);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        const buf = labReadRegion(r.x0, r.y0, r.w, r.h);
         const c = [0, 0, 0, 0];
         for (let i = 0; i < buf.length; i++) { const s = buf[i] & 15; if (s < 4) c[s]++; }
         bio.counts = c;
+        // Share history of the 3 strains for the LAB bar chart
+        if (bio.model && bio.model.kind === 'rps') {
+          const n = Math.max(1, r.w * r.h);
+          const last = bio.hist[bio.hist.length - 1];
+          if (!last || last.step !== bio.step) bio.hist.push({ step: bio.step, f: [c[1] / n, c[2] / n, c[3] / n] });
+          if (bio.hist.length > 96) bio.hist.shift();
+        }
       }
 
       function bioFrame(now) {
@@ -5394,7 +5430,9 @@
         const m = bio.model;
         if (!m || m.kind !== 'rps' || labRuntime.phase !== 'bio') return;
         const alive = [1, 2, 3].filter((k) => bio.counts[k] > 0);
-        if (alive.length !== 1) return;
+        // A dish the visitor seeded with 1 strain after Clear is not a result; the stop needs 2 or more strains first
+        if (alive.length > 1) bio.multi = true;
+        if (alive.length !== 1 || !bio.multi) return;
         bio.winner = alive[0];
         bio.paused = true;
         labSetPhase('bio-done');
@@ -5461,11 +5499,41 @@
         const c = bio.counts;
         document.getElementById('lab-title').textContent = `${L('Колонии', 'Colonies')} · ${m.name}`;
         document.getElementById('lab-day').textContent = `${L('Шаг', 'Step')} ${bio.step}`;
-        document.getElementById('lab-stat').textContent = m.kind === 'rps'
-          ? `${L('Красный', 'Red')} ${bioPct(c[1])} · ${L('Синий', 'Blue')} ${bioPct(c[2])} · ${L('Жёлтый', 'Yellow')} ${bioPct(c[3])}`
-          : `${L('Клеток', 'Cells')} ${(c[1] + c[2]).toLocaleString(uiLocale())}`;
+        const stat = document.getElementById('lab-stat');
+        const legend = document.getElementById('lab-legend');
+        const dot = (k) => `<span class="bio-dot" style="background:${BIO_COLORS.rps[k]}"></span>`;
+        const names = bioStrainNames();
+        if (m.kind === 'rps') {
+          stat.innerHTML = [1, 2, 3].map((k) => `<span class="bio-share">${dot(k)}${names[k]} ${bioPct(c[k])}</span>`).join('');
+          // Legend: colour, strain and the strain it beats (Kerr et al. 2002)
+          legend.innerHTML = `${dot(1)}${L('Красный травит синего', 'Red poisons Blue')}<span class="hud-sep"></span>` +
+            `${dot(2)}${L('синий обгоняет жёлтого', 'Blue outgrows Yellow')}<span class="hud-sep"></span>` +
+            `${dot(3)}${L('жёлтый не боится яда и обгоняет красного', 'Yellow resists the poison and outgrows Red')}`;
+        } else {
+          stat.textContent = `${L('Клеток', 'Cells')} ${(c[1] + c[2]).toLocaleString(uiLocale())}`;
+        }
+        legend.hidden = m.kind !== 'rps';
+        labChart.hidden = m.kind !== 'rps';
         const ctx = labChart.getContext('2d');
-        ctx.clearRect(0, 0, labChart.width, labChart.height);
+        const W = labChart.width, H = labChart.height;
+        ctx.clearRect(0, 0, W, H);
+        if (m.kind !== 'rps' || bio.hist.length < 2) return;
+        // Shares of the 3 strains over the last 96 measures, one line per strain
+        for (let k = 0; k < 3; k++) {
+          ctx.strokeStyle = BIO_COLORS.rps[k + 1];
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          bio.hist.forEach((h, i) => {
+            const x = (i / (bio.hist.length - 1)) * (W - 2) + 1;
+            const y = H - 1 - h.f[k] * (H - 2);
+            if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+          });
+          ctx.stroke();
+        }
+      }
+
+      function bioStrainNames() {
+        return { 1: L('Красный', 'Red'), 2: L('Синий', 'Blue'), 3: L('Жёлтый', 'Yellow') };
       }
 
       function renderBioCard() {
@@ -5475,7 +5543,7 @@
         labCard.setAttribute('aria-hidden', show ? 'false' : 'true');
         if (!show) return;
         if (labRuntime.phase === 'bio-done') {
-          const names = { 1: L('красный', 'red'), 2: L('синий', 'blue'), 3: L('жёлтый', 'yellow') };
+          const names = { 1: L('красный', 'red'), 2: L('синий', 'blue'), 3: L('жёлтый', 'yellow') }; // lower case inside the sentence
           labCard.innerHTML = `<div class="lab-card-kicker">${L('Колонии', 'Colonies')} · ${L('Итог', 'Result')}</div><div class="lab-card-title">${esc(m.name)}</div>` +
             `<div class="lab-card-body"><p>${L('Остался один штамм', 'One strain is left')}: <b>${names[bio.winner]}</b>, ${L('шаг', 'step')} ${bio.step}.</p><p>${esc(m.lesson)}</p></div>` +
             `<div class="lab-card-actions"><button id="bio-again" class="lab-btn primary" type="button">${L('Ещё раз', 'Again')}</button>` +
@@ -5534,6 +5602,9 @@
         if (bio.dla) { bio.dla.grid.fill(0); bio.dla.n = 0; bio.dla.rMax = 1; bio.dla.walker = null; bio.dla.recent = []; }
         bio.cpu = null;
         bio.step = 0;
+        bio.winner = 0;
+        bio.hist = [];
+        bio.multi = false;
         bioMeasure();
         updateBioTop();
       }
