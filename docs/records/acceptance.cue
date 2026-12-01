@@ -53,8 +53,8 @@ criteria: "GRN-AC-03": {
 }
 criteria: "GRN-AC-04": {
 	"owner-ref": "GRN-REQ-04", "source-refs": ["GRN-REQ-04", "GRN-IN-10"]
-	inputs: ["Presets > Empty field", "drop menu chip 128", "then drop menu chip 1, one click 60 px left of the centre and 6 rapid clicks 4 px apart"]
-	action:            "Click the centre with 128; wait for the .aval-pop element and an XP rise; read game(). Clear, choose 1, click once on an empty CELL and read the pop; click 6 times as fast as possible and read XP before and after."
+	inputs: ["Presets > Empty field", "drop menu chip 128", "then drop menu chip 1, one click 60 px left of the centre, 2 clicks on other empty CELLS and 6 rapid clicks 4 px apart"]
+	action:            "Click the centre with 128; wait for the .aval-pop element and an XP rise; read game(). Clear, choose 1, click once on an empty CELL and read the pop; click 2 other empty CELLS, so a First spark mission reward falls before the measure; click 6 times as fast as possible and read XP before and after."
 	"expected-result": "PASS when the AVALANCHE pop reads Avalanche: N topplings with a second line +X XP, bestAvalanche exceeds 32, XP rose by at least 2, the empty-CELL tap pops +1 grain · no avalanche, and the 6 clicks gave at most ceil(seconds/0.7)+1 XP. FAIL otherwise."
 }
 criteria: "GRN-AC-05": {
@@ -164,8 +164,8 @@ criteria: "GRN-AC-21": {
 }
 criteria: "GRN-AC-22": {
 	"owner-ref": "GRN-REQ-22"
-	inputs: ["drop menu chip 64", "Blitz tab Start", "drop menu chip 16 during BLITZ", "13 clicks near the centre", "__granulaTest.setBlitzEnd(0)", "Start and Stop"]
-	action:            "Click chip 64; start BLITZ; read rule, zoom and label; click chip 16; click once reading totalGrains; click 12 more; end the timer; read game(), dropAmount and label; start and stop again; read dropAmount."
+	inputs: ["drop menu chip 64", "Blitz tab Start", "__granulaTest.setBlitzEnd(600000)", "drop menu chip 16 during BLITZ", "13 clicks near the centre", "__granulaTest.setBlitzEnd(0)", "Start and Stop"]
+	action:            "Click chip 64; start BLITZ and hold its timer 10 min away; read rule, zoom and label; click chip 16; click once reading totalGrains; click 12 more; end the timer; read game(), dropAmount and label; start again holding the timer, stop; read dropAmount."
 	"expected-result": "PASS when BLITZ runs under BTW 4 at zoom 3.2 with label +1 that chip 16 does not change, one click adds 1 GRAIN, the end records bestBlitz at least the score and sets amount 16 (label +16), and Stop ends a running BLITZ with amount 16. FAIL otherwise."
 }
 criteria: "GRN-AC-23": {
@@ -213,30 +213,33 @@ criteria: "GRN-VAL-AC01": {
 	"evidence-required": "The OWNER's report recorded as a #CHECK_RESULT in docs/records/validations.cue."
 }
 
-let C = "docs/contracts/product-contract.txt 0.0.5"
+let C = "docs/contracts/product-contract.txt 0.0.6"
 let REQ_O1 = ["01", "02", "03", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "26", "27", "28"]
 let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
-// Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5).
+// Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5). Run-4: the criteria of RUN4 on patch 1.3.1 candidate 5f3376b
+// (checks.cue run-4); the other criteria keep their run-3 checks, since 1.3.1 changes none of the code they exercise.
+let RUN4 = ["01", "02", "04", "05", "06", "09", "10", "11", "13", "14", "15", "19", "21", "22", "26", "27", "28"]
+let RUN = {for n in list.Concat([REQ_O1, REQ_O2]) {"\(n)": [if list.Contains(RUN4, n) {"run-4"}, "run-3"][0]}}
 
 acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 	"contract-ref":  C
 	"scope-ref":     "GRN-SCOPE-ACCEPTANCE"
 	"acceptance-refs": []
 	"activation-conditions": ["VALIDATION GRN-VAL-AC01 by the OWNER"]
-	"candidate-ref":         "qobeat/granula.alxevt.com@fd27678a4819dffbc797590fc634db9ee6f57d3b"
+	"candidate-ref":         "qobeat/granula.alxevt.com@5f3376b81ae4f3691d7815b0762574d157297b1e"
 }
 acceptanceIndex: "GRN-ACC-01": {
 	"capability-ref": "simulation"
-	"check-refs": [for n in REQ_O1 {"GRN-AC-\(n)/run-3"}]
+	"check-refs": [for n in REQ_O1 {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-4 on 5f3376b and run-3 on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
 	"criteria-refs": list.Concat([[for n in REQ_O1 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-02": {
 	"capability-ref": "game-layer"
-	"check-refs": [for n in REQ_O2 {"GRN-AC-\(n)/run-3"}]
+	"check-refs": [for n in REQ_O2 {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-4 on 5f3376b and run-3 on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
 	"criteria-refs": list.Concat([[for n in REQ_O2 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-03": {

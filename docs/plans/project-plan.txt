@@ -22,10 +22,10 @@ Tag: GRN-PLAN-01
   target-ref: product-contract.txt SECTION 02 PROJECT target
   phase-refs: GRN-PH-1 to GRN-PH-9
   milestone-refs: GRN-M-1 to GRN-M-8
-  allocation-refs: GRN-PA-01 to GRN-PA-54
+  allocation-refs: GRN-PA-01 to GRN-PA-57
   dependency-refs: GRN-PD-01 to GRN-PD-05
   source-refs: OWNER GRN-IN-01 to GRN-IN-03, GRN-IN-07, GRN-IN-08, GRN-IN-19, GRN-IN-20, GRN-IN-22, GRN-IN-23, GRN-IN-33 to GRN-IN-36,
-    GRN-IN-40 to GRN-IN-55, GRN-IN-60 to GRN-IN-79
+    GRN-IN-40 to GRN-IN-55, GRN-IN-60 to GRN-IN-82
 
 SECTION 03: PHASES
 Common: plan-ref GRN-PLAN-01. task-refs is derived from ALLOCATIONS and milestone-refs from MILESTONES.
@@ -79,7 +79,7 @@ Tag: GRN-PH-6
     OWNER GRN-IN-75, GRN-IN-78; it absorbs GRN-PH-8).
   entry-criteria-refs: GRN-M-8; GRN-PD-04; GRN-PD-05
   exit-criteria-refs: GRN-M-6
-  task-refs: GRN-T-24; GRN-T-26; GRN-T-27; GRN-T-28; GRN-T-29; GRN-T-30; GRN-T-42; GRN-T-43; GRN-T-53
+  task-refs: GRN-T-24; GRN-T-26; GRN-T-27; GRN-T-28; GRN-T-29; GRN-T-30; GRN-T-42; GRN-T-43; GRN-T-53; GRN-T-55; GRN-T-56; GRN-T-57
   milestone-refs: GRN-M-6
 Tag: GRN-PH-7
   name: Labs
@@ -156,6 +156,9 @@ Common: plan-ref GRN-PLAN-01; resource-refs []; source-ref: the intent-id of the
 | GRN-PA-51 | GRN-T-51 | GRN-PH-9 | DEVELOPER |
 | GRN-PA-52 | GRN-T-52 | GRN-PH-9 | PM |
 | GRN-PA-54 | GRN-T-54 | GRN-PH-9 | DEVELOPER |
+| GRN-PA-55 | GRN-T-55 | GRN-PH-6 | DEVELOPER |
+| GRN-PA-56 | GRN-T-56 | GRN-PH-6 | DEVELOPER |
+| GRN-PA-57 | GRN-T-57 | GRN-PH-6 | DEVELOPER |
 | GRN-PA-53 | GRN-T-53 | GRN-PH-6 | DEV-LEAD |
 | GRN-PA-32 | GRN-T-32 | GRN-PH-7 | DEVELOPER |
 | GRN-PA-33 | GRN-T-33 | GRN-PH-7 | DEVELOPER |

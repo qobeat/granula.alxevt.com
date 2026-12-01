@@ -451,6 +451,30 @@ Tag: GRN-T-54
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-79
+Tag: GRN-T-55
+  endtime: ""
+  state: in progress
+  directive: Calm the Colonies flask: stop or slow it when one strain is left, say who won and why, and explain what a blink means (THREAD TH-1).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-80, GRN-IN-82
+Tag: GRN-T-56
+  endtime: ""
+  state: in progress
+  directive: Make the LAB controls and models work on iPad WebKit (DuckDuckGo, Safari) as on Windows (THREAD TH-1).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-80, GRN-IN-81
+Tag: GRN-T-57
+  endtime: ""
+  state: in progress
+  directive: Add a Clear control that resets the field to an empty board and keeps the rule (THREAD TH-1).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-05
+  intent-id: GRN-IN-80
 Tag: GRN-T-53
   endtime: ""
   state: null

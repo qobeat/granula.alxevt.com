@@ -154,3 +154,9 @@ GRN-IN-77 2026-12-01T13:47:33Z "drop menu up, pattern / palette menu down , both
 GRN-IN-78 2026-12-01T13:49:22Z "you have two threads. you can split work between them the TH1 must work on release TH2 on patch , set the goals and
   tasks accordingly. maintain threads ledger in the docs/plan".
 GRN-IN-79 2026-12-01T14:11:00Z, to the proposal to rename the Directed rule, "yes rename to разряд или молния".
+GRN-IN-80 2026-12-01T15:13:32Z, with an iPad screen video of the staging Colonies LAB, "check the behavior on video, it looks strange
+  on ipad duckduckgo rule changes do noting, while in  windows browser they change the board
+  we need button reset that will reset to empty board".
+GRN-IN-81 2026-12-01T15:13:47Z "the problem with ddg on ipad was in prev version too".
+GRN-IN-82 2026-12-01T15:15:43Z "i reported three different issues, the first line shows very frequent blinking of the screen which is noisy behavior
+  not clear what it represents".
