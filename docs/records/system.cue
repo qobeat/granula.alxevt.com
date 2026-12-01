@@ -1,11 +1,13 @@
 package gmdefinitions
 
+import "list"
+
 // GRN SYSTEM records bound by system-contract.txt (SCOPE_DESCRIPTION, DESIGN, ALLOCATION, ADR, ARCHETYPE, STANDARD_USE, PATTERN_USE)
 // and system-components.txt (SCOPE_DESCRIPTION, COMPONENT, COMPONENT_SPEC, INTERFACE, DATA_CONTRACT). Deployment values: project-contract.txt DEPLOYMENT.
 
 scopes: "GRN-SCOPE-SYSTEM": #SCOPE_DESCRIPTION & {
 	"scope-id": "GRN-SCOPE-SYSTEM"
-	purpose:    "Realize GRN-REQ-01 to GRN-REQ-28 as one static SITE behind one Cloudflare WORKER per environment."
+	purpose:    "Realize GRN-REQ-01 to GRN-REQ-30 as one static SITE behind one Cloudflare WORKER per environment."
 	"in-scope": ["public/", "wrangler.toml", "the WORKERS, Workers Builds triggers and custom domains of project-contract.txt DEPLOYMENT"]
 	"out-of-scope": ["server-side code", "accounts", "analytics", "third-party RESOURCES"]
 	actors: ["ARCHITECT (owning ROLE)", "DEV-LEAD", "REVIEWER"]
@@ -49,7 +51,7 @@ standards: "STD-25010": {
 	"applicable-content": "Functional suitability, interaction capability, compatibility, reliability, security and maintainability characteristics."
 	"local-rule-refs": ["docs/records/requirements.cue iso-rationale"]
 	rationale:          "Each GRN REQUIREMENT names the quality characteristic it serves."
-	"assessment-scope": "GRN-REQ-01 to GRN-REQ-28."
+	"assessment-scope": "GRN-REQ-01 to GRN-REQ-30 and GRN-REQ-40 to GRN-REQ-53."
 	limits:             "No threshold beyond the GRN criteria; no conformity claim."
 }
 
@@ -75,15 +77,15 @@ patterns: "AZ-DESPAT:gatekeeper": {
 
 design: "GRN-DESIGN-01": #SYSTEM_DESIGN & {
 	id: "GRN-DESIGN-01", revision: "0.0.3", "scope-ref": SYS
-	purpose:          "Realize GRN-REQ-01 to GRN-REQ-28 as one static SITE behind one Cloudflare WORKER."
+	purpose:          "Realize GRN-REQ-01 to GRN-REQ-30 as one static SITE behind one Cloudflare WORKER."
 	"design-summary": "public/index.html is one page FILE holding its CSS, HTML and an IIFE script. The GRID lives in two R32UI textures ping-ponged by an integer fragment shader that also counts TOPPLES in an odometer texture; a reduce pass reads AVALANCHE activity back every 3 frames; a display shader draws tiers and toppling colours of the PALETTE. The GAME LAYER, i18n and the Web Audio synth run in the same script; GAME STATE persists in localStorage. The WORKER serves public/ without a script."
 	"model-refs": ["docs/contracts/product-model.txt"]
 	"archetype-ref": "GRN-ARCH-01"
 	"component-refs": ["GRN-COMP-01", "GRN-COMP-02", "GRN-COMP-03"]
 	"interface-refs": ["GRN-IF-01", "GRN-IF-02", "GRN-IF-03"]
-	"data-contract-refs": ["GRN-DC-01", "GRN-DC-02"]
+	"data-contract-refs": ["GRN-DC-01", "GRN-DC-02", "GRN-DC-03", "GRN-DC-04", "GRN-DC-05"]
 	"allocation-refs": [for k, _ in allocations {k}]
-	"adr-refs": ["GRN-ADR-01", "GRN-ADR-02", "GRN-ADR-03", "GRN-ADR-04"]
+	"adr-refs": ["GRN-ADR-01", "GRN-ADR-02", "GRN-ADR-03", "GRN-ADR-04", "GRN-ADR-05", "GRN-ADR-10"]
 	"implementation-refs": ["public/index.html", "public/_headers", "wrangler.toml"]
 	"source-refs": ["docs/contracts/product-contract.txt", "OWNER GRN-IN-01"]
 }
@@ -98,9 +100,27 @@ archetypes: "GRN-ARCH-01": #ARCHETYPE_BINDING & {
 	"source-refs": ["https://learn.microsoft.com/en-us/azure/architecture/patterns/static-content-hosting"]
 }
 
-let PAGE = ["01", "02", "03", "04", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28"]
-allocations: [ID=string]: #DESIGN_ALLOCATION & {id: ID, revision: "0.0.3", rationale: *"The page implements every visitor-facing behaviour (GRN-ADR-01)." | string}
+let PAGE = ["01", "02", "03", "04", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30"]
+let LABS = ["40", "41", "42", "43", "44", "45", "46", "47", "50", "51", "52", "53"]
+let PAGE15 = ["48", "49", "54"]
+allocations: [ID=string]: #DESIGN_ALLOCATION & {id: ID, revision: *"0.0.3" | string, rationale: *"The page implements every visitor-facing behaviour (GRN-ADR-01)." | string}
 allocations: {
+	for n in LABS {
+		"GRN-ALLOC-\(n)": {
+			revision: "0.0.1", "requirement-ref": "GRN-REQ-\(n)", "target-ref": "GRN-COMP-01", "target-file-type": "SYSTEM_COMPONENTS"
+			contribution: "The LABS section of public/index.html realizes the behaviour on the GRID textures.", rationale: "GRN-ADR-10."
+			"criterion-refs": ["GRN-AC-\(n)"]
+			"source-refs": ["docs/records/requirements.cue GRN-REQ-\(n)"]
+		}
+	}
+	for n in PAGE15 {
+		"GRN-ALLOC-\(n)": {
+			revision: "0.0.1", "requirement-ref": "GRN-REQ-\(n)", "target-ref": "GRN-COMP-01", "target-file-type": "SYSTEM_COMPONENTS"
+			contribution: "public/index.html realizes the behaviour on the GRID textures and the reduction."
+			"criterion-refs": ["GRN-AC-\(n)"]
+			"source-refs": ["docs/records/requirements.cue GRN-REQ-\(n)"]
+		}
+	}
 	for n in PAGE {
 		"GRN-ALLOC-\(n)": {
 			"requirement-ref": "GRN-REQ-\(n)", "target-ref": "GRN-COMP-01", "target-file-type": "SYSTEM_COMPONENTS"
@@ -126,7 +146,7 @@ allocations: {
 	}
 }
 
-adrs: [ID=string]: #ADR & {id: ID, revision: "0.0.2", "scope-ref": SYS, "lifecycle-state": "PROPOSED", "neutral-consequences": [...]}
+adrs: [ID=string]: #ADR & {id: ID, revision: *"0.0.2" | string, "scope-ref": SYS, "lifecycle-state": "PROPOSED", "neutral-consequences": [...]}
 adrs: "GRN-ADR-01": {
 	title: "Static assets only", context: "The OWNER's site pack is one HTML page FILE holding its CSS and script."
 	decision:  "Serve the SITE as Workers static assets with no Worker script; keep the page one FILE with zero dependencies."
@@ -167,13 +187,35 @@ adrs: "GRN-ADR-04": {
 	"decided-at": "2026-12-01T02:09:24Z", "decided-by": "OWNER", "decision-evidence-ref": "OWNER GRN-IN-07; PR #2 merge 40ac55f"
 	"source-refs": ["OWNER GRN-IN-07", "qobeat/lichess.alxevt.com wrangler.jsonc env.staging", "MF-PRACTICE:bliki/DeploymentPipeline"], "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-08"
 }
+adrs: "GRN-ADR-05": {
+	revision: "0.0.1", title: "Per-rule settings registry", context: "The OWNER asked for a direction control of the Directed rule and for other TOPPLE RULES to get their own controls."
+	decision:  "Keep one RULE_SETTINGS table keyed by TOPPLE RULE id; each entry names a state key, its chip values and labels. The Rule menu renders the chips of the chosen rule, the shaders read the values as uniforms (u_dir, u_spread, u_threshold), and the language carry keeps them."
+	rationale: "A further rule control is one table entry, with no new menu code. RATIONALE-BASIS: FEASIBLE, NECESSARY (OWNER GRN-IN-32 \"other modes may also have own controls - architect/design this and implement properly\"); SWEBOK:software-design; ISO/IEC 25010:2023 maintainability: modifiability; no AZ-DESPAT or EIP-DESPAT fits a table inside one page FILE."
+	alternatives: ["A hand-written control per rule in the menu code.", "A separate settings panel outside the Rule menu."]
+	"positive-consequences": ["Settings sit next to the rule they change.", "One code path validates and applies every setting."], "negative-consequences": ["A setting with no chip form (a free number) needs a new control kind."]
+	"requirement-refs": ["GRN-REQ-29", "GRN-REQ-30"], "component-refs": ["GRN-COMP-01"]
+	"source-refs": ["OWNER GRN-IN-32"], "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-12"
+}
 
-components: [ID=string]: #COMPONENT & {id: ID, revision: "0.0.3", "design-ref": "GRN-DESIGN-01"}
+adrs: "GRN-ADR-10": {
+	revision: "0.0.1"
+	title: "LAB MODELS run on the GRID textures of the page", context: "The OWNER approved four LABS of real-life problems (GRN-IN-40); each needs a MODEL stepped and drawn on a lattice."
+	decision:  "Run each LAB MODEL as its own step, count and display shaders on the GRID and odometer textures of the page, inside a centred region; save the SANDBOX GRID and camera when a LAB opens and restore them on Exit; keep SCENARIOS as data in the page."
+	rationale: "The page already owns a 512x512 GPU lattice, its reduce pass and camera, so a LAB adds shaders, not a second engine. RATIONALE-BASIS: FEASIBLE, NECESSARY (OWNER GRN-IN-36 \"design modes so we can investigate real-life problems\"; GRN-IN-40 approval of the four LABS); MF-PRACTICE:bliki/Yagni; ISO/IEC 25010:2023 maintainability; no DESPAT fits an in-page simulation choice (GM ADAPTATIONS)."
+	alternatives: ["A separate page per LAB.", "A CPU simulation in JavaScript."]
+	"positive-consequences": ["One FILE and one deploy; regions up to 512x512 step at frame rate."], "negative-consequences": ["public/index.html grows; a LAB and the SANDBOX cannot run at once."]
+	"requirement-refs": ["GRN-REQ-40", "GRN-REQ-42", "GRN-REQ-46"], "component-refs": ["GRN-COMP-01"]
+	"decided-at": "2026-12-01T11:53:16Z", "decided-by": "OWNER", "decision-evidence-ref": "OWNER GRN-IN-40"
+	"source-refs": ["OWNER GRN-IN-36", "OWNER GRN-IN-40", "MF-PRACTICE:bliki/Yagni"], "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
+}
+
+components: [ID=string]: #COMPONENT & {id: ID, revision: *"0.0.3" | string, "design-ref": "GRN-DESIGN-01"}
 components: "GRN-COMP-01": {
-	name: "Simulator page", purpose: "Simulate, render and gamify the sandpile in the browser."
-	responsibility: "GRID textures, simulation, odometer and reduce shaders; display shader with PALETTES; DROP, zoom and pan input; menus; PRESETS; GAME LAYER; i18n; Web Audio synth."
+	revision: "0.0.5"
+	name: "Simulator page", purpose: "Simulate, render and gamify the sandpile and the LABS in the browser."
+	responsibility: "GRID textures, simulation, odometer and reduce shaders; display shader with PALETTES; DROP, zoom and pan input; menus; PRESETS; GAME LAYER; LABS with their MODEL shaders, SCENARIOS and LAB SANDBOX; i18n; Web Audio synth."
 	"spec-refs": ["GRN-SPEC-01"], "provided-interface-refs": ["GRN-IF-01", "GRN-IF-03"], "required-interface-refs": []
-	"data-contract-refs": ["GRN-DC-01", "GRN-DC-02"], "implementation-refs": ["public/index.html"], "source-refs": ["GRN-DESIGN-01"]
+	"data-contract-refs": ["GRN-DC-01", "GRN-DC-02", "GRN-DC-03", "GRN-DC-04", "GRN-DC-05"], "implementation-refs": ["public/index.html"], "source-refs": ["GRN-DESIGN-01"]
 }
 components: "GRN-COMP-02": {
 	name: "Static asset set", purpose: "Supply the edge with the FILES and headers of the SITE."
@@ -188,13 +230,14 @@ components: "GRN-COMP-03": {
 	"implementation-refs": ["wrangler.toml", "docs/contracts/project-contract.txt DEPLOYMENT"], "source-refs": ["GRN-DESIGN-01"]
 }
 
-specs: [ID=string]: #COMPONENT_SPEC & {id: ID, revision: "0.0.3", "behaviour-model-refs": ["docs/contracts/product-model.txt"], "operating-condition-refs": ["\(SYS) environment"]}
+specs: [ID=string]: #COMPONENT_SPEC & {id: ID, revision: *"0.0.3" | string, "behaviour-model-refs": ["docs/contracts/product-model.txt"], "operating-condition-refs": ["\(SYS) environment"]}
 specs: "GRN-SPEC-01": {
+	revision: "0.0.5"
 	"component-ref": "GRN-COMP-01", purpose: "Specify the page against its allocated requirements."
-	"requirement-refs": [for n in PAGE {"GRN-REQ-\(n)"}], "allocation-refs": [for n in PAGE {"GRN-ALLOC-\(n)"}]
+	"requirement-refs": [for n in list.Concat([PAGE, PAGE15, LABS]) {"GRN-REQ-\(n)"}], "allocation-refs": [for n in list.Concat([PAGE, PAGE15, LABS]) {"GRN-ALLOC-\(n)"}]
 	"satisfaction-boundary": "Behaviour inside a WebGL2 browser tab; the GPU driver and the browser are outside."
-	"interface-refs": ["GRN-IF-01", "GRN-IF-03"], "data-contract-refs": ["GRN-DC-01", "GRN-DC-02"]
-	"verification-case-refs": [for n in PAGE {"GRN-AC-\(n)"}], "implementation-refs": ["public/index.html"], "source-refs": ["GRN-DESIGN-01"]
+	"interface-refs": ["GRN-IF-01", "GRN-IF-03"], "data-contract-refs": ["GRN-DC-01", "GRN-DC-02", "GRN-DC-03", "GRN-DC-04", "GRN-DC-05"]
+	"verification-case-refs": [for n in list.Concat([PAGE, PAGE15, LABS]) {"GRN-AC-\(n)"}], "implementation-refs": ["public/index.html"], "source-refs": ["GRN-DESIGN-01"]
 }
 specs: "GRN-SPEC-02": {
 	"component-ref": "GRN-COMP-02", purpose: "Specify the asset set and headers."
@@ -209,12 +252,13 @@ specs: "GRN-SPEC-03": {
 	"verification-case-refs": ["GRN-AC-07", "GRN-AC-08"], "implementation-refs": ["wrangler.toml"], "source-refs": ["GRN-ADR-02", "GRN-ADR-04"]
 }
 
-interfaces: [ID=string]: #INTERFACE & {id: ID, revision: "0.0.2", "compatibility-policy-ref": *"Breaking change needs a new REQUIREMENT revision with PO APPROVAL." | string}
+interfaces: [ID=string]: #INTERFACE & {id: ID, revision: *"0.0.2" | string, "compatibility-policy-ref": *"Breaking change needs a new REQUIREMENT revision with PO APPROVAL." | string}
 interfaces: "GRN-IF-01": {
 	name: "Visitor controls", "owner-component-ref": "GRN-COMP-01", direction: "INBOUND"
 	purpose:   "Let a visitor drive the simulation."
 	operation: "Pointer, touch, wheel and keyboard events on the canvas, dock, quick bar, rail, HUD and game panel; URL query lang."
-	"input-contract-refs": ["docs/records/requirements.cue GRN-REQ-02, GRN-REQ-09 to GRN-REQ-28"], "output-contract-refs": ["rendered canvas and DOM"], "error-contract-refs": ["GRN-REQ-05 no-WebGL2 notice"]
+	revision: "0.0.4"
+	"input-contract-refs": ["docs/records/requirements.cue GRN-REQ-02, GRN-REQ-09 to GRN-REQ-30, GRN-REQ-40 to GRN-REQ-53"], "output-contract-refs": ["rendered canvas and DOM"], "error-contract-refs": ["GRN-REQ-05 no-WebGL2 notice"]
 	"source-refs": ["GRN-DESIGN-01"]
 }
 interfaces: "GRN-IF-02": {
@@ -226,8 +270,9 @@ interfaces: "GRN-IF-02": {
 }
 interfaces: "GRN-IF-03": {
 	name: "Acceptance observation hook", "owner-component-ref": "GRN-COMP-01", direction: "OUTBOUND"
-	purpose:   "Expose state to criterion runs: cell, gridSum, unstable, state, game, palettes and cellToClient only read; settle runs the simulation; setBlitzEnd moves the BLITZ end."
-	operation: "With ?test in the URL, window.__granulaTest offers cell, gridSum, unstable, settle, state, game, palettes, cellToClient and setBlitzEnd; without ?test it is absent."
+	revision: "0.0.4"
+	purpose:   "Expose state to criterion runs: cell, gridSum, occupied, unstable, state, game, palettes, cellToClient, lab, labCell, labCellToClient, bio and labProgress only read; bioRun advances a Colonies MODEL; settle runs the simulation; setBlitzEnd moves the BLITZ end; labRun runs LAB days without frames."
+	operation: "With ?test in the URL, window.__granulaTest offers cell, gridSum, occupied, unstable, settle, state, game, palettes, cellToClient, setBlitzEnd, lab, labCell, labCellToClient, labRun, bio, bioRun and labProgress; without ?test it is absent."
 	"input-contract-refs": ["URL query test"], "output-contract-refs": ["docs/records/acceptance.cue criteria actions"], "error-contract-refs": []
 	"source-refs": ["OWNER GRN-IN-19"]
 }
@@ -254,4 +299,20 @@ dataContracts: "GRN-DC-03": {
 	"record-type-refs": ["CARRY_KEY"], "semantic-rule-refs": ["GRN-REQ-06"]
 	"producer-refs": ["GRN-COMP-01 saveLangCarry"], "consumer-refs": ["GRN-COMP-01 restoreLangCarry"]
 	"source-refs": ["GRN-REQ-06", "OWNER GRN-IN-30"]
+}
+dataContracts: "GRN-DC-04": {
+	revision: "0.0.1"
+	name: "LAB progress", purpose: "Keep the best stars and score of each SCENARIO across visits."
+	"schema-ref": "public/index.html labProgress under key granula_labs_v1: {v: 1, stars: {scenarioId: 0 to 3}, best: {scenarioId: score}}"
+	"record-type-refs": ["LAB_STORAGE_KEY"], "semantic-rule-refs": ["GRN-REQ-47"]
+	"producer-refs": ["GRN-COMP-01 saveLabProgress"], "consumer-refs": ["GRN-COMP-01 renderLabsMenuHTML"]
+	"source-refs": ["GRN-REQ-47", "OWNER GRN-IN-40"]
+}
+dataContracts: "GRN-DC-05": {
+	revision: "0.0.1"
+	name: "GRID size", purpose: "Keep the chosen GRID side across visits."
+	"schema-ref": "public/index.html under key granula_grid_v1: one of 256, 512, 1024, 2048 as a decimal string; a missing or not allowed value gives 512"
+	"record-type-refs": ["GRID_STORAGE_KEY"], "semantic-rule-refs": ["GRN-REQ-49"]
+	"producer-refs": ["GRN-COMP-01 setGridSize"], "consumer-refs": ["GRN-COMP-01 page start"]
+	"source-refs": ["GRN-REQ-49", "OWNER GRN-IN-64"]
 }

@@ -4,14 +4,13 @@ Each section indexes its records (gm RECORD_INDEX_ENTRY); a record is defined on
 
 SECTION 01: FILE METADATA
   file-id: GRN-PRODUCT-CONTRACT
-  file-version: 0.0.6
+  file-version: 0.0.10
   project-id: GRN
   file-purpose: Index the GRN NEED, OBJECTIVES, REQUIREMENTS hierarchy and PRODUCT-CAPABILITIES of requirements.cue.
   file-type: PRODUCT_CONTRACT
-  normative-sources: OWNER GRN-IN-01 to GRN-IN-23, GRN-IN-47, GRN-IN-50, GRN-IN-64, GRN-IN-65, GRN-IN-71 to GRN-IN-73, GRN-IN-76, GRN-IN-77;
-    project-contract.txt
+  normative-sources: OWNER GRN-IN-01 to GRN-IN-32, GRN-IN-36, GRN-IN-40, GRN-IN-41 to GRN-IN-46, GRN-IN-52, GRN-IN-55, GRN-IN-62 to GRN-IN-64, GRN-IN-80; project-contract.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-17
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-23
 
 SECTION 02: PROJECT
   project-id: GRN
@@ -24,10 +23,10 @@ SECTION 02: PROJECT
 Stable 1.1.0 is project.cue baseline GRN-BL-1.1. Deployment of these versions: project-contract.txt SECTION 05.
 
 SECTION 03: NEED
-GRN-NEED-01 (gm #NEED, requirements.cue need, revision 0.0.1): the root of the OBJECTIVES of SECTION 04; statement and lifecycle in the record.
+GRN-NEED-01 (gm #NEED, requirements.cue need, revision 0.0.3): the root of the OBJECTIVES of SECTION 04; statement and lifecycle in the record.
 
 SECTION 04: OBJECTIVES
-requirements.cue objectives (gm #OBJECTIVE), revision 0.0.1: GRN-O1, GRN-O2 and GRN-O3, realized as the capabilities of SECTION 06.
+requirements.cue objectives (gm #OBJECTIVE): GRN-O1, GRN-O2 and GRN-O3 (revision 0.0.2), GRN-O4 LABS (0.0.2); capabilities: SECTION 06.
 Each is the root-goal of its REQUIREMENTS in SECTION 05; statement, criteria and lifecycle in the record.
 
 SECTION 05: REQUIREMENTS
@@ -46,7 +45,7 @@ The table shows id, slug, parent-id and root-type read-only. Criteria: product-a
 | GRN-REQ-09 | rule-menu | GRN-O1 | PRODUCT |
 | GRN-REQ-10 | always-running | GRN-O1 | PRODUCT |
 | GRN-REQ-11 | menu-amounts | GRN-O1 | PRODUCT |
-| GRN-REQ-12 | drop-menu-amount | GRN-O1 | PRODUCT |
+| GRN-REQ-12 | touch-off | GRN-O1 | PRODUCT |
 | GRN-REQ-13 | drag-pour | GRN-O1 | PRODUCT |
 | GRN-REQ-14 | hold-pour | GRN-O1 | PRODUCT |
 | GRN-REQ-15 | drop-counter | GRN-O1 | PRODUCT |
@@ -63,9 +62,26 @@ The table shows id, slug, parent-id and root-type read-only. Criteria: product-a
 | GRN-REQ-26 | cell-inspector | GRN-O1 | PRODUCT |
 | GRN-REQ-27 | control-hints | GRN-O1 | PRODUCT |
 | GRN-REQ-28 | control-layout | GRN-O1 | PRODUCT |
+| GRN-REQ-29 | directed-direction | GRN-O1 | PRODUCT |
+| GRN-REQ-30 | manna-spread | GRN-O1 | PRODUCT |
+| GRN-REQ-40 | lab-menu | GRN-O4 | PRODUCT |
+| GRN-REQ-41 | scenario-flow | GRN-O4 | PRODUCT |
+| GRN-REQ-42 | outbreak-rule | GRN-O4 | PRODUCT |
+| GRN-REQ-43 | outbreak-tools | GRN-O4 | PRODUCT |
+| GRN-REQ-44 | outbreak-scenarios | GRN-O4 | PRODUCT |
+| GRN-REQ-45 | outbreak-sandbox | GRN-O4 | PRODUCT |
+| GRN-REQ-46 | lab-measures | GRN-O4 | PRODUCT |
+| GRN-REQ-47 | lab-progress | GRN-O4 | PRODUCT |
+| GRN-REQ-48 | occupied-share | GRN-O1 | PRODUCT |
+| GRN-REQ-49 | grid-size | GRN-O1 | PRODUCT |
+| GRN-REQ-50 | colonies-lab | GRN-O4 | PRODUCT |
+| GRN-REQ-51 | rps-strains | GRN-O4 | PRODUCT |
+| GRN-REQ-52 | eden-growth | GRN-O4 | PRODUCT |
+| GRN-REQ-53 | dla-growth | GRN-O4 | PRODUCT |
+| GRN-REQ-54 | clear-field | GRN-O1 | PRODUCT |
 
 SECTION 06: PRODUCT-CAPABILITIES
-requirements.cue capabilities (gm #PRODUCT_CAPABILITY): simulation (GRN-O1), game-layer (GRN-O2), delivery (GRN-O3).
+requirements.cue capabilities (gm #PRODUCT_CAPABILITY): simulation (GRN-O1), game-layer (GRN-O2), delivery (GRN-O3), labs (GRN-O4).
 Each record names its target actors, outcome, conditions, REQUIREMENTS and realizing COMPONENTS (system-components.txt SECTION 03).
 
 SECTION 07: KEY VALIDATION CRITERIA AND COMMON ARRANGEMENTS

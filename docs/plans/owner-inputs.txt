@@ -145,18 +145,7 @@ GRN-IN-71 2026-12-01T13:38:42Z "add bounded fix: when i click from open menu to 
   like Lab or Drop, or Rule menu".
 GRN-IN-72 2026-12-01T13:39:15Z, edited 13:39:43Z, "Bounded fix: Place Manna to the top of the Rules menu, Rules menu should have rules ordered by the
   number of grains per cell".
-GRN-IN-73 2026-12-01T13:41:10Z "Bounded fix: rename Cell Capacity: N grains . where N=1 for Manna. If you agree".
-GRN-IN-74 2026-12-01T13:43:35Z, on the decision card "Put the task records on main now, ahead of release 1.4.0?", chose
-  "Yes, separate PR now".
-GRN-IN-75 2026-12-01T13:46:01Z "Can we combine 1.4.0 and 1.5.0 and before that reollout 1.3.1 patch with all fixes?".
-GRN-IN-76 2026-12-01T13:46:36Z "thanks . also menu placement change".
-GRN-IN-77 2026-12-01T13:47:33Z "drop menu up, pattern / palette menu down , both combined as they have now two endpoints".
-GRN-IN-78 2026-12-01T13:49:22Z "you have two threads. you can split work between them the TH1 must work on release TH2 on patch , set the goals and
-  tasks accordingly. maintain threads ledger in the docs/plan".
-GRN-IN-79 2026-12-01T14:11:00Z, to the proposal to rename the Directed rule, "yes rename to разряд или молния".
-GRN-IN-80 2026-12-01T15:13:32Z, with an iPad screen video of the staging Colonies LAB, "check the behavior on video, it looks strange
-  on ipad duckduckgo rule changes do noting, while in  windows browser they change the board
-  we need button reset that will reset to empty board".
-GRN-IN-81 2026-12-01T15:13:47Z "the problem with ddg on ipad was in prev version too".
-GRN-IN-82 2026-12-01T15:15:43Z "i reported three different issues, the first line shows very frequent blinking of the screen which is noisy behavior
-  not clear what it represents".
+OWNER INPUTS (source: the granula.alxevt.com project THREAD "Fable-Extra: New Gameplay"):
+GRN-IN-40 2026-12-01T11:53:16Z decision card "Утвердить четыре Labs и порядок: Outbreak, Blackout, Swarm, Wildfire?",
+  answer "Утвердить все четыре" (the Claude Doc "Granula gameplay for real-life problems: research and mode proposal").
+GRN-IN-55 2026-12-01T13:21:43Z, in the project chat, to the question whether to ship Outbreak to production, "Labs переедут на prod".
