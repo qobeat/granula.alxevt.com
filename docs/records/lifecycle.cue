@@ -366,3 +366,16 @@ lifecycle: "GRN-LR-29": {
 	"recorded-at": "2026-12-01T19:15:00Z"
 	"reason": "On the iPad One spark kept 1 infected HOUSEHOLD for 10 days with beta 1 and D 1: the GPU lost the LAB writes, and the guard of GRN-REQ-55 0.0.1 never fired because a DOSE is written every day. The LABS now step on the CPU over their region (at most 256 by 256 CELLS), the same MODEL as the GPU pass, so GRN-AC-40 to GRN-AC-47 give the same numbers; ?labgpu keeps the GPU with the guard. The OWNER asked for running days: One spark ends a day after 4 seconds and loses the unused DOSES. The Colonies video ran on the CPU after the guard and showed the correct MODEL; the OWNER found it too fast and jumpy, so the plate and the flask run 6 steps a second instead of 12."
 }
+lifecycle: "GRN-LR-18": {
+	"subject-ref": "requirements.cue GRN-REQ-16 and GRN-REQ-17 revision 0.0.7; acceptance.cue GRN-AC-17."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-17"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-93"]
+	"evidence-refs": ["trace.json#grn_patch132"]
+	"recorded-at": "2026-12-01T18:55:00Z"
+	"reason": "Patch 1.3.2: along an axis on which the GRID fits the screen a pan may move it while it stays wholly on screen, so a two-finger drag on a phone in portrait moves the field up and down; recentre, Overview, 0 and Home still centre it. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+}

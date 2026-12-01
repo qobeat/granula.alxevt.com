@@ -3163,17 +3163,20 @@
         updateHUD();
       }
 
-      // Keep the tablet on screen: when it fits along an axis it is centred on that axis,
-      // otherwise the view may pan only slightly past its edges.
+      // Keep the tablet on screen: along an axis on which it fits, a drag may move it while it stays wholly
+      // on screen (a two-finger drag on a phone moves it up and down, OWNER GRN-IN-93); along an axis on
+      // which it does not fit, the view may pan only slightly past its edges. Recentre restores the centre.
+      function clampAxis(half, c) {
+        const margin = 0.04;
+        if (half >= 0.5 - margin) return Math.max(Math.min(1 - half, 0.5), Math.min(Math.max(half, 0.5), c));
+        return Math.max(half - margin, Math.min(1 - half + margin, c));
+      }
       function clampCamera() {
         const w = window.innerWidth || 1;
         const h = window.innerHeight || 1;
         const minDim = Math.min(w, h);
-        const margin = 0.04;
-        const hx = (w / minDim) / (2 * state.zoom);
-        const hy = (h / minDim) / (2 * state.zoom);
-        state.camX = hx >= 0.5 - margin ? 0.5 : Math.max(hx - margin, Math.min(1 - hx + margin, state.camX));
-        state.camY = hy >= 0.5 - margin ? 0.5 : Math.max(hy - margin, Math.min(1 - hy + margin, state.camY));
+        state.camX = clampAxis((w / minDim) / (2 * state.zoom), state.camX);
+        state.camY = clampAxis((h / minDim) / (2 * state.zoom), state.camY);
       }
 
       function gridToScreen(gx, gy) {
@@ -3341,6 +3344,7 @@
             state.camX -= (mid.x - lastPinchMid.x) / (minDim * state.zoom);
             state.camY += (mid.y - lastPinchMid.y) / (minDim * state.zoom);
             clampCamera();
+            updateHUD();
           }
           if (lastPinchDist > 0) {
             zoomAt(dist / lastPinchDist, mid.x, mid.y);

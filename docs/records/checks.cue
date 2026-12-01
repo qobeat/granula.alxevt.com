@@ -964,3 +964,35 @@ checks: "GRN-AC-55/run-8": {
 	"observed-result": "plain: GPU, Colonies lag-2 equality 56 %, Outbreak day 47 I 515 R 1641; gpufault=lab0: CPU, Colonies lag-2 equality 56 %, Outbreak day 46 I 384 R 1220; gpufault=lab1: CPU, Colonies lag-2 equality 57 %, Outbreak day 48 I 408 R 1183", status: "PASS", "FailStatusInfo": ""
 	"observed-at": "2026-12-01T18:40:00Z", "recorded-at": "2026-12-01T18:50:00Z", "evidence-refs": ["trace.json#grn_release15_lab_guard"]
 }
+checks: "GRN-AC-08/run-5": {
+	"check-ref": "GRN-AC-08", "criterion-ref": "GRN-AC-08", "target-ref": "Workers Builds: granula", "target-revision": "692690cd6ff2dd1f3501824fb48689231def9502"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-08 action", "input-refs": ["GitHub check runs of main HEAD 692690c"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-08 expected-result"
+	"observed-result": "Workers Builds: granula completed with conclusion success at 2026-12-01T17:55:42Z for main 692690c (PR #13, patch 1.3.1).", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T17:55:42Z", "recorded-at": "2026-12-01T18:05:00Z", "evidence-refs": ["trace.json#grn_prod_check_pr13"]
+}
+
+// Run-9: patch 1.3.2 candidate bb4fb00 (two-finger drag, GRN-LR-18), by THREAD TH-2; merged into the release.
+checks: "GRN-AC-16/run-9": {
+	"check-ref": "GRN-AC-16", "criterion-ref": "GRN-AC-16", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "bb4fb006ca0d1fc21c5204b6bff52b4f9355fde0", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-16 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-16 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-16 expected-result"
+	"observed-result": "buttons zoom ×1.65, wheel zooms, bounds 0.55..58, zoomed-out GRID centred", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:05:03Z", "recorded-at": "2026-12-01T19:08:00Z", "evidence-refs": ["trace.json#grn_patch132"]
+}
+checks: "GRN-AC-17/run-9": {
+	"check-ref": "GRN-AC-17", "criterion-ref": "GRN-AC-17", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "bb4fb006ca0d1fc21c5204b6bff52b4f9355fde0", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-17 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-17 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-17 expected-result"
+	"observed-result": "Shift+wheel, horizontal wheel and pan-mode drag move the camera without dropping GRAINS; 390x844 two-finger drag moves camY 0.500 -> 0.866 -> 0.134, stops at -0.031 with the GRID on screen (y 0..409), 0 recentres", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T18:55:27Z", "recorded-at": "2026-12-01T19:08:00Z", "evidence-refs": ["trace.json#grn_patch132"]
+}
+checks: "GRN-AC-18/run-9": {
+	"check-ref": "GRN-AC-18", "criterion-ref": "GRN-AC-18", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "bb4fb006ca0d1fc21c5204b6bff52b4f9355fde0", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-18 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-18 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-18 expected-result"
+	"observed-result": "recentre button, Overview button, 0 and Home restore zoom 1.05 centred", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:05:03Z", "recorded-at": "2026-12-01T19:08:00Z", "evidence-refs": ["trace.json#grn_patch132"]
+}
+checks: "GRN-AC-26/run-9": {
+	"check-ref": "GRN-AC-26", "criterion-ref": "GRN-AC-26", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "bb4fb006ca0d1fc21c5204b6bff52b4f9355fde0", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-26 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-26 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-26 expected-result"
+	"observed-result": "inspector shows \"3 grains · Sandstone\"", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:05:03Z", "recorded-at": "2026-12-01T19:08:00Z", "evidence-refs": ["trace.json#grn_patch132"]
+}

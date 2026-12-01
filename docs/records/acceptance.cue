@@ -134,9 +134,10 @@ criteria: "GRN-AC-16": {
 }
 criteria: "GRN-AC-17": {
 	"owner-ref": "GRN-REQ-17"
-	inputs: ["zoom + 3 times", "Shift+wheel deltaY 200", "wheel deltaX -200", "pan mode drag of 80 px"]
-	action:            "Zoom in; Shift+wheel; horizontal wheel; enable pan mode; drag; disable pan mode."
-	"expected-result": "PASS when each wheel changes camX, the pan drag lowers camX while tap drops and gridSum stay unchanged, and pan mode toggles on and off. FAIL otherwise."
+	"source-refs": ["GRN-REQ-17", "GRN-IN-93"]
+	inputs: ["zoom + 3 times", "Shift+wheel deltaY 200", "wheel deltaX -200", "pan mode drag of 80 px", "390x844 touch viewport: two-finger drags of 150 px down, 300 px up and 2000 px up at zoom 1.05", "key 0"]
+	action:            "Zoom in; Shift+wheel; horizontal wheel; enable pan mode; drag; disable pan mode. On the phone viewport: two-finger drags; read camera, GRID edges, taps and gridSum; press 0."
+	"expected-result": "PASS when each wheel changes camX, the pan drag lowers camX while tap drops and gridSum stay unchanged, and pan mode toggles on and off; on the phone the drag down raises camY, the drag up lowers it, zoom stays, no GRAIN is added, the GRID stays inside the viewport after the long drag, and 0 restores camera (0.5, 0.5) at zoom 1.05. FAIL otherwise."
 }
 criteria: "GRN-AC-18": {
 	"owner-ref": "GRN-REQ-18", "source-refs": ["GRN-REQ-18", "GRN-IN-12"]
@@ -334,7 +335,9 @@ let RUN5 = ["01", "02", "04", "05", "06", "09", "10", "11", "13", "14", "15", "1
 // Run-7: the release criteria on the merged candidate c9c8d93 (release 1.4.0+1.5.0 with patch 1.3.1, GPU and ?cpu; GRN-LR-25).
 // Run-8: the release criteria on 01de3bb (release with main 692690c, the LAB guard and the final 1.3.1 top bar; GRN-LR-26, GRN-LR-27).
 let RUN8 = ["28", "29", "30", "31", "48", "49", "54"]
-let RUN = {for n in list.Concat([REQ_O1, REQ_O2, REQ_15_O1]) {"\(n)": [if list.Contains(RUN8, n) {"run-8"}, if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
+// Run-9 (TH-2): the criteria of RUN9 on patch 1.3.2 code commit bb4fb00, merged into the release (checks.cue run-9).
+let RUN9 = ["16", "17", "18", "26"]
+let RUN = {for n in list.Concat([REQ_O1, REQ_O2, REQ_15_O1]) {"\(n)": [if list.Contains(RUN9, n) {"run-9"}, if list.Contains(RUN8, n) {"run-8"}, if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
 
 acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 	"contract-ref":  C
@@ -347,21 +350,21 @@ acceptanceIndex: "GRN-ACC-01": {
 	"capability-ref": "simulation"
 	"check-refs": [for n in list.Concat([REQ_O1, REQ_15_O1]) {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-8 on 01de3bb, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-9 on bb4fb00, run-8 on 01de3bb, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on this release."
 	"criteria-refs": list.Concat([[for n in list.Concat([REQ_O1, REQ_15_O1]) {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-02": {
 	"capability-ref": "game-layer"
 	"check-refs": [for n in REQ_O2 {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-8 on 01de3bb, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-9 on bb4fb00, run-8 on 01de3bb, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on this release."
 	"criteria-refs": list.Concat([[for n in REQ_O2 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-03": {
 	"capability-ref": "delivery"
-	"check-refs": ["GRN-AC-07/run-1", "GRN-AC-08/run-1"]
+	"check-refs": ["GRN-AC-07/run-1", "GRN-AC-08/run-5"]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "GRN-AC-07 and GRN-AC-08 PASS on main 28a740f; VALIDATION GRN-VAL-AC01 not run by the OWNER."
+	"readiness-basis":  "GRN-AC-07 PASS on main 28a740f (run-1); GRN-AC-08 PASS on main 692690c, patch 1.3.1 (run-5); VALIDATION GRN-VAL-AC01 not run by the OWNER."
 	"criteria-refs": [{"criterion-ref": "GRN-AC-07", "check-scope": "VERIFICATION"}, {"criterion-ref": "GRN-AC-08", "check-scope": "VERIFICATION"}]
 }
 acceptanceIndex: "GRN-ACC-04": {
