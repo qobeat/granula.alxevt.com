@@ -145,3 +145,11 @@ GRN-IN-71 2026-12-01T13:38:42Z "add bounded fix: when i click from open menu to 
   like Lab or Drop, or Rule menu".
 GRN-IN-72 2026-12-01T13:39:15Z, edited 13:39:43Z, "Bounded fix: Place Manna to the top of the Rules menu, Rules menu should have rules ordered by the
   number of grains per cell".
+GRN-IN-73 2026-12-01T13:41:10Z "Bounded fix: rename Cell Capacity: N grains . where N=1 for Manna. If you agree".
+GRN-IN-74 2026-12-01T13:43:35Z, on the decision card "Put the task records on main now, ahead of release 1.4.0?", chose
+  "Yes, separate PR now".
+GRN-IN-75 2026-12-01T13:46:01Z "Can we combine 1.4.0 and 1.5.0 and before that reollout 1.3.1 patch with all fixes?".
+GRN-IN-76 2026-12-01T13:46:36Z "thanks . also menu placement change".
+GRN-IN-77 2026-12-01T13:47:33Z "drop menu up, pattern / palette menu down , both combined as they have now two endpoints".
+GRN-IN-78 2026-12-01T13:49:22Z "you have two threads. you can split work between them the TH1 must work on release TH2 on patch , set the goals and
+  tasks accordingly. maintain threads ledger in the docs/plan".

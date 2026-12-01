@@ -121,10 +121,10 @@ requirements: "GRN-REQ-01": {
 }
 requirements: "GRN-REQ-02": {
 	slug: "tap-drop", "parent-id": "GRN-O1", criticality: "HIGH"
-	statement:                "Type: Function. Gist: tap drops grains. Must: A tap or click on the GRID adds exactly the DROP AMOUNT to the tapped CELL and updates the HUD GRAIN total (OWNER GRN-IN-19)."
-	"goal-rationale":         "Dropping GRAINS is the core interaction."
-	"iso-rationale":          "ISO/IEC 25010 functional correctness and operability of the main control."
-	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
+	statement:                "Type: Function. Gist: tap drops grains. Must: A tap or click on the GRID adds exactly the DROP AMOUNT to the tapped CELL and updates the HUD GRAIN total (OWNER GRN-IN-19); the HUD GRAIN total equals the GRID sum once an AVALANCHE ends, so GRAINS lost at the open edge leave it (OWNER GRN-IN-64, GRN-IN-65); a press on the GRID while a menu or panel is open only closes it and adds no GRAIN (OWNER GRN-IN-71)."
+	"goal-rationale":         "Dropping GRAINS is the core interaction; a total above the CELL count of a field of 0 and 1 GRAINS misled the OWNER; a press meant to close a menu must not change the pile."
+	"iso-rationale":          "ISO/IEC 25010 functional correctness and operability of the main control; user error protection."
+	revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-17"
 }
 requirements: "GRN-REQ-03": {
 	slug: "palette-legibility", "parent-id": "GRN-O1", criticality: "MEDIUM"
@@ -141,16 +141,17 @@ requirements: "GRN-REQ-05": {
 }
 requirements: "GRN-REQ-06": {
 	slug: "bilingual-ui", "parent-id": "GRN-O1", criticality: "MEDIUM", "req-type": "CROSSCUTTING"
-	statement:                "Type: Function. Gist: language. Must: Present every user interface text, title and aria-label in Russian or English, except that the language control names the other language in that language; default from the browser language, switch with the RU/EN control or ?lang=ru|en, remember the choice in localStorage and set html lang; a switch with the RU/EN control keeps the GRID, TOPPLE RULE, PALETTE, DROP AMOUNTS, drop counter and camera (OWNER GRN-IN-11, GRN-IN-30)."
-	"goal-rationale":         "The pack ships a Russian UI; the OWNER asked for an English interface; a language switch must not restart the sandpile."
+	statement:                "Type: Function. Gist: language. Must: Present every user interface text, title and aria-label in Russian or English, except that the language control names the other language in that language; default from the browser language, switch with the RU/EN control or ?lang=ru|en, remember the choice in localStorage and set html lang; a switch with the RU/EN control swaps the texts in place without reloading the page, so it keeps the GRID, TOPPLE RULE, PALETTE, DROP AMOUNTS, drop counter and camera (OWNER GRN-IN-11, GRN-IN-30, GRN-IN-47)."
+	"goal-rationale":         "The pack ships a Russian UI; the OWNER asked for an English interface; a language switch must not restart the sandpile, and a reload flashed the page (GRN-IN-47)."
 	"iso-rationale":          "ISO/IEC 25010 learnability and inclusivity."
-	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
+	revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-17"
 }
 requirements: "GRN-REQ-09": {
 	slug: "rule-menu", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: choose rule. Must: The Rule menu lists the 4 TOPPLE RULES; choosing one applies it to the next simulation step and shows its short name on the dock button."
-	"goal-rationale":         "Comparing TOPPLE RULES is part of exploring the sandpile."
-	"iso-rationale":          "ISO/IEC 25010 functional completeness."
+	statement:                "Type: Function. Gist: choose rule. Must: The Rule menu lists the 4 TOPPLE RULES by cell capacity (GRAINS a CELL holds without toppling, threshold - 1), smallest first: Manna, Directed, BTW 4, Hex; each item reads Cell capacity: N grains with N 1, 1, 3, 5 (OWNER GRN-IN-72, GRN-IN-73); choosing one applies it to the next simulation step and shows its short name on the dock button."
+	"goal-rationale":         "Comparing TOPPLE RULES is part of exploring the sandpile; capacity says in plain words how full a CELL gets."
+	"iso-rationale":          "ISO/IEC 25010 functional completeness and appropriateness recognizability."
+	revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-17"
 }
 requirements: "GRN-REQ-10": {
 	slug: "always-running", "parent-id": "GRN-O1", criticality: "HIGH"
@@ -188,10 +189,10 @@ requirements: "GRN-REQ-14": {
 }
 requirements: "GRN-REQ-15": {
 	slug: "drop-counter", "parent-id": "GRN-O1", criticality: "LOW"
-	statement:                "Type: Function. Gist: drop counter. Must: The drop counter, in the bar above the dock, counts tap, drag and hold drops; clicking it opens the drop menu; its reset button and the menu Reset zero the counts without opening a menu (OWNER GRN-IN-27)."
+	statement:                "Type: Function. Gist: drop counter. Must: The drop counter, in the bar above the dock beside the drop button, counts tap, drag and hold drops; its reset button and the drop menu Reset zero the counts without opening a menu; clicking the counter opens no menu, the drop button opens the drop menu (OWNER GRN-IN-27, GRN-IN-50, GRN-IN-77)."
 	"goal-rationale":         "The counter shows how the pile was built."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
-	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
+	revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-17"
 }
 requirements: "GRN-REQ-16": {
 	slug: "zoom-controls", "parent-id": "GRN-O1", criticality: "MEDIUM"
@@ -213,9 +214,10 @@ requirements: "GRN-REQ-18": {
 }
 requirements: "GRN-REQ-19": {
 	slug: "palette-switch", "parent-id": "GRN-O1", criticality: "LOW"
-	statement:                "Type: Function. Gist: choose palette. Must: The Material menu, the schema switch button and the C key select each of the 5 PALETTES; the dock label, the switch name and its position pip follow the selection."
+	statement:                "Type: Function. Gist: choose palette. Must: The Material menu, opened by the one palette button of the dock, and the C key select each of the 5 PALETTES; the palette button shows the name and swatches of the selected PALETTE (OWNER GRN-IN-50, GRN-IN-77)."
 	"goal-rationale":         "The pack README names 5 colour schemas."
 	"iso-rationale":          "ISO/IEC 25010 functional completeness."
+	revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-17"
 }
 requirements: "GRN-REQ-20": {
 	slug: "presets", "parent-id": "GRN-O1", criticality: "MEDIUM"
@@ -237,8 +239,8 @@ requirements: "GRN-REQ-27": {
 	"iso-rationale":          "ISO/IEC 25010 appropriateness recognizability and learnability."
 }
 requirements: "GRN-REQ-28": {
-	slug: "control-layout", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
-	statement:                "Type: Function. Gist: control layout. Must: The top of the page holds one control, centred: GRAIN total and zoom, the cell inspector and the game segment; the bar above the dock holds the drop counter and the palette switch (OWNER GRN-IN-27)."
+	slug: "control-layout", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-17"
+	statement:                "Type: Function. Gist: control layout. Must: The top of the page holds one control, centred: GRAIN total and zoom, the cell inspector and the game segment; the bar above the dock holds the drop button and the drop counter; the dock holds Rule, Presets and the palette button in that order; no control appears twice (OWNER GRN-IN-27, GRN-IN-50, GRN-IN-76, GRN-IN-77)."
 	"goal-rationale":         "One top control mirrors the centred dock and leaves the field free."
 	"iso-rationale":          "ISO/IEC 25010 user interface aesthetics."
 }

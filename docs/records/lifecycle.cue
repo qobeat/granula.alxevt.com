@@ -194,3 +194,16 @@ lifecycle: "GRN-LR-16": {
 	"recorded-at": "2026-12-01T13:40:58Z"
 	"reason": "project-tasks.txt is the one owner of TASK state; the project contract, the change contract and the change protocol name it. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }
+lifecycle: "GRN-LR-17": {
+	"subject-ref": "requirements.cue GRN-REQ-02, GRN-REQ-06, GRN-REQ-09, GRN-REQ-15, GRN-REQ-19, GRN-REQ-28 revision 0.0.6; acceptance.cue GRN-AC-02, GRN-AC-06, GRN-AC-09, GRN-AC-15, GRN-AC-19, GRN-AC-27, GRN-AC-28; product-contract.txt 0.0.6, product-acceptance.txt 0.0.6."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-10"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-47", "GRN-IN-50", "GRN-IN-64", "GRN-IN-65", "GRN-IN-71", "GRN-IN-72", "GRN-IN-73", "GRN-IN-75", "GRN-IN-76", "GRN-IN-77"]
+	"evidence-refs": ["trace.json#grn_patch131_records", "trace.json#grn_patch131_checks"]
+	"recorded-at": "2026-12-01T14:05:00Z"
+	"reason": "Patch 1.3.1: the GRAIN total follows the GRID sum, a press on the field with a menu open only closes it, the Rule menu by cell capacity, an in-place language switch, and one drop control above the dock and one palette control in it. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+}

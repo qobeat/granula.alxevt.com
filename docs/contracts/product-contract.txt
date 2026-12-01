@@ -4,13 +4,14 @@ Each section indexes its records (gm RECORD_INDEX_ENTRY); a record is defined on
 
 SECTION 01: FILE METADATA
   file-id: GRN-PRODUCT-CONTRACT
-  file-version: 0.0.5
+  file-version: 0.0.6
   project-id: GRN
   file-purpose: Index the GRN NEED, OBJECTIVES, REQUIREMENTS hierarchy and PRODUCT-CAPABILITIES of requirements.cue.
   file-type: PRODUCT_CONTRACT
-  normative-sources: OWNER GRN-IN-01 to GRN-IN-23; project-contract.txt
+  normative-sources: OWNER GRN-IN-01 to GRN-IN-23, GRN-IN-47, GRN-IN-50, GRN-IN-64, GRN-IN-65, GRN-IN-71 to GRN-IN-73, GRN-IN-76, GRN-IN-77;
+    project-contract.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-10
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-17
 
 SECTION 02: PROJECT
   project-id: GRN
