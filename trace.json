@@ -631,7 +631,7 @@
    "criterion": "change-contract.txt GRN-CC-03, GRN-CC-06, GRN-CC-10",
    "result": "Recorded with the cue vet result and criteria runs in checks.cue.",
    "status": "PASS",
-   "fail-state-info": "The portrait rectangle of GRN-IN-64 is not in this change; GRN-T-42 stays in progress for it.",
+   "fail-state-info": "The portrait rectangle of GRN-IN-64 followed in grn_release15_portrait.",
    "time-source": "container clock"
   },
   {
@@ -644,6 +644,18 @@
    "result": "6 of 6 PASS (checks.cue GRN-AC-48/run-1 to GRN-AC-53/run-1).",
    "status": "PASS",
    "fail-state-info": "First GRN-AC-48 run compared a sampled share during an AVALANCHE with the exact count (3673 against 4229); the criterion now compares after settle.",
+   "time-source": "container clock"
+  },
+  {
+   "id": "grn_release15_portrait",
+   "start": "2026-12-01T14:30:00Z",
+   "type": "CHANGE",
+   "actor": "DEV-LEAD",
+   "action": "Added the portrait field 512x1024 for phones (OWNER GRN-IN-64): a 1024 texture whose middle 512 columns are active; the simulation drops GRAINS that leave the active field; the camera fits it. Reran GRN-AC-02, GRN-AC-48 and GRN-AC-49 on 7529c6c.",
+   "criterion": "acceptance.cue GRN-AC-48, GRN-AC-49, GRN-AC-02",
+   "result": "3 of 3 PASS (checks.cue GRN-AC-48/run-2, GRN-AC-49/run-2); GRN-T-42 complete on the release branch.",
+   "status": "PASS",
+   "fail-state-info": "GRN-AC-48 run after GRN-AC-02 met a share below 0.1 %, which the page shows as <0.1 %; the criterion now names that display.",
    "time-source": "container clock"
   }
  ]

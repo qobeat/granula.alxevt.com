@@ -473,3 +473,15 @@ checks: "GRN-AC-53/run-1": {
 	"observed-result": "n 1436, radius 87.1, fill 0.060", status: "PASS", "FailStatusInfo": ""
 	"observed-at": "2026-12-01T14:30:00Z", "recorded-at": "2026-12-01T14:20:56Z", "evidence-refs": ["trace.json#grn_release15_checks"]
 }
+checks: "GRN-AC-48/run-2": {
+	"check-ref": "GRN-AC-48", "criterion-ref": "GRN-AC-48", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "7529c6c91e0903eab6b264c1467c9a8bada08c20", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-48 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-48 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-48 expected-result"
+	"observed-result": "9.9 % beside the GRAIN total; sampled 26064, exact 26064", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T14:34:05Z", "recorded-at": "2026-12-01T14:34:05Z", "evidence-refs": ["trace.json#grn_release15_portrait"]
+}
+checks: "GRN-AC-49/run-2": {
+	"check-ref": "GRN-AC-49", "criterion-ref": "GRN-AC-49", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "7529c6c91e0903eab6b264c1467c9a8bada08c20", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-49 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-49 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-49 expected-result"
+	"observed-result": "chips 256,512*,1024,2048,512×1024; 1024: sum 65536, centre 572; 256: sum 65536; after reload 1024 selected, sum 65536; phone 256,512,1024,512×1024, 512×1024 sum 65536, zoom 1.90", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T14:34:05Z", "recorded-at": "2026-12-01T14:34:05Z", "evidence-refs": ["trace.json#grn_release15_portrait"]
+}

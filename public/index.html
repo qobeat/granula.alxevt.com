@@ -1633,16 +1633,33 @@
         return;
       }
 
-      // GRID sizes the device can run: within MAX_TEXTURE_SIZE, and phones stop at 1024 to keep the frame rate (GRN-REQ-49)
-      const GRID_SIZES = [256, 512, 1024, 2048];
+      // GRID sizes the device can run: within MAX_TEXTURE_SIZE, and phones stop at 1024 to keep the frame rate (GRN-REQ-49).
+      // The portrait field 512x1024 (phones, OWNER GRN-IN-64) uses a 1024 texture whose middle 512 columns are the active field.
+      const GRID_SIZES = [
+        { id: '256', g: 256, w: 256, h: 256 }, { id: '512', g: 512, w: 512, h: 512 },
+        { id: '1024', g: 1024, w: 1024, h: 1024 }, { id: '2048', g: 2048, w: 2048, h: 2048 },
+        { id: '512x1024', g: 1024, w: 512, h: 1024 }
+      ];
       const GRID_STORAGE_KEY = 'granula_grid_v1';
       const GRID_SIZE_CAP = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE) || 2048,
         window.matchMedia && window.matchMedia('(pointer: coarse)').matches ? 1024 : 2048);
-      const gridSizesAllowed = GRID_SIZES.filter((n) => n <= GRID_SIZE_CAP);
+      const gridSizesAllowed = GRID_SIZES.filter((o) => o.g <= GRID_SIZE_CAP);
+      let gridOption = GRID_SIZES[1];
       try {
-        const saved = parseInt(localStorage.getItem(GRID_STORAGE_KEY), 10);
-        if (gridSizesAllowed.includes(saved)) GRID_SIZE = saved;
+        const saved = gridSizesAllowed.find((o) => o.id === String(localStorage.getItem(GRID_STORAGE_KEY)));
+        if (saved) gridOption = saved;
       } catch (_) {}
+      GRID_SIZE = gridOption.g;
+      // The active field in CELLS, centred in the texture: [x0, x1) by [y0, y1)
+      function gridActive() {
+        const o = gridOption;
+        const x0 = (o.g - o.w) >> 1, y0 = (o.g - o.h) >> 1;
+        return { x0, y0, x1: x0 + o.w, y1: y0 + o.h, w: o.w, h: o.h };
+      }
+      function inActive(cx, cy) {
+        const a = gridActive();
+        return cx >= a.x0 && cy >= a.y0 && cx < a.x1 && cy < a.y1;
+      }
 
       // English texts of the static markup; the Russian ones are read from the markup on the first call
       const STATIC_EN = [
@@ -2022,6 +2039,7 @@
         uniform uint u_seed;
         uniform ivec2 u_dir;
         uniform uint u_spread;
+        uniform ivec4 u_act;
 
         in vec2 v_uv;
         layout(location = 0) out uvec4 outColor;
@@ -2029,7 +2047,7 @@
         layout(location = 1) out uvec4 outOdo;
 
         uint getCell(ivec2 p) {
-          if (p.x < 0 || p.y < 0 || p.x >= u_gridSize || p.y >= u_gridSize) {
+          if (p.x < u_act.x || p.y < u_act.y || p.x >= u_act.z || p.y >= u_act.w) {
             return 0u;
           }
           return texelFetch(u_state, p, 0).r;
@@ -2096,6 +2114,8 @@
                        : (u_rule == 1) ? self / 6u
                        : (u_rule == 2) ? (self >= u_spread ? 1u : 0u)
                        : self / 2u;
+          // Outside the active field GRAINS fall off the edge, as at the border of the texture
+          if (p.x < u_act.x || p.y < u_act.y || p.x >= u_act.z || p.y >= u_act.w) next = 0u;
           outColor = uvec4(next, 0u, 0u, 1u);
           outOdo = uvec4(texelFetch(u_odo, p, 0).r + topples, 0u, 0u, 1u);
         }
@@ -2150,6 +2170,7 @@
         uniform float u_dropAge;
         uniform vec3 u_tier[4];
         uniform vec3 u_hot[3];
+        uniform vec4 u_act;
 
         in vec2 v_uv;
         out vec4 fragColor;
@@ -2416,8 +2437,8 @@
           vec2 gridUV = u_cam + screenCentered / u_zoom;
 
           // Architectural slate void outside the 512x512 sandpile tablet
-          if (gridUV.x < 0.0 || gridUV.y < 0.0 || gridUV.x >= 1.0 || gridUV.y >= 1.0) {
-            vec2 clamped = clamp(gridUV, vec2(0.0), vec2(1.0));
+          if (gridUV.x < u_act.x || gridUV.y < u_act.y || gridUV.x >= u_act.z || gridUV.y >= u_act.w) {
+            vec2 clamped = clamp(gridUV, u_act.xy, u_act.zw);
             float distOut = length(gridUV - clamped);
             float slabShadow = exp(-distOut * 28.0);
             float hairline = smoothstep(0.0045 / u_zoom, 0.0, distOut);
@@ -2621,6 +2642,8 @@
         gl.bindVertexArray(vao);
         gl.viewport(0, 0, GRID_SIZE, GRID_SIZE);
         gl.uniform1i(gl.getUniformLocation(simProg, 'u_gridSize'), GRID_SIZE);
+        const act = gridActive();
+        gl.uniform4i(gl.getUniformLocation(simProg, 'u_act'), act.x0, act.y0, act.x1, act.y1);
         gl.uniform1i(gl.getUniformLocation(simProg, 'u_rule'), state.ruleId);
         const dir = DIRECTED_DIRS[state.directedDir];
         gl.uniform2i(gl.getUniformLocation(simProg, 'u_dir'), dir.sx, dir.sy);
@@ -2648,7 +2671,7 @@
 
       function dropGrainsAt(cx, cy, amount, triggerRipple, touchKind) {
         if (amount <= 0) return;
-        if (cx < 0 || cy < 0 || cx >= GRID_SIZE || cy >= GRID_SIZE) return;
+        if (!inActive(cx, cy)) return;
         const single = new Uint32Array(1);
         gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
         gl.readPixels(cx, cy, 1, 1, gl.RED_INTEGER, gl.UNSIGNED_INT, single);
@@ -2782,15 +2805,31 @@
           state.totalGrains = sum;
         }
         clearOdometer();
+        // A portrait field keeps GRAINS only inside its active columns
+        if (gridOption.w !== GRID_SIZE || gridOption.h !== GRID_SIZE) {
+          const g = readGrid();
+          const a = gridActive();
+          let sum = 0;
+          for (let y = 0; y < GRID_SIZE; y++) {
+            for (let x = 0; x < GRID_SIZE; x++) {
+              const i = y * GRID_SIZE + x;
+              if (x < a.x0 || x >= a.x1 || y < a.y0 || y >= a.y1) g[i] = 0; else sum += g[i];
+            }
+          }
+          uploadGrid(g);
+          state.totalGrains = sum;
+        }
         if (typeof onPresetApplied === 'function') onPresetApplied();
         updateHUD();
       }
 
       // Change the GRID side: rebuild the textures, refill with the current preset and frame the camera (OWNER GRN-IN-62, GRN-IN-64)
-      function setGridSize(n) {
-        if (n === GRID_SIZE || !gridSizesAllowed.includes(n) || labRuntime.open) return;
-        GRID_SIZE = n;
-        try { localStorage.setItem(GRID_STORAGE_KEY, String(n)); } catch (_) {}
+      function setGridSize(id) {
+        const o = gridSizesAllowed.find((x) => x.id === String(id));
+        if (!o || o === gridOption || labRuntime.open) return;
+        gridOption = o;
+        GRID_SIZE = o.g;
+        try { localStorage.setItem(GRID_STORAGE_KEY, o.id); } catch (_) {}
         curIdx = 0;
         allocGridResources();
         gameRuntime.aval = null;
@@ -2873,8 +2912,16 @@
         }
         state.camX = 0.5;
         state.camY = 0.5;
-        state.zoom = 1.05;
+        state.zoom = defaultZoom();
         updateHUD();
+      }
+
+      // The zoom that shows the whole active field: 1.05 for a square GRID, a fit for the portrait field
+      function defaultZoom() {
+        const a = gridActive();
+        if (a.w === a.h) return 1.05;
+        const w = window.innerWidth || 1, h = window.innerHeight || 1, m = Math.min(w, h);
+        return 0.95 * Math.min((w / m) / (a.w / GRID_SIZE), (h / m) / (a.h / GRID_SIZE));
       }
 
       // ------------------------------------------------------------
@@ -2929,7 +2976,7 @@
       function inspectAt(clientX, clientY) {
         const { cx, cy } = screenToGrid(clientX, clientY);
         const inspector = document.getElementById('cell-inspector');
-        if (cx < 0 || cy < 0 || cx >= GRID_SIZE || cy >= GRID_SIZE) {
+        if (!inActive(cx, cy)) {
           inspector.classList.remove('visible');
           return;
         }
@@ -3238,7 +3285,7 @@
 
       // Field size row of the Presets menu: one chip per allowed size; a change refills the field with the current preset (GRN-REQ-49)
       function renderGridSizeHTML() {
-        const chips = gridSizesAllowed.map((n) => `<button id="grid-size-${n}" class="mini-chip grid-size-chip ${n === GRID_SIZE ? 'selected' : ''}" data-action="grid-size" data-val="${n}">${n}</button>`).join('');
+        const chips = gridSizesAllowed.map((o) => `<button id="grid-size-${o.id}" class="mini-chip grid-size-chip ${o === gridOption ? 'selected' : ''}" data-action="grid-size" data-val="${o.id}">${o.id.replace('x', '×')}</button>`).join('');
         return `<div class="grid-size-row" id="grid-size-row"><span class="pop-item-desc">${L('Размер поля, клеток', 'Field size, cells')}</span><div class="rule-settings">${chips}</div></div>`;
       }
 
@@ -3273,8 +3320,8 @@
 
         const sizeChip = e.target.closest('.grid-size-chip');
         if (sizeChip) {
-          setGridSize(parseInt(sizeChip.dataset.val, 10));
-          popover.querySelectorAll('.grid-size-chip').forEach((c) => c.classList.toggle('selected', parseInt(c.dataset.val, 10) === GRID_SIZE));
+          setGridSize(sizeChip.dataset.val);
+          popover.querySelectorAll('.grid-size-chip').forEach((c) => c.classList.toggle('selected', c.dataset.val === gridOption.id));
           return;
         }
 
@@ -3361,7 +3408,7 @@
         document.getElementById('drops-breakdown').textContent =
           `${L('Тап', 'Tap')} ${state.dropStats.tap} · ${L('Вед.', 'Drag')} ${state.dropStats.drag} · ${L('Удерж.', 'Hold')} ${state.dropStats.hold}`;
 
-        const moved = Math.abs(state.zoom - 1.05) > 0.15 ||
+        const moved = Math.abs(state.zoom - defaultZoom()) > 0.15 ||
                       Math.abs(state.camX - 0.5) > 0.04 ||
                       Math.abs(state.camY - 0.5) > 0.04;
         document.getElementById('reset-view-btn').classList.toggle('visible', moved);
@@ -3768,7 +3815,8 @@
 
       // Share of CELLS with at least 1 GRAIN (OWNER GRN-IN-63), shown beside the GRAIN total
       function occupiedText() {
-        const p = 100 * state.occupied / (GRID_SIZE * GRID_SIZE);
+        const a = gridActive();
+        const p = 100 * state.occupied / (a.w * a.h);
         if (p > 0 && p < 0.1) return '<0.1 %'.replace('.', (0.5).toLocaleString(uiLocale()).charAt(1));
         const v = p < 10 ? Math.round(p * 10) / 10 : Math.round(p);
         return v.toLocaleString(uiLocale(), { maximumFractionDigits: 1 }) + ' %';
@@ -5450,6 +5498,8 @@
         gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
         gl.uniform1i(gl.getUniformLocation(dispProg, 'u_state'), 0);
         gl.uniform1i(gl.getUniformLocation(dispProg, 'u_gridSize'), GRID_SIZE);
+        const actD = gridActive();
+        gl.uniform4f(gl.getUniformLocation(dispProg, 'u_act'), actD.x0 / GRID_SIZE, actD.y0 / GRID_SIZE, actD.x1 / GRID_SIZE, actD.y1 / GRID_SIZE);
         gl.uniform1i(gl.getUniformLocation(dispProg, 'u_rule'), state.ruleId);
         gl.uniform1i(gl.getUniformLocation(dispProg, 'u_palette'), state.paletteId);
         gl.uniform1ui(gl.getUniformLocation(dispProg, 'u_threshold'), ruleThreshold(state.ruleId));
@@ -5473,6 +5523,7 @@
       updateSoundButton();
       updateGameHUD();
       applyPreset('center65k');
+      if (gridOption.w !== gridOption.h) state.zoom = defaultZoom();
       runSimSteps(180);
       requestAnimationFrame(render);
 
@@ -5481,7 +5532,7 @@
       // ------------------------------------------------------------
       const TIPS = {
         '#grain-count': [T('Сколько зёрен сейчас на всём поле. Точка мигает, пока идёт лавина.', 'Grains now on the whole field. The dot pulses while an avalanche runs.'), 'GRN-AC-16'],
-        '#grid-size-row': [T('Сторона поля в клетках. Смена размера заново кладёт текущий узор. На телефоне до 1024.', 'Field side in cells. A new size lays the current pattern again. Phones go up to 1024.'), 'GRN-AC-49'],
+        '#grid-size-row': [T('Размер поля в клетках; 512×1024 — вертикальное поле для телефона. Смена размера заново кладёт текущий узор. На телефоне до 1024.', 'Field size in cells; 512×1024 is a portrait field for phones. A new size lays the current pattern again. Phones go up to 1024.'), 'GRN-AC-49'],
         '#occupied-pct': [T('Доля клеток поля, где есть хотя бы одно зерно.', 'Share of the field cells that hold at least one grain.'), 'GRN-AC-48'],
         '#zoom-readout': [T('Текущий масштаб: 1× — всё поле на экране.', 'Current zoom: 1× shows the whole field.'), 'GRN-AC-16'],
         '#cell-inspector': [T('Клетка под указателем: сколько в ней зёрен и название её цвета в текущей палитре (например, Бездна — пустая клетка Неона). Чем больше зёрен, тем светлее цвет.', 'The cell under the pointer: its grains and the name of its colour in the current palette (for example, Void is an empty Neon cell). More grains, lighter colour.'), 'GRN-AC-26'],

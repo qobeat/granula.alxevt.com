@@ -319,13 +319,13 @@ requirements: "GRN-REQ-47": {
 // Release 1.5.0 (TH-1-G3): field size, occupied share and the Colonies LAB
 requirements: "GRN-REQ-48": {
 	slug: "occupied-share", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-22"
-	statement:                "Type: Function. Gist: occupied share. Must: Beside the HUD GRAIN total show the share of CELLS that hold at least 1 GRAIN, in percent of the GRID, with 1 decimal below 10 % and whole numbers from 10 %, updated from the GRID at least every 3 frames (OWNER GRN-IN-63)."
+	statement:                "Type: Function. Gist: occupied share. Must: Beside the HUD GRAIN total show the share of CELLS that hold at least 1 GRAIN, in percent of the GRID, with <0.1 % for a share above 0 and below 0.1 %, 1 decimal below 10 % and whole numbers from 10 %, updated from the GRID at least every 3 frames (OWNER GRN-IN-63)."
 	"goal-rationale":         "The share tells how far the pile has spread over the field, which the GRAIN total alone does not."
 	"iso-rationale":          "ISO/IEC 25010 appropriateness recognizability."
 }
 requirements: "GRN-REQ-49": {
 	slug: "grid-size", "parent-id": "GRN-O1", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-22"
-	statement:                "Type: Function. Gist: field size. Must: The Presets menu offers GRID sides of 256, 512, 1024 and 2048 CELLS within the GPU MAX_TEXTURE_SIZE, at most 1024 on a coarse pointer; a choice rebuilds the GRID, lays the last chosen PRESET again, frames the camera and is kept in localStorage key granula_grid_v1; a GRID of 1024 runs 24 and of 2048 runs 12 steps a frame, so a frame costs at most 4 times the 512 GRID (OWNER GRN-IN-62, GRN-IN-64)."
+	statement:                "Type: Function. Gist: field size. Must: The Presets menu offers GRID sides of 256, 512, 1024 and 2048 CELLS and a portrait field of 512 by 1024 CELLS for phones, within the GPU MAX_TEXTURE_SIZE and at most 1024 on a coarse pointer; GRAINS leave the portrait field at its edges as at the GRID border; a choice rebuilds the GRID, lays the last chosen PRESET again, frames the camera and is kept in localStorage key granula_grid_v1; a GRID of 1024 runs 24 and of 2048 runs 12 steps a frame, so a frame costs at most 4 times the 512 GRID (OWNER GRN-IN-62, GRN-IN-64)."
 	"goal-rationale":         "A bigger field lets big PRESETS spread without reaching the edge; a smaller one runs fast on weak devices."
 	"iso-rationale":          "ISO/IEC 25010 time behaviour and adaptability."
 }

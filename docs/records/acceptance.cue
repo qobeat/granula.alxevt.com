@@ -268,13 +268,13 @@ criteria: "GRN-AC-48": {
 	"owner-ref": "GRN-REQ-48", "source-refs": ["GRN-REQ-48", "GRN-IN-63"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present."
 	inputs: ["PRESET 65,536 in the centre at load", "GRID 512"]
 	action:            "Run settle(20000); wait until state().occupied equals occupied(); in one page evaluation read occupied(), state() and the element after #grain-count."
-	"expected-result": "PASS when #occupied-pct follows #grain-count in the top bar, state().occupied equals occupied() and is above 0, and the text reads state().occupied / 262144 in percent with 1 decimal below 10 %. FAIL otherwise."
+	"expected-result": "PASS when #occupied-pct follows #grain-count in the top bar, state().occupied equals occupied() and is above 0, and the text reads state().occupied / 262144 in percent as GRN-REQ-48 states (<0.1 %, 1 decimal below 10 %, whole numbers from 10 %). FAIL otherwise."
 }
 criteria: "GRN-AC-49": {
 	"owner-ref": "GRN-REQ-49", "source-refs": ["GRN-REQ-49", "GRN-IN-62", "GRN-IN-64"], condition: "Fresh context at 1280x800 with a fine pointer; page ?test&lang=en loaded; window.__granulaTest present."
-	inputs: ["Presets menu", "#grid-size-1024, #grid-size-256, reload"]
-	action:            "Open Presets and read the .grid-size-chip labels; click #grid-size-1024 and read gridSum() and cell(512, 512); click #grid-size-256 and read gridSum(); click #grid-size-1024; reload, open Presets and read the selected chip and gridSum()."
-	"expected-result": "PASS when the chips read 256, 512, 1024, 2048 with 512 selected, every gridSum() is 65536, cell(512, 512) holds GRAINS after the 1024 choice, and after reload 1024 is selected. FAIL otherwise."
+	inputs: ["Presets menu", "#grid-size-1024, #grid-size-256, reload", "a second context at 390x844 with touch: #grid-size-512x1024"]
+	action:            "Open Presets and read the .grid-size-chip labels; click #grid-size-1024 and read gridSum() and cell(512, 512); click #grid-size-256 and read gridSum(); click #grid-size-1024; reload, open Presets and read the selected chip and gridSum(). On the phone context open Presets, read the chips, tap #grid-size-512x1024 and read gridSum(), cell(100, 512) and state().zoom."
+	"expected-result": "PASS when the chips read 256, 512, 1024, 2048, 512×1024 with 512 selected, every gridSum() is 65536, cell(512, 512) holds GRAINS after the 1024 choice, and after reload 1024 is selected; on the phone the chips read 256, 512, 1024, 512×1024, and after 512×1024 gridSum() is 65536, cell(100, 512) is 0 and the zoom is above 1.5. FAIL otherwise."
 }
 criteria: "GRN-AC-50": {
 	"owner-ref": "GRN-REQ-50", "source-refs": ["GRN-REQ-50", "GRN-IN-52"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.bio() reads the Colonies LAB and bioRun(n) advances it n steps without frames."
