@@ -51,7 +51,7 @@ standards: "STD-25010": {
 	"applicable-content": "Functional suitability, interaction capability, compatibility, reliability, security and maintainability characteristics."
 	"local-rule-refs": ["docs/records/requirements.cue iso-rationale"]
 	rationale:          "Each GRN REQUIREMENT names the quality characteristic it serves."
-	"assessment-scope": "GRN-REQ-01 to GRN-REQ-30 and GRN-REQ-40 to GRN-REQ-47."
+	"assessment-scope": "GRN-REQ-01 to GRN-REQ-30 and GRN-REQ-40 to GRN-REQ-53."
 	limits:             "No threshold beyond the GRN criteria; no conformity claim."
 }
 
@@ -83,7 +83,7 @@ design: "GRN-DESIGN-01": #SYSTEM_DESIGN & {
 	"archetype-ref": "GRN-ARCH-01"
 	"component-refs": ["GRN-COMP-01", "GRN-COMP-02", "GRN-COMP-03"]
 	"interface-refs": ["GRN-IF-01", "GRN-IF-02", "GRN-IF-03"]
-	"data-contract-refs": ["GRN-DC-01", "GRN-DC-02", "GRN-DC-03", "GRN-DC-04"]
+	"data-contract-refs": ["GRN-DC-01", "GRN-DC-02", "GRN-DC-03", "GRN-DC-04", "GRN-DC-05"]
 	"allocation-refs": [for k, _ in allocations {k}]
 	"adr-refs": ["GRN-ADR-01", "GRN-ADR-02", "GRN-ADR-03", "GRN-ADR-04", "GRN-ADR-05", "GRN-ADR-10"]
 	"implementation-refs": ["public/index.html", "public/_headers", "wrangler.toml"]
@@ -101,13 +101,22 @@ archetypes: "GRN-ARCH-01": #ARCHETYPE_BINDING & {
 }
 
 let PAGE = ["01", "02", "03", "04", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30"]
-let LABS = ["40", "41", "42", "43", "44", "45", "46", "47"]
+let LABS = ["40", "41", "42", "43", "44", "45", "46", "47", "50", "51", "52", "53"]
+let PAGE15 = ["48", "49"]
 allocations: [ID=string]: #DESIGN_ALLOCATION & {id: ID, revision: *"0.0.3" | string, rationale: *"The page implements every visitor-facing behaviour (GRN-ADR-01)." | string}
 allocations: {
 	for n in LABS {
 		"GRN-ALLOC-\(n)": {
 			revision: "0.0.1", "requirement-ref": "GRN-REQ-\(n)", "target-ref": "GRN-COMP-01", "target-file-type": "SYSTEM_COMPONENTS"
 			contribution: "The LABS section of public/index.html realizes the behaviour on the GRID textures.", rationale: "GRN-ADR-10."
+			"criterion-refs": ["GRN-AC-\(n)"]
+			"source-refs": ["docs/records/requirements.cue GRN-REQ-\(n)"]
+		}
+	}
+	for n in PAGE15 {
+		"GRN-ALLOC-\(n)": {
+			revision: "0.0.1", "requirement-ref": "GRN-REQ-\(n)", "target-ref": "GRN-COMP-01", "target-file-type": "SYSTEM_COMPONENTS"
+			contribution: "public/index.html realizes the behaviour on the GRID textures and the reduction."
 			"criterion-refs": ["GRN-AC-\(n)"]
 			"source-refs": ["docs/records/requirements.cue GRN-REQ-\(n)"]
 		}
@@ -202,11 +211,11 @@ adrs: "GRN-ADR-10": {
 
 components: [ID=string]: #COMPONENT & {id: ID, revision: *"0.0.3" | string, "design-ref": "GRN-DESIGN-01"}
 components: "GRN-COMP-01": {
-	revision: "0.0.4"
+	revision: "0.0.5"
 	name: "Simulator page", purpose: "Simulate, render and gamify the sandpile and the LABS in the browser."
 	responsibility: "GRID textures, simulation, odometer and reduce shaders; display shader with PALETTES; DROP, zoom and pan input; menus; PRESETS; GAME LAYER; LABS with their MODEL shaders, SCENARIOS and LAB SANDBOX; i18n; Web Audio synth."
 	"spec-refs": ["GRN-SPEC-01"], "provided-interface-refs": ["GRN-IF-01", "GRN-IF-03"], "required-interface-refs": []
-	"data-contract-refs": ["GRN-DC-01", "GRN-DC-02", "GRN-DC-03", "GRN-DC-04"], "implementation-refs": ["public/index.html"], "source-refs": ["GRN-DESIGN-01"]
+	"data-contract-refs": ["GRN-DC-01", "GRN-DC-02", "GRN-DC-03", "GRN-DC-04", "GRN-DC-05"], "implementation-refs": ["public/index.html"], "source-refs": ["GRN-DESIGN-01"]
 }
 components: "GRN-COMP-02": {
 	name: "Static asset set", purpose: "Supply the edge with the FILES and headers of the SITE."
@@ -223,12 +232,12 @@ components: "GRN-COMP-03": {
 
 specs: [ID=string]: #COMPONENT_SPEC & {id: ID, revision: *"0.0.3" | string, "behaviour-model-refs": ["docs/contracts/product-model.txt"], "operating-condition-refs": ["\(SYS) environment"]}
 specs: "GRN-SPEC-01": {
-	revision: "0.0.4"
+	revision: "0.0.5"
 	"component-ref": "GRN-COMP-01", purpose: "Specify the page against its allocated requirements."
-	"requirement-refs": [for n in list.Concat([PAGE, LABS]) {"GRN-REQ-\(n)"}], "allocation-refs": [for n in list.Concat([PAGE, LABS]) {"GRN-ALLOC-\(n)"}]
+	"requirement-refs": [for n in list.Concat([PAGE, PAGE15, LABS]) {"GRN-REQ-\(n)"}], "allocation-refs": [for n in list.Concat([PAGE, PAGE15, LABS]) {"GRN-ALLOC-\(n)"}]
 	"satisfaction-boundary": "Behaviour inside a WebGL2 browser tab; the GPU driver and the browser are outside."
-	"interface-refs": ["GRN-IF-01", "GRN-IF-03"], "data-contract-refs": ["GRN-DC-01", "GRN-DC-02", "GRN-DC-03", "GRN-DC-04"]
-	"verification-case-refs": [for n in list.Concat([PAGE, LABS]) {"GRN-AC-\(n)"}], "implementation-refs": ["public/index.html"], "source-refs": ["GRN-DESIGN-01"]
+	"interface-refs": ["GRN-IF-01", "GRN-IF-03"], "data-contract-refs": ["GRN-DC-01", "GRN-DC-02", "GRN-DC-03", "GRN-DC-04", "GRN-DC-05"]
+	"verification-case-refs": [for n in list.Concat([PAGE, PAGE15, LABS]) {"GRN-AC-\(n)"}], "implementation-refs": ["public/index.html"], "source-refs": ["GRN-DESIGN-01"]
 }
 specs: "GRN-SPEC-02": {
 	"component-ref": "GRN-COMP-02", purpose: "Specify the asset set and headers."
@@ -248,8 +257,8 @@ interfaces: "GRN-IF-01": {
 	name: "Visitor controls", "owner-component-ref": "GRN-COMP-01", direction: "INBOUND"
 	purpose:   "Let a visitor drive the simulation."
 	operation: "Pointer, touch, wheel and keyboard events on the canvas, dock, quick bar, rail, HUD and game panel; URL query lang."
-	revision: "0.0.3"
-	"input-contract-refs": ["docs/records/requirements.cue GRN-REQ-02, GRN-REQ-09 to GRN-REQ-30, GRN-REQ-40 to GRN-REQ-47"], "output-contract-refs": ["rendered canvas and DOM"], "error-contract-refs": ["GRN-REQ-05 no-WebGL2 notice"]
+	revision: "0.0.4"
+	"input-contract-refs": ["docs/records/requirements.cue GRN-REQ-02, GRN-REQ-09 to GRN-REQ-30, GRN-REQ-40 to GRN-REQ-53"], "output-contract-refs": ["rendered canvas and DOM"], "error-contract-refs": ["GRN-REQ-05 no-WebGL2 notice"]
 	"source-refs": ["GRN-DESIGN-01"]
 }
 interfaces: "GRN-IF-02": {
@@ -261,9 +270,9 @@ interfaces: "GRN-IF-02": {
 }
 interfaces: "GRN-IF-03": {
 	name: "Acceptance observation hook", "owner-component-ref": "GRN-COMP-01", direction: "OUTBOUND"
-	revision: "0.0.3"
-	purpose:   "Expose state to criterion runs: cell, gridSum, unstable, state, game, palettes, cellToClient, lab, labCell, labCellToClient and labProgress only read; settle runs the simulation; setBlitzEnd moves the BLITZ end; labRun runs LAB days without frames."
-	operation: "With ?test in the URL, window.__granulaTest offers cell, gridSum, unstable, settle, state, game, palettes, cellToClient, setBlitzEnd, lab, labCell, labCellToClient, labRun and labProgress; without ?test it is absent."
+	revision: "0.0.4"
+	purpose:   "Expose state to criterion runs: cell, gridSum, occupied, unstable, state, game, palettes, cellToClient, lab, labCell, labCellToClient, bio and labProgress only read; bioRun advances a Colonies MODEL; settle runs the simulation; setBlitzEnd moves the BLITZ end; labRun runs LAB days without frames."
+	operation: "With ?test in the URL, window.__granulaTest offers cell, gridSum, occupied, unstable, settle, state, game, palettes, cellToClient, setBlitzEnd, lab, labCell, labCellToClient, labRun, bio, bioRun and labProgress; without ?test it is absent."
 	"input-contract-refs": ["URL query test"], "output-contract-refs": ["docs/records/acceptance.cue criteria actions"], "error-contract-refs": []
 	"source-refs": ["OWNER GRN-IN-19"]
 }
@@ -298,4 +307,12 @@ dataContracts: "GRN-DC-04": {
 	"record-type-refs": ["LAB_STORAGE_KEY"], "semantic-rule-refs": ["GRN-REQ-47"]
 	"producer-refs": ["GRN-COMP-01 saveLabProgress"], "consumer-refs": ["GRN-COMP-01 renderLabsMenuHTML"]
 	"source-refs": ["GRN-REQ-47", "OWNER GRN-IN-40"]
+}
+dataContracts: "GRN-DC-05": {
+	revision: "0.0.1"
+	name: "GRID size", purpose: "Keep the chosen GRID side across visits."
+	"schema-ref": "public/index.html under key granula_grid_v1: one of 256, 512, 1024, 2048 as a decimal string; a missing or not allowed value gives 512"
+	"record-type-refs": ["GRID_STORAGE_KEY"], "semantic-rule-refs": ["GRN-REQ-49"]
+	"producer-refs": ["GRN-COMP-01 setGridSize"], "consumer-refs": ["GRN-COMP-01 page start"]
+	"source-refs": ["GRN-REQ-49", "OWNER GRN-IN-64"]
 }

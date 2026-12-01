@@ -264,11 +264,47 @@ criteria: "GRN-AC-47": {
 	action:            "Win One spark; read labProgress() and localStorage granula_labs_v1; reload; open the Labs menu and read the stars of One spark. In a fresh context make localStorage.setItem throw, open and finish Threshold at 50 %, and collect page errors."
 	"expected-result": "PASS when labProgress() and the stored JSON hold stars.ob1 3 and best.ob1 18, after reload the One spark item shows 3 filled stars, and the context with throwing storage shows a result with no page error. FAIL otherwise."
 }
+criteria: "GRN-AC-48": {
+	"owner-ref": "GRN-REQ-48", "source-refs": ["GRN-REQ-48", "GRN-IN-63"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present."
+	inputs: ["PRESET 65,536 in the centre at load", "GRID 512"]
+	action:            "Wait until state().occupied is above 0; in one page evaluation read occupied(), state().occupied and #occupied-pct."
+	"expected-result": "PASS when #occupied-pct sits beside #grain-count in the top bar and reads state().occupied / 262144 in percent with 1 decimal below 10 %, and state().occupied is within 10 % of occupied(). FAIL otherwise."
+}
+criteria: "GRN-AC-49": {
+	"owner-ref": "GRN-REQ-49", "source-refs": ["GRN-REQ-49", "GRN-IN-62", "GRN-IN-64"], condition: "Fresh context at 1280x800 with a fine pointer; page ?test&lang=en loaded; window.__granulaTest present."
+	inputs: ["Presets menu", "#grid-size-1024, #grid-size-256, reload"]
+	action:            "Open Presets and read the .grid-size-chip labels; click #grid-size-1024 and read gridSum() and cell(512, 512); click #grid-size-256 and read gridSum(); click #grid-size-1024; reload, open Presets and read the selected chip and gridSum()."
+	"expected-result": "PASS when the chips read 256, 512, 1024, 2048 with 512 selected, every gridSum() is 65536, cell(512, 512) holds GRAINS after the 1024 choice, and after reload 1024 is selected. FAIL otherwise."
+}
+criteria: "GRN-AC-50": {
+	"owner-ref": "GRN-REQ-50", "source-refs": ["GRN-REQ-50", "GRN-IN-52"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.bio() reads the Colonies LAB and bioRun(n) advances it n steps without frames."
+	inputs: ["Labs menu", "MODEL Eden colony"]
+	action:            "Open Labs and read the bio-model items; open Eden colony and read #lab-card; click #bio-start, read bio() and the dock; click #bio-pause twice; click #lab-exit and read gridSum() and lab().open."
+	"expected-result": "PASS when the items are rps-plate, rps-flask, eden, dla; the card holds a source link and #bio-start; after Watch bio().phase is bio and the dock holds #bio-pause, #bio-reset, #lab-menu and #lab-exit; Stop sets paused and Resume clears it; Exit gives gridSum() 65536 and lab().open false. FAIL otherwise."
+}
+criteria: "GRN-AC-51": {
+	"owner-ref": "GRN-REQ-51", "source-refs": ["GRN-REQ-51", "GRN-IN-52"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.bio() reads the Colonies LAB and bioRun(n) advances it n steps without frames."
+	inputs: ["MODEL rock-paper-scissors: plate, 600 steps", "MODEL rock-paper-scissors: flask, 400 steps", "a tap with Blue chosen"]
+	action:            "Open the plate, Watch, Stop; run bioRun(50) 12 times and read the shares of red, blue and yellow after each. Choose Blue and tap the dish centre; read labCell there. Open the flask, Watch, Stop; run bioRun(400) and read the shares."
+	"expected-result": "PASS when on the plate every share stays at least 2 % from step 100 to 600, the tapped CELL is blue (state 2), and in the flask red and blue are 0 and yellow is above 50 % after 400 steps. FAIL otherwise."
+}
+criteria: "GRN-AC-52": {
+	"owner-ref": "GRN-REQ-52", "source-refs": ["GRN-REQ-52", "GRN-IN-52"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.bio() reads the Colonies LAB and bioRun(n) advances it n steps without frames."
+	inputs: ["MODEL Eden colony, 150 steps"]
+	action:            "Open Eden colony, Watch, Stop; run bioRun(150) and read bio().counts."
+	"expected-result": "PASS when the colony holds at least 20000 cells, the rim (counts[1]) holds at least 1000 and less than a fifth of the inside (counts[2]), and empty spots remain. FAIL otherwise."
+}
+criteria: "GRN-AC-53": {
+	"owner-ref": "GRN-REQ-53", "source-refs": ["GRN-REQ-53", "GRN-IN-52"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.bio() reads the Colonies LAB and bioRun(n) advances it n steps without frames."
+	inputs: ["MODEL branching colony (DLA), 150 runs of 60,000 walker steps"]
+	action:            "Open the branching colony, Watch, Stop; run bioRun(150) and read bio().dla."
+	"expected-result": "PASS when dla.n is at least 1000, dla.rMax at least 60 and dla.n below 0.2 times pi rMax squared, so the colony is sparse and branched. FAIL otherwise."
+}
 criteria: "GRN-VAL-AC01": {
 	"owner-ref": "GRN-NEED-01", "source-refs": ["GRN-NEED-01"], method: "DEMONSTRATION"
 	condition:           "The OWNER on one phone and one desktop at https://HOSTNAME (project.cue configurationValues)."
-	inputs: ["every control of GRN-REQ-02, GRN-REQ-09 to GRN-REQ-26, GRN-REQ-29, GRN-REQ-30 and GRN-REQ-40 to GRN-REQ-47"]
-	action:              "The OWNER drops GRAINS, uses every control and plays each SCENARIO of the Outbreak LAB."
+	inputs: ["every control of GRN-REQ-02, GRN-REQ-09 to GRN-REQ-26, GRN-REQ-29, GRN-REQ-30, GRN-REQ-40 to GRN-REQ-47 and GRN-REQ-48 to GRN-REQ-53"]
+	action:              "The OWNER drops GRAINS, uses every control, plays each SCENARIO of the Outbreak LAB and watches each MODEL of the Colonies LAB."
 	"expected-result":   "PASS when the OWNER reports PASS; FAIL with the failing step otherwise."
 	"evidence-required": "The OWNER's report recorded as a #CHECK_RESULT in docs/records/validations.cue."
 }
@@ -277,6 +313,9 @@ let C = "docs/contracts/product-contract.txt 0.0.5"
 let REQ_O1 = ["01", "02", "03", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "26", "27", "28", "29", "30"]
 let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
 let REQ_O4 = ["40", "41", "42", "43", "44", "45", "46", "47"]
+// Release 1.5.0 criteria: field size and occupied share (simulation), Colonies LAB (labs); runs recorded in checks.cue
+let REQ_15_O1 = ["48", "49"]
+let REQ_15_O4 = ["50", "51", "52", "53"]
 // Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5).
 
 acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
@@ -291,7 +330,7 @@ acceptanceIndex: "GRN-ACC-01": {
 	"check-refs": [for n in REQ_O1 {"GRN-AC-\(n)/run-3"}]
 	readiness:          "NOT-READY"
 	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
-	"criteria-refs": list.Concat([[for n in REQ_O1 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
+	"criteria-refs": list.Concat([[for n in list.Concat([REQ_O1, REQ_15_O1]) {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-02": {
 	"capability-ref": "game-layer"
@@ -313,5 +352,5 @@ acceptanceIndex: "GRN-ACC-04": {
 	"check-refs": [for n in REQ_O4 {"GRN-AC-\(n)/run-1"}]
 	readiness:          "NOT-READY"
 	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on 3ba52de; VALIDATION GRN-VAL-AC01 of the LABS by the OWNER on the STAGING HOSTNAME not recorded."
-	"criteria-refs": list.Concat([[for n in REQ_O4 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
+	"criteria-refs": list.Concat([[for n in list.Concat([REQ_O4, REQ_15_O4]) {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }

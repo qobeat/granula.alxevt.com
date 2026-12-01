@@ -39,9 +39,9 @@ Tag: GRN-T-27
 Tag: GRN-T-28
   state: in progress
 Tag: GRN-T-29
-  state: null
+  state: in progress
 Tag: GRN-T-30
-  state: null
+  state: in progress
 Tag: GRN-T-32
   state: null
 Tag: GRN-T-33
@@ -55,9 +55,9 @@ Tag: GRN-T-36
 Tag: GRN-T-41
   state: in progress
 Tag: GRN-T-42
-  state: null
+  state: in progress
 Tag: GRN-T-43
-  state: null
+  state: in progress
 Tag: GRN-T-44
   state: in progress
 Tag: GRN-T-45

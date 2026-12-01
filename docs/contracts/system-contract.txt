@@ -4,13 +4,13 @@ Each section indexes its records by id, record type and revision; system.cue own
 
 SECTION 01: FILE METADATA
   file-id: GRN-SYSTEM-CONTRACT
-  file-version: 0.0.6
+  file-version: 0.0.7
   project-id: GRN
   file-purpose: Own the GRN design, requirement allocation, architecture decisions and archetype.
   file-type: SYSTEM_CONTRACT
-  normative-sources: product-contract.txt; project-contract.txt; OWNER GRN-IN-32, GRN-IN-36, GRN-IN-40
+  normative-sources: product-contract.txt; project-contract.txt; OWNER GRN-IN-32, GRN-IN-36, GRN-IN-40, GRN-IN-52, GRN-IN-62 to GRN-IN-64
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-21
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-22
 
 SECTION 02: SCOPE
 GRN-SCOPE-SYSTEM (system.cue scopes, gm #SCOPE_DESCRIPTION): boundary, actors and environment of the GRN design.
@@ -21,8 +21,8 @@ SECTION 03: DESIGN
 GRN-DESIGN-01 (system.cue design, gm #SYSTEM_DESIGN, revision 0.0.2): how the page and the WORKER realize the REQUIREMENTS.
 
 SECTION 04: REQUIREMENT ALLOCATION
-system.cue allocations (gm #DESIGN_ALLOCATION, revision 0.0.3; 40 to 47: 0.0.1), one edge per REQUIREMENT and target, so GRN-REQ-07 has two:
-GRN-ALLOC-NN for NN in 01 to 06, 09 to 30 and 40 to 47 to GRN-COMP-01; GRN-ALLOC-07 to GRN-COMP-02; GRN-ALLOC-07B and GRN-ALLOC-08 to GRN-COMP-03.
+system.cue allocations (gm #DESIGN_ALLOCATION, revision 0.0.3; 40 to 53: 0.0.1), one edge per REQUIREMENT and target, so GRN-REQ-07 has two:
+GRN-ALLOC-NN for NN in 01 to 06, 09 to 30 and 40 to 53 to GRN-COMP-01; GRN-ALLOC-07 to GRN-COMP-02; GRN-ALLOC-07B and GRN-ALLOC-08 to GRN-COMP-03.
 
 SECTION 05: ARCHITECTURAL DECISIONS
 system.cue adrs (gm #ADR, revision 0.0.1):

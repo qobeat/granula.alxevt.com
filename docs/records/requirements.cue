@@ -86,10 +86,10 @@ objectives: "GRN-O3": {
 	"component-name":         "worker-deployment"
 }
 objectives: "GRN-O4": {
-	revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
+	revision: "0.0.2", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-22"
 	criticality:              "MEDIUM"
 	statement:                "Type: Function. Gist: LABS. Must: Offer LABS in which a visitor investigates a real-life problem as a MODEL on the GRID, through SCENARIOS with a brief, a bet, a measured result and a sourced debrief, and through a LAB SANDBOX."
-	"verification-directive": "Criteria of GRN-REQ-40 to GRN-REQ-47."
+	"verification-directive": "Criteria of GRN-REQ-40 to GRN-REQ-47 and GRN-REQ-50 to GRN-REQ-53."
 	"goal-rationale":         "The OWNER wants targeted, meaningful gameplay that investigates real-life problems such as epidemic control (OWNER GRN-IN-36, GRN-IN-40)."
 	"component-name":         "simulator-page"
 }
@@ -268,8 +268,8 @@ requirements: "GRN-REQ-30": {
 
 // LABS (GRN-O4): MODELS of real-life problems on the GRID (OWNER GRN-IN-36, GRN-IN-40)
 requirements: "GRN-REQ-40": {
-	slug: "lab-menu", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
-	statement:                "Type: Function. Gist: LABS entry. Must: The dock holds a Labs control that opens a menu of the LABS Outbreak, Blackout, Swarm and Wildfire; Outbreak lists its 4 SCENARIOS with the stars earned and its LAB SANDBOX, the other 3 show as coming and do nothing when chosen. Opening a SCENARIO or LAB SANDBOX stops the SANDBOX simulation and replaces the top bar, the bar above the dock and the dock with the LAB bar and the LAB dock; the LAB dock offers Scenarios and Exit; Exit restores the GRID, GRAIN total and camera of the SANDBOX as they were when the LAB opened. A language switch while a LAB is open keeps the SANDBOX and reopens the LAB at its start (OWNER GRN-IN-36, GRN-IN-40)."
+	slug: "lab-menu", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.2", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-22"
+	statement:                "Type: Function. Gist: LABS entry. Must: The dock holds a Labs control that opens a menu of the LABS Outbreak, Colonies (GRN-REQ-50), Blackout, Swarm and Wildfire; Outbreak lists its 4 SCENARIOS with the stars earned and its LAB SANDBOX, the other 3 show as coming and do nothing when chosen. Opening a SCENARIO or LAB SANDBOX stops the SANDBOX simulation and replaces the top bar, the bar above the dock and the dock with the LAB bar and the LAB dock; the LAB dock offers Scenarios and Exit; Exit restores the GRID, GRAIN total and camera of the SANDBOX as they were when the LAB opened. A language switch while a LAB is open relabels it in place and keeps its state (OWNER GRN-IN-36, GRN-IN-40, GRN-IN-47)."
 	"goal-rationale":         "One entry and a clean return keep the SANDBOX intact while a visitor investigates a problem."
 	"iso-rationale":          "ISO/IEC 25010 operability and recoverability."
 }
@@ -314,6 +314,44 @@ requirements: "GRN-REQ-47": {
 	statement:                "Type: Function. Gist: LAB progress. Must: Keep the best stars and best score of each SCENARIO in localStorage key granula_labs_v1 and show the stars in the Labs menu; when storage throws, the LABS run with no page error (OWNER GRN-IN-40)."
 	"goal-rationale":         "Stars across visits invite a visitor to improve a strategy."
 	"iso-rationale":          "ISO/IEC 25010 fault tolerance."
+}
+
+// Release 1.5.0 (TH-1-G3): field size, occupied share and the Colonies LAB
+requirements: "GRN-REQ-48": {
+	slug: "occupied-share", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-22"
+	statement:                "Type: Function. Gist: occupied share. Must: Beside the HUD GRAIN total show the share of CELLS that hold at least 1 GRAIN, in percent of the GRID, with 1 decimal below 10 % and whole numbers from 10 %, updated from the GRID at least every 3 frames (OWNER GRN-IN-63)."
+	"goal-rationale":         "The share tells how far the pile has spread over the field, which the GRAIN total alone does not."
+	"iso-rationale":          "ISO/IEC 25010 appropriateness recognizability."
+}
+requirements: "GRN-REQ-49": {
+	slug: "grid-size", "parent-id": "GRN-O1", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-22"
+	statement:                "Type: Function. Gist: field size. Must: The Presets menu offers GRID sides of 256, 512, 1024 and 2048 CELLS within the GPU MAX_TEXTURE_SIZE, at most 1024 on a coarse pointer; a choice rebuilds the GRID, lays the last chosen PRESET again, frames the camera and is kept in localStorage key granula_grid_v1; a GRID of 1024 runs 24 and of 2048 runs 12 steps a frame, so a frame costs at most 4 times the 512 GRID (OWNER GRN-IN-62, GRN-IN-64)."
+	"goal-rationale":         "A bigger field lets big PRESETS spread without reaching the edge; a smaller one runs fast on weak devices."
+	"iso-rationale":          "ISO/IEC 25010 time behaviour and adaptability."
+}
+requirements: "GRN-REQ-50": {
+	slug: "colonies-lab", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-22"
+	statement:                "Type: Function. Gist: Colonies LAB. Must: The Labs menu lists the LAB Colonies with 4 MODELS: rock-paper-scissors on a plate, rock-paper-scissors in a flask, Eden colony and branching colony (DLA). A MODEL opens with a card of what it shows, what to watch, what the visitor will see and its source, and runs after Watch; its dock holds Stop or Resume, Reset, Models and Exit; the LAB bar shows the MODEL, the step and its counts; Exit restores the SANDBOX as GRN-REQ-40 states (OWNER GRN-IN-52)."
+	"goal-rationale":         "Known biology on the same GRID shows how simple local rules make the patterns of real colonies."
+	"iso-rationale":          "ISO/IEC 25010 operability and recoverability."
+}
+requirements: "GRN-REQ-51": {
+	slug: "rps-strains", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-22"
+	statement:                "Type: Function. Gist: rock-paper-scissors strains. Must: On a dish of 256 by 256 CELLS (at most the GRID) 3 strains start in 16 by 16 patches with half the spots empty; each step an occupied spot dies with probability 1/3 (red, killer), 0.25 plus 1.5 times the share of red among its 8 neighbours (blue, sensitive) or 0.30 (yellow, resistant), and an empty spot takes the strain of 1 random neighbour (plate) or of 1 random spot of the dish (flask). A tap seeds a 5 by 5 patch of the chosen strain (Kerr et al. 2002; OWNER GRN-IN-52)."
+	"goal-rationale":         "Local dispersal keeps all 3 strains; mixing leaves 1, as in the experiment of Kerr et al. 2002."
+	"iso-rationale":          "ISO/IEC 25010 functional correctness."
+}
+requirements: "GRN-REQ-52": {
+	slug: "eden-growth", "parent-id": "GRN-O4", criticality: "LOW", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-22"
+	statement:                "Type: Function. Gist: Eden colony. Must: From 1 cell in the centre of a 256 by 256 dish, each step an empty spot with a colony cell among its 8 neighbours joins with probability 0.25; a colony cell with an empty spot among its 4 neighbours shows as the light rim; a tap plants a cell (Eden 1961; OWNER GRN-IN-52)."
+	"goal-rationale":         "Growth at the edge with plenty of food gives a solid colony with a rough edge."
+	"iso-rationale":          "ISO/IEC 25010 functional correctness."
+}
+requirements: "GRN-REQ-53": {
+	slug: "dla-growth", "parent-id": "GRN-O4", criticality: "LOW", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-22"
+	statement:                "Type: Function. Gist: branching colony. Must: From 1 cell in the centre of a 192 by 192 dish, walkers start one at a time 5 CELLS outside the colony radius, step to 1 of 4 neighbours (strides of half the gap far from it), restart beyond twice the radius plus 20 and stick on first touch of the colony among 8 neighbours; the last 120 stuck cells show light; growth stops 6 CELLS before the dish edge; a tap plants a seed (Witten and Sander 1981; OWNER GRN-IN-52)."
+	"goal-rationale":         "Food that arrives by diffusion reaches branch tips first, so the colony branches like Bacillus subtilis on poor agar."
+	"iso-rationale":          "ISO/IEC 25010 functional correctness."
 }
 
 // Game layer (GRN-O2)
@@ -384,7 +422,7 @@ capabilities: "simulation": {
 	"objective-id": "GRN-O1", "target-actors": ["visitor"], surface: "https://HOSTNAME"
 	"intended-outcome": "A visitor drops GRAINS and explores TOPPLE RULES, PALETTES, PRESETS and the view."
 	conditions:         "A browser with WebGL2."
-	"requirement-refs": ["GRN-REQ-01", "GRN-REQ-02", "GRN-REQ-03", "GRN-REQ-05", "GRN-REQ-06", "GRN-REQ-09", "GRN-REQ-10", "GRN-REQ-11", "GRN-REQ-12", "GRN-REQ-13", "GRN-REQ-14", "GRN-REQ-15", "GRN-REQ-16", "GRN-REQ-17", "GRN-REQ-18", "GRN-REQ-19", "GRN-REQ-20", "GRN-REQ-26", "GRN-REQ-27", "GRN-REQ-28", "GRN-REQ-29", "GRN-REQ-30"]
+	"requirement-refs": ["GRN-REQ-01", "GRN-REQ-02", "GRN-REQ-03", "GRN-REQ-05", "GRN-REQ-06", "GRN-REQ-09", "GRN-REQ-10", "GRN-REQ-11", "GRN-REQ-12", "GRN-REQ-13", "GRN-REQ-14", "GRN-REQ-15", "GRN-REQ-16", "GRN-REQ-17", "GRN-REQ-18", "GRN-REQ-19", "GRN-REQ-20", "GRN-REQ-26", "GRN-REQ-27", "GRN-REQ-28", "GRN-REQ-29", "GRN-REQ-30", "GRN-REQ-48", "GRN-REQ-49"]
 	"realization-refs": ["GRN-COMP-01"]
 }
 capabilities: "game-layer": {
@@ -405,6 +443,6 @@ capabilities: "labs": {
 	"objective-id": "GRN-O4", "target-actors": ["visitor"], surface: "https://HOSTNAME"
 	"intended-outcome": "A visitor tests a strategy against a real-life problem in a MODEL and learns why it worked or failed."
 	conditions:         "As simulation; storage optional."
-	"requirement-refs": ["GRN-REQ-40", "GRN-REQ-41", "GRN-REQ-42", "GRN-REQ-43", "GRN-REQ-44", "GRN-REQ-45", "GRN-REQ-46", "GRN-REQ-47"]
+	"requirement-refs": ["GRN-REQ-40", "GRN-REQ-41", "GRN-REQ-42", "GRN-REQ-43", "GRN-REQ-44", "GRN-REQ-45", "GRN-REQ-46", "GRN-REQ-47", "GRN-REQ-50", "GRN-REQ-51", "GRN-REQ-52", "GRN-REQ-53"]
 	"realization-refs": ["GRN-COMP-01"]
 }

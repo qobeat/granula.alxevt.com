@@ -274,7 +274,7 @@ Tag: GRN-T-28
   intent-id: GRN-IN-51 "Presets should also be linked to Rules and change Rules on selection"
 Tag: GRN-T-29
   endtime: ""
-  state: null
+  state: in progress
   directive: Add the cyclic rock-paper-scissors rule (three E. coli strains, Kerr et al. 2002) with presets, on the Labs cell engine.
   actual-outcome: ""
   FailStatusInfo: ""
@@ -282,7 +282,7 @@ Tag: GRN-T-29
   intent-id: GRN-IN-52 "are there evolution presets + rules combod showing bacteria ,  virus or other  species behavior"
 Tag: GRN-T-30
   endtime: ""
-  state: null
+  state: in progress
   directive: Add colony-growth rules, Eden and diffusion-limited aggregation, with presets, on the Labs cell engine.
   actual-outcome: ""
   FailStatusInfo: ""
@@ -354,7 +354,7 @@ Tag: GRN-T-41
   intent-id: GRN-IN-67 to GRN-IN-70
 Tag: GRN-T-42
   endtime: ""
-  state: null
+  state: in progress
   directive: Add a GRID size control: 256, 512, 1024, 2048 and a portrait rectangle for phones, capped by the GPU MAX_TEXTURE_SIZE and performance; a change resets to the current preset.
   actual-outcome: ""
   FailStatusInfo: ""
@@ -362,7 +362,7 @@ Tag: GRN-T-42
   intent-id: GRN-IN-62, GRN-IN-64
 Tag: GRN-T-43
   endtime: ""
-  state: null
+  state: in progress
   directive: Show the percentage of occupied CELLS (at least 1 GRAIN) beside the GRAIN total of the top bar.
   actual-outcome: ""
   FailStatusInfo: ""

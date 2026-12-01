@@ -5137,8 +5137,13 @@
       function bioBuildWorld(m) {
         const { G, x0, y0, w, h, arr } = bioRegionArray(m);
         const rand = bioRng(m.seed);
+        // Strains start in 16 by 16 patches with half the spots empty, as streaks of a mixed culture on a dish
+        const bw = Math.ceil(w / 16);
+        const patch = Array.from({ length: bw * Math.ceil(h / 16) }, () => 1 + Math.floor(rand() * 3));
         for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) arr[(y0 + y) * G + x0 + x] = m.kind === 'rps' ? Math.floor(rand() * 4) : BIO.E;
+          for (let x = 0; x < w; x++) {
+            arr[(y0 + y) * G + x0 + x] = m.kind === 'rps' ? (rand() < 0.5 ? BIO.E : patch[(y >> 4) * bw + (x >> 4)]) : BIO.E;
+          }
         }
         const cx = x0 + (w >> 1), cy = y0 + (h >> 1);
         if (m.kind !== 'rps') arr[cy * G + cx] = 2;

@@ -4,13 +4,13 @@ Each section indexes its records (gm RECORD_INDEX_ENTRY); a record is defined on
 
 SECTION 01: FILE METADATA
   file-id: GRN-PRODUCT-CONTRACT
-  file-version: 0.0.8
+  file-version: 0.0.9
   project-id: GRN
   file-purpose: Index the GRN NEED, OBJECTIVES, REQUIREMENTS hierarchy and PRODUCT-CAPABILITIES of requirements.cue.
   file-type: PRODUCT_CONTRACT
-  normative-sources: OWNER GRN-IN-01 to GRN-IN-32, GRN-IN-36, GRN-IN-40, GRN-IN-41 to GRN-IN-46, GRN-IN-55; project-contract.txt
+  normative-sources: OWNER GRN-IN-01 to GRN-IN-32, GRN-IN-36, GRN-IN-40, GRN-IN-41 to GRN-IN-46, GRN-IN-52, GRN-IN-55, GRN-IN-62 to GRN-IN-64; project-contract.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-21
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-22
 
 SECTION 02: PROJECT
   project-id: GRN
@@ -26,7 +26,7 @@ SECTION 03: NEED
 GRN-NEED-01 (gm #NEED, requirements.cue need, revision 0.0.3): the root of the OBJECTIVES of SECTION 04; statement and lifecycle in the record.
 
 SECTION 04: OBJECTIVES
-requirements.cue objectives (gm #OBJECTIVE): GRN-O1, GRN-O2 and GRN-O3 (revision 0.0.2), GRN-O4 LABS (0.0.1); capabilities: SECTION 06.
+requirements.cue objectives (gm #OBJECTIVE): GRN-O1, GRN-O2 and GRN-O3 (revision 0.0.2), GRN-O4 LABS (0.0.2); capabilities: SECTION 06.
 Each is the root-goal of its REQUIREMENTS in SECTION 05; statement, criteria and lifecycle in the record.
 
 SECTION 05: REQUIREMENTS
@@ -72,6 +72,12 @@ The table shows id, slug, parent-id and root-type read-only. Criteria: product-a
 | GRN-REQ-45 | outbreak-sandbox | GRN-O4 | PRODUCT |
 | GRN-REQ-46 | lab-measures | GRN-O4 | PRODUCT |
 | GRN-REQ-47 | lab-progress | GRN-O4 | PRODUCT |
+| GRN-REQ-48 | occupied-share | GRN-O1 | PRODUCT |
+| GRN-REQ-49 | grid-size | GRN-O1 | PRODUCT |
+| GRN-REQ-50 | colonies-lab | GRN-O4 | PRODUCT |
+| GRN-REQ-51 | rps-strains | GRN-O4 | PRODUCT |
+| GRN-REQ-52 | eden-growth | GRN-O4 | PRODUCT |
+| GRN-REQ-53 | dla-growth | GRN-O4 | PRODUCT |
 
 SECTION 06: PRODUCT-CAPABILITIES
 requirements.cue capabilities (gm #PRODUCT_CAPABILITY): simulation (GRN-O1), game-layer (GRN-O2), delivery (GRN-O3), labs (GRN-O4).

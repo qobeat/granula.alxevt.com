@@ -248,3 +248,16 @@ lifecycle: "GRN-LR-21": {
 	"recorded-at": "2026-12-01T13:55:37Z"
 	"reason": "One tree holds rule settings, the drop menu, palettes, area codes, presets and the LABS; outside a LAB the dock holds Rule, Presets, the palette button and Labs. GRN-LR-15 and GRN-LR-20 both precede it. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }
+lifecycle: "GRN-LR-22": {
+	"subject-ref": "Release 1.5.0 scope: requirements.cue GRN-O4 0.0.2, GRN-REQ-40 0.0.2, new GRN-REQ-48 to GRN-REQ-53 0.0.1; acceptance.cue new GRN-AC-48 to GRN-AC-53, GRN-VAL-AC01 inputs, GRN-ACC-01 and GRN-ACC-04 criteria; system.cue new GRN-ALLOC-48 to GRN-ALLOC-53 and GRN-DC-05 0.0.1, GRN-COMP-01 and GRN-SPEC-01 0.0.5, GRN-IF-01 and GRN-IF-03 0.0.4; product-contract.txt 0.0.9, product-acceptance.txt 0.0.9, system-contract.txt 0.0.7, system-components.txt 0.0.6."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-21"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-52", "GRN-IN-62", "GRN-IN-63", "GRN-IN-64"]
+	"evidence-refs": ["trace.json#grn_bio_tuning", "trace.json#grn_release15_g3"]
+	"recorded-at": "2026-12-01T14:13:22Z"
+	"reason": "The share of occupied CELLS beside the GRAIN total, a GRID size control of 256 to 2048 CELLS, and the Colonies LAB with rock-paper-scissors strains, Eden growth and DLA. Shown on the STAGING HOSTNAME first; the PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+}
