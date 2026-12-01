@@ -6,7 +6,7 @@ Writer: the PM. A derived view: change project-tasks.txt first, then regenerate 
 1. FILE METADATA
 Tag: GRN-CURRENT-TASKS
   file-id: GRN-CURRENT-TASKS
-  file-version: 0.0.1
+  file-version: 0.0.2
   project-id: GRN
   file-purpose: Show the GRN TASKS not yet done or failed, with their holder, blocker and wait time.
   file-type: CURRENT_TASKS
@@ -16,42 +16,33 @@ Tag: GRN-CURRENT-TASKS
 Tag: GRN-CURRENT-VIEW
   view-kind: CURRENT-TASKS
   scope: every project-tasks.txt TASK whose state is null or "in progress"
-  build-ref: product version 1.0.0
-  generated-at: 2026-12-01T01:20:00Z
+  build-ref: product version 1.1.0 candidate (PR #3)
+  generated-at: 2026-12-01T02:50:00Z
 
 3. SOURCE REVISIONS
 Tag: GRN-CURRENT-SRC-01
   path: docs/plans/project-tasks.txt
-  revision: file-version 0.0.1
+  revision: file-version 0.0.2
 
 4. ROWS
 Common: FailStatusInfo "".
-Tag: GRN-T-05
-  state: null
-Tag: GRN-T-06
-  state: null
 Tag: GRN-T-07
   state: null
+Tag: GRN-T-09
+  state: "in progress"
 
 5. ASSIGNMENTS
-Tag: GRN-T-05
-  pr: "-"
-  type: DELIVERY
-  who-work: "DEV-LEAD: not handed off"
-  wait-time: UNKNOWN
-  blocked-by: OWNER, GRN-M-1
-  question: Is the first PULL REQUEST merged into main?
-Tag: GRN-T-06
-  pr: "-"
-  type: VERIFICATION
-  who-work: "DEV-LEAD: not handed off"
-  wait-time: UNKNOWN
-  blocked-by: DEV-LEAD, GRN-T-05
-  question: Is the custom domain attached?
 Tag: GRN-T-07
   pr: "-"
   type: VALIDATION
   who-work: "OWNER: not handed off"
   wait-time: UNKNOWN
-  blocked-by: DEV-LEAD, GRN-T-06
-  question: Do GRN-C06 and GRN-C07 PASS?
+  blocked-by: OWNER
+  question: Has the OWNER run GRN-VAL-C01 on granula.alxevt.com?
+Tag: GRN-T-09
+  pr: "#3"
+  type: DELIVERY
+  who-work: "OWNER: review of granula-stage.alxevt.com and PR #3"
+  wait-time: UNKNOWN
+  blocked-by: OWNER
+  question: May PR #3 be merged into main (production deploy)?

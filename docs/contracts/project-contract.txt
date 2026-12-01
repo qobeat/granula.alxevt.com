@@ -1,4 +1,4 @@
-# file-id: GRN-PROJECT-CONTRACT; file-version: 0.0.1; project-id: GRN
+# file-id: GRN-PROJECT-CONTRACT; file-version: 0.0.2; project-id: GRN
 # file-purpose: Resolve GRN PRODUCT, MODEL, REQUIREMENT, IMPLEMENTATION and EVIDENCE owners in both directions.
 
 # PROJECT MANIFEST

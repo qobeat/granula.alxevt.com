@@ -7,7 +7,7 @@ Section 7 is a GRN addition inherited from GCM: the gm template has no section f
 1. FILE METADATA
 Tag: GRN-PRODUCT-ACCEPTANCE
   file-id: GRN-PRODUCT-ACCEPTANCE
-  file-version: 0.0.1
+  file-version: 0.0.2
   project-id: GRN
   file-purpose: Map the GRN capabilities to criteria, checks, evidence and actual acceptance state.
   file-type: PRODUCT_ACCEPTANCE

@@ -192,6 +192,44 @@
    "result": "0 page errors; no horizontal overflow; html lang ru/en; 0 Cyrillic words visible in EN; tap of 128 grains: avalanche 342 topplings measured and popup shown; Blitz taps scored (1, 235, 1018, 10 topplings); zoom out to 0.6x re-centres; paused badge toggles; localStorage throwing renders; no-WebGL2 notice in English for en-US.",
    "status": "PASS",
    "fail-state-info": "Blitz 30 s end and live HOSTNAME checks not run here; SwiftShader runs at ~2 fps."
+  },
+  {
+   "id": "grn_staging_push_v11",
+   "start": "2026-12-01T02:19:30Z",
+   "type": "CHANGE",
+   "actor": "DEV-LEAD",
+   "action": "git push origin HEAD:staging (fast-forward e55dc94..7197b2f), product-model.txt P3",
+   "result": "staging 7197b2f; Workers Builds: granula-staging success",
+   "status": "PASS"
+  },
+  {
+   "id": "grn_pr3",
+   "start": "2026-12-01T02:20:40Z",
+   "type": "CHANGE",
+   "actor": "DEV-LEAD",
+   "action": "Opened PR #3 claude/project-thread-a7wl21 -> main; merged main 40ac55f (squashed #2) into the branch to resolve conflicts in project-contract.txt and trace.json",
+   "result": "https://github.com/qobeat/granula.alxevt.com/pull/3; branch a705cbf",
+   "status": "PASS"
+  },
+  {
+   "id": "grn_stage_live_v11",
+   "start": "2026-12-01T02:24:00Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "OWNER's built-in browser: https://granula-stage.alxevt.com/?lang=en",
+   "criterion": "GRN-C05 language part on the staging HOSTNAME",
+   "result": "title 'Granula — Textured Abelian Sandpile' (English build live)",
+   "status": "PASS",
+   "fail-state-info": "Only the page title was read; full GRN-C01 to GRN-C05 ran locally (grn_v11_browser_checks)."
+  },
+  {
+   "id": "grn_governance_audit",
+   "start": "2026-12-01T02:45:00Z",
+   "type": "OBSERVATION",
+   "actor": "DEV-LEAD",
+   "action": "Audited plans, records and trace against PR #1 to #3; registered GRN-T-08 and GRN-T-09, closed GRN-T-05 and GRN-T-06, added works, regenerated current-tasks.txt, bumped changed NORMATIVE FILE versions to 0.0.2.",
+   "result": "@gm/ not resolvable from this session: qobeat/gm is not attached (GitHub 403) and raw.githubusercontent.com returns 404; cue vet not needed (no *.cue change).",
+   "status": "PASS"
   }
  ]
 }

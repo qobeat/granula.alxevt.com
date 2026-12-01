@@ -6,7 +6,7 @@ An omitted optional or conditional field does not apply. criticality is null unt
 1. FILE METADATA
 Tag: GRN-PRODUCT-CONTRACT
   file-id: GRN-PRODUCT-CONTRACT
-  file-version: 0.0.1
+  file-version: 0.0.2
   project-id: GRN
   file-purpose: Own the GRN NEED, objectives, product-level requirements, capabilities and criteria.
   file-type: PRODUCT_CONTRACT
