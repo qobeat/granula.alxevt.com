@@ -651,7 +651,7 @@
    "actor": "DEV-LEAD (TH-2)",
    "action": "Patch 1.3.2 (OWNER GRN-IN-93, GRN-T-64, GRN-LR-18): clampCamera() pinned the camera to 0.5 on an axis where the GRID fits, so a two-finger drag on a phone in portrait moved nothing; now such an axis lets a pan move the GRID while it stays wholly on screen, and the two-finger pan refreshes the HUD. Recorded GRN-IN-93, GRN-IN-94 and GRN-VAL-AC01/run-2 PASS on production 1.3.1. Driver GRN-AC-17 gained a 390x844 touch step (CDP two-finger drag).",
    "criterion": "docs/records/acceptance.cue GRN-AC-16, GRN-AC-17, GRN-AC-18, GRN-AC-26 on the candidate; GRN-AC-17 fails on main 692690c",
-   "result": "main 692690c: GRN-AC-17 FAIL (camY 0.5 -> 0.5 -> 0.5); candidate: 4 of 4 PASS (checks.cue run-8), camY 0.500 -> 0.866 -> 0.134, GRID y 0..409 after a 2000 px drag",
+   "result": "main 692690c: GRN-AC-17 FAIL (camY 0.5 -> 0.5 -> 0.5); candidate: 4 of 4 PASS (checks.cue run-9), camY 0.500 -> 0.866 -> 0.134, GRID y 0..409 after a 2000 px drag",
    "status": "PASS",
    "fail-state-info": "",
    "time-source": "driver results.json at"
