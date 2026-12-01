@@ -8,7 +8,7 @@ SECTION 01: FILE METADATA
   project-id: GRN
   file-purpose: Resolve GRN PRODUCT, MODEL, REQUIREMENT, IMPLEMENTATION and EVIDENCE owners in both directions.
   file-type: PROJECT_CONTRACT
-  normative-sources: OWNER GRN-IN-01 to GRN-IN-34 (docs/plans/owner-inputs.txt); @gm/references/invariants.txt
+  normative-sources: OWNER GRN-IN-01 to GRN-IN-39 (docs/plans/owner-inputs.txt); @gm/references/invariants.txt
   lifecycle-state: PROPOSED
   lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-13
 
@@ -22,8 +22,9 @@ GUARDED-AREA (controlling ACTOR: the OWNER): the GUARDED-AREA of @gm/references/
 OWNER RULES: qobeat/b boot.txt, only when qobeat/gm AGENTS.md is unavailable.
 
 SECTION 03: TOPOLOGY
-NORMATIVE: AGENTS.md (ENTRY; CLAUDE.md imports it), contracts in docs/contracts/, records in docs/records/ (over @gm/references/schemas/).
-BEHAVIOUR: the CHANGE-PROTOCOL in docs/protocols/; plans in docs/plans/; LIFECYCLE, CHECK and VALIDATION records; trace.json.
+NORMATIVE: AGENTS.md (ENTRY; CLAUDE.md imports it), contracts in docs/contracts/, the CHANGE-PROTOCOL in docs/protocols/,
+  records in docs/records/ (over @gm/references/schemas/).
+BEHAVIOUR: plans in docs/plans/; LIFECYCLE, CHECK and VALIDATION records; trace.json.
 REFERENCES: README.md; @gm/ (never copied: GRN-IN-05, GRN-IN-21). BUILD: wrangler.toml.
 STAGING, PRODUCTION: DEPLOYMENT. TERMINOLOGY, INVARIANTS: gm owners plus terminology.txt and the guardrails of ENTRY.
 
@@ -57,6 +58,7 @@ HOSTNAME: project.cue configurationValues HOSTNAME (Workers custom domain in zon
 STAGING WORKER: granula-staging ([env.staging] of wrangler.toml), same static assets.
 STAGING BUILD: Workers Builds trigger "Deploy STAGING from staging" on push to BRANCH staging; `npx wrangler@4.123.0 deploy --env staging`.
 STAGING HOSTNAME: project.cue configurationValues STAGING HOSTNAME (Workers custom domain in zone alxevt.com).
+DEPLOY RUNBOOK: project.cue dependencies GRN-DEP-CF-RUNBOOK, for setting up or recreating these RESOURCES under guardrail G2.
 
 SECTION 06: DEPENDENCIES
 project.cue dependencies GRN-DEP-GM: qobeat/gm at the GEMS MODEL REFERENCE. Read its AGENTS.md BOOTSTRAP; for each FILE a CHANGE

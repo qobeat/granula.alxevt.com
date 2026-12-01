@@ -1,6 +1,5 @@
 # file-id: GRN-AGENT-CORE; file-version: 0.0.3; project-id: GRN
 # file-purpose: Bind the GRN RULES that every ROLE reads: AUTHORITY, shared ROLE RULES, authoring, DELIVERY and TRACE.
-# REPOSITORY and CHANGE RULES: change-contract.txt.
 
 ## AUTHORITY
 

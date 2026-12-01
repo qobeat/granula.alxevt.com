@@ -511,6 +511,56 @@
    "status": "PASS",
    "fail-state-info": "",
    "time-source": "GitHub merge response and check run completed_at"
+  },
+  {
+   "id": "grn_acceptance_run_fd27678",
+   "start": "2026-12-01T11:23:20Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "Ran the acceptance driver (/mnt/project-files/granula/acceptance-driver/run.js, outside the REPOSITORY) on a frozen copy of public/index.html at candidate fd27678 in headless Chromium with SwiftShader WebGL2; recorded the results as checks.cue run-3.",
+   "criterion": "docs/records/acceptance.cue expected-result of GRN-AC-01 to GRN-AC-06 and GRN-AC-09 to GRN-AC-28",
+   "inputs": "file URL of public/index.html at fd27678 (sha256 1b89f22f67b9f2f6...)",
+   "output": "26 of 26 PASS; 0 page errors; run ended 2026-12-01T11:51:40Z",
+   "result": "26 of 26 PASS",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "results.json at (end) minus the sum of check durations, 1700 s (start)"
+  },
+  {
+   "id": "grn_change_contract",
+   "start": "2026-12-01T11:18:57Z",
+   "type": "FILE_EFFECT",
+   "actor": "ARCHITECT",
+   "action": "Wrote docs/contracts/change-contract.txt (project-contract TEMPLATE, deviation stated) and docs/protocols/change.txt (protocol-instance, protocol-logic and protocol-continuation TEMPLATES); moved the REPOSITORY WORK rules from agent-core.txt and GRN-RULE-APPROVED from project-model.txt into the change contract; README section 03 got the deployment procedure with commands and rollback; project.cue binds both FILES and the DEPLOY RUNBOOK dependency.",
+   "criterion": "OWNER GRN-IN-33, GRN-IN-34",
+   "result": "FILES written as PROPOSED under GRN-LR-13",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "lifecycle.cue GRN-LR-13 recorded-at (start)"
+  },
+  {
+   "id": "grn_change_checks",
+   "start": "2026-12-01T11:57:27Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "Checks of the change contract and protocol: a fresh-AGENT route test (no loop; findings fixed), an AUDITOR LINE-AUDIT of 36945dc (F-01 to F-14, all applied in 6281371), cue vet, GRN-PMC-03, line, sentence and file size limits.",
+   "criterion": "@gm/references/invariants.txt LINE-AUDIT and NORMATIVE CONTENT limits; project-model.txt GRN-PMC-03, GRN-PMC-05",
+   "result": "cue vet exit 0; GRN-PMC-03 no new back-link; no line or sentence over 230 characters; change.txt 7995 bytes, change-contract.txt 5.3 KB",
+   "status": "PASS",
+   "fail-state-info": "AUDITOR round 1 FAIL with 14 FINDINGS, resolved by 6281371.",
+   "time-source": "container clock"
+  },
+  {
+   "id": "grn_prod_check_pr8",
+   "start": "2026-12-01T11:55:29Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "PR #8 merged into main as a61b33c (OWNER GRN-IN-17, GRN-IN-31); read the GitHub check runs of a61b33c for GRN-AC-08; tried GRN-AC-07 from the cloud container.",
+   "criterion": "acceptance.cue GRN-AC-08, GRN-AC-07",
+   "result": "GRN-AC-08 PASS: Workers Builds: granula success at 11:56:11Z (checks.cue GRN-AC-08/run-3). GRN-AC-07 NOT-RUN: CONNECT tunnel failed, response 403 (checks.cue GRN-AC-07/run-3). Approval of the GRN-LR-10 subject recorded as GRN-LR-11.",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "GitHub merge response and check run completed_at"
   }
  ]
 }

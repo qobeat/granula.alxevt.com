@@ -72,7 +72,7 @@ Sources: `public/` and `wrangler.toml`. Requirements: [requirements.cue](docs/re
 
 ### Change Protocol
 
-The change protocol [change.txt](docs/protocols/change.txt) (GRN-CHANGE-PROTOCOL): mode change PE1 to PE9, mode rollback PE10.
+The change protocol [change.txt](docs/protocols/change.txt) (GRN-CHANGE-PROTOCOL): mode change PE1 to PE9, mode rollback PE10, PE5, PE7, PE8.
 Entry: an OWNER INPUT in [owner-inputs.txt](docs/plans/owner-inputs.txt) (EG1). Exit: XG1, the OWNER's VALIDATION of the release; XG2 after a rollback.
 Authority: change-contract.txt SECTION 02. gm revision: project-contract.txt SECTION 07.
 
@@ -91,12 +91,12 @@ Change work alone does not make production ready: a release closes with the OWNE
 
 A push to `staging` deploys <https://granula-stage.alxevt.com>; a merge into `main` deploys <https://granula.alxevt.com>.
 Each push starts a Cloudflare Workers Builds run that reports to GitHub as check run `Workers Builds: <WORKER>`.
-No manual `wrangler deploy` (GRN-CC-05). `C` below is the candidate commit; `gh` is the GitHub CLI.
+No manual `wrangler deploy` (GRN-CC-05). `B` below is the candidate's BRANCH, `C` its head commit; `gh` is the GitHub CLI.
 
-1. Stage (change protocol PE6). This fast-forwards `staging` to a commit with the candidate's files, without force (GRN-CC-09):
+1. Stage (change protocol PE6). This moves `staging` to a commit with the candidate's tree, without force (GRN-CC-04, GRN-CC-09):
    ```sh
-   git fetch origin staging
-   S=$(git commit-tree "$C^{tree}" -p origin/staging -p "$C" -m "Stage $C")
+   git fetch origin staging "$B"
+   mapfile -t S < <(git commit-tree "$C^{tree}" -p origin/staging -p "$C" -m "Stage $C")
    git push origin "$S:refs/heads/staging"
    ```
 2. Check the staging build, 1 to 2 minutes after the push. Expected: `Workers Builds: granula-staging` with conclusion `success`.
@@ -104,20 +104,21 @@ No manual `wrangler deploy` (GRN-CC-05). `C` below is the candidate commit; `gh`
    gh api "repos/qobeat/granula.alxevt.com/commits/$S/check-runs" --jq '.check_runs[] | [.name, .status, .conclusion] | @tsv'
    ```
 3. Verify staging: <https://granula-stage.alxevt.com/> answers 200 with the candidate page, and GRN-AC-02 passes there.
-   Record the results in checks.cue and trace.json; a FAIL returns to the candidate's BRANCH (PE4).
+   Record the results in checks.cue and trace.json. A FAIL repeats step 1 if `staging` holds another tree, else returns to the BRANCH (PE4).
 4. Release (PE7): the PULL REQUEST is merged into `main` (squash) as GRN-CC-02 states. Its merge commit `M` deploys production.
-5. Check the production build (PE8, GRN-AC-08): the command of step 2 with `M` in place of `$S`. Expected: `Workers Builds: granula`, `success`.
+5. Check the production build (PE8, GRN-AC-08): the command of step 2 with `$M` in place of `$S`. Expected: `Workers Builds: granula`, `success`.
 6. Verify production: run GRN-AC-07 at <https://granula.alxevt.com/>; record both results in checks.cue, the approval in lifecycle.cue, and trace.json.
    If the cloud container cannot reach the host, record NOT-RUN with its cause and ask the OWNER to open the page (HG2).
 7. Close the release (PE9): the OWNER runs GRN-VAL-AC01 and the PO records it in validations.cue.
 
-**Rollback (PE10).** On a FAIL in step 5 or 6, or a production defect, revert the release on a BRANCH of `main` and merge it through a
-PULL REQUEST; then repeat steps 5 and 6 for its merge commit:
+**Rollback (PE10).** On a FAIL in step 5 or 6, or a production defect, revert the release merge commit `M` on a BRANCH of `main`,
+run its criteria (PE5), merge it through a PULL REQUEST (PE7), then repeat steps 5 and 6 for the revert's merge commit (PE8):
 ```sh
-git fetch origin main && git switch -c revert-M origin/main && git revert --no-edit M && git push -u origin revert-M
+git fetch origin main && git switch -c "revert-$M" origin/main && git revert --no-edit "$M" && git push -u origin "revert-$M"
 ```
 In an emergency, and only with OWNER APPROVAL (guardrail G2), roll the WORKER `granula` back in the Cloudflare dashboard
-(Workers & Pages, granula, Deployments) or with `npx wrangler@4.123.0 rollback` under a masked token (guardrail G1).
+(Workers & Pages, granula, Deployments), or run `npx wrangler@4.123.0 rollback --name granula --message "<reason>"` with
+`CLOUDFLARE_API_TOKEN` set in the environment, never on the command line (guardrail G1).
 Merge the revert afterwards, or the next merge deploys the defect again (GRN-CC-11).
 
 **Set up or recreate the Cloudflare RESOURCES** (WORKERS, Workers Builds triggers, repository connection, custom domains) only with
