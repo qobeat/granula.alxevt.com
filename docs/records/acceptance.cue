@@ -17,7 +17,7 @@ scopes: "GRN-SCOPE-ACCEPTANCE": #SCOPE_DESCRIPTION & {
 	"activation-condition": "The CANDIDATE is the commit named in the #CHECK_RESULT target-revision."
 }
 
-let FIX = "Fresh context; page ?test&lang=en loaded; window.__granulaTest present"
+let FIX = "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; an input chip N sets its amount to N, so it is clicked only when not yet selected (GRN-REQ-12)"
 let EV = "One #CHECK_RESULT in docs/records/checks.cue with candidate commit, observed values and PASS or FAIL."
 
 criteria: [ID=string]: #CRITERION & {
@@ -32,8 +32,8 @@ criteria: [ID=string]: #CRITERION & {
 
 criteria: "GRN-AC-01": {
 	"owner-ref": "GRN-REQ-01", "source-refs": ["GRN-REQ-01"]
-	inputs: ["TOPPLE RULES 0 to 3 with thresholds 4, 6, 2, 2", "Presets > Empty field", "DROP AMOUNT equal to the threshold"]
-	action:            "For each TOPPLE RULE: choose it in the Rule menu, apply Presets > Empty field, set the DROP AMOUNT to its threshold, click the GRID centre CELL (256,256), then __granulaTest.settle(6000)."
+	inputs: ["TOPPLE RULES 0 to 3 with thresholds 4, 6, 2, 2", "Presets > Empty field", "Tap chip 1"]
+	action:            "For each TOPPLE RULE: choose it in the Rule menu, apply Presets > Empty field, set Tap 1, click the GRID centre CELL (256,256) as many times as the threshold, then __granulaTest.settle(6000)."
 	"expected-result": "PASS when for every TOPPLE RULE: gridSum equals the threshold, 0 unstable CELLS, centre CELL below threshold; BTW 4 leaves 1 GRAIN on each of the 4 neighbours. FAIL otherwise."
 }
 criteria: "GRN-AC-02": {
@@ -166,7 +166,7 @@ criteria: "GRN-AC-22": {
 	"owner-ref": "GRN-REQ-22"
 	inputs: ["drop menu chip 64", "Blitz tab Start", "drop menu chip 16 during BLITZ", "13 clicks near the centre", "__granulaTest.setBlitzEnd(0)", "Start and Stop"]
 	action:            "Click chip 64; start BLITZ; read rule, zoom and label; click chip 16; click once reading totalGrains; click 12 more; end the timer; read game(), dropAmount and label; start and stop again; read dropAmount."
-	"expected-result": "PASS when BLITZ runs under BTW 4 at zoom 3.2 with label +1 that chip 16 does not change, one click adds 1 GRAIN, the end records bestBlitz at least the score and sets amount 16 (label +16), and Stop ends a running BLITZ with amount 16. FAIL otherwise."
+	"expected-result": "PASS when BLITZ runs under BTW 4 at zoom 3.2 with label 1 that chip 16 does not change, one click adds 1 GRAIN, the end records bestBlitz at least the score and sets amount 16 (label 16), and Stop ends a running BLITZ with amount 16. FAIL otherwise."
 }
 criteria: "GRN-AC-23": {
 	"owner-ref": "GRN-REQ-23"

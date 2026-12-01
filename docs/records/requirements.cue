@@ -272,8 +272,8 @@ requirements: "GRN-REQ-21": {
 	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
 }
 requirements: "GRN-REQ-22": {
-	slug: "avalanche-blitz", "parent-id": "GRN-O2", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: 30 s BLITZ. Must: Start a 30 s BLITZ on a near-critical field under BTW 4 at zoom 3.2; each tap adds 1 GRAIN and the dock shows +1; score AVALANCHE size times combo; at 30 s or Stop end the BLITZ, record the best score and set the DROP AMOUNT chosen during the BLITZ, else the one before it."
+	slug: "avalanche-blitz", "parent-id": "GRN-O2", criticality: "MEDIUM", revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-12"
+	statement:                "Type: Function. Gist: 30 s BLITZ. Must: Start a 30 s BLITZ on a near-critical field under BTW 4 at zoom 3.2; each tap adds 1 GRAIN and the dock shows 1; score AVALANCHE size times combo; at 30 s or Stop end the BLITZ, record the best score and set the DROP AMOUNT chosen during the BLITZ, else the one before it."
 	"goal-rationale":         "A timed challenge rewards aiming at critical CELLS."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
 }

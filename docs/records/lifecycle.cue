@@ -183,7 +183,7 @@ lifecycle: "GRN-LR-11": {
 }
 
 lifecycle: "GRN-LR-12": {
-	"subject-ref": "requirements.cue GRN-REQ-11 to GRN-REQ-15 revision 0.0.6 and new GRN-REQ-29, GRN-REQ-30 0.0.6; acceptance.cue GRN-AC-11 to GRN-AC-15, GRN-VAL-AC01 inputs and new GRN-AC-29, GRN-AC-30; system.cue GRN-ADR-05 0.0.1 and allocations GRN-ALLOC-29, GRN-ALLOC-30; product-contract.txt 0.0.6, product-acceptance.txt 0.0.6, system-contract.txt 0.0.5."
+	"subject-ref": "requirements.cue GRN-REQ-11 to GRN-REQ-15, GRN-REQ-22 revision 0.0.6 and new GRN-REQ-29, GRN-REQ-30 0.0.6; acceptance.cue default condition FIX, GRN-AC-01, GRN-AC-11 to GRN-AC-15, GRN-AC-22, GRN-VAL-AC01 inputs and new GRN-AC-29, GRN-AC-30; system.cue GRN-ADR-05 0.0.1 and allocations GRN-ALLOC-29, GRN-ALLOC-30; product-contract.txt 0.0.6, product-acceptance.txt 0.0.6, system-contract.txt 0.0.5."
 	"subject-revision": "the revision named per subject in subject-ref"
 	"previous-record-ref": "GRN-LR-11"
 	"previous-state": "APPROVED"
