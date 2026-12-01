@@ -181,3 +181,15 @@ GRN-IN-92 2026-12-01T17:33:55Z "how many subagents are active now?".
 GRN-IN-93 2026-12-01T18:40:48Z "checked granula.alxevt.com on iphone : looks good.  i can't use two finger drag to move site up down like i do on
   other sites, connect standard gestures. all else looks ok".
 GRN-IN-94 2026-12-01T18:41:17Z "prod on desktop also works".
+GRN-IN-95 2026-12-01T18:43:15Z, with an iPad screenshot of staging Outbreak One spark, "nothing happens here, how it suppose to work?".
+GRN-IN-96 2026-12-01T18:46:08Z, with an iPad video of the Colonies LAB, "check the behavior of black cells, is it correct in scissors ?
+  imho it is too fast and too jumpy".
+GRN-IN-97 2026-12-01T18:49:12Z "this strange game play, should we add a message what to do and let days running and certain speed forcing me to
+  vacinate fater?".
+GRN-IN-98 2026-12-01T20:04:45Z "one more bounded fix : do not start main screen with playing preset".
+GRN-IN-99 2026-12-01T20:04:58Z "two fingers work on ipad".
+GRN-IN-100 2026-12-01T20:06:38Z "preset 262144 grains in the center drops only 4 grains , at least on ipad in prod"; 20:13:39Z an iPad screenshot
+  shows 262,208 grains in the HUD and a frozen cross of 5 CELLS in the centre.
+GRN-IN-101 2026-12-01T21:00:37Z "i tested iskra
+  looks good, but a bit difficult to play".
+GRN-IN-102 2026-12-01T21:02:13Z "i give my ok for big release to prod after you will fix all know issues".

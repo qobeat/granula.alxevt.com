@@ -7,7 +7,7 @@ Terminal tasks stay registered. current-tasks.txt is the derived view of the TAS
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-TASKS
   file-id: GRN-PROJECT-TASKS
-  file-version: 0.0.14
+  file-version: 0.0.15
   project-id: GRN
   file-purpose: Own all GRN activities and tasks, open and terminal.
   file-type: PROJECT_TASKS
@@ -531,19 +531,37 @@ Tag: GRN-T-63
   intent-id: GRN-IN-91, GRN-IN-89
 Tag: GRN-T-64
   endtime: ""
-  state: in progress
+  state: done
   directive: Patch 1.3.2: a two-finger drag moves the GRID along an axis on which it fits the screen while it stays wholly on screen, so a
     phone in portrait moves the field up and down; recentre restores the centre (THREAD TH-2).
-  actual-outcome: ""
+  actual-outcome: Patch 1.3.2 in production from main 89d3bbd (PR #15); checks run-9 4 of 4 PASS; the OWNER confirmed two fingers work on iPad (GRN-IN-99).
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-93
+Tag: GRN-T-65
+  endtime: ""
+  state: in progress
+  directive: Patch 1.3.3: the main screen opens on an empty GRID with nothing playing; the PRESETS stay in the Presets menu; the 262 144
+    preset no longer freezes on the iPad GPU, which a run-time GPU step check moves to the CPU engine (THREAD TH-2).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-98, GRN-IN-100
+Tag: GRN-T-66
+  endtime: ""
+  state: in progress
+  directive: Make the One spark SCENARIO easier: outline the households the infection reaches tomorrow, a 6 s day, and a clock that
+    starts with the first dose (THREAD TH-1).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-101
 Tag: GRN-T-53
   endtime: ""
   state: null
   directive: Release 1.4.0 + 1.5.0 on top of patch 1.3.1: GRN-T-24, GRN-T-26 to GRN-T-30, GRN-T-42, GRN-T-43, GRN-T-55 to GRN-T-57, GRN-T-60,
-    GRN-T-61 and GRN-T-63, through staging (THREAD TH-1).
+    GRN-T-61, GRN-T-63 and GRN-T-66, through staging (THREAD TH-1).
   actual-outcome: ""
   FailStatusInfo: ""
   activity-id: ACT-01
-  intent-id: GRN-IN-75, GRN-IN-78
+  intent-id: GRN-IN-75, GRN-IN-78, GRN-IN-102
