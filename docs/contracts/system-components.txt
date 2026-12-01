@@ -4,32 +4,31 @@ Each section indexes its records by id, record type and revision; system.cue own
 
 SECTION 01: FILE METADATA
   file-id: GRN-SYSTEM-COMPONENTS
-  file-version: 0.0.6
+  file-version: 0.0.4
   project-id: GRN
   file-purpose: Own GRN component identities and their specifications, interfaces, data contracts and implementation locations.
   file-type: SYSTEM_COMPONENTS
   normative-sources: system-contract.txt; product-contract.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-22
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-10
 
 SECTION 02: SCOPE
 GRN-SCOPE-COMPONENTS (system.cue scopes, gm #SCOPE_DESCRIPTION): the decomposition boundary of GRN-DESIGN-01.
 
 SECTION 03: COMPONENTS
 system.cue components (gm #COMPONENT, revision 0.0.2), design-ref GRN-DESIGN-01:
-GRN-COMP-01 Simulator page (0.0.5). GRN-COMP-02 Static asset set. GRN-COMP-03 Worker and deployment.
+GRN-COMP-01 Simulator page. GRN-COMP-02 Static asset set. GRN-COMP-03 Worker and deployment.
 
 SECTION 04: SPECIFICATIONS
 system.cue specs (gm #COMPONENT_SPEC, revision 0.0.2), one per component:
-GRN-SPEC-01 for GRN-COMP-01 (0.0.5). GRN-SPEC-02 for GRN-COMP-02. GRN-SPEC-03 for GRN-COMP-03.
+GRN-SPEC-01 for GRN-COMP-01. GRN-SPEC-02 for GRN-COMP-02. GRN-SPEC-03 for GRN-COMP-03.
 
 SECTION 05: INTERFACES
 system.cue interfaces (gm #INTERFACE, revision 0.0.1):
-GRN-IF-01 Visitor controls (0.0.4). GRN-IF-02 Static HTTP delivery. GRN-IF-03 Acceptance observation hook (0.0.4).
+GRN-IF-01 Visitor controls. GRN-IF-02 Static HTTP delivery. GRN-IF-03 Acceptance observation hook.
 
 SECTION 06: DATA CONTRACTS
 system.cue dataContracts (gm #DATA_CONTRACT, revision 0.0.1): GRN-DC-01 GAME STATE. GRN-DC-02 Language choice. GRN-DC-03 Language switch carry (0.0.1).
-GRN-DC-04 LAB progress (0.0.1). GRN-DC-05 GRID size (0.0.1).
 
 SECTION 07: CONFIGURATION-VALUES
 None owned here; DEPLOYMENT values resolve through project-contract.txt DEPLOYMENT and project.cue configurationValues.
