@@ -4,7 +4,7 @@ date: 2026-12-01
 ---
 # AGENTS.md
 
-Entry for every AGENT in qobeat/granula.alxevt.com; CLAUDE.md imports this FILE. Go on in one direction only:
+Entry for every AGENT in qobeat/granula.alxevt.com. Go on in one direction only:
 - To change a REPOSITORY FILE: [README.md](README.md) section 03 How To Change.
 - To run the PRODUCT or its checks without changing a REPOSITORY FILE: [README.md](README.md) section 02 How To Run.
 No FILE reached from those sections sends you back here or to README.md.

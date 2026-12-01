@@ -1,78 +1,75 @@
 # PRODUCT CONTRACT
 Template: @gm/references/templates/product-contract.txt. Records: docs/records/requirements.cue, vetted with cue against @gm/references/schemas/.
-Each section below names its records; a record is defined once, in its CUE file, and this file indexes it (gm RECORD_INDEX_ENTRY).
+Each section indexes its records (gm RECORD_INDEX_ENTRY); a record is defined once, in its CUE file; a row here is a read-only view of it.
 
 SECTION 01: FILE METADATA
   file-id: GRN-PRODUCT-CONTRACT
-  file-version: 0.0.3
+  file-version: 0.0.4
   project-id: GRN
-  file-purpose: Own the GRN NEED, OBJECTIVES, REQUIREMENTS index, PRODUCT-CAPABILITIES and key VALIDATION CRITERIA.
+  file-purpose: Index the GRN NEED, OBJECTIVES, REQUIREMENTS hierarchy and PRODUCT-CAPABILITIES of requirements.cue.
   file-type: PRODUCT_CONTRACT
-  normative-sources: OWNER GRN-IN-01 to GRN-IN-20; project-contract.txt; AGENTS.md
+  normative-sources: OWNER GRN-IN-01 to GRN-IN-23; project-contract.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-06
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-08
 
 SECTION 02: PROJECT
   project-id: GRN
   current: 1.2.0
   stable: 1.1.0
-  target: 1.2.0 served at https://granula.alxevt.com from main.
+  target: 1.2.0
   repo: qobeat/granula.alxevt.com
   path: .
   name: GRANULA
-Version 1.1.0 is main at ad8ae5f (project.cue baseline GRN-BL-1.1); 1.2.0 is the candidate of this revision.
+Stable 1.1.0 is project.cue baseline GRN-BL-1.1. Deployment of these versions: project-contract.txt SECTION 05.
 
 SECTION 03: NEED
-GRN-NEED-01 (requirements.cue need, revision 0.0.1, APPROVED): a public, zero-install page at granula.alxevt.com where a visitor
-explores the Abelian sandpile on desktop and phone, deployed from the repository of the same name.
+GRN-NEED-01 (gm #NEED, requirements.cue need, revision 0.0.1): the root of the OBJECTIVES of SECTION 04; statement and lifecycle in the record.
 
 SECTION 04: OBJECTIVES
-requirements.cue objectives, revision 0.0.1, APPROVED; each is the root-goal of the REQUIREMENTS listed in SECTION 05.
-GRN-O1 interactive sandpile: Simulate and render the sandpile with DROP, RULE, PALETTE and PRESET controls.
-GRN-O2 game layer: Offer the GAME LAYER and keep GAME STATE across visits in the same browser.
-GRN-O3 hosted from the repository: Serve the SITE at the HOSTNAME and redeploy it on each push to main.
+requirements.cue objectives (gm #OBJECTIVE), revision 0.0.1: GRN-O1, GRN-O2 and GRN-O3, realized as the capabilities of SECTION 06.
+Each is the root-goal of its REQUIREMENTS in SECTION 05; statement, criteria and lifecycle in the record.
 
 SECTION 05: REQUIREMENTS
-Records: requirements.cue requirements, one #REQUIREMENT each; criticality from GRN-CRITICALITY (project-contract.txt CRITICALITY_DOMAIN).
-Revision 0.0.3 makes each control its own singular REQUIREMENT (OWNER GRN-IN-19, GRN-IN-20); GRN-REQ-07 and GRN-REQ-08 stay at 0.0.1.
-| ID | SLUG | TYPE | PARENT | CRITICALITY | CRITERION |
-| GRN-REQ-01 | sandpile-simulation | PRODUCT | GRN-O1 | HIGH | GRN-AC-01 |
-| GRN-REQ-02 | tap-drop | PRODUCT | GRN-O1 | HIGH | GRN-AC-02 |
-| GRN-REQ-03 | palette-legibility | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-03 |
-| GRN-REQ-04 | avalanche-xp | PRODUCT | GRN-O2 | MEDIUM | GRN-AC-04 |
-| GRN-REQ-05 | device-support | PRODUCT | GRN-O1 | HIGH | GRN-AC-05 |
-| GRN-REQ-06 | bilingual-ui | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-06 |
-| GRN-REQ-07 | static-worker-site | SYSTEM | GRN-O3 | HIGH | GRN-AC-07 |
-| GRN-REQ-08 | push-to-deploy | SYSTEM | GRN-O3 | HIGH | GRN-AC-08 |
-| GRN-REQ-09 | rule-menu | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-09 |
-| GRN-REQ-10 | play-pause | PRODUCT | GRN-O1 | HIGH | GRN-AC-10 |
-| GRN-REQ-11 | quick-amounts | PRODUCT | GRN-O1 | HIGH | GRN-AC-11 |
-| GRN-REQ-12 | drop-menu-amount | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-12 |
-| GRN-REQ-13 | drag-pour | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-13 |
-| GRN-REQ-14 | hold-pour | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-14 |
-| GRN-REQ-15 | drop-counter | PRODUCT | GRN-O1 | LOW | GRN-AC-15 |
-| GRN-REQ-16 | zoom-controls | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-16 |
-| GRN-REQ-17 | pan-controls | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-17 |
-| GRN-REQ-18 | recentre | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-18 |
-| GRN-REQ-19 | palette-switch | PRODUCT | GRN-O1 | LOW | GRN-AC-19 |
-| GRN-REQ-20 | presets | PRODUCT | GRN-O1 | MEDIUM | GRN-AC-20 |
-| GRN-REQ-21 | game-panel | PRODUCT | GRN-O2 | LOW | GRN-AC-21 |
-| GRN-REQ-22 | avalanche-blitz | PRODUCT | GRN-O2 | MEDIUM | GRN-AC-22 |
-| GRN-REQ-23 | reset-progress | PRODUCT | GRN-O2 | LOW | GRN-AC-23 |
-| GRN-REQ-24 | sound-toggle | PRODUCT | GRN-O2 | LOW | GRN-AC-24 |
-| GRN-REQ-25 | game-persistence | PRODUCT | GRN-O2 | MEDIUM | GRN-AC-25 |
-| GRN-REQ-26 | cell-inspector | PRODUCT | GRN-O1 | LOW | GRN-AC-26 |
+requirements.cue requirements (gm #REQUIREMENT): statement, criticality (GRN-CRITICALITY), revision and lifecycle in each record.
+The table shows id, slug, parent-id and root-type read-only. Criteria: product-acceptance.txt SECTION 03.
+| ID | SLUG | PARENT | TYPE |
+|---|---|---|---|
+| GRN-REQ-01 | sandpile-simulation | GRN-O1 | PRODUCT |
+| GRN-REQ-02 | tap-drop | GRN-O1 | PRODUCT |
+| GRN-REQ-03 | palette-legibility | GRN-O1 | PRODUCT |
+| GRN-REQ-04 | avalanche-xp | GRN-O2 | PRODUCT |
+| GRN-REQ-05 | device-support | GRN-O1 | PRODUCT |
+| GRN-REQ-06 | bilingual-ui | GRN-O1 | PRODUCT |
+| GRN-REQ-07 | static-worker-site | GRN-O3 | SYSTEM |
+| GRN-REQ-08 | push-to-deploy | GRN-O3 | SYSTEM |
+| GRN-REQ-09 | rule-menu | GRN-O1 | PRODUCT |
+| GRN-REQ-10 | play-pause | GRN-O1 | PRODUCT |
+| GRN-REQ-11 | quick-amounts | GRN-O1 | PRODUCT |
+| GRN-REQ-12 | drop-menu-amount | GRN-O1 | PRODUCT |
+| GRN-REQ-13 | drag-pour | GRN-O1 | PRODUCT |
+| GRN-REQ-14 | hold-pour | GRN-O1 | PRODUCT |
+| GRN-REQ-15 | drop-counter | GRN-O1 | PRODUCT |
+| GRN-REQ-16 | zoom-controls | GRN-O1 | PRODUCT |
+| GRN-REQ-17 | pan-controls | GRN-O1 | PRODUCT |
+| GRN-REQ-18 | recentre | GRN-O1 | PRODUCT |
+| GRN-REQ-19 | palette-switch | GRN-O1 | PRODUCT |
+| GRN-REQ-20 | presets | GRN-O1 | PRODUCT |
+| GRN-REQ-21 | game-panel | GRN-O2 | PRODUCT |
+| GRN-REQ-22 | avalanche-blitz | GRN-O2 | PRODUCT |
+| GRN-REQ-23 | reset-progress | GRN-O2 | PRODUCT |
+| GRN-REQ-24 | sound-toggle | GRN-O2 | PRODUCT |
+| GRN-REQ-25 | game-persistence | GRN-O2 | PRODUCT |
+| GRN-REQ-26 | cell-inspector | GRN-O1 | PRODUCT |
 
 SECTION 06: PRODUCT-CAPABILITIES
-Records: requirements.cue capabilities (gm #PRODUCT_CAPABILITY).
-simulation (GRN-O1, visitor): drop GRAINS, explore RULES, PALETTES, PRESETS and the view; realized by GRN-COMP-01.
-game-layer (GRN-O2, visitor): XP from AVALANCHES, Blitz, kept progress; realized by GRN-COMP-01.
-delivery (GRN-O3, OWNER): a merge to main is live at the HOSTNAME; realized by GRN-COMP-02 and GRN-COMP-03.
+requirements.cue capabilities (gm #PRODUCT_CAPABILITY): simulation (GRN-O1), game-layer (GRN-O2), delivery (GRN-O3).
+Each record names its target actors, outcome, conditions, REQUIREMENTS and realizing COMPONENTS (system-components.txt SECTION 03).
 
 SECTION 07: KEY VALIDATION CRITERIA AND COMMON ARRANGEMENTS
-Key VALIDATION: GRN-VAL-AC01 (acceptance.cue), named in each validation-directive.
-Full VERIFICATION and VALIDATION CRITERIA: product-acceptance.txt, records in docs/records/acceptance.cue.
+VALIDATION CRITERION named in each validation-directive: GRN-VAL-AC01 (acceptance.cue).
+All VERIFICATION and VALIDATION CRITERIA: product-acceptance.txt SECTION 03.
 
 SECTION 08: GOVERNANCE REFERENCES
-Manifest: project-contract.txt. Invariants: @gm/references/invariants.txt. Lifecycle carrier: docs/records/lifecycle.cue.
-Acceptance procedure: product-acceptance.txt. The PO approves a revision by merging its PULL REQUEST into main (project-model.txt).
+MANIFEST and FILE bindings: project-contract.txt SECTION 04. MODEL: product-model.txt. INVARIANTS: @gm/references/invariants.txt.
+LIFECYCLE_RECORD carrier: docs/records/lifecycle.cue; who changes a lifecycle-state to APPROVED: project-model.txt GRN-RULE-APPROVED.
+Acceptance procedure: product-acceptance.txt.

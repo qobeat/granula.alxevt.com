@@ -30,7 +30,7 @@ package gmdefinitions
 // Semantic rule: An assignment grants no dispatch authority.
 
 // DEV_LEAD_REPORT: Report the DEV-LEAD's actual work state in its work THREAD.
-// Owner: the DEV-LEAD's work THREAD (AGENTS.md Roles); not a repository file.
+// Owner: the DEV-LEAD's work THREAD (agent-core.txt ROLES); not a repository file.
 #DEV_LEAD_REPORT: close({
 	// [M] Observed report time with offset.
 	"report-at": #Time

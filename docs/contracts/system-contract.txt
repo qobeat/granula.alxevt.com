@@ -1,44 +1,37 @@
 # SYSTEM CONTRACT
 Template: @gm/references/templates/system-contract.txt. Records: docs/records/system.cue, vetted with cue against @gm/references/schemas/.
-Each section indexes its records; a record is defined once, in system.cue.
+Each section indexes its records by id, record type and revision; system.cue owns their text, state and history.
 
 SECTION 01: FILE METADATA
   file-id: GRN-SYSTEM-CONTRACT
-  file-version: 0.0.2
+  file-version: 0.0.3
   project-id: GRN
   file-purpose: Own the GRN design, requirement allocation, architecture decisions and archetype.
   file-type: SYSTEM_CONTRACT
   normative-sources: product-contract.txt; project-contract.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-06
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-08
 
 SECTION 02: SCOPE
-GRN-SCOPE-SYSTEM: realize GRN-REQ-01 to GRN-REQ-26 as one static SITE behind one Cloudflare WORKER per environment.
-  in-scope: public/; wrangler.toml; WORKERS granula and granula-staging, their Workers Builds triggers and custom domains.
-  out-of-scope: server-side code, accounts, analytics, third-party RESOURCES.
-  actors: ARCHITECT (owner); DEV-LEAD; REVIEWER.
-  environment: the Cloudflare account and zone alxevt.com of project-contract.txt DEPLOYMENT; any browser with WebGL2.
-  activation-condition: the revision at main HEAD.
+GRN-SCOPE-SYSTEM (system.cue scopes, gm #SCOPE_DESCRIPTION): boundary, actors and environment of the GRN design.
 Standards (system.cue standards, gm #STANDARD_USE): STD-29148, STD-42010, STD-25010. Claim conformance only from an executed check.
 Patterns (system.cue patterns, gm #PATTERN_USE): AZ-DESPAT:static-content-hosting, AZ-DESPAT:gatekeeper.
 
 SECTION 03: DESIGN
-GRN-DESIGN-01 (revision 0.0.2): one self-contained page; the GRID in two R32UI textures ping-ponged by an integer shader that
-also counts TOPPLES in an odometer texture; a reduce pass reads AVALANCHE activity every 3 frames; a display shader draws tier
-and toppling colours; GAME LAYER, i18n and Web Audio in the same script; GAME STATE in localStorage; the WORKER serves public/.
+GRN-DESIGN-01 (system.cue design, gm #SYSTEM_DESIGN, revision 0.0.2): how the page and the WORKER realize the REQUIREMENTS.
 
 SECTION 04: REQUIREMENT ALLOCATION
-system.cue allocations (gm #DESIGN_ALLOCATION), one edge per requirement and target:
-GRN-ALLOC-NN allocates GRN-REQ-NN to GRN-COMP-01 for NN in 01 to 06 and 09 to 26, verified by GRN-AC-NN.
-GRN-ALLOC-07 allocates GRN-REQ-07 to GRN-COMP-02; GRN-ALLOC-07B to GRN-COMP-03; GRN-ALLOC-08 allocates GRN-REQ-08 to GRN-COMP-03.
+system.cue allocations (gm #DESIGN_ALLOCATION, revision 0.0.3), one edge per REQUIREMENT and target, so GRN-REQ-07 has two:
+GRN-ALLOC-NN for NN in 01 to 06 and 09 to 26 to GRN-COMP-01; GRN-ALLOC-07 to GRN-COMP-02; GRN-ALLOC-07B and GRN-ALLOC-08 to GRN-COMP-03.
 
 SECTION 05: ARCHITECTURAL DECISIONS
-system.cue adrs (gm #ADR), all APPROVED (lifecycle.cue GRN-LR-04):
+system.cue adrs (gm #ADR, revision 0.0.1):
 GRN-ADR-01 Static assets only. GRN-ADR-02 Cloudflare Workers Builds instead of GitHub Pages.
 GRN-ADR-03 Governance model of GCM without MESSAGES. GRN-ADR-04 STAGING environment.
 
 SECTION 06: ARCHETYPE
-GRN-ARCH-01 (system.cue archetypes): AZ-DESPAT:static-content-hosting for GRN-DESIGN-01; conformance check GRN-AC-07.
+GRN-ARCH-01 (system.cue archetypes, gm #ARCHETYPE_BINDING, revision 0.0.1): the top-level DESIGN-PATTERN of GRN-DESIGN-01.
 
 SECTION 07: CONFIGURATION-VALUES
 HOSTNAME, STAGING HOSTNAME and GEMS MODEL REFERENCE: project.cue configurationValues (read-only here).
+WORKERS, triggers and custom domains: project-contract.txt DEPLOYMENT.

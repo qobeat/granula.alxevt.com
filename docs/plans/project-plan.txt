@@ -22,7 +22,7 @@ Tag: GRN-PLAN-01
   target-ref: product-contract.txt SECTION 02 PROJECT target
   phase-refs: GRN-PH-1; GRN-PH-2; GRN-PH-3; GRN-PH-4
   milestone-refs: GRN-M-1; GRN-M-2; GRN-M-3; GRN-M-4
-  allocation-refs: GRN-PA-01 to GRN-PA-17
+  allocation-refs: GRN-PA-01 to GRN-PA-18
   dependency-refs: GRN-PD-01; GRN-PD-02; GRN-PD-03
   source-refs: OWNER GRN-IN-01 to GRN-IN-03, GRN-IN-07, GRN-IN-08, GRN-IN-19, GRN-IN-20, GRN-IN-22, GRN-IN-23
 
@@ -60,7 +60,7 @@ Tag: GRN-PH-4
   purpose: Deliver one singular REQUIREMENT and FIXTURE criterion per control, the control fixes and the audited governance FILES.
   entry-criteria-refs: GRN-M-3
   exit-criteria-refs: GRN-M-4
-  task-refs: GRN-T-07; GRN-T-10; GRN-T-11; GRN-T-12; GRN-T-13; GRN-T-14; GRN-T-15; GRN-T-16; GRN-T-17
+  task-refs: GRN-T-07; GRN-T-10; GRN-T-11; GRN-T-12; GRN-T-13; GRN-T-14; GRN-T-15; GRN-T-16; GRN-T-17; GRN-T-18
   milestone-refs: GRN-M-4
 
 SECTION 04: ALLOCATIONS
@@ -84,6 +84,7 @@ Common: plan-ref GRN-PLAN-01; resource-refs []; source-ref: the intent-id of the
 | GRN-PA-15 | GRN-T-15 | GRN-PH-4 | REVIEWER |
 | GRN-PA-16 | GRN-T-16 | GRN-PH-4 | ARCHITECT |
 | GRN-PA-17 | GRN-T-17 | GRN-PH-4 | ARCHITECT |
+| GRN-PA-18 | GRN-T-18 | GRN-PH-4 | DEVELOPER |
 
 SECTION 05: DEPENDENCIES
 Common: plan-ref GRN-PLAN-01.
@@ -131,4 +132,4 @@ Tag: GRN-M-4
   name: Release 1.2.0
   expected-outcome: Product 1.2.0 served from main with every control criterion PASS and the audited governance FILES.
   criteria-refs: acceptance.cue GRN-AC-01 to GRN-AC-26 PASS in checks.cue; GRN-VAL-AC01 recorded in validations.cue
-  task-refs: GRN-T-07; GRN-T-10; GRN-T-11; GRN-T-12; GRN-T-13; GRN-T-14; GRN-T-15; GRN-T-16; GRN-T-17
+  task-refs: GRN-T-07; GRN-T-10; GRN-T-11; GRN-T-12; GRN-T-13; GRN-T-14; GRN-T-15; GRN-T-16; GRN-T-17; GRN-T-18

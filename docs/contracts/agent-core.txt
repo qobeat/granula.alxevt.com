@@ -23,7 +23,7 @@ Have the PO own the NEED, OBJECTIVES, REQUIREMENTS, ACCEPTANCE CRITERIA and prio
 Have the PM own project-plan.txt, project-tasks.txt and current-tasks.txt, and regenerate current-tasks.txt after each CHANGE of project-tasks.txt or project-works.txt.
 Have the ARCHITECT own CANONICAL REQUIREMENTS, MODELS, CUE DATA CONTRACTS, DIRECTIVES and every other NORMATIVE FILE.
 Have only the PO and the ARCHITECT change NORMATIVE FILES, and only the PM change the PLAN FILES of docs/plans/ other than project-works.txt.
-Have the DEV-LEAD perform VERIFICATION and the OWNER perform VALIDATION as docs/contracts/product-contract.txt section 4 OBJECTIVES states;
+Have the DEV-LEAD perform VERIFICATION (docs/records/checks.cue) and the OWNER perform VALIDATION (acceptance.cue GRN-VAL-AC01);
   the PO records each VALIDATION result as a gm #CHECK_RESULT in docs/records/validations.cue, never as an ATTEMPT.
 Have only the DEV-LEAD write project-works.txt.
 RATIONALE-BASIS: FEASIBLE, NECESSARY (OWNER GRN-IN-03: governance model of qobeat/gpt-cursor-mcp); SWEBOK:software-engineering-management; ISO/IEC/IEEE 12207:2017;

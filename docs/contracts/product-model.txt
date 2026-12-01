@@ -1,68 +1,65 @@
 # PRODUCT MODEL
-Template: @gm/references/templates/product-model.txt. Rows below are MODEL records in table form; requirement and criterion records stay in docs/records/.
+Template: @gm/references/templates/product-model.txt. Rows below are MODEL records in table form; REQUIREMENT and CRITERION records stay in docs/records/.
 
 SECTION 01: FILE METADATA
   file-id: GRN-PRODUCT-MODEL
-  file-version: 0.0.2
+  file-version: 0.0.3
   project-id: GRN
-  file-purpose: Model the GRANULA sandpile, its game layer and the product lifecycle from requirement to evidenced delivery.
+  file-purpose: Model how a visitor uses the GRANULA sandpile and GAME LAYER: relations, behaviour, states and product INVARIANTS.
   file-type: PRODUCT_MODEL
-  normative-sources: product-contract.txt; system-components.txt
+  normative-sources: product-contract.txt; terminology.txt; system-components.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-06
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-08
 
 SECTION 02: SCOPE
-Subject: the sandpile a visitor drives, the GAME LAYER around it, and how a GRN candidate moves to production.
-Actors: visitor; OWNER; DEV-LEAD; DEVELOPER. Boundary: runtime responsibilities are allocated in system-components.txt.
-Readiness: every criterion run on a candidate commit; a planning version is not a release.
+Subject: the sandpile a visitor drives and the GAME LAYER around it. Actors: visitor; the page (GRN-COMP-01), which responds.
+Out of scope: capability delivery, the change process and their ROLES (project-model.txt SECTION 05); COMPONENT DESIGN (system-components.txt).
+Readiness: product-acceptance.txt SECTION 03.
 
 SECTION 03: CONCEPT
-GRID: 512 x 512 CELLS, each holding a count of GRAINS. DROP AMOUNT: GRAINS added by one tap (1 to 1 000 000).
-RULE: threshold and neighbour set of a TOPPLE (BTW 4, hexagonal 6, Manna 2, directed 2). TOPPLE: a CELL at or over threshold
-  gives GRAINS to its neighbours; GRAINS crossing the edge leave the GRID. AVALANCHE: the TOPPLES that follow one drop until the GRID is stable.
-PALETTE: 4 tier colours for 0 to 3 GRAINS and 3 toppling colours. PRESET: a start state of the GRID.
-GAME STATE: XP, level, missions, badges, records (system.cue GRN-DC-01). Blitz: a 30 s round of 1-grain taps on a near-critical field.
-Other TERMS: terminology.txt and @gm/references/terminology.txt.
+Concepts are TERMS of terminology.txt SECTION 03 and SECTION 04: GRID, CELL, GRAIN, DROP, DROP AMOUNT, TOPPLE RULE, TOPPLE, AVALANCHE,
+PALETTE, PRESET, GAME LAYER, BLITZ, GAME STATE, XP, HUD. Other TERMS: @gm/references/terminology.txt. This section defines none.
 
 SECTION 04: RELATION
-A tap, drag or hold creates a drop on one CELL; a drop may start one AVALANCHE; the AVALANCHE size feeds XP, combo and Blitz score.
-Capabilities simulation, game-layer and delivery (product-contract.txt SECTION 06) own REQUIREMENTS; GRN-COMP-01 realizes the first two.
-VERIFICATION evaluates REQUIREMENTS; VALIDATION evaluates intended use; acceptance and delivery are separate observations.
+A tap, click, drag or hold makes one DROP on one CELL; a DROP may start one AVALANCHE; GRAINS a TOPPLE moves past the GRID edge leave the GRID.
+The AVALANCHE size feeds the combo and XP (GRN-REQ-04), or the BLITZ score during a BLITZ (GRN-REQ-22).
+Capabilities with their REQUIREMENTS and realizing COMPONENTS: product-contract.txt SECTION 06.
 
 SECTION 05: PROCESS
+Visitor loop below; delivery and change: project-model.txt SECTION 05.
 | Step | Actor | Event/source | Condition | Action | Outcome/next |
 |---|---|---|---|---|---|
-| P1 | PM | OWNER INPUT | Source available | Register TASK in project-tasks.txt | Admitted scope/P2 |
-| P2 | DEVELOPER | P1 | REQUIREMENTS resolved | Change public/ or wrangler.toml on a BRANCH | Candidate commit/P3 |
-| P3 | DEV-LEAD | P2 | Browser available | Run GRN-AC-01 to GRN-AC-26 except 07 and 08 on the candidate; record checks.cue | PASS/P4; FAIL/P2 |
-| P4 | DEV-LEAD | P3 PASS | staging free | Push the candidate to BRANCH staging; run GRN-AC-02 on granula-stage.alxevt.com | PASS/P5; FAIL/P2 |
-| P5 | PO | P4 PASS | Review done | Merge into main | Push event/P6 |
-| P6 | DEV-LEAD | Workers Builds build | Build stopped | Run GRN-AC-07, GRN-AC-08 | PASS/P7; FAIL/P2 |
-| P7 | OWNER | P6 PASS | Devices available | Run GRN-VAL-AC01 | VALIDATION record |
+| V1 | visitor | Tap, click, drag or hold on the GRID | Input mode drop; drag or hold amount not Off | Make a DROP on one CELL (GRN-REQ-02, GRN-REQ-13, GRN-REQ-14) | GRAINS added/V2 |
+| V2 | page | V1 | Simulation running; a CELL reaches its threshold | TOPPLE CELLS under the TOPPLE RULE until none reaches it (GRN-REQ-01) | AVALANCHE finished/V3 |
+| V3 | page | V2 | AVALANCHE started by the DROP | Show its size at the DROP point; award XP, or add size times combo to the BLITZ score (GRN-REQ-04, GRN-REQ-22) | Progress/V4 |
+| V4 | page | V3 | Storage available | Keep GAME STATE in localStorage (GRN-REQ-25) | Next DROP/V1 |
+Alternate transitions: without WebGL2 a notice replaces V1 (GRN-REQ-05); in pan mode V1 moves the view and drops nothing (GRN-REQ-17);
+no CELL at threshold returns V2 to V1; a paused simulation holds V2 until resumed (SECTION 07); storage that throws skips V4 with no page error (GRN-REQ-25).
 
 SECTION 06: PROTOCOL
-No PROTOCOL call applies: the page talks to no server; deployment uses the Cloudflare runbook named in project-contract.txt.
+No PROTOCOL call applies: the page talks to no server (system.cue GRN-ADR-01).
 
 SECTION 07: STATE
-Simulation: running or paused; a drop or PRESET sets running (GRN-REQ-02, GRN-REQ-20); Play, Space and the paused badge toggle it.
-Input mode: drop or pan; pan mode drops nothing (GRN-REQ-17). Blitz: idle, active (30 s), ended; Stop or time ends it (GRN-REQ-22).
-AVALANCHE: none, pending (after a drop), live, finished; finished is scored once.
+Simulation: running or paused; a tap DROP or a PRESET sets running (GRN-REQ-02, GRN-REQ-20); drag and hold DROPS keep the state;
+  Play, Space and the paused badge toggle it (GRN-REQ-10). Input mode: drop or pan; pan mode drops nothing (GRN-REQ-17).
+BLITZ: idle, active, ended; its time limit or Stop ends it (GRN-REQ-22). While active, each tap DROP adds 1 GRAIN and the dock shows +1;
+  amount controls and G set the chosen DROP AMOUNT, which the drop menu shows and the end restores.
+AVALANCHE: none, pending (after a DROP), live, finished; finished is scored once.
 
 SECTION 08: RECORD
-GAME STATE: localStorage granula_gamification_v2, writer and reader GRN-COMP-01 (GRN-DC-01). Language: granula_lang (GRN-DC-02).
-Lifecycle records: requirements.cue, acceptance.cue, checks.cue, validations.cue, lifecycle.cue (project.cue fileBindings).
+GAME STATE: system.cue GRN-DC-01; language choice: system.cue GRN-DC-02. Each names its localStorage entry, writer and reader.
 
 SECTION 09: RULE
-Award XP from measured AVALANCHES, not from DROP count (GRN-REQ-04). A Blitz tap is 1 GRAIN (GRN-REQ-22).
+No RULE is owned here: each behaviour obligation is a REQUIREMENT indexed in product-contract.txt SECTION 05.
 
 SECTION 10: INVARIANTS
 GRN-INV-01: Away from the GRID edge, a TOPPLE conserves the GRID GRAIN sum.
-GRN-INV-02: The HUD GRAIN total equals the GRID sum after each drop or PRESET, before edge losses.
-GRN-INV-03: A drop adds exactly the GRAINS the dock label shows.
+GRN-INV-02: The HUD GRAIN total equals the GRID sum after each DROP or PRESET, before edge losses.
+GRN-INV-03: A tap DROP adds the number of GRAINS the dock label shows.
 
 SECTION 11: CHECK
 GRN-MC-01 checks GRN-INV-01 through criterion GRN-AC-01; GRN-MC-02 checks GRN-INV-02 through GRN-AC-02 and GRN-AC-20;
 GRN-MC-03 checks GRN-INV-03 through GRN-AC-11, GRN-AC-12 and GRN-AC-22. Results: docs/records/checks.cue.
 
 SECTION 12: SOURCE
-OWNER GRN-IN-01 (site pack), GRN-IN-08 to GRN-IN-13, GRN-IN-19; Bak, Tang and Wiesenfeld sandpile model as implemented in public/index.html.
+OWNER GRN-IN-01 (site pack), GRN-IN-08 to GRN-IN-13, GRN-IN-19, GRN-IN-23; the BTW MODEL as implemented in public/index.html.

@@ -1,23 +1,65 @@
-# file-id: GRN-TERMINOLOGY; file-version: 1; project-id: GRN
-# file-purpose: Define the GRN product vocabulary and reference the GM TERMS it uses.
-
 # TERMINOLOGY
-Use controlled TERMS in capitals; preserve exact field names, code literals, filenames and source titles.
-Take every other controlled TERM from @gm/references/terminology.txt and its modules.
+Template: @gm/references/templates/terminology.txt. GRN TERMS are defined here once; every other TERM is a gm TERM.
+Deviation from the template: SECTIONS 05 ROLES and 06 PROTOCOLS are left out; GRN defines no ROLE or PROTOCOL TERM, so they would be filler.
 
-GRANULA: Web PRODUCT simulating a sandpile on a GRID in the browser and rendering it with WebGL2.
-GRID: Square lattice of 512 x 512 CELLS holding the simulation state.
-CELL: GRID element holding a non-negative integer count of GRAINS.
-GRAIN: Unit of sand added to a CELL.
-DROP: ACTION adding a DROP AMOUNT of GRAINS to one CELL chosen by a tap, a click or a hold.
-DROP AMOUNT: VALUE from the set 1, 4, 16, 32, 64, 128 that one DROP adds.
-TOPPLE: TRANSITION of one CELL whose count reaches its RULE threshold, moving GRAINS to its neighbours.
-AVALANCHE: Sequence of TOPPLES caused by one DROP.
-RULE: Topple law of the simulation: BTW 4 (Abelian, 4 neighbours), hexagonal 6, stochastic Manna, directed avalanche.
-PALETTE: Named colour schema of 5 for rendering CELL counts with procedural PBR material.
-PRESET: Named initial GRID state: 65 536, 262 144 or 1 048 576 GRAINS in the centre, group identity, empty, critical field.
-GAME LAYER: Optional gamification set: XP, ranks, 6 missions, 8 badges, procedural Web Audio synth and 30 s Avalanche Blitz.
-GAME STATE: GAME LAYER progress stored in the viewer's browser localStorage.
-SITE: Static FILES of public/ served at the HOSTNAME.
-HOSTNAME: granula.alxevt.com.
-WORKER: Cloudflare Worker named granula that serves the SITE as static assets.
+SECTION 01: FILE METADATA
+  file-id: GRN-TERMINOLOGY
+  file-version: 0.0.2
+  project-id: GRN
+  file-purpose: Define each GRN TERM once and resolve every other TERM to the gm TERMINOLOGY.
+  file-type: TERMINOLOGY
+  normative-sources: @gm/references/terminology.txt; OWNER GRN-IN-01, GRN-IN-23
+  lifecycle-state: PROPOSED
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-08
+
+SECTION 02: TERMINOLOGY INVARIANTS
+@gm/references/terminology.txt TERMINOLOGY INVARIANTS govern each definition below; its genus is a TERM or a gm primitive noun.
+Define a GRN TERM only in this FILE; other GRN FILES use it and link here instead of restating it.
+Write TERMS in capitals; keep field names, code literals, filenames and source titles verbatim.
+Take each TERM not defined here from @gm/references/terminology.txt and its modules.
+
+SECTION 03: ABBREVIATIONS
+Each line resolves one abbreviation (gm #ABBREVIATION) to its full TERM and definition; scope GRN, language English.
+BAK-TANG-WIESENFELD (BTW): MODEL of the Abelian sandpile after Bak, Tang and Wiesenfeld; GRN-REQ-01 names its TOPPLE RULE BTW 4.
+EXPERIENCE POINTS (XP): VALUE of a visitor's game progress that AVALANCHES and missions award; levels and ranks follow from it.
+GPT-CURSOR-MCP (GCM): PROJECT of the REPOSITORY qobeat/gpt-cursor-mcp, whose governance MODEL system.cue GRN-ADR-03 adopts.
+HEADS-UP DISPLAY (HUD): part of the page drawn over the GRID that shows the GRAIN total, the drop counter and the game pill.
+
+SECTION 04: CONTROLLED DICTIONARY
+Each line is one gm #TERM as TERM: definition, genus first; scope GRN, language English, source OWNER GRN-IN-01 unless the line names another.
+GRANULA: PRODUCT that simulates a sandpile on a GRID in a browser and renders it with WebGL2.
+GRID: set of CELLS in a square lattice on which the sandpile runs.
+CELL: part of a square lattice holding a non-negative integer count of GRAINS.
+GRAIN: UNIT of sand in the sandpile.
+DROP: ACTION adding GRAINS to one CELL by a tap, click, drag or hold.
+DROP AMOUNT: VALUE of the GRAINS that one tap or click DROP adds, within the bounds of GRN-REQ-12.
+TOPPLE RULE: set of the GRAIN threshold at which a CELL gives GRAINS away and the neighbours that receive them; GRN-REQ-01 lists the 4.
+TOPPLE: TRANSITION of one CELL that reaches the threshold of its TOPPLE RULE, moving GRAINS to the neighbours that rule names.
+AVALANCHE: sequence of the TOPPLES that one DROP causes, ending when no CELL reaches its TOPPLE RULE threshold.
+PALETTE: named set of colours that renders the GRID: 4 tier colours for CELLS with 0 to 3 GRAINS and 3 colours for CELLS that TOPPLE.
+PRESET: named STATE of the GRID from which a visitor starts; GRN-REQ-20 lists the 6.
+GAME LAYER: set of optional game features over the sandpile: XP, ranks, 6 missions, 8 badges, a procedural Web Audio synth and the BLITZ.
+BLITZ: part of GRANULA that scores the AVALANCHES of taps on a near-critical GRID within a time limit (GRN-REQ-22).
+GAME STATE: DATA of a visitor's GAME LAYER progress kept in the browser's localStorage (system.cue GRN-DC-01).
+SITE: set of the static FILES in public/ that make up the page.
+WORKER: Cloudflare Worker RESOURCE that serves the SITE as static assets; GRN runs one for production and one for STAGING.
+HOSTNAME: IDENTIFIER of the internet host at which the production WORKER serves the SITE.
+STAGING HOSTNAME: IDENTIFIER of the internet host at which the STAGING WORKER serves the SITE.
+
+SECTION 07: LIFECYCLE AND CLOSED SETS
+GRN owns one closed set: GRN-CRITICALITY (requirements.cue criticalityDomain), the CRITICALITY_DOMAIN of project-contract.txt SECTION 05.
+Lifecycle, readiness and CHECK-RESULT values are the shared sets of @gm/references/schemas/common.cue.
+
+SECTION 08: PLANGUAGE AND CUE
+PLANGUAGE: REQUIREMENT statements follow the profile in the header of docs/records/requirements.cue.
+CUE: docs/records/*.cue in package gmdefinitions over @gm/references/schemas/ (project-contract.txt SECTION 03).
+
+SECTION 09: GUARDED-WORD
+@gm/references/terminology/guarded-word.txt maps each GUARDED-WORD of GRN prose to its TERM.
+Exempt and kept verbatim: OWNER quotes, UI labels (such as the Rule, Material and Blitz controls), code literals, keyboard and storage keys, BRANCH names.
+Deviation from @gm/references/terminology.txt TERMINOLOGY INVARIANTS: the exemption keeps each quote, label and literal equal to its source.
+RULE => TOPPLE RULE where it names the threshold and neighbours of a TOPPLE; reason: superseded in 0.0.2, as the gm TERM RULE is a statement.
+Blitz => BLITZ outside a UI label; reason: TERM letter case.
+
+SECTION 10: CONFIGURATION-VALUES
+This FILE owns no VALUE. HOSTNAME, STAGING HOSTNAME and the WORKER names: project-contract.txt SECTION 05.

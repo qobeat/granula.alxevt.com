@@ -109,3 +109,17 @@ lifecycle: "GRN-LR-07": {
 	"decided-at": "2026-12-01T10:12:22Z"
 	"reason": "GRN-LR-06 named the merge of its PULL REQUEST as the PO approval; the OWNER approved all merges in GRN-IN-17."
 }
+
+lifecycle: "GRN-LR-08": {
+	"subject-ref": "README.md 0.0.3; agent-core.txt 0.0.2; project-contract.txt 0.0.4; project-model.txt 0.0.3; product-contract.txt 0.0.4; product-acceptance.txt 0.0.4; product-model.txt 0.0.3; terminology.txt 0.0.2; system-contract.txt 0.0.3; system-components.txt 0.0.3; requirements.cue, acceptance.cue and system.cue wording, GRN-AC-26 steps, GRN-SCOPE-SYSTEM, GRN-SCOPE-COMPONENTS"
+	"subject-revision": "0.0.4"
+	"previous-record-ref": "GRN-LR-07"
+	"previous-state": "APPROVED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-21", "GRN-IN-22", "GRN-IN-23"]
+	"evidence-refs": ["trace.json#grn_audit_final", "trace.json#grn_dedup", "trace.json#grn_bootstrap_checks"]
+	"recorded-at": "2026-12-01T10:28:52Z"
+	"reason": "One owner per fact across the contracts and models, one-way agent bootstrap, and the final LINE-AUDIT FINDINGS F-18 to F-48. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+}

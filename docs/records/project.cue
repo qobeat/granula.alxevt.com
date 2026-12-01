@@ -32,7 +32,7 @@ fileBindings: {
 	"PROJECT-TASKS": {"document-type": "PROJECT_TASKS", path: "docs/plans/project-tasks.txt", area: "BEHAVIOUR", purpose: "TASKS.", consumers: ["PM", "DEV-LEAD"], "template-ref": GM + "templates/project-tasks.txt"}
 	"PROJECT-WORKS": {"document-type": "PROJECT_WORKS", path: "docs/plans/project-works.txt", area: "BEHAVIOUR", purpose: "WORKS.", consumers: ["DEV-LEAD"], "template-ref": GM + "templates/project-works.txt"}
 	"CURRENT-TASKS": {"document-type": "CURRENT_TASKS", path: "docs/plans/current-tasks.txt", area: "BEHAVIOUR", purpose: "Current TASKS view.", consumers: ["OWNER", "PM"], "template-ref": GM + "templates/current-tasks.txt"}
-	"TRACE": {path: "trace.json", area: "BEHAVIOUR", purpose: "NATIVE EVIDENCE: TRACE entries per ACTION.", consumers: ["REVIEWER", "AUDITOR"]}
+	"TRACE": {path: "trace.json", area: "BEHAVIOUR", purpose: "EVIDENCE: TRACE entries per ACTION.", consumers: ["REVIEWER", "AUDITOR"]}
 	"SITE": {path: "public/", area: "PRODUCTION", purpose: "IMPLEMENTATION served by the WORKER.", consumers: ["GRN-COMP-02"]}
 	"BUILD": {path: "wrangler.toml", area: "BUILD", purpose: "WORKER configuration for production and [env.staging].", consumers: ["GRN-COMP-03"]}
 }
@@ -42,14 +42,14 @@ configurationValues: {
 	CRITICALITY_DOMAIN: {value: "GRN-CRITICALITY", "value-type": "ENUM_DEFINITION reference", scope: "Every GRN NEED, OBJECTIVE and REQUIREMENT", source: "docs/records/requirements.cue criticalityDomain", "constraint-ref": GM + "schemas/product-contract.cue #REQUIREMENT criticality"}
 	HOSTNAME: {value: "granula.alxevt.com", "value-type": "hostname", scope: "PRODUCTION", source: "OWNER GRN-IN-01"}
 	"STAGING HOSTNAME": {value: "granula-stage.alxevt.com", "value-type": "hostname", scope: "STAGING", source: "OWNER GRN-IN-07"}
-	"GEMS MODEL REFERENCE": {value: "qobeat/gm@890cb30a78d57e251972f1100729006010d96778", "value-type": "git revision", scope: "@gm/ references", source: "OWNER GRN-IN-05"}
+	"GEMS MODEL REFERENCE": {value: "qobeat/gm@0721fc0bfa027f09e321d9f2273d0c78039f9520", "value-type": "git revision", scope: "@gm/ references", source: "OWNER GRN-IN-05"}
 	"CUE VERSION": {value: "v0.14.1 or later with cue.mod language v0.14.0 for gm schemas", "value-type": "tool version", scope: "cue vet of docs/records/", source: "OWNER GRN-IN-18"}
 	"REPORT REQUIREMENT RULE": {value: "requirement-slug project-governance gives req-id GM-TPM-INVARIANTS, the file-id of @gm/references/invariants.txt, which governs GRN governance work", "value-type": "RULE text", scope: "activity-task report req-id cells", source: "OWNER GRN-IN-22", "constraint-ref": GM + "templates/activity-task-report.txt SECTION 02"}
 	"REPORT REGULAR RULE": {value: "Mode REGULAR omits only the rows that the TEMPLATE omits; no further TASK is omitted", "value-type": "RULE text", scope: "activity-task report mode REGULAR", source: "OWNER GRN-IN-22", "constraint-ref": GM + "templates/activity-task-report.txt SECTION DEFAULTS"}
 }
 
 dependencies: "GRN-DEP-GM": #DEPENDENCY & {
-	"dependency-id": "GRN-DEP-GM", "source-ref": "https://github.com/qobeat/gm", revision: "890cb30a78d57e251972f1100729006010d96778"
+	"dependency-id": "GRN-DEP-GM", "source-ref": "https://github.com/qobeat/gm", revision: "0721fc0bfa027f09e321d9f2273d0c78039f9520"
 	purpose: "gm INVARIANTS, TERMINOLOGY, TEMPLATES and SCHEMAS.", "consumer-refs": ["AGENTS.md", "docs/contracts/", "docs/records/"]
 	"entry-ref": "AGENTS.md", compatibility: "Records vet against the schemas at this revision.", "availability-condition": "qobeat/gm readable by the ACTOR."
 }

@@ -1657,6 +1657,11 @@
         });
       }
 
+      // The amount the visitor chose: during a Blitz it waits in blitzPrevDrop while every tap drops 1 grain
+      function chosenDropAmount() {
+        return gameRuntime.blitzActive && gameRuntime.blitzPrevDrop ? gameRuntime.blitzPrevDrop : state.dropAmount;
+      }
+
       function setDropAmount(val, force) {
         const clamped = Math.max(1, Math.min(1000000, Math.round(Number(val) || 1)));
         // Blitz taps drop exactly 1 grain: a chosen amount waits until the Blitz ends instead of showing a label the tap ignores
@@ -2329,8 +2334,9 @@
       function dropGrainsAt(cx, cy, amount, triggerRipple, touchKind) {
         if (amount <= 0) return;
         if (cx < 0 || cy < 0 || cx >= GRID_SIZE || cy >= GRID_SIZE) return;
-        // A drop while paused resumes the simulation: grains that cannot topple look like a broken control
-        if (!state.playing) {
+        // A tap while paused resumes the simulation: grains that cannot topple look like a broken control.
+        // Hold and drag pours do not resume, so Space during a pour keeps the pause.
+        if (!state.playing && touchKind === 'tap') {
           state.playing = true;
           updatePlayButton();
         }
@@ -2768,9 +2774,9 @@
       }
 
       function renderDropMenuHTML() {
-        const logPos = Math.round((Math.log10(Math.max(1, state.dropAmount)) / 6) * 1000);
+        const logPos = Math.round((Math.log10(Math.max(1, chosenDropAmount())) / 6) * 1000);
         const chips = DROP_PRESETS.map((p) => {
-          const sel = p.value === state.dropAmount ? 'selected' : '';
+          const sel = p.value === chosenDropAmount() ? 'selected' : '';
           return `<button class="seed-chip ${sel}" data-action="drop" data-val="${p.value}">${p.label}</button>`;
         }).join('');
 
@@ -2792,10 +2798,10 @@
           <div class="seed-custom-box">
             <div class="seed-custom-row">
               <span class="seed-custom-label">${L('Точное число', 'Exact amount')}</span>
-              <input id="seed-custom-input" class="seed-num-input" type="number" min="1" max="1000000" step="1" value="${state.dropAmount}" aria-label="${L('Точное число зёрен', 'Exact grain amount')}" />
+              <input id="seed-custom-input" class="seed-num-input" type="number" min="1" max="1000000" step="1" value="${chosenDropAmount()}" aria-label="${L('Точное число зёрен', 'Exact grain amount')}" />
             </div>
             <input id="seed-custom-slider" class="seed-slider" type="range" min="0" max="1000" value="${logPos}" aria-label="${L('Шкала количества зёрен', 'Grain amount scale')}" />
-            <div id="seed-hint-text" class="seed-hint">${describeDropAmount(state.dropAmount)}</div>
+            <div id="seed-hint-text" class="seed-hint">${describeDropAmount(chosenDropAmount())}</div>
           </div>
           <div class="touch-modes-box">
             <div class="touch-mode-row">
@@ -2821,9 +2827,9 @@
         if (!numInput || !slider || !hintEl) return;
 
         function syncChipsAndHint() {
-          hintEl.textContent = describeDropAmount(state.dropAmount);
+          hintEl.textContent = describeDropAmount(chosenDropAmount());
           popover.querySelectorAll('.seed-chip').forEach((chip) => {
-            chip.classList.toggle('selected', parseInt(chip.dataset.val, 10) === state.dropAmount);
+            chip.classList.toggle('selected', parseInt(chip.dataset.val, 10) === chosenDropAmount());
           });
         }
 
@@ -2831,21 +2837,21 @@
           const frac = parseInt(slider.value, 10) / 1000;
           const raw = Math.round(Math.pow(10, frac * 6));
           setDropAmount(raw);
-          numInput.value = state.dropAmount;
+          numInput.value = chosenDropAmount();
           syncChipsAndHint();
         });
 
         numInput.addEventListener('input', () => {
           if (numInput.value === '') return;
           setDropAmount(numInput.value);
-          slider.value = Math.round((Math.log10(Math.max(1, state.dropAmount)) / 6) * 1000);
+          slider.value = Math.round((Math.log10(Math.max(1, chosenDropAmount())) / 6) * 1000);
           syncChipsAndHint();
         });
 
         numInput.addEventListener('change', () => {
           setDropAmount(numInput.value);
-          numInput.value = state.dropAmount;
-          slider.value = Math.round((Math.log10(Math.max(1, state.dropAmount)) / 6) * 1000);
+          numInput.value = chosenDropAmount();
+          slider.value = Math.round((Math.log10(Math.max(1, chosenDropAmount())) / 6) * 1000);
           syncChipsAndHint();
         });
       }
@@ -2938,11 +2944,12 @@
           const numInput = document.getElementById('seed-custom-input');
           const slider = document.getElementById('seed-custom-slider');
           const hintEl = document.getElementById('seed-hint-text');
-          if (numInput) numInput.value = state.dropAmount;
-          if (slider) slider.value = Math.round((Math.log10(Math.max(1, state.dropAmount)) / 6) * 1000);
-          if (hintEl) hintEl.textContent = describeDropAmount(state.dropAmount);
+          const chosen = chosenDropAmount();
+          if (numInput) numInput.value = chosen;
+          if (slider) slider.value = Math.round((Math.log10(Math.max(1, chosen)) / 6) * 1000);
+          if (hintEl) hintEl.textContent = describeDropAmount(chosen);
           popover.querySelectorAll('.seed-chip').forEach((c) => {
-            c.classList.toggle('selected', parseInt(c.dataset.val, 10) === state.dropAmount);
+            c.classList.toggle('selected', parseInt(c.dataset.val, 10) === chosen);
           });
           return;
         }
@@ -3720,7 +3727,7 @@
         if (e.key === 'c' || e.key === 'C' || e.key === 'с' || e.key === 'С') {
           applyPalette(state.paletteId + 1);
         } else if (e.key === 'g' || e.key === 'G' || e.key === 'п' || e.key === 'П') {
-          const curIdxPreset = QUICK_DROP_PRESETS.indexOf(state.dropAmount);
+          const curIdxPreset = QUICK_DROP_PRESETS.indexOf(chosenDropAmount());
           const nextPreset = QUICK_DROP_PRESETS[(curIdxPreset + 1) % QUICK_DROP_PRESETS.length];
           setDropAmount(nextPreset);
         } else if (e.key === ' ') {
@@ -3807,7 +3814,8 @@
       runSimSteps(180);
       requestAnimationFrame(render);
 
-      // Read-only observation hook for the acceptance tests (tests/acceptance), enabled by ?test
+      // Test hook for the acceptance criteria (product-acceptance.txt), enabled by ?test.
+      // cell, gridSum, unstable, state, game, palettes and cellToClient only read; settle runs the simulation; setBlitzEnd moves the Blitz end.
       if (new URLSearchParams(location.search).has('test')) {
         window.__granulaTest = {
           cell(x, y) {
@@ -3856,7 +3864,7 @@
             }));
           },
           palettes() {
-            return PALETTES.map((p) => ({ id: p.id, dots: p.dots, hot: p.hot }));
+            return PALETTES.map((p) => ({ id: p.id, dots: p.dots.slice(), hot: p.hot.slice() }));
           },
           cellToClient(cx, cy) {
             return gridToScreen((cx + 0.5) / GRID_SIZE, (cy + 0.5) / GRID_SIZE);

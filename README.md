@@ -1,6 +1,6 @@
 <!-- FILE_METADATA
 file-id: GRN-README
-file-version: 0.0.2
+file-version: 0.0.3
 project-id: GRN
 file-purpose: Introduce Granula and guide readers to run, change and accept it.
 file-type: README
@@ -9,7 +9,7 @@ template: @gm/references/templates/README.md
 -->
 # Granula (`granula.alxevt.com`)
 
-**Version:** 1.2.0 candidate (1.1.0 in production). Actual readiness: [product-acceptance.txt](docs/contracts/product-acceptance.txt).
+**Version:** 1.2.0 in production; release closes with OWNER VALIDATION GRN-VAL-AC01. Actual readiness: [product-acceptance.txt](docs/contracts/product-acceptance.txt).
 
 ## 01. Purpose
 
@@ -23,6 +23,7 @@ watches avalanches, switches 4 topple rules, 5 palettes and 6 presets, and plays
 | USERS | Anonymous web visitors on desktop and phone; 1 OWNER. No accounts, analytics or third-party requests. |
 | PRODUCT-CAPABILITIES | `simulation`, `game-layer`, `delivery` ([requirements.cue](docs/records/requirements.cue) capabilities) |
 | COMPETITORS | Desktop sandpile programs and static sandpile image galleries; no dated comparison has been made, so no differentiation is claimed. |
+| MARKET NICHE | Free, no-install sandpile play in a phone or desktop browser for curious visitors; no market study has been made. |
 
 ## 02. How To Run
 
@@ -34,6 +35,8 @@ Run agents start here. Nothing in this section changes a REPOSITORY FILE; a chan
 | Serve with production headers | Node.js 22 | `npx wrangler@4.123.0 dev`; stop with Ctrl+C | <http://localhost:8787> serves the page with [public/_headers](public/_headers) |
 | Run the criteria | Playwright Chromium, SwiftShader WebGL2 | Open `public/index.html?test`; run each GRN-AC-NN of [acceptance.cue](docs/records/acceptance.cue) via `window.__granulaTest` | PASS or FAIL per criterion and commit |
 | Check the hosts | HTTPS access | GET <https://granula.alxevt.com/> and <https://granula-stage.alxevt.com/> | 200 `text/html` with the CSP of `public/_headers` |
+
+Any static server can serve `public/` for the criteria; control ids and the `?test` hook are in `public/index.html`.
 
 ### Fast Start
 
@@ -60,7 +63,8 @@ Change agents start here and read in this order; every step points forward only.
 | ARCHITECT, DEV-LEAD | the PM FILES and [architect-and-dev-lead.txt](docs/contracts/architect-and-dev-lead.txt) |
 | DEVELOPER, REVIEWER, AUDITOR, V&V | [agent-core.txt](docs/contracts/agent-core.txt) and the IMMUTABLE DIRECTIVE of the dispatch |
 
-3. The FILES your DIRECTIVE or TASK names. For a FILE that instantiates a gm TEMPLATE, load that TEMPLATE and its SCHEMA only.
+3. The FILES your DIRECTIVE or TASK names; [project.cue](docs/records/project.cue) fileBindings give each FILE's path, owner subject and template-ref.
+   For a FILE that instantiates a gm TEMPLATE, load that TEMPLATE and only the SCHEMA definitions it names for the SECTIONS you change.
 
 Sources: `public/` and `wrangler.toml`. Requirements: [requirements.cue](docs/records/requirements.cue); tasks:
 [project-tasks.txt](docs/plans/project-tasks.txt); plan: [project-plan.txt](docs/plans/project-plan.txt).
@@ -83,7 +87,7 @@ REPOSITORY WORK states. Push the candidate to `staging` before merging. Change w
 
 ## 04. Architecture
 
-One self-contained page served as static assets; details in [system-contract.txt](docs/contracts/system-contract.txt).
+One HTML page with inline scripts and styles, served as static assets; details in [system-contract.txt](docs/contracts/system-contract.txt).
 
 ### Archetype
 

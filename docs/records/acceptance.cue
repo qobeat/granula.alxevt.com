@@ -32,9 +32,9 @@ criteria: [ID=string]: #CRITERION & {
 
 criteria: "GRN-AC-01": {
 	"owner-ref": "GRN-REQ-01", "source-refs": ["GRN-REQ-01"]
-	inputs: ["RULES 0 to 3 with thresholds 4, 6, 2, 2", "Presets > Empty field", "DROP AMOUNT equal to the threshold"]
-	action:            "For each RULE: choose it in the Rule menu, apply Presets > Empty field, set the DROP AMOUNT to its threshold, click the GRID centre CELL (256,256), then __granulaTest.settle(6000)."
-	"expected-result": "PASS when for every RULE: gridSum equals the threshold, 0 unstable CELLS, centre CELL below threshold; BTW 4 leaves 1 GRAIN on each of the 4 neighbours. FAIL otherwise."
+	inputs: ["TOPPLE RULES 0 to 3 with thresholds 4, 6, 2, 2", "Presets > Empty field", "DROP AMOUNT equal to the threshold"]
+	action:            "For each TOPPLE RULE: choose it in the Rule menu, apply Presets > Empty field, set the DROP AMOUNT to its threshold, click the GRID centre CELL (256,256), then __granulaTest.settle(6000)."
+	"expected-result": "PASS when for every TOPPLE RULE: gridSum equals the threshold, 0 unstable CELLS, centre CELL below threshold; BTW 4 leaves 1 GRAIN on each of the 4 neighbours. FAIL otherwise."
 }
 criteria: "GRN-AC-02": {
 	"owner-ref": "GRN-REQ-02", "source-refs": ["GRN-REQ-02", "GRN-IN-19"]
@@ -49,7 +49,7 @@ criteria: "GRN-AC-03": {
 	"expected-result": "PASS when each PALETTE rises strictly from tier 0 to 3, tier 0 is below 0.05, every distance is at least 60 and the count is at least 3. FAIL otherwise."
 	scale:             "luminance 0..1; sRGB distance 0..441; count of PALETTES"
 	meter:             "The computation of the action on palettes()."
-	goal:              "5 of 5 PALETTES rising; minimum distance at least 60; at least 3 non-white finals."
+	goal:              "5 of 5 PALETTES rising; minimum distance at least 60; at least 3 PALETTES with a non-white tier 3."
 }
 criteria: "GRN-AC-04": {
 	"owner-ref": "GRN-REQ-04", "source-refs": ["GRN-REQ-04", "GRN-IN-10"]
@@ -73,16 +73,16 @@ criteria: "GRN-AC-06": {
 criteria: "GRN-AC-07": {
 	"owner-ref": "GRN-REQ-07", "source-refs": ["GRN-REQ-07"]
 	condition: "The CANDIDATE is deployed; the HOSTNAME resolves."
-	inputs: ["https://granula.alxevt.com/", "https://granula.alxevt.com/missing"]
+	inputs: ["https://HOSTNAME/", "https://HOSTNAME/missing", "HOSTNAME from project.cue configurationValues"]
 	action:            "GET / and /missing with headers; load / in a browser and list requested hosts."
 	"expected-result": "PASS when / returns 200 text/html with the Content-Security-Policy and X-Content-Type-Options of public/_headers, only the HOSTNAME is requested, and /missing returns 404 with public/404.html. FAIL otherwise."
 }
 criteria: "GRN-AC-08": {
 	"owner-ref": "GRN-REQ-08", "source-refs": ["GRN-REQ-08"]
 	condition: "A push to main happened."
-	inputs: ["GitHub check runs of main HEAD named Workers Builds: granula"]
-	action:            "Read the check runs of main HEAD."
-	"expected-result": "PASS when the Workers Builds: granula check run of main HEAD concluded success. FAIL otherwise."
+	inputs: ["GitHub check runs of main HEAD", "the CLOUDFLARE WORKER name of project-contract.txt DEPLOYMENT"]
+	action:            "Read the check runs of main HEAD and select the one named Workers Builds: followed by the CLOUDFLARE WORKER name."
+	"expected-result": "PASS when that check run concluded success. FAIL otherwise."
 }
 criteria: "GRN-AC-09": {
 	"owner-ref": "GRN-REQ-09"
@@ -164,9 +164,9 @@ criteria: "GRN-AC-21": {
 }
 criteria: "GRN-AC-22": {
 	"owner-ref": "GRN-REQ-22"
-	inputs: ["quick chip 64", "Blitz tab Start", "quick chip 64 during Blitz", "13 clicks near the centre", "__granulaTest.setBlitzEnd(0)", "Start and Stop"]
-	action:            "Start Blitz; read rule, zoom and label; click chip 64; click once reading totalGrains; click 12 more; end the timer; read game(); start and stop again."
-	"expected-result": "PASS when Blitz runs under BTW 4 at zoom 3.2 with label +1 that chip 64 does not change, one click adds 1 GRAIN, the end records bestBlitz at least the score and restores amount 64, and Stop ends a running Blitz. FAIL otherwise."
+	inputs: ["quick chip 64", "Blitz tab Start", "quick chip 64 during BLITZ", "13 clicks near the centre", "__granulaTest.setBlitzEnd(0)", "Start and Stop"]
+	action:            "Start BLITZ; read rule, zoom and label; click chip 64; click once reading totalGrains; click 12 more; end the timer; read game(); start and stop again."
+	"expected-result": "PASS when BLITZ runs under BTW 4 at zoom 3.2 with label +1 that chip 64 does not change, one click adds 1 GRAIN, the end records bestBlitz at least the score and restores amount 64, and Stop ends a running Blitz. FAIL otherwise."
 }
 criteria: "GRN-AC-23": {
 	"owner-ref": "GRN-REQ-23"
@@ -188,20 +188,20 @@ criteria: "GRN-AC-25": {
 }
 criteria: "GRN-AC-26": {
 	"owner-ref": "GRN-REQ-26"
-	inputs: ["Presets > Empty field", "quick chip 1", "zoom + 3 times", "3 clicks on the centre while paused", "mouse hover on the centre"]
-	action:            "Prepare the CELL, hover it and read the inspector and __granulaTest.cell(256,256)."
+	inputs: ["Presets > Empty field", "quick chip 1", "zoom + 3 times", "3 clicks on the centre (each tap resumes the simulation, GRN-REQ-02)", "the Play button", "mouse hover on the centre"]
+	action:            "Prepare the CELL with the 3 clicks, pause with the Play button, hover the CELL and read the inspector and __granulaTest.cell(256,256)."
 	"expected-result": "PASS when the inspector is visible and its text starts with the CELL value followed by grain. FAIL otherwise."
 }
 criteria: "GRN-VAL-AC01": {
 	"owner-ref": "GRN-NEED-01", "source-refs": ["GRN-NEED-01"], method: "DEMONSTRATION"
-	condition:           "The OWNER on one phone and one desktop at https://granula.alxevt.com."
+	condition:           "The OWNER on one phone and one desktop at https://HOSTNAME (project.cue configurationValues)."
 	inputs: ["every control of GRN-REQ-02 and GRN-REQ-09 to GRN-REQ-26"]
 	action:              "The OWNER drops GRAINS and uses every control."
 	"expected-result":   "PASS when the OWNER reports PASS; FAIL with the failing step otherwise."
 	"evidence-required": "The OWNER's report recorded as a #CHECK_RESULT in docs/records/validations.cue."
 }
 
-let C = "docs/contracts/product-contract.txt 0.0.3"
+let C = "docs/contracts/product-contract.txt 0.0.4"
 let REQ_O1 = ["01", "02", "03", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "26"]
 let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
 

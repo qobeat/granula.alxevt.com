@@ -10,15 +10,14 @@ SECTION 01: FILE METADATA
   file-type: PROJECT_CONTRACT
   normative-sources: OWNER GRN-IN-01 to GRN-IN-23 (docs/plans/owner-inputs.txt); @gm/references/invariants.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-06
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-08
 
 SECTION 02: PROJECT AND AUTHORITY
 PROJECT: product-contract.txt SECTION 02 (project-id GRN).
 ROLE BINDINGS (ROLES per @gm/references/terminology/roles.txt): OWNER and PO: Alex. PM, ARCHITECT, DEV-LEAD: the granula.alxevt.com
   project coordinator Claude and the THREADS it dispatches. DEVELOPER, REVIEWER, AUDITOR, V&V: a SUBAGENT or THREAD of the DEV-LEAD.
-  ROLE RULES: agent-core.txt ROLES.
-GUARDED-AREA (controlling ACTOR: the OWNER): @gm/references/invariants.txt CONFIGURATION-VALUES GUARDED-AREA,
-  plus DEPLOYMENT below and the Cloudflare RESOURCES it names.
+GUARDED-AREA (controlling ACTOR: the OWNER): @gm/references/invariants.txt CONFIGURATION-VALUES GUARDED-AREA, here terminology.txt,
+  project-contract.txt, product-contract.txt and the SCOPE records, plus DEPLOYMENT below and the Cloudflare RESOURCES it names.
 OWNER RULES: qobeat/b boot.txt, only when qobeat/gm AGENTS.md is unavailable.
 
 SECTION 03: TOPOLOGY
@@ -36,7 +35,8 @@ REPORT: project.cue activityTaskReportBinding (gm #ACTIVITY_TASK_REPORT_BINDING)
 
 GM ADAPTATIONS (OWNER GRN-IN-21: gm is referenced through @gm/, never copied, and adapted with a stated reason):
 - Tests: FIXTURE INSTRUCTIONS in acceptance.cue, run by a browser driver kept outside the REPOSITORY (gm: no TEST suite).
-- RECORDS in docs/records/*.cue; TXT contracts index them and stay within 8000 bytes. MODEL rows stay tables (F-14).
+- RECORDS in docs/records/*.cue; TXT contracts index them and stay within 8000 bytes.
+- MODEL rows stay TXT tables: CUE drafts of both MODELS needed filler fields and deviations for no checked gain (F-14).
 - The NORMATIVE line and size limits bind the TXT contracts; CUE RECORD carriers hold data (gm common.cue is 77 485 B) (F-18).
 - Plans and owner-inputs.txt are BEHAVIOUR FILES, growing LEDGERS outside the NORMATIVE size limit (F-13).
 - Authority order and guardrails G1, G2 sit in ENTRY, which every AGENT reads first; bootstrap links go one way (OWNER GRN-IN-23).
@@ -62,7 +62,7 @@ INITIAL IMPLEMENTATION SOURCE: granula-site-pack.zip uploaded by the OWNER 2026-
 
 SECTION 07: BASELINES
 project.cue baselines GRN-BL-1.1: main at ad8ae5f, product version 1.1.0, product-contract.txt 0.0.2.
-GEMS MODEL REFERENCE: qobeat/gm@890cb30a78d57e251972f1100729006010d96778, the revision that @gm/ resolves to.
+GEMS MODEL REFERENCE: qobeat/gm@0721fc0bfa027f09e321d9f2273d0c78039f9520, the revision that @gm/ resolves to.
 Candidate: the head commit of the open PULL REQUEST named in trace.json.
 
 SECTION 08: LOOKUP IN BOTH DIRECTIONS
