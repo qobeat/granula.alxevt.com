@@ -325,7 +325,7 @@ requirements: "GRN-REQ-48": {
 }
 requirements: "GRN-REQ-49": {
 	slug: "grid-size", "parent-id": "GRN-O1", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-22"
-	statement:                "Type: Function. Gist: field size. Must: The Presets menu offers GRID sides of 256, 512, 1024 and 2048 CELLS within the GPU MAX_TEXTURE_SIZE, at most 1024 on a coarse pointer; a choice rebuilds the GRID, lays the last chosen PRESET again, frames the camera and is kept in localStorage key granula_grid_v1; a GRID of 1024 runs 24 and of 2048 runs 12 steps a frame, so a frame costs at most 4 times the 512 GRID (OWNER GRN-IN-62, GRN-IN-64)."
+	statement:                "Type: Function. Gist: field size. Must: The Presets menu offers GRID sides of 256, 512, 1024 and 2048 CELLS and a portrait field of 512 by 1024 CELLS for phones, within the GPU MAX_TEXTURE_SIZE and at most 1024 on a coarse pointer; GRAINS leave the portrait field at its edges as at the GRID border; a choice rebuilds the GRID, lays the last chosen PRESET again, frames the camera and is kept in localStorage key granula_grid_v1; a GRID of 1024 runs 24 and of 2048 runs 12 steps a frame, so a frame costs at most 4 times the 512 GRID (OWNER GRN-IN-62, GRN-IN-64)."
 	"goal-rationale":         "A bigger field lets big PRESETS spread without reaching the edge; a smaller one runs fast on weak devices."
 	"iso-rationale":          "ISO/IEC 25010 time behaviour and adaptability."
 }
