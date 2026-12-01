@@ -208,3 +208,16 @@ lifecycle: "GRN-LR-15": {
 	"recorded-at": "2026-12-01T12:43:31Z"
 	"reason": "Balanced palettes with 4 swatches, an in-place language switch, bold area codes in balloons and titles, one drop control above the dock and one palette control in it, and 11 presets that set their rule. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }
+lifecycle: "GRN-LR-16": {
+	"subject-ref": "TXT: project-contract.txt 0.0.6 (TASKS line), change-contract.txt 0.0.2 (GRN-CC-12), docs/protocols/change.txt 0.0.2 (FR2)."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-13"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-67", "GRN-IN-68", "GRN-IN-70"]
+	"evidence-refs": ["trace.json#grn_tasks_records"]
+	"recorded-at": "2026-12-01T13:40:58Z"
+	"reason": "project-tasks.txt is the one owner of TASK state; the project contract, the change contract and the change protocol name it. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+}

@@ -6,7 +6,7 @@ FailStatusInfo is nonempty only for FAIL. Writer: the DEV-LEAD (agent-core.txt R
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-WORKS
   file-id: GRN-PROJECT-WORKS
-  file-version: 0.0.5
+  file-version: 0.0.6
   project-id: GRN
   file-purpose: Own the GRN WORK records, their directives, criteria and status.
   file-type: PROJECT_WORKS
@@ -157,6 +157,54 @@ Tag: GRN-T-26/work-1
   criteria: docs/records/acceptance.cue expected-result of each listed criterion
   status: null
   FailStatusInfo: ""
+Tag: GRN-T-27/work-1
+  work-id: GRN-T-27/work-1
+  task-id: GRN-T-27
+  execution-directive: docs/plans/project-tasks.txt GRN-T-27 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-03, GRN-AC-06, GRN-AC-19, GRN-AC-27, GRN-AC-28
+  criteria: docs/records/acceptance.cue expected-result of each listed criterion
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-28/work-1
+  work-id: GRN-T-28/work-1
+  task-id: GRN-T-28
+  execution-directive: docs/plans/project-tasks.txt GRN-T-28 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-20, GRN-AC-28
+  criteria: docs/records/acceptance.cue expected-result of each listed criterion
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-41/work-1
+  work-id: GRN-T-41/work-1
+  task-id: GRN-T-41
+  execution-directive: docs/plans/project-tasks.txt GRN-T-41 directive
+  verification-directive: the REVIEWER reads project-tasks.txt against owner-inputs.txt and cue vet exits 0
+  criteria: every OWNER request of owner-inputs.txt has a TASK with its state
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-44/work-1
+  work-id: GRN-T-44/work-1
+  task-id: GRN-T-44
+  execution-directive: docs/plans/project-tasks.txt GRN-T-44 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-02 and a Manna field read with gridSum on the candidate
+  criteria: docs/records/acceptance.cue expected-result of each listed criterion
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-45/work-1
+  work-id: GRN-T-45/work-1
+  task-id: GRN-T-45
+  execution-directive: docs/plans/project-tasks.txt GRN-T-45 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-11 and a click on the field with each menu open on the candidate
+  criteria: docs/records/acceptance.cue expected-result of each listed criterion
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-46/work-1
+  work-id: GRN-T-46/work-1
+  task-id: GRN-T-46
+  execution-directive: docs/plans/project-tasks.txt GRN-T-46 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-09 on the candidate
+  criteria: docs/records/acceptance.cue expected-result of each listed criterion
+  status: null
+  FailStatusInfo: ""
 
 SECTION 03: WORK AGENTS
 Rows are docs/records/governance.cue #WORK_AGENTS records: SUBAGENTS dispatched for a WORK; a THREAD's own session is not counted.
@@ -176,3 +224,9 @@ Rows are docs/records/governance.cue #WORK_AGENTS records: SUBAGENTS dispatched 
 | GRN-T-24/work-1 | Opus-High: Release, Governance, Controls | 0 | - |
 | GRN-T-25/work-1 | Opus-High: Release, Governance, Controls | 0 | - |
 | GRN-T-26/work-1 | Opus-High: Release, Governance, Controls | 1 | DEVELOPER |
+| GRN-T-27/work-1 | Opus-High - TH-2 - owner-releases, gm-governance, biology-rules | 0 | - |
+| GRN-T-28/work-1 | Opus-High - TH-2 - owner-releases, gm-governance, biology-rules | 0 | - |
+| GRN-T-41/work-1 | Opus-High - TH-2 - owner-releases, gm-governance, biology-rules | 0 | - |
+| GRN-T-44/work-1 | Opus-High - TH-2 - owner-releases, gm-governance, biology-rules | 0 | - |
+| GRN-T-45/work-1 | Opus-High - TH-2 - owner-releases, gm-governance, biology-rules | 0 | - |
+| GRN-T-46/work-1 | Opus-High - TH-2 - owner-releases, gm-governance, biology-rules | 0 | - |

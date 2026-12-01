@@ -127,3 +127,21 @@ GRN-IN-54 2026-12-01T12:29:58Z "what are your research findings on presets and w
 GRN-IN-60 2026-12-01T13:00:53Z "give each thread id like TH-1 TH-2 and place it in the thread title after thread model <THREAD-MODEL> - <TH-ID> - THREAD SHORT TITLE
   Define for each thread slngular GOALS per TERMINOLOGY and maintain STATE:OPEN|CLOSE for this GOALS".
 GRN-IN-61 2026-12-01T13:02:01Z "Thread title should contain list of thread goal slugs".
+GRN-IN-62 2026-12-01T13:23:17Z "Does it make sense to add control that changes the size of the area? But max boundaries should be defined to not cause
+  performance issues
+  Is granula spends my resources on cloudflare or it is client side app?".
+GRN-IN-63 2026-12-01T13:24:28Z "1. What is the current size?
+  2. We can add % calc to the control where grains are count".
+GRN-IN-64 2026-12-01T13:25:44Z, with a screenshot of the grain counter, "1. how it shows more than 262 144 now
+  2. I agree with two more sizes and rectangle for iphone".
+GRN-IN-65 2026-12-01T13:26:20Z "yes, but on the screenshot its 1 or 0 per squar".
+GRN-IN-66 2026-12-01T13:26:56Z, with a screenshot of the Manna field, "this screen shot shows rules w".
+GRN-IN-67 2026-12-01T13:29:22Z "make sure all tasks are recored in project-tasks.txt with proper state. also make sure project-tasks.txt  is
+  referenced in project-contract.txt".
+GRN-IN-68 2026-12-01T13:29:39Z "and in the "change" files".
+GRN-IN-69 2026-12-01T13:30:13Z, replying to the plan to record the tasks, "this is first prioritiy for you, we cant lose anything we discussed here".
+GRN-IN-70 2026-12-01T13:31:28Z "tasks must be normalized, not just a quote ... commit this project-tasks to the github".
+GRN-IN-71 2026-12-01T13:38:42Z "add bounded fix: when i click from open menu to the game area it must not cause drop, it must just close opened menu
+  like Lab or Drop, or Rule menu".
+GRN-IN-72 2026-12-01T13:39:15Z, edited 13:39:43Z, "Bounded fix: Place Manna to the top of the Rules menu, Rules menu should have rules ordered by the
+  number of grains per cell".
