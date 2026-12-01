@@ -195,15 +195,15 @@ requirements: "GRN-REQ-15": {
 	revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-17"
 }
 requirements: "GRN-REQ-16": {
-	slug: "zoom-controls", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: zoom. Must: The + and - buttons zoom by a factor 1.65 at the view centre, a vertical wheel or pinch zooms at the pointer, zoom stays within 0.55 to 58 and the readout shows it; along an axis on which the GRID fits the viewport, the GRID stays centred (OWNER GRN-IN-12)."
+	slug: "zoom-controls", "parent-id": "GRN-O1", criticality: "MEDIUM", revision: "0.0.7", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-18"
+	statement:                "Type: Function. Gist: zoom. Must: The + and - buttons zoom by a factor 1.65 at the view centre, a vertical wheel or pinch zooms at the pointer, zoom stays within 0.55 to 58 and the readout shows it; along an axis on which the GRID fits the viewport, the GRID stays wholly on screen and only a pan moves it off the centre (OWNER GRN-IN-12, GRN-IN-93)."
 	"goal-rationale":         "Zoom reveals single CELLS of the fractal."
 	"iso-rationale":          "ISO/IEC 25010 operability."
 }
 requirements: "GRN-REQ-17": {
-	slug: "pan-controls", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: pan. Must: Shift+wheel, a horizontal wheel, Shift-drag, two-finger drag and a drag in pan mode move the camera; in pan mode a tap or drag adds no GRAINS."
-	"goal-rationale":         "A zoomed view must reach every part of the GRID."
+	slug: "pan-controls", "parent-id": "GRN-O1", criticality: "MEDIUM", revision: "0.0.7", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-18"
+	statement:                "Type: Function. Gist: pan. Must: Shift+wheel, a horizontal wheel, Shift-drag, two-finger drag and a drag in pan mode move the camera, also at zoom 1.05, where a two-finger drag on a phone in portrait moves the GRID up and down; a two-finger drag and pan mode add no GRAINS (OWNER GRN-IN-93)."
+	"goal-rationale":         "A zoomed view must reach every part of the GRID, and a phone user moves the page with two fingers as on other sites."
 	"iso-rationale":          "ISO/IEC 25010 operability."
 }
 requirements: "GRN-REQ-18": {

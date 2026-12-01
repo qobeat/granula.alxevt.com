@@ -618,3 +618,30 @@ checks: "GRN-AC-08/run-5": {
 	"observed-result": "Workers Builds: granula completed with conclusion success at 2026-12-01T17:55:42Z for main 692690c (PR #13, patch 1.3.1).", status: "PASS", "FailStatusInfo": ""
 	"observed-at": "2026-12-01T17:55:42Z", "recorded-at": "2026-12-01T18:05:00Z", "evidence-refs": ["trace.json#grn_prod_check_pr13"]
 }
+
+// Run-8: patch 1.3.2 candidate bb4fb00 (two-finger drag, GRN-LR-18): the criteria whose code the camera clamp touches. Run-6 and run-7 belong to
+// the release line of THREAD TH-1. The same GRN-AC-17 driver step failed on main 692690c (camY stayed 0.5 at 18:49:33Z), as the OWNER saw.
+checks: "GRN-AC-16/run-8": {
+	"check-ref": "GRN-AC-16", "criterion-ref": "GRN-AC-16", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "bb4fb006ca0d1fc21c5204b6bff52b4f9355fde0", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-16 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-16 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-16 expected-result"
+	"observed-result": "buttons zoom ×1.65, wheel zooms, bounds 0.55..58, zoomed-out GRID centred", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:05:03Z", "recorded-at": "2026-12-01T19:08:00Z", "evidence-refs": ["trace.json#grn_patch132"]
+}
+checks: "GRN-AC-17/run-8": {
+	"check-ref": "GRN-AC-17", "criterion-ref": "GRN-AC-17", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "bb4fb006ca0d1fc21c5204b6bff52b4f9355fde0", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-17 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-17 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-17 expected-result"
+	"observed-result": "Shift+wheel, horizontal wheel and pan-mode drag move the camera without dropping GRAINS; 390x844 two-finger drag moves camY 0.500 -> 0.866 -> 0.134, stops at -0.031 with the GRID on screen (y 0..409), 0 recentres", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T18:55:27Z", "recorded-at": "2026-12-01T19:08:00Z", "evidence-refs": ["trace.json#grn_patch132"]
+}
+checks: "GRN-AC-18/run-8": {
+	"check-ref": "GRN-AC-18", "criterion-ref": "GRN-AC-18", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "bb4fb006ca0d1fc21c5204b6bff52b4f9355fde0", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-18 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-18 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-18 expected-result"
+	"observed-result": "recentre button, Overview button, 0 and Home restore zoom 1.05 centred", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:05:03Z", "recorded-at": "2026-12-01T19:08:00Z", "evidence-refs": ["trace.json#grn_patch132"]
+}
+checks: "GRN-AC-26/run-8": {
+	"check-ref": "GRN-AC-26", "criterion-ref": "GRN-AC-26", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "bb4fb006ca0d1fc21c5204b6bff52b4f9355fde0", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-26 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-26 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-26 expected-result"
+	"observed-result": "inspector shows \"3 grains · Sandstone\"", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T19:05:03Z", "recorded-at": "2026-12-01T19:08:00Z", "evidence-refs": ["trace.json#grn_patch132"]
+}
