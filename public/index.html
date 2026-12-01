@@ -1509,7 +1509,7 @@
           name: L('Глина, бирюза и песчаник', 'Clay, teal and sandstone'),
           desc: L('Обсидиан · глубокая бирюза · обожжённая глина · тёплый песчаник', 'Obsidian · deep teal · fired clay · warm sandstone'),
           dots: ['#141316', '#1d5c58', '#cf6d4a', '#f0cf94'],
-          hot: ['#ff8a4c', '#ffd27a', '#fff6e2'],
+          hot: ['#6fe8ff', '#c4f8ff', '#ffffff'],
           names: L(['Обсидиан', 'Бирюза', 'Глина', 'Песчаник', 'Расплав'], ['Obsidian', 'Teal', 'Clay', 'Sandstone', 'Molten']),
           accent: '#e0875f',
           accentSoft: 'rgba(224, 135, 95, 0.20)',
@@ -1521,7 +1521,7 @@
           name: L('Лазурит, нефрит и розовый кварц', 'Lapis, jade and rose quartz'),
           desc: L('Графит · лазурит · нефрит · розовый кварц', 'Graphite · lapis lazuli · jade · rose quartz'),
           dots: ['#121520', '#2a4c9c', '#3a9c78', '#f2b8c6'],
-          hot: ['#ff6f9e', '#ffc2d6', '#fff4f8'],
+          hot: ['#ffd24a', '#fff0a0', '#fffbe8'],
           names: L(['Графит', 'Лазурит', 'Нефрит', 'Розовый кварц', 'Искра'], ['Graphite', 'Lapis', 'Jade', 'Rose quartz', 'Spark']),
           accent: '#ec9bb0',
           accentSoft: 'rgba(236, 155, 176, 0.20)',
@@ -1533,7 +1533,7 @@
           name: L('Базальт, олово и фарфор', 'Basalt, pewter and porcelain'),
           desc: L('Базальт · матовое олово · серебро · тёплый фарфор', 'Basalt · matte pewter · silver · warm porcelain'),
           dots: ['#101113', '#4b5058', '#9097a1', '#f2efe9'],
-          hot: ['#6fa8ff', '#bcd8ff', '#f4f9ff'],
+          hot: ['#4d8dff', '#86b3ff', '#b8d3ff'],
           names: L(['Базальт', 'Олово', 'Серебро', 'Фарфор', 'Платина'], ['Basalt', 'Pewter', 'Silver', 'Porcelain', 'Platinum']),
           accent: '#a9b7c8',
           accentSoft: 'rgba(169, 183, 200, 0.20)',
@@ -1557,7 +1557,7 @@
           name: L('Кинцуги: лак, киноварь и золото', 'Kintsugi: lacquer, cinnabar and gold'),
           desc: L('Уруси-лак · бычья кровь · киноварь · сусальное золото', 'Urushi lacquer · oxblood · cinnabar · gold leaf'),
           dots: ['#120c0b', '#7a1d16', '#d64a2b', '#f2c04c'],
-          hot: ['#ffb070', '#ffe2b0', '#fffaf0'],
+          hot: ['#8fe3ff', '#d4f6ff', '#ffffff'],
           names: L(['Уруси-лак', 'Бычья кровь', 'Киноварь', 'Золото', 'Лава'], ['Urushi', 'Oxblood', 'Cinnabar', 'Gold', 'Lava']),
           accent: '#ebb948',
           accentSoft: 'rgba(235, 185, 72, 0.22)',
@@ -1657,8 +1657,15 @@
         });
       }
 
-      function setDropAmount(val) {
+      function setDropAmount(val, force) {
         const clamped = Math.max(1, Math.min(1000000, Math.round(Number(val) || 1)));
+        // Blitz taps drop exactly 1 grain: a chosen amount waits until the Blitz ends instead of showing a label the tap ignores
+        if (!force && gameRuntime.blitzActive) {
+          gameRuntime.blitzPrevDrop = clamped;
+          showGameToast(L('В Блице каждый тап — 1 зерно; ', 'In Blitz every tap is 1 grain; ') + formatDropShort(clamped) + L(' включится после Блица', ' applies after the Blitz'));
+          syncQuickGrainToggles();
+          return;
+        }
         state.dropAmount = clamped;
         document.getElementById('label-drop').textContent = formatDropShort(clamped);
         syncQuickGrainToggles();
@@ -2322,6 +2329,11 @@
       function dropGrainsAt(cx, cy, amount, triggerRipple, touchKind) {
         if (amount <= 0) return;
         if (cx < 0 || cy < 0 || cx >= GRID_SIZE || cy >= GRID_SIZE) return;
+        // A drop while paused resumes the simulation: grains that cannot topple look like a broken control
+        if (!state.playing) {
+          state.playing = true;
+          updatePlayButton();
+        }
         const single = new Uint32Array(1);
         gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
         gl.readPixels(cx, cy, 1, 1, gl.RED_INTEGER, gl.UNSIGNED_INT, single);
@@ -3464,7 +3476,7 @@
         applyPreset('blitz');
         // Zoom in so single cells can be aimed at; every tap is 1 grain
         gameRuntime.blitzPrevDrop = state.dropAmount;
-        setDropAmount(1);
+        setDropAmount(1, true);
         state.camX = 0.5;
         state.camY = 0.5;
         state.zoom = 3.2;
@@ -3487,7 +3499,7 @@
       function stopBlitz(completed) {
         if (!gameRuntime.blitzActive) return;
         gameRuntime.blitzActive = false;
-        if (gameRuntime.blitzPrevDrop) setDropAmount(gameRuntime.blitzPrevDrop);
+        if (gameRuntime.blitzPrevDrop) setDropAmount(gameRuntime.blitzPrevDrop, true);
         const score = gameRuntime.blitzScore;
         const isRecord = completed && score > game.bestBlitz;
         if (isRecord) {
@@ -3794,6 +3806,66 @@
       applyPreset('center65k');
       runSimSteps(180);
       requestAnimationFrame(render);
+
+      // Read-only observation hook for the acceptance tests (tests/acceptance), enabled by ?test
+      if (new URLSearchParams(location.search).has('test')) {
+        window.__granulaTest = {
+          cell(x, y) {
+            const one = new Uint32Array(1);
+            gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
+            gl.readPixels(x, y, 1, 1, gl.RED_INTEGER, gl.UNSIGNED_INT, one);
+            gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+            return one[0];
+          },
+          gridSum() {
+            const g = readGrid();
+            let sum = 0;
+            for (let i = 0; i < g.length; i++) sum += g[i];
+            return sum;
+          },
+          unstable() {
+            const g = readGrid();
+            const th = state.ruleId === 1 ? 6 : (state.ruleId >= 2 ? 2 : 4);
+            let n = 0;
+            for (let i = 0; i < g.length; i++) if (g[i] >= th) n++;
+            return n;
+          },
+          settle(maxSteps) {
+            const th = state.ruleId === 1 ? 6 : (state.ruleId >= 2 ? 2 : 4);
+            for (let done = 0; done < (maxSteps || 20000); done += 200) {
+              runSimSteps(200);
+              const g = readGrid();
+              let any = false;
+              for (let i = 0; i < g.length; i++) if (g[i] >= th) { any = true; break; }
+              if (!any) return done + 200;
+            }
+            return -1;
+          },
+          state() {
+            return JSON.parse(JSON.stringify({
+              ruleId: state.ruleId, paletteId: state.paletteId, playing: state.playing, panMode: state.panMode,
+              dropAmount: state.dropAmount, dragDropAmount: state.dragDropAmount, holdDropAmount: state.holdDropAmount,
+              zoom: state.zoom, camX: state.camX, camY: state.camY, totalGrains: state.totalGrains, dropStats: state.dropStats,
+              lang, soundEnabled
+            }));
+          },
+          game() {
+            return JSON.parse(JSON.stringify({
+              game, combo: gameRuntime.combo, blitzActive: gameRuntime.blitzActive, blitzScore: gameRuntime.blitzScore,
+              liveAvalanche: gameRuntime.liveAvalanche, level: getLevelInfo(game.xp)
+            }));
+          },
+          palettes() {
+            return PALETTES.map((p) => ({ id: p.id, dots: p.dots, hot: p.hot }));
+          },
+          cellToClient(cx, cy) {
+            return gridToScreen((cx + 0.5) / GRID_SIZE, (cy + 0.5) / GRID_SIZE);
+          },
+          setBlitzEnd(msFromNow) {
+            if (gameRuntime.blitzActive) gameRuntime.blitzEndsAt = performance.now() + msFromNow;
+          }
+        };
+      }
     })();
   </script>
 </body>
