@@ -39,7 +39,7 @@ need: "GRN-NEED-01": #NEED & {
 	"root-type":             "NEED"
 	"scope-type":            "CROSSCUTTING"
 	statement:               "Description: The OWNER needs a public, zero-install web page at the HOSTNAME where a visitor explores the Abelian sandpile: drops GRAINS, watches AVALANCHES, switches TOPPLE RULES, PALETTES and PRESETS, and plays the GAME LAYER on desktop and phone. The page must live in the repository of the same name and deploy from it without manual steps."
-	"verification-directive": "Criteria GRN-AC-01 to GRN-AC-26 of docs/records/acceptance.cue."
+	"verification-directive": "Criteria GRN-AC-01 to GRN-AC-28 of docs/records/acceptance.cue."
 	"validation-directive":   VAL
 	"root-goal-part":         null
 	"goal-rationale":         "One static page keeps the product cheap to host and fast to load."
@@ -67,7 +67,7 @@ objectives: [ID=string]: #OBJECTIVE & {
 objectives: "GRN-O1": {
 	criticality:              "HIGH"
 	statement:                "Type: Function. Gist: interactive sandpile. Must: Simulate and render the sandpile with DROP, TOPPLE RULE, PALETTE and PRESET controls."
-	"verification-directive": "Criteria of GRN-REQ-01 to GRN-REQ-03, GRN-REQ-05, GRN-REQ-06 and GRN-REQ-09 to GRN-REQ-20, GRN-REQ-26."
+	"verification-directive": "Criteria of GRN-REQ-01 to GRN-REQ-03, GRN-REQ-05, GRN-REQ-06, GRN-REQ-09 to GRN-REQ-20 and GRN-REQ-26 to GRN-REQ-28."
 	"goal-rationale":         "The simulator is the PRODUCT (GRN-NEED-01)."
 	"component-name":         "simulator-page"
 }
@@ -87,6 +87,8 @@ objectives: "GRN-O3": {
 }
 
 // root-goal-id is the parent OBJECTIVE and root-goal-part the Must clause of its statement, read from the objectives records (no second literal).
+// Deviation from the stable slug of gm #REQUIREMENT: revision 0.0.5 (GRN-LR-10) renames GRN-REQ-10 play-pause to always-running and GRN-REQ-11
+// quick-amounts to menu-amounts, because the OWNER removed the pause (GRN-IN-28, GRN-IN-29) and the chip row (GRN-IN-24); the ids keep their place.
 // Deviation from the stable slug of gm #REQUIREMENT (F-34): revision 0.0.3 (lifecycle.cue GRN-LR-06, GRN-LR-07) re-scoped GRN-REQ-02 to GRN-REQ-04 from the 0.0.2 bundles drop-controls, palettes-and-presets and game-layer as a controlled revision of the same ids; their 0.0.2 EVIDENCE (GRN-C02 to GRN-C04) does not carry over.
 requirements: [ID=string]: #REQUIREMENT & {
 	"requirement-id":        ID
@@ -119,15 +121,17 @@ requirements: "GRN-REQ-01": {
 }
 requirements: "GRN-REQ-02": {
 	slug: "tap-drop", "parent-id": "GRN-O1", criticality: "HIGH"
-	statement:                "Type: Function. Gist: tap drops grains. Must: A tap or click on the GRID adds exactly the DROP AMOUNT to the tapped CELL, updates the HUD GRAIN total, and resumes a paused simulation (OWNER GRN-IN-19)."
-	"goal-rationale":         "Dropping GRAINS is the core interaction; a paused tap that only piles GRAINS reads as a broken control."
+	statement:                "Type: Function. Gist: tap drops grains. Must: A tap or click on the GRID adds exactly the DROP AMOUNT to the tapped CELL and updates the HUD GRAIN total (OWNER GRN-IN-19)."
+	"goal-rationale":         "Dropping GRAINS is the core interaction."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness and operability of the main control."
+	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
 }
 requirements: "GRN-REQ-03": {
 	slug: "palette-legibility", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Quality. Gist: legible palettes. Scale: per PALETTE, relative luminance order of tiers 0 to 3, sRGB distance of each toppling colour to each tier colour, count of PALETTES whose tier 3 has a channel below 225. Meter: GRN-AC-03. Goal: 5 PALETTES strictly rising, tier 0 luminance below 0.05, every distance at least 60, at least 3 PALETTES with a non-white tier 3 (OWNER GRN-IN-08, GRN-IN-09). Fail: any palette outside Goal."
+	statement:                "Type: Quality. Gist: legible palettes. Scale: per PALETTE, relative luminance order of tiers 0 to 3, brightest channel and channel spread of tier 0, sRGB distance of each toppling colour to each tier colour, count of PALETTES whose tier 3 has a channel below 225. Meter: GRN-AC-03. Goal: 5 PALETTES strictly rising, tier 0 luminance below 0.05 with brightest channel at least 40 and spread at least 8 (a tinted tone of the PALETTE, not black), every distance at least 60, at least 3 PALETTES with a non-white tier 3 (OWNER GRN-IN-08, GRN-IN-09, GRN-IN-25). Fail: any palette outside Goal."
 	"goal-rationale":         "Monotonic lightness keeps the fractal legible; a distinct toppling colour shows where GRAINS are still moving."
 	"iso-rationale":          "ISO/IEC 25010 user interface aesthetics and appropriateness recognizability."
+	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
 }
 requirements: "GRN-REQ-05": {
 	slug: "device-support", "parent-id": "GRN-O1", criticality: "HIGH", "req-type": "CROSSCUTTING"
@@ -137,9 +141,10 @@ requirements: "GRN-REQ-05": {
 }
 requirements: "GRN-REQ-06": {
 	slug: "bilingual-ui", "parent-id": "GRN-O1", criticality: "MEDIUM", "req-type": "CROSSCUTTING"
-	statement:                "Type: Function. Gist: language. Must: Present every user interface text, title and aria-label in Russian or English, except that the language control names the other language in that language; default from the browser language, switch with the RU/EN control or ?lang=ru|en, remember the choice in localStorage and set html lang (OWNER GRN-IN-11)."
-	"goal-rationale":         "The pack ships a Russian UI; the OWNER asked for an English interface."
+	statement:                "Type: Function. Gist: language. Must: Present every user interface text, title and aria-label in Russian or English, except that the language control names the other language in that language; default from the browser language, switch with the RU/EN control or ?lang=ru|en, remember the choice in localStorage and set html lang; a switch with the RU/EN control keeps the GRID, TOPPLE RULE, PALETTE, DROP AMOUNTS, drop counter and camera (OWNER GRN-IN-11, GRN-IN-30)."
+	"goal-rationale":         "The pack ships a Russian UI; the OWNER asked for an English interface; a language switch must not restart the sandpile."
 	"iso-rationale":          "ISO/IEC 25010 learnability and inclusivity."
+	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
 }
 requirements: "GRN-REQ-09": {
 	slug: "rule-menu", "parent-id": "GRN-O1", criticality: "MEDIUM"
@@ -148,16 +153,18 @@ requirements: "GRN-REQ-09": {
 	"iso-rationale":          "ISO/IEC 25010 functional completeness."
 }
 requirements: "GRN-REQ-10": {
-	slug: "play-pause", "parent-id": "GRN-O1", criticality: "HIGH"
-	statement:                "Type: Function. Gist: pause. Must: The Play button, the Space key and the paused badge each toggle the simulation exactly once per press; a paused simulation shows the paused badge (OWNER GRN-IN-13)."
-	"goal-rationale":         "Pausing lets a visitor study one state."
+	slug: "always-running", "parent-id": "GRN-O1", criticality: "HIGH"
+	statement:                "Type: Function. Gist: always running. Must: The simulation runs continuously; the page offers no Play button, no paused badge and no pause key (OWNER GRN-IN-28, GRN-IN-29)."
+	"goal-rationale":         "The OWNER found no use for a pause; a running pile never looks broken after a tap (GRN-IN-29)."
 	"iso-rationale":          "ISO/IEC 25010 operability and user error protection."
+	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
 }
 requirements: "GRN-REQ-11": {
-	slug: "quick-amounts", "parent-id": "GRN-O1", criticality: "HIGH"
-	statement:                "Type: Function. Gist: quick amounts. Must: Each quick chip 1, 4, 16, 32, 64 and 128 sets the DROP AMOUNT, marks only itself active and shows +N on the drop button; the G key cycles the 6 amounts in order."
+	slug: "menu-amounts", "parent-id": "GRN-O1", criticality: "HIGH"
+	statement:                "Type: Function. Gist: menu amounts. Must: The drop menu offers chips 1, 4, 16, 32, 64 and 128 first; each sets the DROP AMOUNT, marks only itself selected and shows +N on the drop button; no chip row exists outside the menu; the G key cycles the 6 amounts in order (OWNER GRN-IN-24)."
 	"goal-rationale":         "The pack README names quick toggles of the 6 amounts."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
+	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
 }
 requirements: "GRN-REQ-12": {
 	slug: "drop-menu-amount", "parent-id": "GRN-O1", criticality: "MEDIUM"
@@ -167,21 +174,24 @@ requirements: "GRN-REQ-12": {
 }
 requirements: "GRN-REQ-13": {
 	slug: "drag-pour", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: drag pours. Must: Dragging across the GRID adds the drag amount (Off, 1, 4, 16, 32, 64 or 128) once per newly entered CELL; Off adds nothing; a drag does not resume a paused simulation."
+	statement:                "Type: Function. Gist: drag pours. Must: Dragging across the GRID adds the drag amount (Off, 1, 4, 16, 32, 64 or 128) once per newly entered CELL; Off adds nothing."
 	"goal-rationale":         "Drawing lines of GRAINS shapes AVALANCHES."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
+	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
 }
 requirements: "GRN-REQ-14": {
 	slug: "hold-pour", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: hold pours. Must: Holding a touch longer than 240 ms adds the hold amount (Off, 1, 4, 16, 32, 64 or 128) repeatedly at the held CELL until release; Off adds nothing; a hold does not resume a paused simulation."
+	statement:                "Type: Function. Gist: hold pours. Must: Holding a touch longer than 240 ms adds the hold amount (Off, 1, 4, 16, 32, 64 or 128) repeatedly at the held CELL until release; Off adds nothing."
 	"goal-rationale":         "A steady pour feeds a growing pile."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
+	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
 }
 requirements: "GRN-REQ-15": {
 	slug: "drop-counter", "parent-id": "GRN-O1", criticality: "LOW"
-	statement:                "Type: Function. Gist: drop counter. Must: The HUD counts tap, drag and hold drops; clicking it opens the drop menu; its reset button and the menu Reset zero the counts without opening a menu."
+	statement:                "Type: Function. Gist: drop counter. Must: The drop counter, in the bar above the dock, counts tap, drag and hold drops; clicking it opens the drop menu; its reset button and the menu Reset zero the counts without opening a menu (OWNER GRN-IN-27)."
 	"goal-rationale":         "The counter shows how the pile was built."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
+	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
 }
 requirements: "GRN-REQ-16": {
 	slug: "zoom-controls", "parent-id": "GRN-O1", criticality: "MEDIUM"
@@ -209,9 +219,10 @@ requirements: "GRN-REQ-19": {
 }
 requirements: "GRN-REQ-20": {
 	slug: "presets", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: start states. Must: The Presets menu resets the GRID to each of 6 PRESETS (65 536, 262 144 or 1 048 576 GRAINS in the centre, the identity element under BTW 4, an empty GRID, a random field of 2 or 3 GRAINS per CELL), sets the HUD total to the GRID sum and resumes the simulation."
+	statement:                "Type: Function. Gist: start states. Must: The Presets menu resets the GRID to each of 6 PRESETS (65 536, 262 144 or 1 048 576 GRAINS in the centre, the identity element under BTW 4, an empty GRID, a random field of 2 or 3 GRAINS per CELL) and sets the HUD total to the GRID sum."
 	"goal-rationale":         "PRESETS start the classic experiments in one action."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
+	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
 }
 requirements: "GRN-REQ-26": {
 	slug: "cell-inspector", "parent-id": "GRN-O1", criticality: "LOW"
@@ -219,19 +230,33 @@ requirements: "GRN-REQ-26": {
 	"goal-rationale":         "Reading single CELLS explains the colours."
 	"iso-rationale":          "ISO/IEC 25010 appropriateness recognizability."
 }
+requirements: "GRN-REQ-27": {
+	slug: "control-hints", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
+	statement:                "Type: Function. Gist: control hints. Must: Every control of the dock, the bar above it, the zoom rail and the top bar shows a hint balloon on mouse hover, keyboard focus or a long press, which explains the control and ends with the codes of the acceptance criteria that test it (Test: GRN-AC-NN); a long press shows the hint without activating the control (OWNER GRN-IN-24, GRN-IN-26)."
+	"goal-rationale":         "The OWNER maps each control to its test while validating; visitors learn a control without trying it."
+	"iso-rationale":          "ISO/IEC 25010 appropriateness recognizability and learnability."
+}
+requirements: "GRN-REQ-28": {
+	slug: "control-layout", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
+	statement:                "Type: Function. Gist: control layout. Must: The top of the page holds one control, centred: GRAIN total and zoom, the cell inspector and the game segment; the bar above the dock holds the drop counter and the palette switch (OWNER GRN-IN-27)."
+	"goal-rationale":         "One top control mirrors the centred dock and leaves the field free."
+	"iso-rationale":          "ISO/IEC 25010 user interface aesthetics."
+}
 
 // Game layer (GRN-O2)
 requirements: "GRN-REQ-04": {
 	slug: "avalanche-xp", "parent-id": "GRN-O2", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: measured rewards. Must: Measure each AVALANCHE started by a drop as its full TOPPLE count, show the count at the drop point, award XP of max(0, floor(log2(size+1)) - 3) for it, award at most 1 XP per 700 ms for taps, and award no XP for a drag or hold drop itself (OWNER GRN-IN-10)."
+	statement:                "Type: Function. Gist: measured rewards. Must: Measure each AVALANCHE started by a drop as its full TOPPLE count; show at the drop point two lines, \"Avalanche: N topplings\" and what it earned (+XP, BLITZ points, combo); show \"+N grains · no avalanche\" for a tap that topples nothing; award XP of max(0, floor(log2(size+1)) - 3) per AVALANCHE, at most 1 XP per 700 ms for taps, and no XP for a drag or hold drop itself (OWNER GRN-IN-10, GRN-IN-24)."
 	"goal-rationale":         "Rewards follow AVALANCHES, the phenomenon the page teaches; pouring for a minute must not level a visitor up (OWNER GRN-IN-10)."
 	"iso-rationale":          "ISO/IEC 25010 functional appropriateness."
+	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
 }
 requirements: "GRN-REQ-21": {
 	slug: "game-panel", "parent-id": "GRN-O2", criticality: "LOW"
-	statement:                "Type: Function. Gist: game panel. Must: The game HUD pill opens and closes the game panel; its close button closes it; the Missions, Blitz and Badges tabs each show their content."
+	statement:                "Type: Function. Gist: game panel. Must: The game segment of the top bar opens and closes the game panel; its close button closes it; the Missions, Blitz and Badges tabs each show their content; the Missions tab explains how XP and the combo are earned, and each mission names the control to use and shows its progress (OWNER GRN-IN-24)."
 	"goal-rationale":         "The panel is the entry to missions, badges and BLITZ."
 	"iso-rationale":          "ISO/IEC 25010 operability."
+	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
 }
 requirements: "GRN-REQ-22": {
 	slug: "avalanche-blitz", "parent-id": "GRN-O2", criticality: "MEDIUM"
@@ -286,7 +311,7 @@ capabilities: "simulation": {
 	"objective-id": "GRN-O1", "target-actors": ["visitor"], surface: "https://HOSTNAME"
 	"intended-outcome": "A visitor drops GRAINS and explores TOPPLE RULES, PALETTES, PRESETS and the view."
 	conditions:         "A browser with WebGL2."
-	"requirement-refs": ["GRN-REQ-01", "GRN-REQ-02", "GRN-REQ-03", "GRN-REQ-05", "GRN-REQ-06", "GRN-REQ-09", "GRN-REQ-10", "GRN-REQ-11", "GRN-REQ-12", "GRN-REQ-13", "GRN-REQ-14", "GRN-REQ-15", "GRN-REQ-16", "GRN-REQ-17", "GRN-REQ-18", "GRN-REQ-19", "GRN-REQ-20", "GRN-REQ-26"]
+	"requirement-refs": ["GRN-REQ-01", "GRN-REQ-02", "GRN-REQ-03", "GRN-REQ-05", "GRN-REQ-06", "GRN-REQ-09", "GRN-REQ-10", "GRN-REQ-11", "GRN-REQ-12", "GRN-REQ-13", "GRN-REQ-14", "GRN-REQ-15", "GRN-REQ-16", "GRN-REQ-17", "GRN-REQ-18", "GRN-REQ-19", "GRN-REQ-20", "GRN-REQ-26", "GRN-REQ-27", "GRN-REQ-28"]
 	"realization-refs": ["GRN-COMP-01"]
 }
 capabilities: "game-layer": {

@@ -4,13 +4,13 @@ Each section indexes its records by id, record type and revision; system.cue own
 
 SECTION 01: FILE METADATA
   file-id: GRN-SYSTEM-COMPONENTS
-  file-version: 0.0.3
+  file-version: 0.0.4
   project-id: GRN
   file-purpose: Own GRN component identities and their specifications, interfaces, data contracts and implementation locations.
   file-type: SYSTEM_COMPONENTS
   normative-sources: system-contract.txt; product-contract.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-08
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-10
 
 SECTION 02: SCOPE
 GRN-SCOPE-COMPONENTS (system.cue scopes, gm #SCOPE_DESCRIPTION): the decomposition boundary of GRN-DESIGN-01.
@@ -28,7 +28,7 @@ system.cue interfaces (gm #INTERFACE, revision 0.0.1):
 GRN-IF-01 Visitor controls. GRN-IF-02 Static HTTP delivery. GRN-IF-03 Acceptance observation hook.
 
 SECTION 06: DATA CONTRACTS
-system.cue dataContracts (gm #DATA_CONTRACT, revision 0.0.1): GRN-DC-01 GAME STATE. GRN-DC-02 Language choice.
+system.cue dataContracts (gm #DATA_CONTRACT, revision 0.0.1): GRN-DC-01 GAME STATE. GRN-DC-02 Language choice. GRN-DC-03 Language switch carry (0.0.1).
 
 SECTION 07: CONFIGURATION-VALUES
 None owned here; DEPLOYMENT values resolve through project-contract.txt DEPLOYMENT and project.cue configurationValues.
