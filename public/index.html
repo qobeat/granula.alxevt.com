@@ -2638,6 +2638,8 @@
       const GPU_FAULT = new URLSearchParams(location.search).get('gpufault');
       const GPU_FAULT_IDX = GPU_FAULT && GPU_FAULT.endsWith('1') ? 1 : 0;
       let gpuFaultOn = !!GPU_FAULT && GPU_FAULT.startsWith('init');
+      // ?gpufault=lab0 or lab1 loses only the LAB writes into texture 0 or 1, as the OWNER's iPad did in Colonies (GRN-IN-91)
+      const LAB_FAULT = !!GPU_FAULT && GPU_FAULT.startsWith('lab');
       let cpu = null;
 
       function hashU(x, y, s) {
@@ -2775,6 +2777,30 @@
           switchToCpu(`${active} unstable CELLS did not topple in 4 samples`);
         }
       }
+      // LAB guard: when WebKit leaves one ping-pong texture stale, every second LAB step shows the state of 2 steps before while the
+      // other texture changes. A checksum of a window of the LAB region per GPU step finds it; the LAB then goes on from the texture
+      // that changed on the CPU engine (OWNER GRN-IN-91; GRN-REQ-55).
+      const labWatch = { h: [], hits: 0, miss: 0 };
+      function labWatchReset() { labWatch.h = []; labWatch.hits = 0; labWatch.miss = 0; }
+      function labWatchStep(r) {
+        if (cpu || !r) return false;
+        const w = Math.min(64, r.w), h = Math.min(64, r.h);
+        const c = readCells(r.x0 + ((r.w - w) >> 1), r.y0 + ((r.h - h) >> 1), w, h);
+        let sum = 0;
+        for (let i = 0; i < c.length; i++) sum = (Math.imul(sum, 31) + c[i]) | 0;
+        const H = labWatch.h;
+        H.push(sum);
+        if (H.length > 3) H.shift();
+        if (H.length < 3) return false;
+        if (H[2] === H[0] && H[2] !== H[1]) { labWatch.hits++; labWatch.miss = 0; }
+        else if (++labWatch.miss >= 2) labWatch.hits = 0;
+        if (labWatch.hits < 3) return false;
+        // The texture shown now repeats the older state; the other one holds the last good step
+        curIdx = 1 - curIdx;
+        switchToCpu('LAB steps repeated the state of 2 steps before: a GPU texture stayed stale');
+        labWatchReset();
+        return true;
+      }
 
       // Copies the changed rectangle of the JS GRID into the texture the display reads
       function cpuFlush() {
@@ -2828,6 +2854,7 @@
 
       // Writes a GRID rectangle into the CPU engine's GRID and both ping-pong textures; the LABS write through it (GRN-T-56)
       function writeCells(x, y, w, h, arr) {
+        labWatchReset();
         if (cpu) for (let r = 0; r < h; r++) cpu.g.set(arr.subarray(r * w, r * w + w), (y + r) * GRID_SIZE + x);
         textures.forEach((t) => {
           gl.bindTexture(gl.TEXTURE_2D, t);
@@ -2871,7 +2898,7 @@
           gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
           gl.uniform1i(stateLoc, 0);
           gl.uniform1ui(seedLoc, (state.frameCount * 97 + i * 31) >>> 0);
-          if (!(gpuFaultOn && nextIdx === GPU_FAULT_IDX)) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          if (!(gpuFaultOn && !LAB_FAULT && nextIdx === GPU_FAULT_IDX)) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
           curIdx = nextIdx;
         }
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -4759,11 +4786,12 @@
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
         gl.uniform1i(gl.getUniformLocation(epiSimProg, 'u_state'), 0);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        if (!(LAB_FAULT && nextIdx === GPU_FAULT_IDX)) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         curIdx = nextIdx;
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         labRuntime.step++;
         labRuntime.day++;
+        if (labWatchStep(labRuntime.region)) { labRuntime.cpuGrid = null; labRuntime.cpuInf = Math.max(0, (labRuntime.infections || 0) - labRuntime.sparked); }
       }
 
       function labRecordDay() {
@@ -5558,10 +5586,11 @@
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
         gl.uniform1i(gl.getUniformLocation(bioSimProg, 'u_state'), 0);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        if (!(LAB_FAULT && nextIdx === GPU_FAULT_IDX)) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         curIdx = nextIdx;
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         bio.step++;
+        labWatchStep(r);
       }
 
       // DLA (Witten and Sander 1981): one walker at a time starts on a circle around the colony, walks at random and sticks on first touch

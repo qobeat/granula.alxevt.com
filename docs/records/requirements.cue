@@ -86,10 +86,10 @@ objectives: "GRN-O3": {
 	"component-name":         "worker-deployment"
 }
 objectives: "GRN-O4": {
-	revision: "0.0.2", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-22"
+	revision: "0.0.3", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-26"
 	criticality:              "MEDIUM"
 	statement:                "Type: Function. Gist: LABS. Must: Offer LABS in which a visitor investigates a real-life problem as a MODEL on the GRID, through SCENARIOS with a brief, a bet, a measured result and a sourced debrief, and through a LAB SANDBOX."
-	"verification-directive": "Criteria of GRN-REQ-40 to GRN-REQ-47 and GRN-REQ-50 to GRN-REQ-53."
+	"verification-directive": "Criteria of GRN-REQ-40 to GRN-REQ-47 and GRN-REQ-50 to GRN-REQ-53 and GRN-REQ-55."
 	"goal-rationale":         "The OWNER wants targeted, meaningful gameplay that investigates real-life problems such as epidemic control (OWNER GRN-IN-36, GRN-IN-40)."
 	"component-name":         "simulator-page"
 }
@@ -354,6 +354,12 @@ requirements: "GRN-REQ-53": {
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
 }
 
+requirements: "GRN-REQ-55": {
+	slug: "lab-gpu-guard", "parent-id": "GRN-O4", criticality: "HIGH", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-26"
+	statement:                "Type: Function. Gist: the LABS work when a GPU texture stays stale. Must: On every GPU step of Colonies or Outbreak a checksum of the central 64 by 64 CELLS of the LAB region is compared with the 2 steps before; when the state equals the one 2 steps back and differs from the step before 3 times, the LAB goes on from the texture that changed on the CPU engine and ?diag names the switch; ?gpufault=lab0 and lab1 lose the LAB writes into texture 0 or 1 (OWNER GRN-IN-91)."
+	"goal-rationale":         "On the OWNER's iPad the Colonies plate froze and every second step showed the old state, so empty spots jumped between 2 places; the start self-test checks only the SANDBOX."
+	"iso-rationale":          "ISO/IEC 25010 fault tolerance."
+}
 requirements: "GRN-REQ-54": {
 	slug: "clear-field", "parent-id": "GRN-O1", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-23"
 	statement:                "Type: Function. Gist: empty the field. Must: The Clear button, last in the dock, closes any open menu, stops a BLITZ and lays the empty field: every CELL of the GRID holds 0 GRAINS, the rule, its settings, the PALETTE and the GRID size stay as chosen, and the empty field is the PRESET laid again after a GRID size change (OWNER GRN-IN-80)."
@@ -450,7 +456,7 @@ capabilities: "labs": {
 	"objective-id": "GRN-O4", "target-actors": ["visitor"], surface: "https://HOSTNAME"
 	"intended-outcome": "A visitor tests a strategy against a real-life problem in a MODEL and learns why it worked or failed."
 	conditions:         "As simulation; storage optional."
-	"requirement-refs": ["GRN-REQ-40", "GRN-REQ-41", "GRN-REQ-42", "GRN-REQ-43", "GRN-REQ-44", "GRN-REQ-45", "GRN-REQ-46", "GRN-REQ-47", "GRN-REQ-50", "GRN-REQ-51", "GRN-REQ-52", "GRN-REQ-53"]
+	"requirement-refs": ["GRN-REQ-40", "GRN-REQ-41", "GRN-REQ-42", "GRN-REQ-43", "GRN-REQ-44", "GRN-REQ-45", "GRN-REQ-46", "GRN-REQ-47", "GRN-REQ-50", "GRN-REQ-51", "GRN-REQ-52", "GRN-REQ-53", "GRN-REQ-55"]
 	"realization-refs": ["GRN-COMP-01"]
 }
 

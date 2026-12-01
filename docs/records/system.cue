@@ -101,7 +101,7 @@ archetypes: "GRN-ARCH-01": #ARCHETYPE_BINDING & {
 }
 
 let PAGE = ["01", "02", "03", "04", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31"]
-let LABS = ["40", "41", "42", "43", "44", "45", "46", "47", "50", "51", "52", "53"]
+let LABS = ["40", "41", "42", "43", "44", "45", "46", "47", "50", "51", "52", "53", "55"]
 let PAGE15 = ["48", "49", "54"]
 allocations: [ID=string]: #DESIGN_ALLOCATION & {id: ID, revision: *"0.0.3" | string, rationale: *"The page implements every visitor-facing behaviour (GRN-ADR-01)." | string}
 allocations: {

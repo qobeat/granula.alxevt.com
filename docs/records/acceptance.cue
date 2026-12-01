@@ -306,6 +306,12 @@ criteria: "GRN-AC-54": {
 	action:            "Lay center65k; read the rule; click #btn-clear; read gridSum(), the rule and the dock order. Open Eden colony, Watch, run bioRun(40), click #bio-clear and read bio().counts; exit and lay center65k again."
 	"expected-result": "PASS when after Clear gridSum() is 0, the rule is unchanged and #btn-clear is the last dock button, and after #bio-clear the dish holds 0 colony cells. FAIL otherwise."
 }
+criteria: "GRN-AC-55": {
+	"owner-ref": "GRN-REQ-55", "source-refs": ["GRN-REQ-55", "GRN-IN-91"], condition: "Fresh context per query; page ?test&diag&lang=en loaded; window.__granulaTest present."
+	inputs: ["queries: none, gpufault=lab0, gpufault=lab1", "MODEL rock-paper-scissors: plate", "Outbreak LAB sandbox, 30 days"]
+	action:            "Per query: open the plate, Watch, Stop; run bioRun(12); read 32 by 32 CELLS (every second of the 64 by 64 from 96,96) 4 times with bioRun(1) between; read state().engine and #diag-panel. On a fresh page open the Outbreak LAB sandbox, run labRun(30) and read lab() and state().engine."
+	"expected-result": "PASS when the engine is GPU without a query and CPU with each fault on both LABS, no 2 readings 2 steps apart are 90 % or more equal, #diag-panel names a GPU texture that stayed stale with a fault, Outbreak advanced 30 days with I plus R above 1, and no page error occurs. FAIL otherwise."
+}
 criteria: "GRN-VAL-AC01": {
 	"owner-ref": "GRN-NEED-01", "source-refs": ["GRN-NEED-01"], method: "DEMONSTRATION"
 	condition:           "The OWNER on one phone and one desktop at https://HOSTNAME (project.cue configurationValues)."
@@ -315,13 +321,13 @@ criteria: "GRN-VAL-AC01": {
 	"evidence-required": "The OWNER's report recorded as a #CHECK_RESULT in docs/records/validations.cue."
 }
 
-let C = "docs/contracts/product-contract.txt 0.0.12"
+let C = "docs/contracts/product-contract.txt 0.0.13"
 let REQ_O1 = ["01", "02", "03", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "26", "27", "28", "29", "30", "31"]
 let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
 let REQ_O4 = ["40", "41", "42", "43", "44", "45", "46", "47"]
 // Release 1.5.0 criteria: field size and occupied share (simulation), Colonies LAB (labs); runs recorded in checks.cue
 let REQ_15_O1 = ["48", "49", "54"]
-let REQ_15_O4 = ["50", "51", "52", "53"]
+let REQ_15_O4 = ["50", "51", "52", "53", "55"]
 // Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5). Run-4: the criteria of RUN4 on patch 1.3.1 candidate 5f3376b
 // (checks.cue run-4); the other criteria keep their run-3 checks, since 1.3.1 changes none of the code they exercise.
 let RUN4 = ["01", "02", "04", "05", "06", "09", "10", "11", "13", "14", "15", "19", "21", "22", "26", "27", "28"]

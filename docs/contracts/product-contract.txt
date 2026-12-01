@@ -4,14 +4,14 @@ Each section indexes its records (gm RECORD_INDEX_ENTRY); a record is defined on
 
 SECTION 01: FILE METADATA
   file-id: GRN-PRODUCT-CONTRACT
-  file-version: 0.0.12
+  file-version: 0.0.13
   project-id: GRN
   file-purpose: Index the GRN NEED, OBJECTIVES, REQUIREMENTS hierarchy and PRODUCT-CAPABILITIES of requirements.cue.
   file-type: PRODUCT_CONTRACT
   normative-sources: OWNER GRN-IN-01 to GRN-IN-32, GRN-IN-36, GRN-IN-40, GRN-IN-41 to GRN-IN-47, GRN-IN-50, GRN-IN-52, GRN-IN-55, GRN-IN-62 to GRN-IN-65,
     GRN-IN-71 to GRN-IN-73, GRN-IN-76, GRN-IN-77, GRN-IN-80, GRN-IN-83, GRN-IN-84; project-contract.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-25
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-26
 
 SECTION 02: PROJECT
   project-id: GRN
@@ -81,6 +81,7 @@ The table shows id, slug, parent-id and root-type read-only. Criteria: product-a
 | GRN-REQ-52 | eden-growth | GRN-O4 | PRODUCT |
 | GRN-REQ-53 | dla-growth | GRN-O4 | PRODUCT |
 | GRN-REQ-54 | clear-field | GRN-O1 | PRODUCT |
+| GRN-REQ-55 | lab-gpu-guard | GRN-O4 | PRODUCT |
 
 SECTION 06: PRODUCT-CAPABILITIES
 requirements.cue capabilities (gm #PRODUCT_CAPABILITY): simulation (GRN-O1), game-layer (GRN-O2), delivery (GRN-O3), labs (GRN-O4).

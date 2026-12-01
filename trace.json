@@ -727,6 +727,18 @@
    "status": "PASS",
    "fail-state-info": "",
    "time-source": "container clock"
+  },
+  {
+   "id": "grn_release15_sweep",
+   "start": "2026-12-01T16:50:00Z",
+   "type": "VERIFICATION",
+   "actor": "DEV-LEAD",
+   "action": "OWNER GRN-IN-85: read the STAGING screenshot (the SANDBOX broken by the iPad GPU fault, not a LAB); added the strain legend, colour dots and share chart to the LAB top bar; swept every control (menus open, second press, Escape, field tap; every rule and setting chip; presets; grid sizes; palettes; drop chips; zoom; pan; language; sound; game panel; BLITZ; Clear; every LAB dock button, tap, language, menu and exit; Colonies Clear and seed; resize in a LAB) on desktop 1280x800, phone 390x844 touch and iPad 820x1180 touch with the scratch Playwright sweep; fixed Escape, the cleared-dish false finish, the LAB RED_INTEGER read and the LAB CPU path; ran the release criteria as run-7 on c9c8d93 on GPU and with ?cpu.",
+   "criterion": "GRN-AC-28, GRN-AC-31, GRN-AC-40 to GRN-AC-54 (driver run-1.5.0.js and run.js in the project files); sweep: no console error and no layout overflow after any action",
+   "result": "17 of 17 criteria PASS on GPU and CPU; sweeps after the fixes: desktop 0, phone 0, iPad 0 findings; under parallel load some GPU runs timed out and passed when run alone.",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "container clock"
   }
  ]
 }

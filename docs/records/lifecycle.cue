@@ -314,3 +314,16 @@ lifecycle: "GRN-LR-25": {
 	"recorded-at": "2026-12-01T17:30:00Z"
 	"reason": "The OWNER asked how to read a STAGING screenshot, whether the LAB top line should name the experiment, and for a check of all controls. The screenshot shows the SANDBOX broken by the iPad GPU fault; its cause is a ping-pong texture that WebKit leaves stale (GRN-REQ-31), not the Colonies shader as GRN-LR-23 states. The LAB top bar already names the MODEL; it gains a legend of which strain beats which, a colour dot per share and a share chart. A sweep of every control on desktop, phone and iPad sizes found and fixed: Escape did not close menus, a cleared dish seeded with 1 strain ended at once, the LABS read the GRID with RED_INTEGER, and the LABS did not follow the CPU engine."
 }
+lifecycle: "GRN-LR-26": {
+	"subject-ref": "OWNER iPad videos of Colonies and Outbreak (GRN-T-63): requirements.cue GRN-O4 0.0.3, new GRN-REQ-55 0.0.1 and capability labs; acceptance.cue new GRN-AC-55 and the labs index; system.cue new GRN-ALLOC-55; product-contract.txt and product-acceptance.txt 0.0.13."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-25"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-89", "GRN-IN-90", "GRN-IN-91"]
+	"evidence-refs": ["trace.json#grn_release15_lab_guard"]
+	"recorded-at": "2026-12-01T18:00:00Z"
+	"reason": "The OWNER saw empty spots of the Colonies plate jump between 2 places on an iPad. Frames of the video show every second state equal to the one 2 steps before while the other changes: WebKit left one ping-pong texture stale in the LAB pass, which the start self-test of the SANDBOX does not cover. A LAB guard finds the repeat and goes on from the good texture on the CPU engine. The Outbreak video is the expected epidemic wave; there the page had already moved to the CPU engine after the GPU lost dropped GRAINS (GRN-REQ-31)."
+}
