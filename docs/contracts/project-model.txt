@@ -3,13 +3,13 @@ Template: @gm/references/templates/project-model.txt. Rows below are MODEL recor
 
 SECTION 01: FILE METADATA
   file-id: GRN-PROJECT-MODEL
-  file-version: 0.0.3
+  file-version: 0.0.4
   project-id: GRN
   file-purpose: Resolve GRN document ownership, engineering roles, source changes and evidence.
   file-type: PROJECT_MODEL
   normative-sources: project-contract.txt; agent-core.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-08
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-13
 
 SECTION 02: SCOPE
 Model the project document set and the engineering process that resolves and changes it.
@@ -26,19 +26,21 @@ product-contract.txt indexes requirements.cue; product-acceptance.txt indexes ac
 system-contract.txt and system-components.txt index system.cue. ARCHITECT controls CANONICAL meaning; DEVELOPER implements; REVIEWER reviews.
 
 SECTION 05: PROCESS
-| Step | Actor | Event/source | Condition | Action | Outcome/next |
-|---|---|---|---|---|---|
-| P1 | PM | OWNER INPUT | Repository identified | Record the INPUT in owner-inputs.txt; plan TASKS in project-tasks.txt | Resolved sources/P2 |
-| P2 | ARCHITECT | P1 or contract gap | Scope known | Write or revise REQUIREMENT and CRITERION records as PROPOSED | Bounded CHANGE SURFACE/P3 |
-| P3 | ARCHITECT and REVIEWER | P2 | Owners identified | Review meaning; cue vet docs/records against @gm schemas | PASS/P4; FAIL/P2 |
-| P4 | DEVELOPER | P3 | Branch from main | Implement the REQUIREMENTS allocated in system.cue | Commits/P5 |
-| P5 | DEV-LEAD | P4 | Criteria available | Run criteria; record checks.cue and trace.json | PASS/P6; FAIL/P4 |
-| P6 | DEV-LEAD | P5 | Candidate commit | Push it to branch staging; check its staging build; run GRN-AC-02 at the STAGING HOSTNAME | PASS/P7; FAIL/P4 |
-| P7 | PO | P6/PULL REQUEST | OWNER approval | Merge into main; this approves the PROPOSED revision | LIFECYCLE_RECORD/P8 |
-| P8 | DEV-LEAD | P7 | Build stopped | Run GRN-AC-07, GRN-AC-08; record approval and results | Scoped report/P9 |
-| P9 | OWNER, PO | P8 | Release candidate served | OWNER runs GRN-VAL-AC01; PO records it in validations.cue | Release milestone reached |
+Lifecycle transitions of GRN records, writers as agent-core.txt ROLES binds them; the CHANGE-PROTOCOL steps cause them (SECTION 06).
+| Transition | Deciding actor | Record writer | Qualifying EVIDENCE |
+|---|---|---|---|
+| INPUT admitted | OWNER | PM: owner-inputs.txt, project-tasks.txt | The verbatim OWNER message |
+| NORMATIVE record to PROPOSED | ARCHITECT, PO | ARCHITECT: the record and one lifecycle.cue record | The PULL REQUEST diff |
+| PROPOSED to APPROVED | PO by merge, or OWNER INPUT (GRN-RULE-APPROVED) | DEV-LEAD: lifecycle.cue | The merge commit on main |
+| Refused: PULL REQUEST closed unmerged | PO | DEV-LEAD: lifecycle.cue decision, state unchanged | The closed PULL REQUEST |
+| Criterion PASS or FAIL | DEV-LEAD | DEV-LEAD: checks.cue | The check run or browser run, with its commit |
+| Release validated | OWNER | PO: validations.cue | GRN-VAL-AC01 result |
+| TASK null, in progress, done or failed | PM, DEV-LEAD | PM: project-tasks.txt; DEV-LEAD: project-works.txt | The WORK result |
+A rollback adds a revert revision; earlier records stay and are not rewritten (change-contract.txt GRN-CC-06, GRN-CC-11).
 
 SECTION 06: PROTOCOL
+CHANGE-PROTOCOL docs/protocols/change.txt: actors per step PE1 to PE10, inputs IN1 to IN3, returns OT1 to OT3, trace TR1 in trace.json;
+  ready when its lifecycle-state is APPROVED. Entry: an OWNER INPUT; exit: OWNER VALIDATION (XG1) or a merged revert (XG2).
 LINE-AUDIT of @gm/references/invariants.txt on each GUARDED-AREA CHANGE and on OWNER REQUEST; its CYCLES go to trace.json.
 
 SECTION 07: STATE
@@ -48,10 +50,10 @@ A historical PASS, file write or planning version is not current acceptance.
 SECTION 08: RECORD
 project-contract.txt: bindings; owner-inputs.txt: OWNER INPUTS. requirements.cue: NEED, OBJECTIVES, REQUIREMENTS, capabilities.
 acceptance.cue: criteria and index; checks.cue: VERIFICATION results; validations.cue: VALIDATION; lifecycle.cue: decisions.
-trace.json: TRACE of every ACTION. Writers: ARCHITECT for NORMATIVE records, DEV-LEAD for checks, PO decisions via merge.
+trace.json: TRACE of every ACTION. Writers: SECTION 05.
 
 SECTION 09: RULE
-GRN-RULE-APPROVED: only an OWNER INPUT or a PO merge changes a lifecycle-state to APPROVED; lifecycle.cue records it (OWNER GRN-IN-06, GRN-IN-17).
+No RULE is owned here: CHANGE authority, GRN-RULE-APPROVED included, is change-contract.txt SECTION 02.
 
 SECTION 10: INVARIANTS
 GRN-PINV-01: Every REQUIREMENT has exactly one CRITERION in acceptance.cue and at least one allocation in system.cue.
@@ -66,9 +68,9 @@ GRN-PMC-03 checks GRN-PINV-03: git grep -nwE 'CLAUDE\.md|AGENTS\.md|README\.md' 
   a gm FILE (@gm/, qobeat/gm) or a GRN-PINV-03 exception.
 GRN-PMC-04 run route: a fresh AGENT with only this REPOSITORY and the task "run GRN-AC-02" reads the ENTRY FILES up to How To Run.
   It then reads acceptance.cue and public/index.html, opens no ROLE FILE, reads no FILE twice and changes no FILE.
-GRN-PMC-05 change route: a fresh AGENT with the task "plan a new GRN TERM, write nothing" reads the ENTRY FILES up to How To Change,
-  @gm/AGENTS.md, its ROLE FILES, then terminology.txt; no FILE sends it back to an earlier one.
+GRN-PMC-05 change route: a fresh AGENT gets the task "plan a new GRN TERM, write nothing". It reads the ENTRY FILES up to
+  How To Change, @gm/AGENTS.md, change-contract.txt, its ROLE FILES, then terminology.txt; no FILE sends it back to an earlier one.
 Results: trace.json entries naming the check.
 
 SECTION 12: SOURCE
-OWNER GRN-IN-03, GRN-IN-05, GRN-IN-20, GRN-IN-23; @gm/references/invariants.txt; qobeat/gpt-cursor-mcp governance model.
+OWNER GRN-IN-03, GRN-IN-05, GRN-IN-20, GRN-IN-23, GRN-IN-34; @gm/references/invariants.txt; qobeat/gpt-cursor-mcp governance model.

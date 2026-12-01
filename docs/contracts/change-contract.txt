@@ -1,0 +1,66 @@
+# CHANGE CONTRACT
+Template: @gm/references/templates/project-contract.txt, applied to CHANGE control; a CONTRACT of @gm/references/terminology/system-and-contracts.txt.
+Deviation: gm has no CHANGE CONTRACT TEMPLATE. This one is chosen because its basis STD-59193 covers CHANGE control, BASELINES and authority.
+This FILE authors no FILE_BINDING or CONFIGURATION_VALUE; project.cue owns them, so it is no second manifest.
+
+SECTION 01: FILE METADATA
+  file-id: GRN-CHANGE-CONTRACT
+  file-version: 0.0.1
+  project-id: GRN
+  file-purpose: Commit every GRN change ROLE to the OBLIGATIONS and CONSTRAINTS of a CHANGE; the CHANGE-PROTOCOL gives its steps.
+  file-type: PROJECT_CONTRACT
+  normative-sources: OWNER GRN-IN-33, GRN-IN-34; project-contract.txt; @gm/references/terminology/change.txt
+  lifecycle-state: PROPOSED
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-13
+
+SECTION 02: PROJECT AND AUTHORITY
+PROJECT: GRN (project-contract.txt SECTION 02). SCOPE: each CHANGE of a GRN REPOSITORY FILE, of BRANCH staging or main,
+  or of a Cloudflare RESOURCE of project-contract.txt SECTION 05 DEPLOYMENT. Writers per FILE: agent-core.txt ROLES.
+GRN-CC-01 Authorize each CHANGE by its CHANGE-CLASS. A CONTRACT-CHANGE needs the PO or ARCHITECT, with OWNER REQUEST or APPROVAL
+  inside the project-contract.txt GUARDED-AREA. A BEHAVIOUR-CHANGE needs an IMMUTABLE DIRECTIVE (GRN-ADL-03); an AUX-CHANGE,
+  the writer of its FILE; an OPERATIONAL-CHANGE, guardrail G2 of ENTRY.
+GRN-RULE-APPROVED: only an OWNER INPUT or a PO merge changes a lifecycle-state to APPROVED; lifecycle.cue records it (OWNER GRN-IN-06, GRN-IN-17).
+GRN-CC-02 Treat a merge into main as the PO DECISION that approves the PROPOSED revisions of its PULL REQUEST.
+  The DEV-LEAD performs it under PO APPROVAL (OWNER GRN-IN-17).
+RATIONALE-BASIS: FEASIBLE, NECESSARY (OWNER GRN-IN-34 "create change contract"; GRN-IN-17 "i approve all merges from all PRs");
+  SWEBOK:software-configuration-management; ISO/IEC/IEEE 828:2012; AZ-DESPAT:gatekeeper.
+
+SECTION 03: TOPOLOGY
+GRN-CC-03 Start a CHANGE from the fetched main HEAD on its own BRANCH; reach main only through a PULL REQUEST.
+GRN-CC-04 Before its merge, push BRANCH staging to a commit whose tree equals the candidate, except for a GRN-CC-11 revert.
+GRN-CC-05 Push to main only by a merge (production deploy: system-contract.txt GRN-ADR-02, GRN-ADR-04). Run no manual `wrangler deploy`;
+  only an OWNER-approved rollback (GRN-CC-11) changes production otherwise.
+GRN-CC-06 Set a changed FILE or RECORD that has a lifecycle-state to PROPOSED under one new lifecycle.cue record.
+  Append only to the LEDGERS owner-inputs.txt, checks.cue, validations.cue, lifecycle.cue and trace.json.
+RATIONALE-BASIS: FEASIBLE, NECESSARY (system-contract.txt GRN-ADR-02, GRN-ADR-04); MF-PRACTICE:bliki/DeploymentPipeline; ISO/IEC/IEEE 12207:2017.
+
+SECTION 04: FILES AND DEFINITIONS
+CHANGE-PROTOCOL: docs/protocols/change.txt (project.cue fileBindings CHANGE-PROTOCOL) gives the steps, gates, modes and records of a CHANGE.
+GRN-CC-07 Before an AUTHORIZED REPOSITORY write, record time, BRANCH, local HEAD, fetched remote REVISION and tracked worktree STATE.
+  Claim github_sync PASS only after fetch establishes a synchronized checkout whose `git status` lists no tracked CHANGE.
+GRN-CC-08 Preserve external advancement and unrelated edits. Use one writer per affected FILE.
+GRN-CC-09 Do not force-push main or staging, rewrite published history or discard existing DATA.
+GRN-CC-10 Before a push that changes a *.cue FILE, run `cue vet -c <gm checkout>/references/schemas/*.cue docs/records/*.cue`.
+  Use the CUE VERSION and GEMS MODEL REFERENCE of project.cue; push only on exit 0, else record the CHECK as NOT-RUN.
+RATIONALE-BASIS: FEASIBLE, NECESSARY (OWNER GRN-IN-03 "copy governance model from gcm but without messages");
+  SWEBOK:software-configuration-management; ISO/IEC/IEEE 828:2012; AZ-DESPAT:gatekeeper.
+
+SECTION 05: CONFIGURATION-VALUES
+Read-only here: HOSTNAME, STAGING HOSTNAME, CUE VERSION and GEMS MODEL REFERENCE (project.cue configurationValues);
+  WORKERS, Workers Builds triggers and deploy commands (project-contract.txt SECTION 05 DEPLOYMENT).
+
+SECTION 06: DEPENDENCIES
+GitHub PULL REQUESTS and check runs of qobeat/granula.alxevt.com; each Workers Builds run reports as check run "Workers Builds: <WORKER>".
+gm SCHEMAS for GRN-CC-10: project.cue dependencies GRN-DEP-GM.
+
+SECTION 07: BASELINES
+BASELINE: the latest project.cue baselines entry. Candidate: the head commit of the open PULL REQUEST of a CHANGE.
+  A release closes at the OWNER's VALIDATION GRN-VAL-AC01.
+GRN-CC-11 Roll back a failed release by a PULL REQUEST that reverts its merge commit, so main again equals production.
+  A Cloudflare version rollback is an OPERATIONAL-CHANGE (GRN-CC-01); the revert still follows it.
+RATIONALE-BASIS: FEASIBLE, NECESSARY (OWNER GRN-IN-33 "ensure deployment procedure is documented"); SWEBOK:software-configuration-management;
+  ISO/IEC/IEEE 828:2012; AZ-DESPAT:compensating-transaction.
+
+SECTION 08: LOOKUP IN BOTH DIRECTIONS
+INBOUND: project.cue fileBindings CHANGE-CONTRACT consumers, and the CHANGE-PROTOCOL, which cites GRN-CC-NN.
+OUTBOUND: project-contract.txt for bindings and the GUARDED-AREA; agent-core.txt for ROLES; the CHANGE-PROTOCOL for steps.

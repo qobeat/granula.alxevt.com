@@ -57,3 +57,54 @@ package gmdefinitions
 // Semantic rule: Post one every 5 minutes while a WORK of the DEV-LEAD has status null, and at once when a WORK or ATTEMPT changes.
 // Semantic rule: With no change in 5 minutes, post the line "no change, <current step>, <build-ref>" in place of a record.
 // Semantic rule: Report observed facts only; an unexecuted check is null, never PASS.
+
+// WORK_AGENTS: Count the SUBAGENTS one THREAD dispatched for one WORK (OWNER GRN-IN-38).
+// Owner: project-works.txt SECTION 03 WORK AGENTS; writer: the DEV-LEAD of the THREAD. gm #WORK stays unchanged.
+#WORK_AGENTS: close({
+	// [M] work-id of the gm #WORK in SECTION 02 of the same file that this record extends.
+	"work-id": #ID
+	// [M] Title of the project THREAD that runs the WORK, at its first dispatch.
+	"thread": #Text
+	// [M] Number of SUBAGENTS dispatched for the WORK; the THREAD's own session is not counted.
+	"subagents": int & >=0
+	// [O] ROLE of each SUBAGENT, in dispatch order.
+	"roles"?: [...#Text]
+})
+// Semantic rule: Count actual dispatches only; a planned SUBAGENT is not counted.
+
+// THREAD_TASK_REPORT: The decoded per-thread task report of docs/templates/thread-task-report.txt.
+#THREAD_TASK_REPORT_BINDING: close({
+	// [M] The binding of the base report, whose SOURCES this report reads too.
+	"base-binding": #Ref
+	// [M] Carrier of #WORK_AGENTS records.
+	"agents-source": #Ref
+	// [M] Where the running SUBAGENT count of each THREAD comes from at render time.
+	"running-source": #Ref
+})
+#REPORT_THREAD_SUMMARY_ROW: close({
+	"thread-name": #Text
+	"state": "working" | "blocked" | "review_ready" | "done" | "failed" | "stopped"
+	"tasks": int & >=0
+	"agents": =~"^[0-9]+/[0-9]+$"
+	"blockers": [...#Text]
+})
+#REPORT_THREAD_TASK_ROW: close({
+	"thread-name": #Text
+	"task-id": #ID | "-"
+	"semver": #ReportSemver
+	"brief": #ReportBrief
+	"status": #ReportStatus
+	"agents": =~"^[0-9]+/[0-9]+$"
+	"pr": =~"^(#[1-9][0-9]*|-)$"
+})
+#THREAD_TASK_REPORT: close({
+	"mode": #ReportMode
+	"rendered-at": #Time
+	"project-slug": #ID
+	"version": #Text
+	"sources": [#CURRENT_TASK_SOURCE, ...#CURRENT_TASK_SOURCE]
+	"threads": [...#REPORT_THREAD_SUMMARY_ROW]
+	"tasks": [...#REPORT_THREAD_TASK_ROW]
+	"comments": [...#REPORT_COMMENT]
+	"needs-po": [...#Text]
+})

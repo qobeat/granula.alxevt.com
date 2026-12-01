@@ -12,7 +12,8 @@ Back-links only as docs/contracts/project-model.txt GRN-PINV-03 allows.
 ## Authority
 
 In order: OWNER INPUTS (docs/plans/owner-inputs.txt); @gm/references/invariants.txt; the guardrails below;
-docs/contracts/project-contract.txt; docs/contracts/agent-core.txt.
+docs/contracts/project-contract.txt; docs/contracts/change-contract.txt;
+docs/contracts/agent-core.txt.
 `@gm/<path>` names `<path>` in qobeat/gm at the GEMS MODEL REFERENCE (docs/records/project.cue configurationValues).
 Load it as docs/contracts/project-contract.txt SECTION 06 states; never copy it into this REPOSITORY.
 RATIONALE-BASIS: FEASIBLE, NECESSARY (OWNER GRN-IN-23 "any cycles, go back, loops between files in bootstrapping must be removed";

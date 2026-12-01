@@ -87,3 +87,12 @@ GRN-IN-36 2026-12-01T11:19:12Z "when new version will be deployed to prod? you c
   Do research how to make the app more useful for real life scenarios learing via gamifcation of them" (line breaks added by the PM).
 GRN-IN-37 2026-12-01T11:20:12Z "Rename the thread with Fable Extra model: call it Fable-Extra: New Gameplay
   Move other tasks to other thread".
+OWNER INPUTS (source: the granula.alxevt.com project chat, relayed to the THREAD "Opus-Extra: Release, Governance, Controls"):
+GRN-IN-33 2026-12-01T11:07:07Z, edited 11:07:19Z "ensure deployment procedure is documented in readme
+  do we have separate file for change contract?".
+GRN-IN-34 2026-12-01T11:08:26Z, edited 11:09:21Z "Readme and How To Change project contract  should reference change contract
+  create change contract using contract template and change protocol using protocol template".
+GRN-IN-38 2026-12-01T11:21:52Z "Finish other unfinished tasks in Fable thread
+  List all tasks in each thread and show the number of subagents working on each tasks
+  Create report template for this and use it to report project activity".
+GRN-IN-39 2026-12-01T11:23:11Z "do not send same task to both threadss".
