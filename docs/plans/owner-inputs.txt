@@ -174,3 +174,11 @@ OWNER INPUTS (source: the granula.alxevt.com project THREAD "Fable-Extra: New Ga
 GRN-IN-40 2026-12-01T11:53:16Z decision card "Утвердить четыре Labs и порядок: Outbreak, Blackout, Swarm, Wildfire?",
   answer "Утвердить все четыре" (the Claude Doc "Granula gameplay for real-life problems: research and mode proposal").
 GRN-IN-55 2026-12-01T13:21:43Z, in the project chat, to the question whether to ship Outbreak to production, "Labs переедут на prod".
+GRN-IN-87 2026-12-01T16:47:27Z, with a ?diag screenshot of staging on Windows, "what is this black rectangle?".
+GRN-IN-88 2026-12-01T17:02:48Z, with a ?diag screenshot of staging on the iPad, "this is from ipas, what else do i need to test?".
+GRN-IN-89 2026-12-01T17:32:52Z "fix this bug and all open works and publish to staging".
+GRN-IN-90 2026-12-01T17:15:47Z, with an iPad video of the Colonies LAB, "tap works, check the video, is it real behavior? why it is tilting ?".
+GRN-IN-91 2026-12-01T17:20:34Z, with a second iPad video, "1. why the black points in previous vide jump between two positions - the behavior pattern
+  looks very deterministic , not stochastic
+  2. check one more video, if this is what we expect".
+GRN-IN-92 2026-12-01T17:33:55Z "how many subagents are active now?".
