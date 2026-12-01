@@ -173,7 +173,7 @@ Tag: GRN-T-16
   intent-id: GRN-IN-23 "product/project/system contracts must not duplicate each other"
 Tag: GRN-T-17
   endtime: ""
-  state: null
+  state: "in progress"
   directive: Route agent bootstrap from AGENTS.md to README.md How To Change for change agents and How To Run for run agents, with
     references only forward from the entry; test each route with a fresh agent as a FIXTURE INSTRUCTION; LINE-AUDIT the changed FILES.
   actual-outcome: ""

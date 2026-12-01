@@ -17,7 +17,7 @@ Tag: GRN-CURRENT-VIEW
   view-kind: CURRENT-TASKS
   scope: every project-tasks.txt TASK whose state is null or "in progress"
   build-ref: product version 1.2.0 candidate (branch claude/project-thread-a7wl21; plans of branch claude/project-thread-c5vxpg)
-  generated-at: 2026-12-01T10:02:37Z
+  generated-at: 2026-12-01T10:07:34Z
 
 3. SOURCE REVISIONS
 Tag: GRN-CURRENT-SRC-01
@@ -40,6 +40,10 @@ Tag: GRN-T-14
   state: "in progress"
 Tag: GRN-T-15
   state: "in progress"
+Tag: GRN-T-16
+  state: null
+Tag: GRN-T-17
+  state: "in progress"
 
 5. ASSIGNMENTS
 Tag: GRN-T-07
@@ -47,26 +51,29 @@ Tag: GRN-T-07
   type: VALIDATION
   who-work: "OWNER: not handed off"
   wait-time: UNKNOWN
-  blocked-by: OWNER
-  question: Has the OWNER run GRN-VAL-AC01 on granula.alxevt.com?
+  blocked-by: DEV-LEAD (GRN-T-10)
+  question: Is product 1.2.0 served at granula.alxevt.com, so that the OWNER can run GRN-VAL-AC01?
 Tag: GRN-T-10
-  pr: "-"
+  pr: "#4"
   type: DELIVERY
   who-work: "DEV-LEAD: GRN-T-10/work-1, criterion run and staging"
+  thread: Improve granula color scheme and gameplay
   wait-time: 00:00:00
   blocked-by: "-"
   question: "-"
 Tag: GRN-T-11
-  pr: "-"
+  pr: "#4"
   type: VERIFICATION
-  who-work: "ARCHITECT: line audit; F-13 waits for the OWNER"
+  who-work: "ARCHITECT: line audit"
+  thread: Improve granula color scheme and gameplay
   wait-time: UNKNOWN
-  blocked-by: OWNER
-  question: Keep the size exception for project-plan.txt and project-tasks.txt (F-13)?
+  blocked-by: PM (GRN-T-13)
+  question: Are F-13 and F-14 closed?
 Tag: GRN-T-12
   pr: "-"
   type: REFLECTION
   who-work: "PM: not handed off"
+  thread: Finish granula product contract and audit
   wait-time: UNKNOWN
   blocked-by: DEV-LEAD (GRN-T-10)
   question: Is PULL REQUEST #4 merged into main, so that the plan changes can go into their own PULL REQUEST?
@@ -74,6 +81,7 @@ Tag: GRN-T-13
   pr: "-"
   type: SPECIFICATION
   who-work: "DEVELOPER: GRN-T-13/work-1"
+  thread: Finish granula product contract and audit
   wait-time: 00:00:00
   blocked-by: "-"
   question: "-"
@@ -81,6 +89,7 @@ Tag: GRN-T-14
   pr: "#4"
   type: VERIFICATION
   who-work: "AUDITOR: GRN-T-14/work-1"
+  thread: Finish granula product contract and audit
   wait-time: 00:00:00
   blocked-by: "-"
   question: "-"
@@ -88,6 +97,23 @@ Tag: GRN-T-15
   pr: "#4"
   type: VERIFICATION
   who-work: "REVIEWER: GRN-T-15/work-1"
+  thread: Finish granula product contract and audit
+  wait-time: 00:00:00
+  blocked-by: "-"
+  question: "-"
+Tag: GRN-T-16
+  pr: "-"
+  type: SPECIFICATION
+  who-work: "ARCHITECT: not handed off"
+  thread: Finish granula product contract and audit
+  wait-time: UNKNOWN
+  blocked-by: DEV-LEAD (GRN-T-10)
+  question: Is PULL REQUEST #4 merged into main, so that the contracts stop changing under it?
+Tag: GRN-T-17
+  pr: "-"
+  type: DESIGN
+  who-work: "ARCHITECT: not handed off"
+  thread: Finish granula product contract and audit
   wait-time: 00:00:00
   blocked-by: "-"
   question: "-"

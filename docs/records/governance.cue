@@ -15,6 +15,8 @@ package gmdefinitions
 	"type": #EngineeringProcess
 	// [M] "<ROLE>: <work-id>" of the current WORK, or "<ROLE>: not handed off" while project-works.txt has no WORK for the TASK.
 	"who-work": #Text
+	// [O] Title of the project THREAD that holds the TASK's current WORK; the activity-task report reads its tasks column from it (OWNER GRN-IN-22).
+	"thread"?: #Text
 	// [M] Time since the holder started waiting, HH:MM:SS, or UNKNOWN when no start time is recorded.
 	"wait-time": =~"^([0-9]{2}:[0-9]{2}:[0-9]{2}|UNKNOWN)$"
 	// [C] ROLE, and its TASK, that the holder waits on. Condition: the TASK waits on another ROLE.
