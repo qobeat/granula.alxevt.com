@@ -122,7 +122,7 @@ Tag: GRN-T-11
   directive: LINE-AUDIT of the project, product and system files gm requires against qobeat/gm@890cb30; fix every FINDING in scope (OWNER GRN-IN-20).
   actual-outcome: ""
   FailStatusInfo: ""
-  activity-id: ACT-05
+  activity-id: ACT-06
   intent-id: GRN-IN-20
 Tag: GRN-T-12
   endtime: ""
