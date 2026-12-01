@@ -6,7 +6,7 @@ Writer: the PM. A derived view: change project-tasks.txt first, then regenerate 
 SECTION 01: FILE METADATA
 Tag: GRN-CURRENT-TASKS
   file-id: GRN-CURRENT-TASKS
-  file-version: 0.0.6
+  file-version: 0.0.8
   project-id: GRN
   file-purpose: Show the GRN TASKS not yet done or failed, with their holder, blocker and wait time.
   file-type: CURRENT_TASKS
@@ -16,13 +16,13 @@ SECTION 02: VIEW
 Tag: GRN-CURRENT-VIEW
   view-kind: CURRENT-TASKS
   scope: every project-tasks.txt TASK whose state is null or "in progress"
-  build-ref: product version 1.3.0 on main a3248ac; plans of branch claude/project-thread-c5vxpg
-  generated-at: 2026-12-01T13:41:11Z
+  build-ref: product version 1.3.0 on main 5904838; plans of patch 1.3.1 on branch claude/project-thread-c5vxpg
+  generated-at: 2026-12-01T14:00:00Z
 
 SECTION 03: SOURCE REVISIONS
 Tag: GRN-CURRENT-SRC-01
   path: docs/plans/project-tasks.txt
-  revision: file-version 0.0.8
+  revision: file-version 0.0.10
 
 SECTION 04: ROWS
 Common: FailStatusInfo "".
@@ -66,6 +66,26 @@ Tag: GRN-T-46
   state: in progress
 Tag: GRN-T-47
   state: null
+Tag: GRN-T-48
+  state: in progress
+Tag: GRN-T-49
+  state: in progress
+Tag: GRN-T-50
+  state: in progress
+Tag: GRN-T-51
+  state: in progress
+Tag: GRN-T-52
+  state: in progress
+Tag: GRN-T-53
+  state: null
+Tag: GRN-T-54
+  state: in progress
+Tag: GRN-T-55
+  state: in progress
+Tag: GRN-T-56
+  state: in progress
+Tag: GRN-T-57
+  state: in progress
 
 SECTION 05: ASSIGNMENTS
 Tag: GRN-T-07
@@ -79,113 +99,173 @@ Tag: GRN-T-22
   pr: "#10"
   type: IMPLEMENTATION
   who-work: "DEVELOPER: GRN-T-22/work-1"
-  thread: Opus-High - TH-1 - gameplay-research, gameplay-labs
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-24
   pr: "-"
   type: IMPLEMENTATION
   who-work: "DEV-LEAD: GRN-T-24/work-1"
-  thread: Opus-High - TH-2 - owner-releases, gm-governance, biology-rules
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-26
   pr: "-"
   type: IMPLEMENTATION
   who-work: "DEV-LEAD: GRN-T-26/work-1"
-  thread: Opus-High - TH-2 - owner-releases, gm-governance, biology-rules
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-27
   pr: "-"
   type: IMPLEMENTATION
   who-work: "DEV-LEAD: GRN-T-27/work-1"
-  thread: Opus-High - TH-2 - owner-releases, gm-governance, biology-rules
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-28
   pr: "-"
   type: IMPLEMENTATION
   who-work: "DEV-LEAD: GRN-T-28/work-1"
-  thread: Opus-High - TH-2 - owner-releases, gm-governance, biology-rules
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-29
   pr: "-"
   type: IMPLEMENTATION
   who-work: "DEV-LEAD: not dispatched"
-  thread: Opus-High - TH-2 - owner-releases, gm-governance, biology-rules
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-30
   pr: "-"
   type: IMPLEMENTATION
   who-work: "DEV-LEAD: not dispatched"
-  thread: Opus-High - TH-2 - owner-releases, gm-governance, biology-rules
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-32
   pr: "-"
   type: IMPLEMENTATION
   who-work: "DEVELOPER: not dispatched"
-  thread: Opus-High - TH-1 - gameplay-research, gameplay-labs
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-33
   pr: "-"
   type: IMPLEMENTATION
   who-work: "DEVELOPER: not dispatched"
-  thread: Opus-High - TH-1 - gameplay-research, gameplay-labs
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-34
   pr: "-"
   type: IMPLEMENTATION
   who-work: "DEVELOPER: not dispatched"
-  thread: Opus-High - TH-1 - gameplay-research, gameplay-labs
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-35
   pr: "-"
   type: DESIGN
   who-work: "DEVELOPER: not dispatched"
-  thread: Opus-High - TH-1 - gameplay-research, gameplay-labs
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-36
   pr: "-"
   type: DESIGN
   who-work: "DEVELOPER: not dispatched"
-  thread: Opus-High - TH-1 - gameplay-research, gameplay-labs
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-41
   pr: "-"
   type: IMPLEMENTATION
   who-work: "PM: GRN-T-41/work-1"
-  thread: Opus-High - TH-2 - owner-releases, gm-governance, biology-rules
+  thread: Opus-High - TH-2 - patch-1-3-1, gm-governance
   wait-time: UNKNOWN
 Tag: GRN-T-42
   pr: "-"
   type: IMPLEMENTATION
   who-work: "DEV-LEAD: not dispatched"
-  thread: Opus-High - TH-2 - owner-releases, gm-governance, biology-rules
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-43
   pr: "-"
   type: IMPLEMENTATION
   who-work: "DEV-LEAD: not dispatched"
-  thread: Opus-High - TH-2 - owner-releases, gm-governance, biology-rules
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-44
   pr: "-"
   type: IMPLEMENTATION
   who-work: "DEV-LEAD: GRN-T-44/work-1"
-  thread: Opus-High - TH-2 - owner-releases, gm-governance, biology-rules
+  thread: Opus-High - TH-2 - patch-1-3-1, gm-governance
   wait-time: UNKNOWN
 Tag: GRN-T-45
   pr: "-"
   type: IMPLEMENTATION
   who-work: "DEV-LEAD: GRN-T-45/work-1"
-  thread: Opus-High - TH-2 - owner-releases, gm-governance, biology-rules
+  thread: Opus-High - TH-2 - patch-1-3-1, gm-governance
   wait-time: UNKNOWN
 Tag: GRN-T-46
   pr: "-"
   type: IMPLEMENTATION
   who-work: "DEV-LEAD: GRN-T-46/work-1"
-  thread: Opus-High - TH-2 - owner-releases, gm-governance, biology-rules
+  thread: Opus-High - TH-2 - patch-1-3-1, gm-governance
+  wait-time: UNKNOWN
+Tag: GRN-T-48
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "DEV-LEAD: GRN-T-48/work-1"
+  thread: Opus-High - TH-2 - patch-1-3-1, gm-governance
+  wait-time: UNKNOWN
+Tag: GRN-T-49
+  pr: "-"
+  type: DELIVERY
+  who-work: "DEV-LEAD: GRN-T-49/work-1"
+  thread: Opus-High - TH-2 - patch-1-3-1, gm-governance
+  wait-time: UNKNOWN
+Tag: GRN-T-50
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "DEV-LEAD: GRN-T-50/work-1"
+  thread: Opus-High - TH-2 - patch-1-3-1, gm-governance
+  wait-time: UNKNOWN
+Tag: GRN-T-51
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "DEV-LEAD: GRN-T-51/work-1"
+  thread: Opus-High - TH-2 - patch-1-3-1, gm-governance
+  wait-time: UNKNOWN
+Tag: GRN-T-52
+  pr: "-"
+  type: DESIGN
+  who-work: "PM: GRN-T-52/work-1"
+  thread: Opus-High - TH-2 - patch-1-3-1, gm-governance
+  wait-time: UNKNOWN
+Tag: GRN-T-54
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "DEV-LEAD: GRN-T-49/work-1"
+  thread: Opus-High - TH-2 - patch-1-3-1, gm-governance
+  wait-time: UNKNOWN
+Tag: GRN-T-55
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "PM: not dispatched"
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
+  wait-time: UNKNOWN
+Tag: GRN-T-56
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "PM: not dispatched"
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
+  wait-time: UNKNOWN
+Tag: GRN-T-57
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "PM: not dispatched"
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
+  wait-time: UNKNOWN
+Tag: GRN-T-53
+  pr: "-"
+  type: DELIVERY
+  who-work: "PM: not dispatched"
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-47
   pr: "-"
   type: DESIGN
   who-work: "PM: not dispatched"
-  thread: Opus-High - TH-2 - owner-releases, gm-governance, biology-rules
+  thread: Opus-High - TH-2 - patch-1-3-1, gm-governance
   wait-time: UNKNOWN

@@ -91,7 +91,7 @@
       padding: 0 4px 0 8px;
       font-size: 12px;
       white-space: nowrap;
-      cursor: default;
+      cursor: pointer;
     }
 
     .quick-divider {
@@ -199,8 +199,7 @@
 
     /* Cell inspector badge (shows when zoomed in or hovering) */
     .cell-inspector {
-      pointer-events: auto;
-      cursor: help;
+      pointer-events: none;
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -365,11 +364,6 @@
       gap: 4px;
       min-width: 268px;
       max-width: min(352px, calc(100vw - 24px));
-      /* A long menu (presets) scrolls inside the window instead of leaving it */
-      max-height: calc(100vh - 200px);
-      max-height: calc(100dvh - 200px);
-      overflow-y: auto;
-      overscroll-behavior: contain;
       padding: 9px;
       border-radius: 22px;
       background: rgba(18, 20, 25, 0.92);
@@ -448,21 +442,20 @@
     .palette-dots span {
       width: 11px;
       height: 11px;
-      border-radius: 2px;
+      border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.24);
     }
 
-    /* Drop menu: Tap, Drag and Hold rows of equal chips, aligned left; clicking the selected chip turns that touch off */
+    /* Seed drop selector inside popover */
     .seed-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 6px;
+      padding: 2px 4px 6px;
     }
 
     .seed-chip {
-      min-width: 0;
       height: 36px;
-      padding: 0;
       border-radius: 11px;
       border: 1px solid rgba(255, 255, 255, 0.1);
       background: rgba(255, 255, 255, 0.05);
@@ -489,46 +482,88 @@
       box-shadow: 0 0 12px rgba(223, 142, 88, 0.2);
     }
 
-    .touch-modes-box {
-      padding: 2px 4px 4px;
+    .seed-custom-box {
+      padding: 8px 8px 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .touch-mode-row {
+    .seed-custom-row {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .touch-mode-row + .touch-mode-row {
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .touch-mode-head {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      padding: 0 2px;
-    }
-
-    .touch-mode-label {
+    .seed-custom-label {
       font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .touch-mode-hint,
-    .touch-mode-note {
-      font-size: 11px;
-      line-height: 1.35;
       color: var(--text-secondary);
     }
 
-    .touch-mode-note {
+    .seed-num-input {
+      width: 108px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .seed-num-input:focus {
+      border-color: var(--accent);
+      background: rgba(223, 142, 88, 0.1);
+    }
+
+    .seed-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 4px;
+    }
+
+    .seed-hint {
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.35;
       padding: 0 2px;
+    }
+
+    .touch-modes-box {
+      padding: 8px 8px 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .touch-mode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .touch-mode-label {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .touch-mode-chips {
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .mini-chip {
@@ -555,16 +590,16 @@
       color: #ffd7b5;
     }
 
-    .rule-settings {
+    .touch-stats-bar {
       display: flex;
-      gap: 6px;
-      padding: 2px 4px 6px;
-    }
-
-    .rule-settings .mini-chip {
-      min-width: 44px;
-      height: 32px;
-      font-size: 15px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 8px 2px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
     }
 
     .touch-stats-reset {
@@ -582,7 +617,7 @@
     }
 
 
-    /* Bar above the dock: the drop amount control and the drop counter; the palette control lives in the dock (OWNER GRN-IN-50) */
+    /* Bar above the dock: drop counter and colour scheme switch; the grain amounts 1..128 live in the drops menu (OWNER GRN-IN-24, GRN-IN-27) */
     .quick-bar {
       pointer-events: auto;
       display: inline-flex;
@@ -634,6 +669,7 @@
       font-variant-numeric: tabular-nums;
     }
     .seed-switch.open { background: rgba(223, 142, 88, 0.26); }
+    .hud-drops-pill { cursor: default; }
     .schema-switch:active {
       transform: scale(0.96);
     }
@@ -647,7 +683,7 @@
     .schema-dots span {
       width: 8px;
       height: 8px;
-      border-radius: 2px;
+      border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.28);
     }
 
@@ -1140,7 +1176,6 @@
       transition: opacity 0.12s ease;
     }
     .tip-balloon.visible { opacity: 1; }
-    .tip-area, .area-code { font-weight: 800; color: var(--text-primary); }
     .tip-code {
       display: block;
       margin-top: 4px;
@@ -1208,7 +1243,7 @@
       <span class="hud-sep hud-sep-inspector"></span>
       <div id="cell-inspector" class="cell-inspector">
         <span id="inspector-swatch" class="swatch-mini"></span>
-        <span id="inspector-text">0 зёрен · цвет Лагуна</span>
+        <span id="inspector-text">0 зёрен · Лагуна</span>
       </div>
       <span class="hud-sep"></span>
       <button id="game-hud-pill" class="hud-game-pill" type="button" title="Испытания, Блиц 30с и награды">
@@ -1225,7 +1260,7 @@
   <aside id="game-panel" class="game-panel" aria-hidden="true">
     <div class="game-panel-head">
       <div class="game-panel-title-wrap">
-        <span class="game-panel-title" id="game-rank-title"><b class="area-code">Игра</b> · Ученик</span>
+        <span class="game-panel-title" id="game-rank-title">Granula · Ученик</span>
         <span class="game-panel-sub" id="game-panel-sub">Уровень 1 · 0 / 120 XP · Рекорд блица: 0</span>
       </div>
       <button id="game-close-btn" class="game-close-btn" type="button" aria-label="Закрыть панель">×</button>
@@ -1276,7 +1311,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
         </svg>
-        <span id="label-drop">64</span>
+        <span id="label-drop">+64</span>
       </button>
       <span class="quick-divider"></span>
       <div id="drops-hud-pill" class="hud-drops-pill" title="Счётчик сбросов по типам касаний">
@@ -1308,15 +1343,12 @@
 
       <button id="btn-material" class="dock-btn" data-menu="material" title="Фактурная палитра">
         <span id="schema-switch-dots" class="schema-dots">
-          <span style="background:#203e3c"></span>
-          <span style="background:#26635f"></span>
-          <span style="background:#cf6d4a"></span>
-          <span style="background:#dfbf84"></span>
+          <span style="background:#2c8266"></span>
+          <span style="background:#efe5cf"></span>
+          <span style="background:#1d5c58"></span>
         </span>
         <span id="label-material" class="btn-label-hide-xs">Глина и бирюза</span>
       </button>
-
-
     </div>
   </div>
 
@@ -1351,13 +1383,6 @@
         };
         tables.forEach(walk);
       }
-      // Short area codes (OWNER GRN-IN-47, GRN-IN-48): a balloon starts with its area in bold, and the menu or panel the control opens
-      // has the same word in its title, so a code names a visible title.
-      const AREAS = {
-        game: T('Игра', 'Game'), rule: T('Правило', 'Rule'), palette: T('Палитра', 'Palette'), grains: T('Зёрна', 'Grains'),
-        presets: T('Пресеты', 'Presets'), view: T('Вид', 'View'), settings: T('Настройки', 'Settings')
-      };
-      localize(AREAS);
       function uiLocale() { return lang === 'en' ? 'en-US' : 'ru-RU'; }
       function ruPlural(n, one, few, many) {
         const m10 = n % 10, m100 = n % 100;
@@ -1415,7 +1440,7 @@
         ['#btn-drop', null, { title: 'Grains per touch' }],
         ['#btn-preset', null, { title: 'Presets and reset' }],
         ['#btn-preset .btn-label-hide-xs', 'Presets'],
-        ['#inspector-text', '0 grains · colour Lagoon'],
+        ['#inspector-text', '0 grains'],
       ];
       const staticRu = new Map();
       function applyStaticLanguage() {
@@ -1473,53 +1498,14 @@
       const RULES = [
         { id: 0, short: 'BTW 4', name: T('Абелева куча (BTW 4)', 'Abelian sandpile (BTW 4)'), desc: T('Вместимость клетки: 3 зерна · классика из видео', 'Cell capacity: 3 grains · the classic') },
         { id: 1, short: T('BTW Гекс', 'BTW Hex'), name: T('Гексагональная (6)', 'Hexagonal (6)'), desc: T('Вместимость клетки: 5 зёрен · шестиугольные соты', 'Cell capacity: 5 grains · honeycomb') },
-        { id: 2, short: T('Манна', 'Manna'), name: T('Стохастическая (Манна)', 'Stochastic (Manna)'), desc: T('Вместимость клетки: 1 зерно (разброс 2) или 2 (разброс 3) · случайные соседи', 'Cell capacity: 1 grain (spread 2) or 2 (spread 3) · random neighbours') },
-        { id: 3, short: T('Каскад', 'Directed'), name: T('Направленный каскад', 'Directed cascade'), desc: T('Вместимость клетки: 1 зерно · каскад в выбранную сторону', 'Cell capacity: 1 grain · cascades the chosen way') }
+        { id: 2, short: T('Манна', 'Manna'), name: T('Стохастическая (Манна)', 'Stochastic (Manna)'), desc: T('Вместимость клетки: 1 зерно · случайный сброс', 'Cell capacity: 1 grain · random toppling') },
+        { id: 3, short: T('Молния', 'Lightning'), name: T('Молния · направленный каскад', 'Lightning · directed cascade'), desc: T('Вместимость клетки: 1 зерно · каскад вниз и вправо', 'Cell capacity: 1 grain · cascades down and right') }
       ];
-
-      // Per-rule settings (OWNER GRN-IN-32, GRN-ADR-05). Grid y grows upwards on screen, so sy -1 is screen-down.
-      // Directed: a toppling CELL sends 1 GRAIN to (x + sx, y) and 1 to (x, y + sy). Manna: threshold = spread,
-      // and a toppling CELL sends 1 GRAIN to each of `spread` distinct random neighbours of 4.
-      const DIRECTED_DIRS = [
-        { arrow: '↘', sx: 1, sy: -1, name: T('вниз и вправо', 'down and right') },
-        { arrow: '↙', sx: -1, sy: -1, name: T('вниз и влево', 'down and left') },
-        { arrow: '↖', sx: -1, sy: 1, name: T('вверх и влево', 'up and left') },
-        { arrow: '↗', sx: 1, sy: 1, name: T('вверх и вправо', 'up and right') }
-      ];
-      const MANNA_SPREADS = [2, 3];
-      // RULE_SETTINGS: the settings each rule offers in the rule menu, keyed by rule id. Each setting names its state
-      // field, title and options; runSimSteps passes the fields to the shaders. A model with parameters adds an entry here.
-      const RULE_SETTINGS = {
-        2: [{ key: 'mannaSpread', id: 'rule-spread', title: T('Разброс: соседей на обрушение', 'Spread: neighbours per toppling'),
-          options: MANNA_SPREADS.map((v) => ({ value: v, label: String(v), name: T(`${v} соседа`, `${v} neighbours`) })) }],
-        3: [{ key: 'directedDir', id: 'rule-dir', title: T('Направление каскада', 'Cascade direction'),
-          options: DIRECTED_DIRS.map((d, i) => ({ value: i, label: d.arrow, name: d.name })) }]
-      };
-      localize(RULES, DIRECTED_DIRS, RULE_SETTINGS);
+      localize(RULES);
       // The Rule menu lists rules by cell capacity (GRAINS a CELL holds without toppling), smallest first (OWNER GRN-IN-72, GRN-IN-73)
       const RULE_MENU_ORDER = [2, 3, 0, 1];
-      function ruleThreshold(id) {
-        return id === 1 ? 6 : (id === 2 ? state.mannaSpread : (id === 3 ? 2 : 4));
-      }
-      function ruleLabel(id) {
-        const r = RULES[id];
-        if (id === 3) return `${r.short} ${DIRECTED_DIRS[state.directedDir].arrow}`;
-        if (id === 2 && state.mannaSpread !== 2) return `${r.short} ${state.mannaSpread}`;
-        return r.short;
-      }
-      // The rule label a preset switches to, with its setting (for the preset menu)
-      function ruleLabelFor(pr) {
-        const r = RULES[pr.rule];
-        if (pr.rule === 3) return `${r.short} ${DIRECTED_DIRS[pr.directedDir || 0].arrow}`;
-        if (pr.rule === 2 && pr.mannaSpread === 3) return `${r.short} 3`;
-        return r.short;
-      }
-      function updateRuleLabel() {
-        document.getElementById('label-rule').textContent = ruleLabel(state.ruleId);
-      }
 
-      // Tier 0 (empty CELLS) is a deep tone of the palette, not black (OWNER GRN-IN-25). Darks are lifted to OKLab L 0.34
-      // and tier 3 lowered by 0.045 to 0.05, by 0.02 to 0.025 for Minerals and Monochrome, so palettes look balanced (OWNER GRN-IN-47).
+      // Tier 0 (empty CELLS) is a deep tone of the palette, not black (OWNER GRN-IN-25).
       // Each palette: tiers 0..3 rise monotonically in lightness so the fractal reads at any zoom
       // and tier 3 (one grain from toppling) is always the most salient colour. Finals vary by palette.
       // hot: toppling glow (low, mid, peak); topple colours stay distinct from every tier colour.
@@ -1529,7 +1515,7 @@
           short: T('Глина и бирюза', 'Clay & Teal'),
           name: T('Глина, бирюза и песчаник', 'Clay, teal and sandstone'),
           desc: T('Лагуна · глубокая бирюза · обожжённая глина · тёплый песчаник', 'Lagoon · deep teal · fired clay · warm sandstone'),
-          dots: ['#203e3c', '#26635f', '#cf6d4a', '#dfbf84'],
+          dots: ['#12302e', '#1d5c58', '#cf6d4a', '#f0cf94'],
           hot: ['#6fe8ff', '#c4f8ff', '#ffffff'],
           names: T(['Лагуна', 'Бирюза', 'Глина', 'Песчаник', 'Расплав'], ['Lagoon', 'Teal', 'Clay', 'Sandstone', 'Molten']),
           accent: '#e0875f',
@@ -1541,7 +1527,7 @@
           short: T('Минералы', 'Minerals'),
           name: T('Лазурит, нефрит и розовый кварц', 'Lapis, jade and rose quartz'),
           desc: T('Индиго · лазурит · нефрит · розовый кварц', 'Indigo · lapis lazuli · jade · rose quartz'),
-          dots: ['#2d3658', '#3053a3', '#3a9c78', '#eab0be'],
+          dots: ['#161d3d', '#2a4c9c', '#3a9c78', '#f2b8c6'],
           hot: ['#ffd24a', '#fff0a0', '#fffbe8'],
           names: T(['Индиго', 'Лазурит', 'Нефрит', 'Розовый кварц', 'Искра'], ['Indigo', 'Lapis', 'Jade', 'Rose quartz', 'Spark']),
           accent: '#ec9bb0',
@@ -1553,7 +1539,7 @@
           short: T('Монохром', 'Monochrome'),
           name: T('Графит, олово и фарфор', 'Graphite, pewter and porcelain'),
           desc: T('Графит · матовое олово · серебро · тёплый фарфор', 'Graphite · matte pewter · silver · warm porcelain'),
-          dots: ['#343840', '#535860', '#9097a1', '#ebe8e2'],
+          dots: ['#22262d', '#4b5058', '#9097a1', '#f2efe9'],
           hot: ['#4d8dff', '#86b3ff', '#b8d3ff'],
           names: T(['Графит', 'Олово', 'Серебро', 'Фарфор', 'Платина'], ['Graphite', 'Pewter', 'Silver', 'Porcelain', 'Platinum']),
           accent: '#a9b7c8',
@@ -1565,7 +1551,7 @@
           short: T('Неон', 'Neon'),
           name: T('Ультрафиолет, плазма и неон', 'Ultraviolet, plasma and neon'),
           desc: T('Бездна · ультрафиолет · плазма · неоновый циан', 'Void · ultraviolet · plasma · neon cyan'),
-          dots: ['#362f62', '#5334c5', '#e23d82', '#4ad5e4'],
+          dots: ['#1a1040', '#4a25b8', '#e23d82', '#5ee6f5'],
           hot: ['#ffd84a', '#fff1a0', '#ffffff'],
           names: T(['Бездна', 'Ультрафиолет', 'Плазма', 'Неон', 'Разряд'], ['Void', 'Ultraviolet', 'Plasma', 'Neon', 'Discharge']),
           accent: '#4fe6f5',
@@ -1577,7 +1563,7 @@
           short: T('Кинцуги', 'Kintsugi'),
           name: T('Кинцуги: лак, киноварь и золото', 'Kintsugi: lacquer, cinnabar and gold'),
           desc: T('Уруси-лак · бычья кровь · киноварь · сусальное золото', 'Urushi lacquer · oxblood · cinnabar · gold leaf'),
-          dots: ['#4b302c', '#92352b', '#d64a2b', '#e3b13b'],
+          dots: ['#2e1512', '#7a1d16', '#d64a2b', '#f2c04c'],
           hot: ['#8fe3ff', '#d4f6ff', '#ffffff'],
           names: T(['Уруси-лак', 'Бычья кровь', 'Киноварь', 'Золото', 'Лава'], ['Urushi', 'Oxblood', 'Cinnabar', 'Gold', 'Lava']),
           accent: '#ebb948',
@@ -1598,46 +1584,31 @@
 
       const QUICK_DROP_PRESETS = [1, 4, 16, 32, 64, 128];
 
-      // Drop menu chips: Drag, Hold and the first Tap row share DROP_PRESETS; the second Tap row adds TAP_MORE_PRESETS.
-      // An amount of 0 means that touch kind is off: clicking the selected chip turns it off.
       const DROP_PRESETS = [
         { value: 1, label: '1' },
         { value: 4, label: '4' },
         { value: 16, label: '16' },
         { value: 32, label: '32' },
         { value: 64, label: '64' },
-        { value: 128, label: '128' }
-      ];
-      const TAP_MORE_PRESETS = [
+        { value: 128, label: '128' },
         { value: 256, label: '256' },
-        { value: 512, label: '512' },
         { value: 1000, label: '1K' },
-        { value: 4000, label: '4K' },
         { value: 10000, label: '10K' },
         { value: 65536, label: '65K' }
       ];
-      const TAP_PRESETS = DROP_PRESETS.concat(TAP_MORE_PRESETS);
 
-      // Presets (OWNER GRN-IN-51): each shows a known pattern or a real-life case and sets its rule (rule null keeps the rule).
       const PRESETS = [
-        { id: 'center65k', rule: 0, name: T('Фрактал: 65 536 зёрен в центр', 'Fractal: 65,536 grains in the centre'), desc: T('Классическая абелева куча: одна стопка рассыпается в самоподобный узор', 'The classic Abelian sandpile: one stack spreads into a self-similar pattern') },
-        { id: 'center262k', rule: 0, name: T('Фрактал: 262 144 зерна', 'Fractal: 262,144 grains'), desc: T('Тот же узор крупнее: видны тонкие швы и вложенные треугольники', 'The same pattern, larger: fine seams and nested triangles') },
-        { id: 'center1m', rule: 0, name: T('Фрактал: 1 048 576 зёрен', 'Fractal: 1,048,576 grains'), desc: T('Миллион зёрен: узор заполняет почти всё поле', 'A million grains: the pattern fills most of the field') },
-        { id: 'twoPiles', rule: 0, name: T('Две кучи по 32 768', 'Two piles of 32,768'), desc: T('Два узора растут навстречу и сливаются по прямому шву, как встречные дюны', 'Two patterns grow towards each other and merge along a straight seam, like meeting dunes') },
-        { id: 'identity', rule: 0, name: T('Единичный элемент группы', 'Group identity element'), desc: T('Фрактал S(6 − S(6)): «ноль» группы песочных куч, его сложение ничего не меняет', 'Fractal S(6 − S(6)): the zero of the sandpile group, adding it changes nothing') },
-        { id: 'random3', rule: 0, name: T('Критическое поле', 'Critical field'), desc: T('Случайно 2–3 зерна: лавины всех размеров, как землетрясения по закону Гутенберга — Рихтера', 'Random 2 to 3 grains: avalanches of all sizes, like earthquakes under the Gutenberg-Richter law') },
-        { id: 'maxStable', rule: 0, name: T('Поле на пределе: везде по 3', 'Field on the edge: 3 everywhere'), desc: T('Каждая клетка на грани: одно зерно сносит всё поле, как снег на перегруженном склоне', 'Every cell is on the edge: one grain sweeps the whole field, like snow on an overloaded slope') },
-        { id: 'hex65k', rule: 1, name: T('Снежинка: 65 536 зёрен', 'Snowflake: 65,536 grains'), desc: T('Шестиугольная решётка растит шестилучевой узор, как кристалл льда', 'The hexagonal lattice grows a six-fold pattern, like an ice crystal') },
-        { id: 'mannaRice', rule: 2, mannaSpread: 2, name: T('Рисовая куча', 'Rice pile'), desc: T('Случайные обрушения по 1 зерну: та же критичность, что в опыте с рисом (Frette, 1996)', 'Random single-grain topplings: the criticality of the rice-pile experiment (Frette, 1996)') },
-        { id: 'directedSlope', rule: 3, directedDir: 0, name: T('Снег на склоне', 'Snow on a slope'), desc: T('Зёрна сходят только вниз: тап даёт лавину-треугольник, как оползень', 'Grains only move downhill: a tap starts a triangular avalanche, like a landslide') },
-        { id: 'clear', rule: null, name: T('Пустое поле (0 зёрен)', 'Empty field (0 grains)'), desc: T('Начните сыпать вручную; правило не меняется', 'Start pouring by hand; the rule stays') }
+        { id: 'center65k', name: T('65 536 зёрен в центр', '65,536 grains in the centre'), desc: T('Классический фрактальный узор', 'Classic fractal pattern') },
+        { id: 'center262k', name: T('262 144 зерна в центр', '262,144 grains in the centre'), desc: T('Крупный узор с тонкими швами', 'Large pattern with fine seams') },
+        { id: 'center1m', name: T('1 048 576 зёрен в центр', '1,048,576 grains in the centre'), desc: T('Плотные вложенные треугольники', 'Dense nested triangles') },
+        { id: 'identity', name: T('Единичный элемент группы', 'Group identity element'), desc: T('Фрактал S(6 − S(6)) на всей сетке', 'Fractal S(6 − S(6)) on the grid') },
+        { id: 'clear', name: T('Пустое поле (0 зёрен)', 'Empty field (0 grains)'), desc: T('Начните сыпать вручную в любую точку', 'Start pouring anywhere by hand') },
+        { id: 'random3', name: T('Критическое поле', 'Critical field'), desc: T('Случайная насыщенность 2–3 зерна', 'Random 2–3 grains per cell') }
       ];
       localize(PRESETS);
 
       const state = {
         ruleId: 0,
-        directedDir: 0,
-        mannaSpread: 2,
         paletteId: 0,
         panMode: false,
         stepsPerFrame: 48,
@@ -1672,55 +1643,41 @@
         hoverCell: null
       };
 
-      // Chip label of an amount, with no "+" (64, 1K, 65K); 0 (tap off) shows 0
       function formatDropShort(n) {
-        const preset = TAP_PRESETS.find((p) => p.value === n);
-        if (preset) return preset.label;
-        if (n >= 1000000) return (n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1) + 'M';
-        if (n >= 10000) return Math.round(n / 1000) + 'K';
-        if (n >= 1000) return (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + 'K';
-        return String(n);
+        if (n >= 1000000) return '+' + (n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1) + 'M';
+        if (n >= 10000) return '+' + Math.round(n / 1000) + 'K';
+        if (n >= 1000) return '+' + (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + 'K';
+        return '+' + n;
       }
 
-      // True when v is 0 (off) or a chip value of that touch kind ('tap', 'drag' or 'hold')
-      function isTouchAmount(kind, v) {
-        return v === 0 || (kind === 'tap' ? TAP_PRESETS : DROP_PRESETS).some((p) => p.value === v);
+      function describeDropAmount(n) {
+        const head = `${n.toLocaleString(uiLocale())} ${grainsWord(n)} ${L('за касание', 'per touch')}`;
+        if (n === 1) return `${head} — ${L('точечный запуск лавины', 'pinpoint avalanche trigger')}`;
+        if (n <= 4) return `${head} — ${L('мгновенный локальный обвал', 'instant local collapse')}`;
+        if (n <= 64) return `${head} — ${L('плавное рисование при удержании', 'smooth drawing while held')}`;
+        if (n < 1000) return `${head} — ${L('локальная волна', 'local wave')}`;
+        return `${head} — ${L('крупный фрактал одним тапом', 'a large fractal in one tap')}`;
       }
 
       // The amount the visitor chose: during a Blitz it waits in blitzPrevDrop while every tap drops 1 grain
       function chosenDropAmount() {
-        return gameRuntime.blitzActive && gameRuntime.blitzPrevDrop != null ? gameRuntime.blitzPrevDrop : state.dropAmount;
+        return gameRuntime.blitzActive && gameRuntime.blitzPrevDrop ? gameRuntime.blitzPrevDrop : state.dropAmount;
       }
 
-      // Grains per tap; 0 turns tap off (a tap then drops nothing)
       function setDropAmount(val, force) {
-        const amount = Math.max(0, Math.min(1000000, Math.round(Number(val) || 0)));
+        const clamped = Math.max(1, Math.min(1000000, Math.round(Number(val) || 1)));
         // Blitz taps drop exactly 1 grain: a chosen amount waits until the Blitz ends instead of showing a label the tap ignores
         if (!force && gameRuntime.blitzActive) {
-          gameRuntime.blitzPrevDrop = amount;
-          showGameToast(L('В Блице каждый тап — 1 зерно; ', 'In Blitz every tap is 1 grain; ') +
-            (amount ? formatDropShort(amount) + L(' включится после Блица', ' applies after the Blitz') : L('тап выключится после Блица', 'tap turns off after the Blitz')));
-          syncDropChips('tap');
+          gameRuntime.blitzPrevDrop = clamped;
+          showGameToast(L('В Блице каждый тап — 1 зерно; ', 'In Blitz every tap is 1 grain; ') + formatDropShort(clamped) + L(' включится после Блица', ' applies after the Blitz'));
           return;
         }
-        state.dropAmount = amount;
-        document.getElementById('label-drop').textContent = formatDropShort(amount);
-        syncDropChips('tap');
+        state.dropAmount = clamped;
+        document.getElementById('label-drop').textContent = formatDropShort(clamped);
       }
 
-      // Amount of a touch kind as the drop menu shows it
-      function touchAmount(kind) {
-        if (kind === 'drag') return state.dragDropAmount;
-        if (kind === 'hold') return state.holdDropAmount;
-        return chosenDropAmount();
-      }
-
-      // Mark the selected chip of one row of the open drop menu (none when that touch is off)
-      function syncDropChips(kind) {
-        const cur = touchAmount(kind);
-        document.querySelectorAll(`#popover .seed-chip[data-touch-kind="${kind}"]`).forEach((c) => {
-          c.classList.toggle('selected', parseInt(c.dataset.val, 10) === cur);
-        });
+      function updateRuleLabel() {
+        document.getElementById('label-rule').textContent = RULES[state.ruleId].short;
       }
 
       function applyPalette(id) {
@@ -1730,7 +1687,7 @@
         document.getElementById('label-material').textContent = pal.short;
         const dotsEl = document.getElementById('schema-switch-dots');
         if (dotsEl) {
-          dotsEl.innerHTML = pal.dots.map((c) => `<span style="background:${c}"></span>`).join('');
+          dotsEl.innerHTML = pal.dots.slice(1).map((c) => `<span style="background:${c}"></span>`).join('');
         }
         const root = document.documentElement.style;
         root.setProperty('--accent', pal.accent);
@@ -1762,8 +1719,6 @@
         uniform int u_gridSize;
         uniform int u_rule;
         uniform uint u_seed;
-        uniform ivec2 u_dir;
-        uniform uint u_spread;
 
         in vec2 v_uv;
         layout(location = 0) out uvec4 outColor;
@@ -1783,14 +1738,11 @@
           return h ^ (h >> 16u);
         }
 
-        // Directions 0 N (0,1), 1 S (0,-1), 2 E (1,0), 3 W (-1,0). Manna: does the toppling CELL q send a GRAIN in dir?
-        // Spread 2: 2 distinct random directions; spread 3: every direction but 1 random one.
-        bool mannaSends(ivec2 q, uint dir) {
-          uint h = hash(q, u_seed);
-          uint d1 = h & 3u;
-          if (u_spread == 3u) return dir != d1;
-          uint d2 = (d1 + 1u + ((h >> 2u) % 3u)) & 3u;
-          return dir == d1 || dir == d2;
+        // Returns 2 distinct directions in 0..3 for Manna stochastic toppling
+        void mannaDirs(ivec2 p, uint s, out uint d1, out uint d2) {
+          uint h = hash(p, s);
+          d1 = h & 3u;
+          d2 = (d1 + 1u + ((h >> 2u) % 3u)) & 3u;
         }
 
         void main() {
@@ -1818,25 +1770,41 @@
             sumN += getCell(p + ivec2(dx, 1)) / 6u;
             next = (self % 6u) + sumN;
           } else if (u_rule == 2) {
-            // Manna (threshold = spread; 1 GRAIN to each of spread distinct random neighbours)
-            uint rem = self >= u_spread ? (self - u_spread) : self;
+            // Manna Stochastic (threshold 2, 2 random neighbors of 4)
+            uint rem = self >= 2u ? (self - 2u) : self;
             uint gain = 0u;
-            // The neighbour at (0,1) sends South (dir 1) to reach p; and so on for the other 3
-            if (getCell(p + ivec2(0, 1)) >= u_spread && mannaSends(p + ivec2(0, 1), 1u)) gain += 1u;
-            if (getCell(p + ivec2(0, -1)) >= u_spread && mannaSends(p + ivec2(0, -1), 0u)) gain += 1u;
-            if (getCell(p + ivec2(1, 0)) >= u_spread && mannaSends(p + ivec2(1, 0), 3u)) gain += 1u;
-            if (getCell(p + ivec2(-1, 0)) >= u_spread && mannaSends(p + ivec2(-1, 0), 2u)) gain += 1u;
+            uint d1, d2;
+            // Neighbor N (0,1) sends South (dir 1)
+            if (getCell(p + ivec2(0, 1)) >= 2u) {
+              mannaDirs(p + ivec2(0, 1), u_seed, d1, d2);
+              if (d1 == 1u || d2 == 1u) gain += 1u;
+            }
+            // Neighbor S (0,-1) sends North (dir 0)
+            if (getCell(p + ivec2(0, -1)) >= 2u) {
+              mannaDirs(p + ivec2(0, -1), u_seed, d1, d2);
+              if (d1 == 0u || d2 == 0u) gain += 1u;
+            }
+            // Neighbor E (1,0) sends West (dir 3)
+            if (getCell(p + ivec2(1, 0)) >= 2u) {
+              mannaDirs(p + ivec2(1, 0), u_seed, d1, d2);
+              if (d1 == 3u || d2 == 3u) gain += 1u;
+            }
+            // Neighbor W (-1,0) sends East (dir 2)
+            if (getCell(p + ivec2(-1, 0)) >= 2u) {
+              mannaDirs(p + ivec2(-1, 0), u_seed, d1, d2);
+              if (d1 == 2u || d2 == 2u) gain += 1u;
+            }
             next = rem + gain;
           } else {
-            // Directed cascade (threshold 2): sends to (x + sx, y) and (x, y + sy), so p receives from (-sx, 0) and (0, -sy)
-            uint nA = getCell(p - ivec2(u_dir.x, 0)) / 2u;
-            uint nB = getCell(p - ivec2(0, u_dir.y)) / 2u;
-            next = (self % 2u) + nA + nB;
+            // Directed Avalanche (threshold 2 -> sends South & East)
+            uint nN = getCell(p + ivec2(0, 1)) / 2u;
+            uint nW = getCell(p + ivec2(-1, 0)) / 2u;
+            next = (self % 2u) + nN + nW;
           }
 
           uint topples = (u_rule == 0) ? self / 4u
                        : (u_rule == 1) ? self / 6u
-                       : (u_rule == 2) ? (self >= u_spread ? 1u : 0u)
+                       : (u_rule == 2) ? (self >= 2u ? 1u : 0u)
                        : self / 2u;
           outColor = uvec4(next, 0u, 0u, 1u);
           outOdo = uvec4(texelFetch(u_odo, p, 0).r + topples, 0u, 0u, 1u);
@@ -1880,7 +1848,6 @@
         uniform int u_gridSize;
         uniform int u_rule;
         uniform int u_palette;
-        uniform uint u_threshold;
         uniform vec2 u_resolution;
         uniform vec2 u_cam;
         uniform float u_zoom;
@@ -1928,9 +1895,8 @@
         }
 
         uint mapTier(uint g) {
-          if (u_threshold == 6u && g > 0u) return min(3u, (g + 1u) / 2u);
-          if (u_threshold == 2u && g == 1u) return 2u;
-          if (u_threshold == 3u && g > 0u) return min(3u, g + 1u);
+          if (u_rule == 1 && g > 0u) return min(3u, (g + 1u) / 2u);
+          if (u_rule >= 2 && g == 1u) return 2u;
           return min(3u, g);
         }
 
@@ -1952,7 +1918,7 @@
           vec2 microUV = localUV * 5.0 + cellPos * 1.13;
           float cellRand = hash21(cellPos);
 
-          uint threshold = u_threshold;
+          uint threshold = (u_rule == 1) ? 6u : ((u_rule >= 2) ? 2u : 4u);
 
           // Neighbor heights for 3D stepped-terrace relief & micro-AO (works even at 1x overview!)
           uint gN = fetchSafe(cellIdx + ivec2(0, 1));
@@ -2303,7 +2269,7 @@
         gl.bindTexture(gl.TEXTURE_2D, odoTextures[curIdx]);
         gl.uniform1i(gl.getUniformLocation(reduceProg, 'u_state'), 0);
         gl.uniform1i(gl.getUniformLocation(reduceProg, 'u_odo'), 1);
-        gl.uniform1ui(gl.getUniformLocation(reduceProg, 'u_threshold'), ruleThreshold(state.ruleId));
+        gl.uniform1ui(gl.getUniformLocation(reduceProg, 'u_threshold'), state.ruleId === 1 ? 6 : (state.ruleId >= 2 ? 2 : 4));
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         gl.readPixels(0, 0, RED_SIZE, RED_SIZE, gl.RGBA_INTEGER, gl.UNSIGNED_INT, reduceBuf);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -2345,9 +2311,6 @@
         gl.viewport(0, 0, GRID_SIZE, GRID_SIZE);
         gl.uniform1i(gl.getUniformLocation(simProg, 'u_gridSize'), GRID_SIZE);
         gl.uniform1i(gl.getUniformLocation(simProg, 'u_rule'), state.ruleId);
-        const dir = DIRECTED_DIRS[state.directedDir];
-        gl.uniform2i(gl.getUniformLocation(simProg, 'u_dir'), dir.sx, dir.sy);
-        gl.uniform1ui(gl.getUniformLocation(simProg, 'u_spread'), state.mannaSpread);
 
         const stateLoc = gl.getUniformLocation(simProg, 'u_state');
         const odoLoc = gl.getUniformLocation(simProg, 'u_odo');
@@ -2403,21 +2366,6 @@
       function applyPreset(presetId) {
         const arr = new Uint32Array(GRID_SIZE * GRID_SIZE);
         const center = (GRID_SIZE >> 1) * GRID_SIZE + (GRID_SIZE >> 1);
-        const preset = PRESETS.find((p) => p.id === presetId);
-        if (preset && preset.rule !== null) {
-          state.ruleId = preset.rule;
-          if (preset.mannaSpread) state.mannaSpread = preset.mannaSpread;
-          if (preset.directedDir !== undefined) state.directedDir = preset.directedDir;
-          updateRuleLabel();
-          if (typeof onRuleChanged === 'function') onRuleChanged(state.ruleId);
-        }
-        // Fill every CELL with v(i) and upload; returns the GRAIN sum
-        const fill = (v) => {
-          let sum = 0;
-          for (let i = 0; i < arr.length; i++) { arr[i] = v(i); sum += arr[i]; }
-          state.totalGrains = sum;
-          uploadGrid(arr);
-        };
 
         if (presetId === 'center65k') {
           arr[center] = 65536;
@@ -2431,22 +2379,6 @@
           arr[center] = 1048576;
           state.totalGrains = 1048576;
           uploadGrid(arr);
-        } else if (presetId === 'hex65k') {
-          arr[center] = 65536;
-          state.totalGrains = 65536;
-          uploadGrid(arr);
-        } else if (presetId === 'twoPiles') {
-          arr[center - 60] = 32768;
-          arr[center + 60] = 32768;
-          state.totalGrains = 65536;
-          uploadGrid(arr);
-        } else if (presetId === 'maxStable') {
-          fill(() => 3);
-        } else if (presetId === 'mannaRice') {
-          // Just below the Manna critical density of about 0.68 GRAINS per CELL at threshold 2
-          fill(() => (Math.random() < 0.66 ? 1 : 0));
-        } else if (presetId === 'directedSlope') {
-          fill(() => (Math.random() < 0.75 ? 1 : 0));
         } else if (presetId === 'clear') {
           state.totalGrains = 0;
           uploadGrid(arr);
@@ -2609,9 +2541,6 @@
         state.pourStartTime = nowMs;
         state.lastPourTime = nowMs;
         const { cx, cy } = screenToGrid(clientX, clientY);
-        // Drag pours only into the cells the pointer moves into, also when tap is off (tap amount 0 drops nothing)
-        state.lastDropCellX = cx;
-        state.lastDropCellY = cy;
         dropGrainsAt(cx, cy, tapAmount(), true, 'tap');
       }
 
@@ -2643,7 +2572,7 @@
         const tier = g >= 4 ? 4 : g;
         const swatch = document.getElementById('inspector-swatch');
         swatch.style.background = pal.dots[Math.min(3, tier)];
-        document.getElementById('inspector-text').textContent = `${g} ${grainsWord(g)} · ${L('цвет', 'colour')} ${pal.names[tier]}`;
+        document.getElementById('inspector-text').textContent = `${g} ${grainsWord(g)} · ${pal.names[tier]}`;
         inspector.classList.add('visible');
       }
 
@@ -2837,32 +2766,104 @@
         [btnRule, btnMaterial, btnDrop, btnPreset].forEach((b) => b.classList.remove('open'));
       }
 
-      // One row of the drop menu: label, short hint and chip rows; TIPS gives the row its balloon and criteria codes
-      function touchRowHTML(kind, name, hint, chipRows) {
-        const cur = touchAmount(kind);
-        const rows = chipRows.map((presets) => `<div class="seed-grid">${presets.map((p) =>
-          `<button class="seed-chip ${p.value === cur ? 'selected' : ''}" type="button" data-touch-kind="${kind}" data-val="${p.value}">${p.label}</button>`).join('')}</div>`).join('');
-        return `<div class="touch-mode-row" id="drop-row-${kind}">
-            <div class="touch-mode-head"><span class="touch-mode-label">${name}</span><span class="touch-mode-hint">${hint}</span></div>
-            ${rows}
-          </div>`;
+      const SUB_TOUCH_OPTIONS = [
+        { value: 0, label: T('Выкл', 'Off') },
+        { value: 1, label: '+1' },
+        { value: 4, label: '+4' },
+        { value: 16, label: '+16' },
+        { value: 32, label: '+32' },
+        { value: 64, label: '+64' },
+        { value: 128, label: '+128' }
+      ];
+      localize(SUB_TOUCH_OPTIONS);
+
+      function popStatsText() {
+        const d = state.dropStats;
+        const total = d.tap + d.drag + d.hold;
+        return `${L('Сбросов', 'Drops')}: ${total} (${L('тап', 'tap')} ${d.tap} · ${L('вед.', 'drag')} ${d.drag} · ${L('удерж.', 'hold')} ${d.hold})`;
       }
 
       function renderDropMenuHTML() {
+        const logPos = Math.round((Math.log10(Math.max(1, chosenDropAmount())) / 6) * 1000);
+        const chips = DROP_PRESETS.map((p) => {
+          const sel = p.value === chosenDropAmount() ? 'selected' : '';
+          return `<button class="seed-chip ${sel}" data-action="drop" data-val="${p.value}">${p.label}</button>`;
+        }).join('');
+
+        const dragChips = SUB_TOUCH_OPTIONS.map((o) => {
+          const sel = o.value === state.dragDropAmount ? 'selected' : '';
+          return `<button class="mini-chip ${sel}" data-touch-kind="drag" data-val="${o.value}">${o.label}</button>`;
+        }).join('');
+
+        const holdChips = SUB_TOUCH_OPTIONS.map((o) => {
+          const sel = o.value === state.holdDropAmount ? 'selected' : '';
+          return `<button class="mini-chip ${sel}" data-touch-kind="hold" data-val="${o.value}">${o.label}</button>`;
+        }).join('');
+
+        const totalDrops = state.dropStats.tap + state.dropStats.drag + state.dropStats.hold;
+
         return `
-          ${popTitle('grains', L('за касание', 'per touch'))}
+          <div class="pop-title">${L('Зёрен за тап', 'Grains per tap')}</div>
+          <div class="seed-grid">${chips}</div>
+          <div class="seed-custom-box">
+            <div class="seed-custom-row">
+              <span class="seed-custom-label">${L('Точное число', 'Exact amount')}</span>
+              <input id="seed-custom-input" class="seed-num-input" type="number" min="1" max="1000000" step="1" value="${chosenDropAmount()}" aria-label="${L('Точное число зёрен', 'Exact grain amount')}" />
+            </div>
+            <input id="seed-custom-slider" class="seed-slider" type="range" min="0" max="1000" value="${logPos}" aria-label="${L('Шкала количества зёрен', 'Grain amount scale')}" />
+            <div id="seed-hint-text" class="seed-hint">${describeDropAmount(chosenDropAmount())}</div>
+          </div>
           <div class="touch-modes-box">
-            ${touchRowHTML('tap', L('Тап', 'Tap'), L('Один клик или тап бросает N зёрен в одну клетку.', 'One click or tap drops N grains on one cell.'), [DROP_PRESETS, TAP_MORE_PRESETS])}
-            ${touchRowHTML('drag', L('Ведение', 'Drag'), L('Сыплет N зёрен в каждую клетку, пока вы ведёте указатель по полю.', 'Pours N grains into each cell while you drag the pointer across the grid.'), [DROP_PRESETS])}
-            ${touchRowHTML('hold', L('Удержание', 'Hold'), L('Сыплет N зёрен снова и снова, пока вы держите нажатие.', 'Pours N grains repeatedly while you press and hold.'), [DROP_PRESETS])}
-            <div class="touch-mode-note">${L('Нажмите выбранное число ещё раз, чтобы выключить это касание.', 'Click the selected amount again to turn that touch off.')}</div>
+            <div class="touch-mode-row">
+              <span class="touch-mode-label">${L('Ведение', 'Drag')}</span>
+              <div class="touch-mode-chips">${dragChips}</div>
+            </div>
+            <div class="touch-mode-row">
+              <span class="touch-mode-label">${L('Удержание', 'Hold')}</span>
+              <div class="touch-mode-chips">${holdChips}</div>
+            </div>
+          </div>
+          <div class="touch-stats-bar">
+            <span id="pop-touch-stats">${popStatsText()}</span>
+            <button id="pop-reset-stats-btn" class="touch-stats-reset" type="button">${L('Сбросить', 'Reset')}</button>
           </div>
         `;
       }
 
-      // Give the rows of the drop menu their hint balloons from TIPS (the menu is rebuilt on each opening)
       function bindDropControls() {
-        applyTips(popover);
+        const numInput = document.getElementById('seed-custom-input');
+        const slider = document.getElementById('seed-custom-slider');
+        const hintEl = document.getElementById('seed-hint-text');
+        if (!numInput || !slider || !hintEl) return;
+
+        function syncChipsAndHint() {
+          hintEl.textContent = describeDropAmount(chosenDropAmount());
+          popover.querySelectorAll('.seed-chip').forEach((chip) => {
+            chip.classList.toggle('selected', parseInt(chip.dataset.val, 10) === chosenDropAmount());
+          });
+        }
+
+        slider.addEventListener('input', () => {
+          const frac = parseInt(slider.value, 10) / 1000;
+          const raw = Math.round(Math.pow(10, frac * 6));
+          setDropAmount(raw);
+          numInput.value = chosenDropAmount();
+          syncChipsAndHint();
+        });
+
+        numInput.addEventListener('input', () => {
+          if (numInput.value === '') return;
+          setDropAmount(numInput.value);
+          slider.value = Math.round((Math.log10(Math.max(1, chosenDropAmount())) / 6) * 1000);
+          syncChipsAndHint();
+        });
+
+        numInput.addEventListener('change', () => {
+          setDropAmount(numInput.value);
+          numInput.value = chosenDropAmount();
+          slider.value = Math.round((Math.log10(Math.max(1, chosenDropAmount())) / 6) * 1000);
+          syncChipsAndHint();
+        });
       }
 
       function openMenu(type) {
@@ -2875,7 +2876,7 @@
 
         let html = '';
         if (type === 'rule') {
-          html = popTitle('rule', L('как обрушается клетка', 'how a cell topples'));
+          html = `<div class="pop-title">${L('Правило автомата', 'Automaton rule')}</div>`;
           RULE_MENU_ORDER.map((i) => RULES[i]).forEach((r) => {
             const sel = r.id === state.ruleId ? 'selected' : '';
             html += `<button class="pop-item ${sel}" data-action="rule" data-id="${r.id}">
@@ -2885,9 +2886,8 @@
               </div>
             </button>`;
           });
-          html += renderRuleSettingsHTML();
         } else if (type === 'material') {
-          html = popTitle('palette', L('5 цветовых схем', '5 colour schemes'));
+          html = `<div class="pop-title">${L('Фактурная палитра', 'Textured palette')}</div>`;
           PALETTES.forEach((p) => {
             const sel = p.id === state.paletteId ? 'selected' : '';
             const dots = p.dots.map((c) => `<span style="background:${c}"></span>`).join('');
@@ -2902,12 +2902,12 @@
         } else if (type === 'drop') {
           html = renderDropMenuHTML();
         } else if (type === 'preset') {
-          html = popTitle('presets', L('узоры и сброс', 'patterns and reset'));
+          html = `<div class="pop-title">${L('Пресеты и сброс', 'Presets and reset')}</div>`;
           PRESETS.forEach((pr) => {
             html += `<button class="pop-item" data-action="preset" data-id="${pr.id}">
               <div class="pop-item-main">
                 <span class="pop-item-name">${pr.name}</span>
-                <span class="pop-item-desc">${pr.desc}${pr.rule === null ? '' : ` · <b>${ruleLabelFor(pr)}</b>`}</span>
+                <span class="pop-item-desc">${pr.desc}</span>
               </div>
             </button>`;
           });
@@ -2921,14 +2921,6 @@
         }
       }
 
-      // Settings of the current rule, shown under the rule list; BTW 4 and Hex have none (GRN-REQ-29, GRN-REQ-30)
-      function renderRuleSettingsHTML() {
-        return (RULE_SETTINGS[state.ruleId] || []).map((set) => {
-          const chips = set.options.map((o) => `<button id="${set.id}-${o.value}" class="mini-chip rule-set-chip ${o.value === state[set.key] ? 'selected' : ''}" data-setting="${set.key}" data-val="${o.value}" title="${o.name}" aria-label="${o.name}">${o.label}</button>`).join('');
-          return `<div class="pop-title">${set.title}</div><div class="rule-settings">${chips}</div>`;
-        }).join('');
-      }
-
       function resetDropStats() {
         state.dropStats.tap = 0;
         state.dropStats.drag = 0;
@@ -2938,29 +2930,37 @@
       }
 
       popover.addEventListener('click', (e) => {
-        const ruleChip = e.target.closest('.rule-set-chip');
-        if (ruleChip) {
-          const val = parseInt(ruleChip.dataset.val, 10);
-          const set = (RULE_SETTINGS[state.ruleId] || []).find((x) => x.key === ruleChip.dataset.setting);
-          if (set && set.options.some((o) => o.value === val)) state[set.key] = val;
-          popover.querySelectorAll(`.rule-set-chip[data-setting="${ruleChip.dataset.setting}"]`).forEach((c) => {
-            c.classList.toggle('selected', parseInt(c.dataset.val, 10) === val);
-          });
-          updateRuleLabel();
+        const resetBtn = e.target.closest('#pop-reset-stats-btn');
+        if (resetBtn) {
+          resetDropStats();
           return;
         }
 
-        // A chip selects its amount; the selected chip turns its touch kind off (amount 0)
+        const miniChip = e.target.closest('.mini-chip');
+        if (miniChip) {
+          const kind = miniChip.dataset.touchKind;
+          const val = parseInt(miniChip.dataset.val, 10);
+          if (kind === 'drag') state.dragDropAmount = val;
+          if (kind === 'hold') state.holdDropAmount = val;
+          popover.querySelectorAll(`.mini-chip[data-touch-kind="${kind}"]`).forEach((c) => {
+            c.classList.toggle('selected', parseInt(c.dataset.val, 10) === val);
+          });
+          return;
+        }
+
         const chip = e.target.closest('.seed-chip');
         if (chip) {
-          const kind = chip.dataset.touchKind;
-          const val = parseInt(chip.dataset.val, 10);
-          if (!isTouchAmount(kind, val)) return;
-          const next = touchAmount(kind) === val ? 0 : val;
-          if (kind === 'tap') setDropAmount(next);
-          if (kind === 'drag') state.dragDropAmount = next;
-          if (kind === 'hold') state.holdDropAmount = next;
-          syncDropChips(kind);
+          setDropAmount(parseInt(chip.dataset.val, 10));
+          const numInput = document.getElementById('seed-custom-input');
+          const slider = document.getElementById('seed-custom-slider');
+          const hintEl = document.getElementById('seed-hint-text');
+          const chosen = chosenDropAmount();
+          if (numInput) numInput.value = chosen;
+          if (slider) slider.value = Math.round((Math.log10(Math.max(1, chosen)) / 6) * 1000);
+          if (hintEl) hintEl.textContent = describeDropAmount(chosen);
+          popover.querySelectorAll('.seed-chip').forEach((c) => {
+            c.classList.toggle('selected', parseInt(c.dataset.val, 10) === chosen);
+          });
           return;
         }
 
@@ -2973,12 +2973,6 @@
           state.ruleId = parseInt(id, 10);
           updateRuleLabel();
           if (typeof onRuleChanged === 'function') onRuleChanged(state.ruleId);
-          if (RULE_SETTINGS[state.ruleId]) {
-            // A rule with settings keeps the menu open, so its settings show at once
-            state.openMenu = null;
-            openMenu('rule');
-            return;
-          }
         } else if (action === 'palette') {
           applyPalette(parseInt(id, 10));
         } else if (action === 'preset') {
@@ -3024,6 +3018,10 @@
         document.getElementById('drops-total-stat').textContent = `${L('Сбросов', 'Drops')}: ${totalDrops}`;
         document.getElementById('drops-breakdown').textContent =
           `${L('Тап', 'Tap')} ${state.dropStats.tap} · ${L('Вед.', 'Drag')} ${state.dropStats.drag} · ${L('Удерж.', 'Hold')} ${state.dropStats.hold}`;
+        const popStats = document.getElementById('pop-touch-stats');
+        if (popStats) {
+          popStats.textContent = popStatsText();
+        }
 
         const moved = Math.abs(state.zoom - 1.05) > 0.15 ||
                       Math.abs(state.camX - 0.5) > 0.04 ||
@@ -3506,7 +3504,7 @@
       function stopBlitz(completed) {
         if (!gameRuntime.blitzActive) return;
         gameRuntime.blitzActive = false;
-        if (gameRuntime.blitzPrevDrop != null) setDropAmount(gameRuntime.blitzPrevDrop, true);
+        if (gameRuntime.blitzPrevDrop) setDropAmount(gameRuntime.blitzPrevDrop, true);
         const score = gameRuntime.blitzScore;
         const isRecord = completed && score > game.bestBlitz;
         if (isRecord) {
@@ -3553,7 +3551,7 @@
 
         const rankTitle = document.getElementById('game-rank-title');
         const panelSub = document.getElementById('game-panel-sub');
-        if (rankTitle) rankTitle.innerHTML = `<b class="area-code">${AREAS.game}</b> · ${info.rank}`;
+        if (rankTitle) rankTitle.textContent = `Granula · ${info.rank}`;
         if (panelSub) {
           panelSub.textContent = `${L('Уровень', 'Level')} ${info.level} · ${info.into} / ${info.need} XP · ${L('Рекорд блица', 'Blitz record')}: ${game.bestBlitz.toLocaleString(uiLocale())}`;
         }
@@ -3663,7 +3661,7 @@
         }
       }
 
-      // Bind Sound & Game Panel
+      // Bind Color Schema Switch, Sound & Game Panel
 
       document.getElementById('sound-toggle-btn').addEventListener('click', () => {
         soundEnabled = !soundEnabled;
@@ -3783,7 +3781,6 @@
         gl.uniform1i(gl.getUniformLocation(dispProg, 'u_gridSize'), GRID_SIZE);
         gl.uniform1i(gl.getUniformLocation(dispProg, 'u_rule'), state.ruleId);
         gl.uniform1i(gl.getUniformLocation(dispProg, 'u_palette'), state.paletteId);
-        gl.uniform1ui(gl.getUniformLocation(dispProg, 'u_threshold'), ruleThreshold(state.ruleId));
         gl.uniform2f(gl.getUniformLocation(dispProg, 'u_resolution'), canvas.width, canvas.height);
         gl.uniform2f(gl.getUniformLocation(dispProg, 'u_cam'), state.camX, state.camY);
         gl.uniform1f(gl.getUniformLocation(dispProg, 'u_zoom'), state.zoom);
@@ -3811,9 +3808,7 @@
       // Hint balloons: one text per control replaces the native title and names its acceptance criteria (OWNER GRN-IN-24, GRN-IN-26)
       // ------------------------------------------------------------
       const TIPS = {
-        '#grain-count': [T('Сколько зёрен сейчас на всём поле. Точка мигает, пока идёт лавина.', 'Grains now on the whole field. The dot pulses while an avalanche runs.'), 'GRN-AC-16'],
-        '#zoom-readout': [T('Текущий масштаб: 1× — всё поле на экране.', 'Current zoom: 1× shows the whole field.'), 'GRN-AC-16'],
-        '#cell-inspector': [T('Клетка под указателем: сколько в ней зёрен и название её цвета в текущей палитре (например, Бездна — пустая клетка Неона). Чем больше зёрен, тем светлее цвет.', 'The cell under the pointer: its grains and the name of its colour in the current palette (for example, Void is an empty Neon cell). More grains, lighter colour.'), 'GRN-AC-26'],
+        '#grain-count': [T('Сколько зёрен сейчас на поле и текущий масштаб.', 'Grains now on the field and the current zoom.'), 'GRN-AC-16'],
         '#reset-view-btn': [T('Обзор: показать всё поле по центру.', 'Overview: show the whole field, centred.'), 'GRN-AC-18'],
         '#drops-hud-pill': [T('Сколько раз вы бросали зёрна: тапом, ведением и удержанием.', 'How many times you dropped grains: by tap, drag and hold.'), 'GRN-AC-15'],
         '#reset-drops-btn': [T('Обнулить счётчик бросков.', 'Reset the drop counter to zero.'), 'GRN-AC-15'],
@@ -3824,35 +3819,21 @@
         '#recenter-btn': [T('Вернуть всё поле в центр (клавиши 0 или Home).', 'Bring the whole field back to the centre (0 or Home key).'), 'GRN-AC-18'],
         '#lang-toggle-btn': [T('Переключить язык интерфейса.', 'Switch the interface language.'), 'GRN-AC-06'],
         '#sound-toggle-btn': [T('Звук зёрен и лавин: вкл или выкл.', 'Sound of grains and avalanches: on or off.'), 'GRN-AC-24'],
-        '#btn-rule': [T('Правило обрушения клетки: BTW 4 отдаёт по зерну 4 соседям, Гекс — 6, Манна — 2 или 3 случайным (разброс), Каскад — двум соседям в выбранную сторону.', 'How a full cell topples: BTW 4 gives a grain to each of 4 neighbours, Hex to 6, Manna to 2 or 3 random ones (spread), Directed to 2 neighbours the chosen way.'), 'GRN-AC-09, GRN-AC-29, GRN-AC-30'],
+        '#btn-rule': [T('Правило обрушения клетки: BTW 4 отдаёт по зерну 4 соседям, Гекс — 6, Манна — 2 случайным, Молния — вниз и вправо.', 'How a full cell topples: BTW 4 gives a grain to each of 4 neighbours, Hex to 6, Manna to 2 random ones, Lightning down and right.'), 'GRN-AC-09'],
         '#btn-material': [T('Палитра: 5 цветовых схем, клавиша C — следующая. Чем светлее клетка, тем больше в ней зёрен.', 'Palette: 5 colour schemes, the C key picks the next. The lighter a cell, the more grains it holds.'), 'GRN-AC-19'],
-        '#btn-drop': [T('Сколько зёрен падает за касание: тап от 1 до 65 536, ведение и удержание от 1 до 128. Выбранное число, нажатое ещё раз, выключает это касание. Клавиша G перебирает 1–128.', 'Grains per touch: tap 1 to 65,536, drag and hold 1 to 128. Clicking the selected amount again turns that touch off. The G key cycles 1 to 128.'), 'GRN-AC-11, GRN-AC-12, GRN-AC-13, GRN-AC-14'],
-        '#drop-row-tap': [T('Тап: 1–128 в первом ряду, 256–65 536 во втором. Клавиша G перебирает 1–128.', 'Tap: 1 to 128 in the first row, 256 to 65,536 in the second. The G key cycles 1 to 128.'), 'GRN-AC-11, GRN-AC-12'],
-        '#drop-row-drag': [T('Ведение: зёрна в каждую клетку под указателем, 1–128.', 'Drag: grains into each cell under the pointer, 1 to 128.'), 'GRN-AC-13'],
-        '#drop-row-hold': [T('Удержание: зёрна раз за разом, пока нажатие держится, 1–128.', 'Hold: grains again and again while the press is held, 1 to 128.'), 'GRN-AC-14'],
-        '#btn-preset': [T('Пресеты: известные узоры и случаи из жизни. Каждый пресет сам включает своё правило; пустое поле правило не меняет.', 'Presets: known patterns and real-life cases. Each preset switches to its own rule; the empty field keeps the rule.'), 'GRN-AC-20']
+        '#btn-drop': [T('Сколько зёрен падает за тап: 1–128 одним нажатием, точное число до 1 000 000, а также зёрна для ведения и удержания. Клавиша G перебирает 1–128.', 'Grains per tap: 1 to 128 in one click, an exact number up to 1,000,000, and the grains for drag and hold. The G key cycles 1 to 128.'), 'GRN-AC-11, GRN-AC-12, GRN-AC-13, GRN-AC-14'],
+        '#btn-preset': [T('Пресеты: заполнить поле классическим узором или очистить его.', 'Presets: fill the field with a classic pattern or clear it.'), 'GRN-AC-20']
       };
       localize(TIPS);
-      const TIP_AREAS = {
-        '#grain-count': 'view', '#zoom-readout': 'view', '#cell-inspector': 'view', '#reset-view-btn': 'view', '#zoom-in-btn': 'view', '#zoom-out-btn': 'view',
-        '#mode-toggle-btn': 'view', '#recenter-btn': 'view', '#game-hud-pill': 'game', '#btn-rule': 'rule',
-        '#btn-material': 'palette', '#drops-hud-pill': 'grains', '#reset-drops-btn': 'grains',
-        '#btn-drop': 'grains', '#drop-row-tap': 'grains', '#drop-row-drag': 'grains', '#drop-row-hold': 'grains',
-        '#btn-preset': 'presets', '#lang-toggle-btn': 'settings', '#sound-toggle-btn': 'settings'
-      };
-      // Each hint ends with the acceptance criteria of docs/records/acceptance.cue that test the control
+      // Each hint ends with the acceptance criteria of docs/records/acceptance.cue that test the control; re-run on a language switch
       function applyTips(root) {
         Object.entries(TIPS).forEach(([sel, [text, code]]) => {
           const el = root.querySelector(sel);
           if (!el) return;
           el.dataset.tip = text;
           el.dataset.tipCode = code;
-          el.dataset.tipArea = AREAS[TIP_AREAS[sel]];
           el.removeAttribute('title');
         });
-      }
-      function popTitle(area, sub) {
-        return `<div class="pop-title"><b class="area-code">${AREAS[area]}</b>${sub ? ' · ' + sub : ''}</div>`;
       }
       (function initTips() {
         const balloon = document.getElementById('tip-balloon');
@@ -3863,12 +3844,6 @@
         function show(el) {
           clearTimeout(hideTimer);
           balloon.innerHTML = '';
-          if (el.dataset.tipArea) {
-            const areaEl = document.createElement('b');
-            areaEl.className = 'tip-area';
-            areaEl.textContent = el.dataset.tipArea;
-            balloon.append(areaEl, ' · ');
-          }
           balloon.append(el.dataset.tip);
           const codeEl = document.createElement('span');
           codeEl.className = 'tip-code';
@@ -3950,13 +3925,13 @@
           },
           unstable() {
             const g = readGrid();
-            const th = ruleThreshold(state.ruleId);
+            const th = state.ruleId === 1 ? 6 : (state.ruleId >= 2 ? 2 : 4);
             let n = 0;
             for (let i = 0; i < g.length; i++) if (g[i] >= th) n++;
             return n;
           },
           settle(maxSteps) {
-            const th = ruleThreshold(state.ruleId);
+            const th = state.ruleId === 1 ? 6 : (state.ruleId >= 2 ? 2 : 4);
             for (let done = 0; done < (maxSteps || 20000); done += 200) {
               runSimSteps(200);
               const g = readGrid();
@@ -3968,7 +3943,7 @@
           },
           state() {
             return JSON.parse(JSON.stringify({
-              ruleId: state.ruleId, directedDir: state.directedDir, mannaSpread: state.mannaSpread, paletteId: state.paletteId, panMode: state.panMode,
+              ruleId: state.ruleId, paletteId: state.paletteId, panMode: state.panMode,
               dropAmount: state.dropAmount, dragDropAmount: state.dragDropAmount, holdDropAmount: state.holdDropAmount,
               zoom: state.zoom, camX: state.camX, camY: state.camY, totalGrains: state.totalGrains, dropStats: state.dropStats,
               lang, soundEnabled

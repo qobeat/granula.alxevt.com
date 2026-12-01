@@ -7,7 +7,7 @@ Terminal tasks stay registered. current-tasks.txt is the derived view of the TAS
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-TASKS
   file-id: GRN-PROJECT-TASKS
-  file-version: 0.0.8
+  file-version: 0.0.10
   project-id: GRN
   file-purpose: Own all GRN activities and tasks, open and terminal.
   file-type: PROJECT_TASKS
@@ -258,16 +258,17 @@ Tag: GRN-T-26
 Tag: GRN-T-27
   endtime: ""
   state: in progress
-  directive: Balance the palettes and show 4 swatches; switch the language in place; open each balloon with a bold area code that titles
-    its menu; one drop control up and one palette control in the dock; balloons for every top-bar part.
+  directive: Balance the palettes and show 4 swatches; open each balloon with a bold area code that titles its menu; balloons for every
+    top-bar part. The in-place language switch and the one-control layout moved to GRN-T-50 and GRN-T-51 (OWNER GRN-IN-75).
   actual-outcome: ""
   FailStatusInfo: ""
   activity-id: ACT-05
-  intent-id: GRN-IN-47, GRN-IN-48, GRN-IN-50, GRN-IN-53
+  intent-id: GRN-IN-47, GRN-IN-48, GRN-IN-53
 Tag: GRN-T-28
   endtime: ""
   state: in progress
-  directive: Research sandpile presets that show a known pattern or a real-life case; link each preset to a rule that it sets; Presets right of Rules.
+  directive: Research sandpile presets that show a known pattern or a real-life case; link each preset to a rule that it sets.
+    Presets right of Rules moved to GRN-T-51 (OWNER GRN-IN-76).
   actual-outcome: ""
   FailStatusInfo: ""
   activity-id: ACT-01
@@ -400,3 +401,85 @@ Tag: GRN-T-47
   FailStatusInfo: ""
   activity-id: ACT-06
   intent-id: GRN-IN-34
+Tag: GRN-T-48
+  endtime: ""
+  state: in progress
+  directive: Show each rule's cell capacity, GRAINS a CELL holds without toppling (threshold - 1), as "Cell capacity: N grains" in the Rule menu.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-73
+Tag: GRN-T-49
+  endtime: ""
+  state: in progress
+  directive: Release patch 1.3.1 on top of production: GRN-T-44 to GRN-T-46, GRN-T-48, GRN-T-50, GRN-T-51 and GRN-T-54, verified on the changed
+    criteria, through staging (THREAD TH-2).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-75, GRN-IN-78
+Tag: GRN-T-50
+  endtime: ""
+  state: in progress
+  directive: Switch the language in place, with no reload and no flash; the field, the controls and the open menu stay.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-05
+  intent-id: GRN-IN-47 "language change caused big flash"
+Tag: GRN-T-51
+  endtime: ""
+  state: in progress
+  directive: One drop control with the drop counter in the bar above the dock; one palette control with its swatches in the dock; Presets
+    right of Rules; no control twice.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-05
+  intent-id: GRN-IN-50, GRN-IN-76, GRN-IN-77
+Tag: GRN-T-52
+  endtime: ""
+  state: in progress
+  directive: Keep a THREADS ledger in docs/plans/threads.txt: each THREAD's TH id, model, title, branch, GOALS with slugs and state, and TASKS.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-78
+Tag: GRN-T-54
+  endtime: ""
+  state: in progress
+  directive: Rename the Directed rule to Молния / Lightning in the Rule menu, the dock label and its balloon.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-79
+Tag: GRN-T-55
+  endtime: ""
+  state: in progress
+  directive: Calm the Colonies flask: stop or slow it when one strain is left, say who won and why, and explain what a blink means (THREAD TH-1).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-80, GRN-IN-82
+Tag: GRN-T-56
+  endtime: ""
+  state: in progress
+  directive: Make the LAB controls and models work on iPad WebKit (DuckDuckGo, Safari) as on Windows (THREAD TH-1).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-80, GRN-IN-81
+Tag: GRN-T-57
+  endtime: ""
+  state: in progress
+  directive: Add a Clear control that resets the field to an empty board and keeps the rule (THREAD TH-1).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-05
+  intent-id: GRN-IN-80
+Tag: GRN-T-53
+  endtime: ""
+  state: null
+  directive: Release 1.4.0 + 1.5.0 on top of patch 1.3.1: GRN-T-24, GRN-T-26 to GRN-T-30, GRN-T-42 and GRN-T-43, through staging (THREAD TH-1).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-75, GRN-IN-78
