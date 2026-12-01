@@ -149,3 +149,15 @@ checks: "GRN-AC-26/run-1": {
 	"observed-result": "inspector shows \"3 grains · Sandstone\"", status: "PASS", "FailStatusInfo": ""
 	"observed-at": "2026-12-01T10:10:35Z", "recorded-at": "2026-12-01T10:10:51Z", "evidence-refs": ["trace.json#grn_acceptance_run"]
 }
+checks: "GRN-AC-07/run-1": {
+	"check-ref": "GRN-AC-07", "criterion-ref": "GRN-AC-07", "target-ref": "https://granula.alxevt.com", "target-revision": "28a740fbe92b4a211d93ad059efa4616e88717a5"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-07 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-07 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-07 expected-result"
+	"observed-result": "GET / 200 text/html with Content-Security-Policy and X-Content-Type-Options nosniff; body sha256 d86cd0f1 equals public/index.html; only granula.alxevt.com requested; GET /missing 404 with the 404 page.", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T10:13:23Z", "recorded-at": "2026-12-01T10:13:23Z", "evidence-refs": ["trace.json#grn_prod_check_pr4"]
+}
+checks: "GRN-AC-08/run-1": {
+	"check-ref": "GRN-AC-08", "criterion-ref": "GRN-AC-08", "target-ref": "Workers Builds: granula", "target-revision": "28a740fbe92b4a211d93ad059efa4616e88717a5"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-08 action", "input-refs": ["GitHub check runs of main HEAD 28a740f"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-08 expected-result"
+	"observed-result": "Workers Builds: granula concluded success at 2026-12-01T10:13:01Z on main HEAD 28a740f.", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T10:13:01Z", "recorded-at": "2026-12-01T10:13:23Z", "evidence-refs": ["trace.json#grn_prod_check_pr4"]
+}

@@ -106,19 +106,19 @@ Tag: GRN-T-09
   activity-id: ACT-04
   intent-id: GRN-IN-08
 Tag: GRN-T-10
-  endtime: ""
-  state: "in progress"
+  endtime: 2026-12-01T10:13:01Z
+  state: done
   directive: Product version 1.2.0: one singular REQUIREMENT and one FIXTURE criterion per control (requirements.cue, acceptance.cue);
     run every criterion in a browser, fix each failure, record checks.cue; deliver via staging and a PULL REQUEST (OWNER GRN-IN-19, GRN-IN-20).
-  actual-outcome: ""
+  actual-outcome: PR #4 merged as 28a740f; GRN-AC-01 to GRN-AC-26 PASS (checks.cue run-1); prod build success (trace.json#grn_prod_check_pr4).
   FailStatusInfo: ""
   activity-id: ACT-05
   intent-id: GRN-IN-19
 Tag: GRN-T-11
-  endtime: ""
-  state: "in progress"
+  endtime: 2026-12-01T10:12:22Z
+  state: done
   directive: LINE-AUDIT of the project, product and system files gm requires against qobeat/gm@890cb30; fix every FINDING in scope (OWNER GRN-IN-20).
-  actual-outcome: ""
+  actual-outcome: 17 FINDINGS, 15 closed in PR #4 (trace.json#grn_line_audit); F-13, F-14 and the final round F-18 to F-48 moved to the second THREAD's TASKS.
   FailStatusInfo: ""
   activity-id: ACT-05
   intent-id: GRN-IN-20
