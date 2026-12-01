@@ -7,7 +7,7 @@ Terminal tasks stay registered. current-tasks.txt is the derived view of the TAS
 1. FILE METADATA
 Tag: GRN-PROJECT-TASKS
   file-id: GRN-PROJECT-TASKS
-  file-version: 0.0.3
+  file-version: 0.0.4
   project-id: GRN
   file-purpose: Own all GRN activities and tasks, open and terminal.
   file-type: PROJECT_TASKS
@@ -16,7 +16,8 @@ Tag: GRN-PROJECT-TASKS
   lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
 
 2. ACTIVITIES
-Common: project-slug grn. requirement-slug is a product-contract.txt REQUIREMENT slug. One ACTIVITY per requirement group.
+Common: project-slug grn. requirement-slug is a product-contract.txt REQUIREMENT slug, or project-governance, which
+  project.cue activityTaskReportBinding requirement-rule resolves. One ACTIVITY per requirement group.
 Tag: ACT-01
   requirement-slug: sandpile-simulation
 Tag: ACT-02
@@ -27,9 +28,12 @@ Tag: ACT-04
   requirement-slug: avalanche-xp
 Tag: ACT-05
   requirement-slug: tap-drop
+Tag: ACT-06
+  requirement-slug: project-governance
 
 3. TASKS
-Common: session-id and thread-id: the "Finish granula.alxevt.com website" THREAD of the granula.alxevt.com project. Empty values are "".
+Common: session-id and thread-id: the granula.alxevt.com project THREAD that owner-inputs.txt names as the source
+  of the intent-id. Empty values are "".
 Tag: GRN-T-01
   endtime: 2026-12-01
   state: done
@@ -122,3 +126,57 @@ Tag: GRN-T-11
   FailStatusInfo: ""
   activity-id: ACT-05
   intent-id: GRN-IN-20
+Tag: GRN-T-12
+  endtime: ""
+  state: "in progress"
+  directive: Render the activity-task report of @gm/references/templates/activity-task-report.txt for GRN: bind its SOURCES in project.cue
+    activityTaskReportBinding, named by project-contract.txt; give project-plan.txt Release MILESTONES with task-refs; register these TASKS.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-22 "report progress status using references/templates/activity-task-report.txt"
+Tag: GRN-T-13
+  endtime: ""
+  state: "in progress"
+  directive: Close line-audit FINDINGS F-13 (plan-file size exception) and F-14 (MODEL rows not in CUE), each by a CHANGE
+    or by a gm deviation with its reason (OWNER GRN-IN-21).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-20
+Tag: GRN-T-14
+  endtime: ""
+  state: "in progress"
+  directive: AUDITOR runs one final LINE-AUDIT ROUND over every AXIS on the governance FILES at the head of PULL REQUEST #4;
+    its FINDINGS go to the holder of GRN-T-10 and GRN-T-11.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-22 "add one more thread and 4 subagents to finish this work faster"
+Tag: GRN-T-15
+  endtime: ""
+  state: "in progress"
+  directive: REVIEWER reviews the control fixes of commit fd26d7b in public/index.html against requirements.cue and acceptance.cue;
+    its FINDINGS go to the holder of GRN-T-10.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-05
+  intent-id: GRN-IN-22 "add one more thread and 4 subagents to finish this work faster"
+Tag: GRN-T-16
+  endtime: ""
+  state: null
+  directive: Give the project, product and system contracts and both MODELS one owner per fact along the gm NORMATIVE CONTENT boundaries;
+    every other FILE links to that owner instead of restating it.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-23 "product/project/system contracts must not duplicate each other"
+Tag: GRN-T-17
+  endtime: ""
+  state: null
+  directive: Route agent bootstrap from AGENTS.md to README.md How To Change for change agents and How To Run for run agents, with
+    references only forward from the entry; test each route with a fresh agent as a FIXTURE INSTRUCTION; LINE-AUDIT the changed FILES.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-23 "bootstrap for change agents must go through how to change section of repo's readme"

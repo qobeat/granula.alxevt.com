@@ -22,6 +22,7 @@ fileBindings: {
 	"TERMINOLOGY": {"document-type": "TERMINOLOGY", path: "docs/contracts/terminology.txt", area: "NORMATIVE", purpose: "GRN TERMS over gm TERMINOLOGY.", consumers: ["every ROLE"], "template-ref": GM + "templates/terminology.txt"}
 	"INVARIANTS": {"document-type": "INVARIANTS", path: GM + "invariants.txt", area: "NORMATIVE", purpose: "Shared gm INVARIANTS; GRN adds AGENTS.md guardrails.", consumers: ["every ROLE"], direction: "OUTBOUND"}
 	"README": {"document-type": "README", path: "README.md", area: "REFERENCES", purpose: "Human entry point.", consumers: ["visitor", "OWNER"], "template-ref": GM + "templates/README.md"}
+	"OWNER-INPUTS": {path: "docs/plans/owner-inputs.txt", area: "BEHAVIOUR", purpose: "OWNER INPUTS that admit GRN work, verbatim, append only.", consumers: ["every ROLE"]}
 	"PROJECT-PLAN": {"document-type": "PROJECT_PLAN", path: "docs/plans/project-plan.txt", area: "BEHAVIOUR", purpose: "Plan.", consumers: ["OWNER", "PM"], "template-ref": GM + "templates/project-plan.txt"}
 	"PROJECT-TASKS": {"document-type": "PROJECT_TASKS", path: "docs/plans/project-tasks.txt", area: "BEHAVIOUR", purpose: "TASKS.", consumers: ["PM", "DEV-LEAD"], "template-ref": GM + "templates/project-tasks.txt"}
 	"PROJECT-WORKS": {"document-type": "PROJECT_WORKS", path: "docs/plans/project-works.txt", area: "BEHAVIOUR", purpose: "WORKS.", consumers: ["DEV-LEAD"], "template-ref": GM + "templates/project-works.txt"}
@@ -38,6 +39,8 @@ configurationValues: {
 	"STAGING HOSTNAME": {value: "granula-stage.alxevt.com", "value-type": "hostname", scope: "STAGING", source: "OWNER GRN-IN-07"}
 	"GEMS MODEL REFERENCE": {value: "qobeat/gm@890cb30a78d57e251972f1100729006010d96778", "value-type": "git revision", scope: "@gm/ references", source: "OWNER GRN-IN-05"}
 	"CUE VERSION": {value: "v0.14.1 or later with cue.mod language v0.14.0 for gm schemas", "value-type": "tool version", scope: "cue vet of docs/records/", source: "OWNER GRN-IN-18"}
+	"REPORT REQUIREMENT RULE": {value: "requirement-slug project-governance gives req-id GM-TPM-INVARIANTS, the file-id of @gm/references/invariants.txt, which governs GRN governance work", "value-type": "RULE text", scope: "activity-task report req-id cells", source: "OWNER GRN-IN-22", "constraint-ref": GM + "templates/activity-task-report.txt SECTION 02"}
+	"REPORT REGULAR RULE": {value: "Mode REGULAR omits only the rows that the TEMPLATE omits; no further TASK is omitted", "value-type": "RULE text", scope: "activity-task report mode REGULAR", source: "OWNER GRN-IN-22", "constraint-ref": GM + "templates/activity-task-report.txt SECTION DEFAULTS"}
 }
 
 dependencies: "GRN-DEP-GM": #DEPENDENCY & {
@@ -49,4 +52,16 @@ dependencies: "GRN-DEP-GM": #DEPENDENCY & {
 baselines: "GRN-BL-1.1": #BASELINE & {
 	"baseline-id": "GRN-BL-1.1", "source-revision": "ad8ae5ff3d0b87619e07948aa80eeea3fac05259", "governing-revision": "product-contract.txt 0.0.2"
 	composition: ["public/", "wrangler.toml", "docs/"], scope: "PRODUCTION version 1.1.0 deployed from main", "acceptance-refs": []
+}
+
+// Report SOURCES of @gm/references/templates/activity-task-report.txt (project-contract.txt SECTION 04 REPORT; OWNER GRN-IN-22).
+activityTaskReportBinding: #ACTIVITY_TASK_REPORT_BINDING & {
+	"time-zone":         "America/New_York"
+	"zone-label":        "ET"
+	"requirement-rule":  "docs/records/project.cue configurationValues REPORT REQUIREMENT RULE"
+	"message-source":    "docs/plans/owner-inputs.txt: the GRN-IN-NN that TASK.intent-id starts with"
+	"assignment-source": "docs/plans/current-tasks.txt SECTION 5 ASSIGNMENTS (governance.cue #CURRENT_TASK_ASSIGNMENT)"
+	"governance-repos":  ["qobeat/gm"]
+	"thread-source":     "the THREAD list of the granula.alxevt.com Claude project, read at render time"
+	"regular-rule":      "docs/records/project.cue configurationValues REPORT REGULAR RULE"
 }

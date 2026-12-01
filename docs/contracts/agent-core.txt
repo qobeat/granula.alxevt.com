@@ -1,9 +1,9 @@
-# file-id: GRN-AGENT-CORE; file-version: 0.0.1; project-id: GRN
+# file-id: GRN-AGENT-CORE; file-version: 0.0.2; project-id: GRN
 # file-purpose: Bind the GRN RULES that every ROLE reads: AUTHORITY, shared ROLE RULES, REPOSITORY WORK, authoring, DELIVERY and TRACE.
 
 ## AUTHORITY
 
-Use README.md for entry and docs/contracts/project-contract.txt for bindings, the owning FILE of each subject, PINNED SOURCES and the GUARDED-AREA VALUE.
+Use docs/contracts/project-contract.txt for bindings, the owning FILE of each subject, PINNED SOURCES and the GUARDED-AREA VALUE.
 Read product-contract.txt, product-acceptance.txt and system-contract.txt in docs/contracts/ before changing BEHAVIOUR.
 Treat existing SOURCE BEHAVIOUR as EVIDENCE, not as AUTHORITY over a later OWNER correction.
 Do not place a new PRODUCT OBLIGATION only in a TEST, a commit message or a PR description.
@@ -36,13 +36,13 @@ Claim github_sync PASS only after fetch establishes a synchronized checkout whos
 Preserve external advancement and unrelated edits. Use one writer per affected FILE.
 Do not force-push `main`, rewrite published history or discard existing DATA.
 Deliver each CHANGE through a PULL REQUEST into `main`; a merge into `main` deploys production (system-contract.txt GRN-ADR-02).
-Before a push that changes a *.cue FILE, run `cue vet -c <gm checkout>/references/schemas/*.cue docs/records/*.cue` with cue v0.14.1 or later
-  (v0.13.2 and earlier reject gm #REVIEW_ROUND) against a checkout of GEMS MODEL REFERENCE; push only on exit 0, else record the CHECK as NOT-RUN.
+Before a push that changes a *.cue FILE, run `cue vet -c <gm checkout>/references/schemas/*.cue docs/records/*.cue` with the CUE VERSION
+  of docs/records/project.cue against a checkout of GEMS MODEL REFERENCE; push only on exit 0, else record the CHECK as NOT-RUN.
 RATIONALE-BASIS: FEASIBLE, NECESSARY (system-contract.txt GRN-ADR-02); SWEBOK:software-configuration-management; ISO/IEC/IEEE 828:2012; AZ-DESPAT:gatekeeper.
 
 ## Authoring and DELIVERY
 
-Use English for NORMATIVE documents; the PRODUCT user interface stays in Russian (product-contract.txt GRN-REQ-06).
+Use English for NORMATIVE documents; the PRODUCT user interface offers Russian and English (requirements.cue GRN-REQ-06 bilingual-ui).
 Report the STAGE actually completed and the remaining IMPLEMENTATION WORK.
 RATIONALE-BASIS: FEASIBLE, NECESSARY (OWNER preference: terms and documents in English); SWEBOK:software-quality; ISO/IEC/IEEE 12207:2017.
 

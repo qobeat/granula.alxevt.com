@@ -6,7 +6,7 @@ Writer: the PM. A derived view: change project-tasks.txt first, then regenerate 
 1. FILE METADATA
 Tag: GRN-CURRENT-TASKS
   file-id: GRN-CURRENT-TASKS
-  file-version: 0.0.3
+  file-version: 0.0.4
   project-id: GRN
   file-purpose: Show the GRN TASKS not yet done or failed, with their holder, blocker and wait time.
   file-type: CURRENT_TASKS
@@ -16,13 +16,13 @@ Tag: GRN-CURRENT-TASKS
 Tag: GRN-CURRENT-VIEW
   view-kind: CURRENT-TASKS
   scope: every project-tasks.txt TASK whose state is null or "in progress"
-  build-ref: product version 1.2.0 candidate (branch claude/project-thread-a7wl21)
-  generated-at: 2026-12-01T09:48:58Z
+  build-ref: product version 1.2.0 candidate (branch claude/project-thread-a7wl21; plans of branch claude/project-thread-c5vxpg)
+  generated-at: 2026-12-01T10:02:37Z
 
 3. SOURCE REVISIONS
 Tag: GRN-CURRENT-SRC-01
   path: docs/plans/project-tasks.txt
-  revision: file-version 0.0.3
+  revision: file-version 0.0.4
 
 4. ROWS
 Common: FailStatusInfo "".
@@ -31,6 +31,14 @@ Tag: GRN-T-07
 Tag: GRN-T-10
   state: "in progress"
 Tag: GRN-T-11
+  state: "in progress"
+Tag: GRN-T-12
+  state: "in progress"
+Tag: GRN-T-13
+  state: "in progress"
+Tag: GRN-T-14
+  state: "in progress"
+Tag: GRN-T-15
   state: "in progress"
 
 5. ASSIGNMENTS
@@ -55,3 +63,31 @@ Tag: GRN-T-11
   wait-time: UNKNOWN
   blocked-by: OWNER
   question: Keep the size exception for project-plan.txt and project-tasks.txt (F-13)?
+Tag: GRN-T-12
+  pr: "-"
+  type: REFLECTION
+  who-work: "PM: not handed off"
+  wait-time: UNKNOWN
+  blocked-by: DEV-LEAD (GRN-T-10)
+  question: Is PULL REQUEST #4 merged into main, so that the plan changes can go into their own PULL REQUEST?
+Tag: GRN-T-13
+  pr: "-"
+  type: SPECIFICATION
+  who-work: "DEVELOPER: GRN-T-13/work-1"
+  wait-time: 00:00:00
+  blocked-by: "-"
+  question: "-"
+Tag: GRN-T-14
+  pr: "#4"
+  type: VERIFICATION
+  who-work: "AUDITOR: GRN-T-14/work-1"
+  wait-time: 00:00:00
+  blocked-by: "-"
+  question: "-"
+Tag: GRN-T-15
+  pr: "#4"
+  type: VERIFICATION
+  who-work: "REVIEWER: GRN-T-15/work-1"
+  wait-time: 00:00:00
+  blocked-by: "-"
+  question: "-"

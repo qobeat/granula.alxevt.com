@@ -1,12 +1,13 @@
 # PROJECT PLAN
 Template: @gm/references/templates/project-plan.txt; records per @gm/references/schemas/project-plan.cue.
 Record convention: Tag is the record id. A Common line gives the mandatory field values shared by every record of its section.
+In a table section each row is one record; its first column is the record id.
 TASK state stays in project-tasks.txt; this file plans those tasks and copies no state.
 
 1. FILE METADATA
 Tag: GRN-PROJECT-PLAN
   file-id: GRN-PROJECT-PLAN
-  file-version: 0.0.1
+  file-version: 0.0.2
   project-id: GRN
   file-purpose: Plan the GRN work through phases, allocations, dependencies and milestones.
   file-type: PROJECT_PLAN
@@ -18,60 +19,118 @@ Tag: GRN-PROJECT-PLAN
 Tag: GRN-PLAN-01
   plan-id: GRN-PLAN-01
   project-id: GRN
-  scope: Deliver GRN-O1 to GRN-O3 as product version 1.0.0.
+  scope: Deliver GRN-O1 to GRN-O3 as product versions 1.0.0, 1.1.0 and 1.2.0.
   baseline-ref: granula-site-pack.zip (project-contract.txt INITIAL IMPLEMENTATION SOURCE)
-  target-ref: product-contract.txt PROJECT target
-  phase-refs: GRN-PH-1; GRN-PH-2
-  milestone-refs: GRN-M-1; GRN-M-2
-  source-refs: OWNER GRN-IN-01 to GRN-IN-03
+  target-ref: product-contract.txt SECTION 02 PROJECT target
+  phase-refs: GRN-PH-1; GRN-PH-2; GRN-PH-3; GRN-PH-4
+  milestone-refs: GRN-M-1; GRN-M-2; GRN-M-3; GRN-M-4
+  allocation-refs: GRN-PA-01 to GRN-PA-17
+  dependency-refs: GRN-PD-01; GRN-PD-02; GRN-PD-03
+  source-refs: OWNER GRN-IN-01 to GRN-IN-03, GRN-IN-07, GRN-IN-08, GRN-IN-19, GRN-IN-20, GRN-IN-22, GRN-IN-23
 
 3. PHASES
-Common: plan-ref GRN-PLAN-01.
+Common: plan-ref GRN-PLAN-01. task-refs is derived from ALLOCATIONS and milestone-refs from MILESTONES.
 Tag: GRN-PH-1
   name: Repository
   sequence: 1
   purpose: Put the SITE, deployment configuration and governance into qobeat/granula.alxevt.com through a PULL REQUEST.
-  task-refs: GRN-T-01 to GRN-T-04
+  engineering-process: IMPLEMENTATION
+  entry-criteria-refs: OWNER GRN-IN-01 (granula-site-pack.zip received)
   exit-criteria-refs: GRN-M-1
+  task-refs: GRN-T-01; GRN-T-02; GRN-T-03; GRN-T-04
+  milestone-refs: GRN-M-1
 Tag: GRN-PH-2
-  name: Production
+  name: Production 1.0.0
   sequence: 2
-  purpose: Serve the SITE at the HOSTNAME from main and validate it.
-  task-refs: GRN-T-05 to GRN-T-07
+  purpose: Serve the SITE at the HOSTNAME from main.
+  engineering-process: DELIVERY
   entry-criteria-refs: GRN-M-1
   exit-criteria-refs: GRN-M-2
+  task-refs: GRN-T-05; GRN-T-06
+  milestone-refs: GRN-M-2
+Tag: GRN-PH-3
+  name: Release 1.1.0
+  sequence: 3
+  purpose: Deliver the 1.1.0 palettes, measured AVALANCHES, English UI, camera and pause fixes through staging.
+  entry-criteria-refs: GRN-M-2
+  exit-criteria-refs: GRN-M-3
+  task-refs: GRN-T-08; GRN-T-09
+  milestone-refs: GRN-M-3
+Tag: GRN-PH-4
+  name: Release 1.2.0
+  sequence: 4
+  purpose: Deliver one singular REQUIREMENT and FIXTURE criterion per control, the control fixes and the audited governance FILES.
+  entry-criteria-refs: GRN-M-3
+  exit-criteria-refs: GRN-M-4
+  task-refs: GRN-T-07; GRN-T-10; GRN-T-11; GRN-T-12; GRN-T-13; GRN-T-14; GRN-T-15; GRN-T-16; GRN-T-17
+  milestone-refs: GRN-M-4
 
 4. ALLOCATIONS
-Common: plan-ref GRN-PLAN-01; resource-refs []; source-ref project-tasks.txt task directive. Times are not planned.
-Tag: GRN-PA-01
-  task-ref: GRN-T-01 to GRN-T-03
-  phase-ref: GRN-PH-1
-  actor-ref: DEVELOPER
-Tag: GRN-PA-02
-  task-ref: GRN-T-04, GRN-T-06
-  actor-ref: DEV-LEAD
-Tag: GRN-PA-03
-  task-ref: GRN-T-05
-  phase-ref: GRN-PH-2
-  actor-ref: DEV-LEAD
-Tag: GRN-PA-04
-  task-ref: GRN-T-07
-  phase-ref: GRN-PH-2
-  actor-ref: OWNER
+Common: plan-ref GRN-PLAN-01; resource-refs []; source-ref: the intent-id of the TASK in project-tasks.txt. Times are not planned.
+| allocation-id | task-ref | phase-ref | actor-ref |
+|---|---|---|---|
+| GRN-PA-01 | GRN-T-01 | GRN-PH-1 | DEVELOPER |
+| GRN-PA-02 | GRN-T-02 | GRN-PH-1 | DEVELOPER |
+| GRN-PA-03 | GRN-T-03 | GRN-PH-1 | DEVELOPER |
+| GRN-PA-04 | GRN-T-04 | GRN-PH-1 | DEV-LEAD |
+| GRN-PA-05 | GRN-T-05 | GRN-PH-2 | DEV-LEAD |
+| GRN-PA-06 | GRN-T-06 | GRN-PH-2 | DEV-LEAD |
+| GRN-PA-07 | GRN-T-07 | GRN-PH-4 | OWNER |
+| GRN-PA-08 | GRN-T-08 | GRN-PH-3 | DEV-LEAD |
+| GRN-PA-09 | GRN-T-09 | GRN-PH-3 | DEVELOPER |
+| GRN-PA-10 | GRN-T-10 | GRN-PH-4 | DEV-LEAD |
+| GRN-PA-11 | GRN-T-11 | GRN-PH-4 | ARCHITECT |
+| GRN-PA-12 | GRN-T-12 | GRN-PH-4 | PM |
+| GRN-PA-13 | GRN-T-13 | GRN-PH-4 | DEVELOPER |
+| GRN-PA-14 | GRN-T-14 | GRN-PH-4 | AUDITOR |
+| GRN-PA-15 | GRN-T-15 | GRN-PH-4 | REVIEWER |
+| GRN-PA-16 | GRN-T-16 | GRN-PH-4 | ARCHITECT |
+| GRN-PA-17 | GRN-T-17 | GRN-PH-4 | ARCHITECT |
 
 5. DEPENDENCIES
+Common: plan-ref GRN-PLAN-01.
 Tag: GRN-PD-01
-  from: GRN-T-05
-  to: GRN-M-1
-  reason: Workers Builds reads wrangler.toml from main (DEPLOY RUNBOOK preconditions).
+  predecessor-task-ref: GRN-T-02
+  successor-task-ref: GRN-T-05
+  required-outcome-ref: wrangler.toml on main (Workers Builds reads it there; DEPLOY RUNBOOK preconditions)
+  condition-ref: GRN-M-1
 Tag: GRN-PD-02
-  from: GRN-T-06
-  to: GRN-T-05
+  predecessor-task-ref: GRN-T-05
+  successor-task-ref: GRN-T-06
+  required-outcome-ref: Workers Builds build of main
+  condition-ref: GRN-C07 PASS (trace.json#grn_prod_build)
+Tag: GRN-PD-03
+  predecessor-task-ref: GRN-T-10
+  successor-task-ref: GRN-T-07
+  required-outcome-ref: product 1.2.0 served at the HOSTNAME
+  condition-ref: acceptance.cue GRN-AC-07 and GRN-AC-08 PASS in checks.cue
 
 6. MILESTONES
+Common: plan-ref GRN-PLAN-01. A milestone named "Release <version>" gives the semver of its TASKS in the activity-task report.
 Tag: GRN-M-1
+  phase-ref: GRN-PH-1
   name: First PULL REQUEST merged into main
+  expected-outcome: main holds the SITE, wrangler.toml and the governance FILES.
   criteria-refs: GRN-C01 to GRN-C05 PASS on its head commit
+  task-refs: GRN-T-01; GRN-T-02; GRN-T-03; GRN-T-04
+  decision-ref: trace.json#grn_merge_pr1
 Tag: GRN-M-2
-  name: Production 1.0.0
-  criteria-refs: GRN-C06, GRN-C07 PASS; GRN-VAL-C01 recorded
+  phase-ref: GRN-PH-2
+  name: Release 1.0.0
+  expected-outcome: Product 1.0.0 served at granula.alxevt.com from main.
+  criteria-refs: GRN-C06, GRN-C07 PASS
+  task-refs: GRN-T-01; GRN-T-02; GRN-T-03; GRN-T-04; GRN-T-05; GRN-T-06
+  decision-ref: docs/records/lifecycle.cue GRN-LR-02
+Tag: GRN-M-3
+  phase-ref: GRN-PH-3
+  name: Release 1.1.0
+  expected-outcome: Product 1.1.0 served from main after review on granula-stage.alxevt.com.
+  criteria-refs: GRN-T-09/work-1 PASS (GRN-C01 to GRN-C05, product-acceptance.txt 0.0.2)
+  task-refs: GRN-T-08; GRN-T-09
+  decision-ref: docs/records/lifecycle.cue GRN-LR-05
+Tag: GRN-M-4
+  phase-ref: GRN-PH-4
+  name: Release 1.2.0
+  expected-outcome: Product 1.2.0 served from main with every control criterion PASS and the audited governance FILES.
+  criteria-refs: acceptance.cue GRN-AC-01 to GRN-AC-26 PASS in checks.cue; GRN-VAL-AC01 recorded in validations.cue
+  task-refs: GRN-T-07; GRN-T-10; GRN-T-11; GRN-T-12; GRN-T-13; GRN-T-14; GRN-T-15; GRN-T-16; GRN-T-17

@@ -6,7 +6,7 @@ FailStatusInfo is nonempty only for FAIL. Writer: the DEV-LEAD (AGENTS.md Roles)
 1. FILE METADATA
 Tag: GRN-PROJECT-WORKS
   file-id: GRN-PROJECT-WORKS
-  file-version: 0.0.2
+  file-version: 0.0.3
   project-id: GRN
   file-purpose: Own the GRN WORK records, their directives, criteria and status.
   file-type: PROJECT_WORKS
@@ -44,4 +44,28 @@ Tag: GRN-T-10/work-1
   verification-directive: docs/records/acceptance.cue GRN-AC-01 to GRN-AC-26 except GRN-AC-07, GRN-AC-08
   criteria: docs/records/acceptance.cue revision 0.0.3
   status: PASS
+  FailStatusInfo: ""
+Tag: GRN-T-13/work-1
+  work-id: GRN-T-13/work-1
+  task-id: GRN-T-13
+  execution-directive: docs/plans/project-tasks.txt GRN-T-13 directive; two DEVELOPER SUBAGENTS, one per MODEL FILE
+  verification-directive: cue vet -c of docs/records/ with @gm/references/schemas/; lines <= 230 characters and FILE <= 8000 bytes
+  criteria: @gm/references/invariants.txt NORMATIVE CONTENT and CONFIGURATION-VALUES limits
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-14/work-1
+  work-id: GRN-T-14/work-1
+  task-id: GRN-T-14
+  execution-directive: docs/plans/project-tasks.txt GRN-T-14 directive
+  verification-directive: @gm/references/invariants.txt LINE-AUDIT, last ROUND over every AXIS
+  criteria: @gm/references/invariants.txt CONFIGURATION-VALUES LINE-AUDIT AXES 1 to 6
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-15/work-1
+  work-id: GRN-T-15/work-1
+  task-id: GRN-T-15
+  execution-directive: docs/plans/project-tasks.txt GRN-T-15 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-02, GRN-AC-03, GRN-AC-22 and the criteria of every input path the diff touches
+  criteria: docs/records/requirements.cue revision 0.0.3
+  status: null
   FailStatusInfo: ""
