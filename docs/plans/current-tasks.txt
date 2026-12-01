@@ -1,35 +1,35 @@
 # CURRENT TASKS
 Template: @gm/references/templates/current-tasks.txt; records per @gm/references/schemas/current-tasks.cue.
-Record convention: Tag is the record id; in section 5 Tag is the task-id of the row it extends (docs/records/governance.cue #CURRENT_TASK_ASSIGNMENT).
+Record convention: Tag is the record id; in SECTION 05 Tag is the task-id of the row it extends (docs/records/governance.cue #CURRENT_TASK_ASSIGNMENT).
 Writer: the PM. A derived view: change project-tasks.txt first, then regenerate this file. A row grants no dispatch authority.
 
-1. FILE METADATA
+SECTION 01: FILE METADATA
 Tag: GRN-CURRENT-TASKS
   file-id: GRN-CURRENT-TASKS
-  file-version: 0.0.3
+  file-version: 0.0.4
   project-id: GRN
   file-purpose: Show the GRN TASKS not yet done or failed, with their holder, blocker and wait time.
   file-type: CURRENT_TASKS
   normative-sources: docs/plans/project-tasks.txt; docs/plans/project-works.txt; docs/records/governance.cue
 
-2. VIEW
+SECTION 02: VIEW
 Tag: GRN-CURRENT-VIEW
   view-kind: CURRENT-TASKS
   scope: every project-tasks.txt TASK whose state is null or "in progress"
-  build-ref: product version 1.2.0 on main 28a740f
-  generated-at: 2026-12-01T10:13:41Z
+  build-ref: product version 1.2.0 on main cd3f10f; plans of branch claude/project-thread-c5vxpg
+  generated-at: 2026-12-01T11:00:16Z
 
-3. SOURCE REVISIONS
+SECTION 03: SOURCE REVISIONS
 Tag: GRN-CURRENT-SRC-01
   path: docs/plans/project-tasks.txt
-  revision: file-version 0.0.3
+  revision: file-version 0.0.4
 
-4. ROWS
+SECTION 04: ROWS
 Common: FailStatusInfo "".
 Tag: GRN-T-07
   state: null
 
-5. ASSIGNMENTS
+SECTION 05: ASSIGNMENTS
 Tag: GRN-T-07
   pr: "-"
   type: VALIDATION

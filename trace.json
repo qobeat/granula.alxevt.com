@@ -401,6 +401,104 @@
    "status": "PASS",
    "fail-state-info": "",
    "time-source": "GitHub merged_at and check run completed_at"
+  },
+  {
+   "id": "grn_report_binding",
+   "start": "2026-12-01T10:08:28Z",
+   "type": "FILE",
+   "actor": "PM",
+   "action": "Bound the activity-task report SOURCES in project.cue activityTaskReportBinding; rewrote project-plan.txt to the gm schema with Release MILESTONES; added ACT-06 project-governance and GRN-T-12 to GRN-T-17; moved OWNER INPUTS to docs/plans/owner-inputs.txt.",
+   "criterion": "@gm/references/templates/activity-task-report.txt SOURCE BASIS",
+   "result": "Preliminary report rendered to the project files (activity-task-report-2026-12-01.txt); plan records converted to CUE vetted with exit 0.",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "report file modification time"
+  },
+  {
+   "id": "grn_audit_final",
+   "start": "2026-12-01T10:10:00Z",
+   "type": "CHECK",
+   "actor": "AUDITOR",
+   "action": "Final LINE-AUDIT ROUND over every AXIS of the governance FILES at PR #4 head 113cbcd (GRN-T-14), by an independent SUBAGENT.",
+   "criterion": "@gm/references/invariants.txt LINE-AUDIT AXES 1 to 6",
+   "result": "FAIL on all 6 AXES: 31 FINDINGS F-18 to F-48 and gm fitness notes G1 to G10; resolution: fixed in GRN-T-16, GRN-T-17, GRN-T-18 (this PULL REQUEST).",
+   "status": "FAIL",
+   "fail-state-info": "Resolved: see grn_dedup and grn_bootstrap_checks.",
+   "time-source": "audit file modification time"
+  },
+  {
+   "id": "grn_gm_pr1",
+   "start": "2026-12-01T10:12:10Z",
+   "type": "DECISION",
+   "actor": "ARCHITECT",
+   "action": "Opened qobeat/gm PR #1 (one-way bootstrap through README How To Run and How To Change; report repo column 32) and squash-merged it at 10:24:25Z as 0721fc0 (OWNER GRN-IN-17, GRN-IN-23); moved the GEMS MODEL REFERENCE to 0721fc0.",
+   "criterion": "OWNER GRN-IN-23 (fix gm where the fix belongs there)",
+   "result": "gm main 0721fc0; cue vet -c of docs/records/ against its schemas exit 0.",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "GitHub created_at and merge response"
+  },
+  {
+   "id": "grn_review_fd26d7b",
+   "start": "2026-12-01T10:16:43Z",
+   "type": "CHECK",
+   "actor": "REVIEWER",
+   "action": "Reviewed the control fixes of fd26d7b in public/index.html in headless Chromium (GRN-T-15).",
+   "criterion": "requirements.cue GRN-REQ-02, 10 to 14, 22; acceptance.cue GRN-AC-02, 03, 22",
+   "result": "4 defects CONFIRMED: G during BLITZ always queues +4; Space during a hold or drag pour is undone; drop menu shows the BLITZ amount; test hook called read-only. GRN-AC-02, 03, 10, 18, 22 PASS.",
+   "status": "FAIL",
+   "fail-state-info": "Resolved by GRN-T-18 (grn_review_fixes).",
+   "time-source": "SUBAGENT report time"
+  },
+  {
+   "id": "grn_dedup",
+   "start": "2026-12-01T10:28:52Z",
+   "type": "FILE",
+   "actor": "ARCHITECT",
+   "action": "One owner per fact across the contracts, models and records (GRN-T-16) by two ARCHITECT SUBAGENTS and the integrator; closed F-18 to F-28, F-31, F-33 to F-48 except F-29 (closed by PR #5); lifecycle.cue GRN-LR-08 PROPOSED.",
+   "criterion": "@gm/references/invariants.txt DEDUPLICATION, LEXICAL, CONSISTENCY, COMPLETENESS",
+   "result": "cue vet -c exit 0 against gm 0721fc0; no TXT line over 230 characters; every contract under 8000 bytes.",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "session clock at integration"
+  },
+  {
+   "id": "grn_bootstrap_checks",
+   "start": "2026-12-01T10:49:25Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "Ran project-model.txt GRN-PMC-03 (reference graph) on the candidate after the second LINE-AUDIT ROUND; GRN-PMC-04 and GRN-PMC-05 ran at 10:24Z with fresh SUBAGENTS starting from CLAUDE.md, one per route.",
+   "criterion": "project-model.txt GRN-PINV-03",
+   "result": "GRN-PMC-03 PASS: 0 back-links outside the GRN-PINV-03 exceptions, 0 cycles among the start FILES (first run missed 2 project.cue dependency hits, found by the AUDITOR). GRN-PMC-04 PASS: CLAUDE.md, AGENTS.md, README 02, acceptance.cue, index.html; GRN-AC-02 PASS. GRN-PMC-05 PASS: 13 FILES, no loop.",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "session clock"
+  },
+  {
+   "id": "grn_audit_round2",
+   "start": "2026-12-01T10:39:48Z",
+   "type": "CHECK",
+   "actor": "AUDITOR",
+   "action": "Second LINE-AUDIT ROUND over every AXIS of the FILES changed by candidate 76f470d (GUARDED-AREA CHANGE before publishing), by an independent SUBAGENT.",
+   "criterion": "@gm/references/invariants.txt LINE-AUDIT AXES 1 to 6",
+   "result": "FAIL: 25 FINDINGS (record revisions, staging step, BLITZ restore rule, sentence length, single owners, GUARDED-WORDS). All 25 fixed in the next commit; cue vet exit 0; sentence check 0 over 230 characters.",
+   "status": "FAIL",
+   "fail-state-info": "Resolved by the CHANGES recorded in grn_dedup.",
+   "time-source": "audit scratch file modification time"
+  },
+  {
+   "id": "grn_review_fixes",
+   "start": "2026-12-01T10:35:15Z",
+   "type": "CHECK",
+   "actor": "V&V",
+   "action": "DEVELOPER fixed the 4 GRN-T-15 defects in public/index.html (GRN-T-18); an independent V&V SUBAGENT ran GRN-AC-02, 03, 10 to 14, 22 and 26 on candidate 76f470d in headless Chromium with SwiftShader WebGL2 (GRN-AC-13, 14, 22 in their revised text).",
+   "criterion": "docs/records/acceptance.cue expected-result of each listed criterion",
+   "inputs": "public/index.html?test&lang=en at 76f470d (public/ equal at 33fe978 and the PULL REQUEST head)",
+   "output": "AC-02 PASS; AC-03 PASS; AC-10 PASS; AC-11 PASS; AC-12 PASS; AC-13 PASS; AC-14 PASS; AC-22 PASS; AC-26 PASS; 0 page errors",
+   "result": "9 of 9 PASS; one #CHECK_RESULT each in docs/records/checks.cue (run-2). Staging build of the same tree (staging a47d2a1) succeeded at 10:31:51Z; GRN-AC-02 at the STAGING HOSTNAME NOT-RUN: the cloud proxy blocks *.alxevt.com.",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "observed-at of the first and last criterion, V&V report"
   }
  ]
 }

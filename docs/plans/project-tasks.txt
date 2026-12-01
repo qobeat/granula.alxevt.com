@@ -4,19 +4,18 @@ Record convention: Tag is the record id. A Common line gives the mandatory field
 Records follow @gm/references/schemas/project-tasks.cue: state is null | "in progress" | done | failed, with FailStatusInfo nonempty only for failed.
 Terminal tasks stay registered. current-tasks.txt is the derived view of the TASKS not yet done or failed.
 
-1. FILE METADATA
+SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-TASKS
   file-id: GRN-PROJECT-TASKS
-  file-version: 0.0.3
+  file-version: 0.0.4
   project-id: GRN
   file-purpose: Own all GRN activities and tasks, open and terminal.
   file-type: PROJECT_TASKS
   normative-sources: product-contract.txt; system-contract.txt
-  lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
 
-2. ACTIVITIES
-Common: project-slug grn. requirement-slug is a product-contract.txt REQUIREMENT slug. One ACTIVITY per requirement group.
+SECTION 02: ACTIVITIES
+Common: project-slug grn. requirement-slug is a product-contract.txt REQUIREMENT slug, or project-governance, which
+  project.cue activityTaskReportBinding requirement-rule resolves. One ACTIVITY per requirement group.
 Tag: ACT-01
   requirement-slug: sandpile-simulation
 Tag: ACT-02
@@ -27,9 +26,12 @@ Tag: ACT-04
   requirement-slug: avalanche-xp
 Tag: ACT-05
   requirement-slug: tap-drop
+Tag: ACT-06
+  requirement-slug: project-governance
 
-3. TASKS
-Common: session-id and thread-id: the "Finish granula.alxevt.com website" THREAD of the granula.alxevt.com project. Empty values are "".
+SECTION 03: TASKS
+Common: session-id and thread-id: the granula.alxevt.com project THREAD that owner-inputs.txt names as the source
+  of the intent-id. Empty values are "".
 Tag: GRN-T-01
   endtime: 2026-12-01
   state: done
@@ -54,7 +56,7 @@ Tag: GRN-T-03
   actual-outcome: AGENTS.md, CLAUDE.md, docs/contracts/, docs/plans/, docs/records/ in the first PULL REQUEST; the references/ copies were
     removed in the same PULL REQUEST (OWNER GRN-IN-05, trace.json#grn_gm_by_reference).
   FailStatusInfo: ""
-  activity-id: ACT-01
+  activity-id: ACT-06
   intent-id: GRN-IN-03 "copy governance model from gcm but without messages"
 Tag: GRN-T-04
   endtime: 2026-12-01
@@ -108,7 +110,7 @@ Tag: GRN-T-09
 Tag: GRN-T-10
   endtime: 2026-12-01T10:13:01Z
   state: done
-  directive: Product version 1.2.0: one singular REQUIREMENT and one FIXTURE criterion per control (requirements.cue, acceptance.cue);
+  directive: Product version 1.2.0: one SINGULAR REQUIREMENT and one FIXTURE criterion per control (requirements.cue, acceptance.cue);
     run every criterion in a browser, fix each failure, record checks.cue; deliver via staging and a PULL REQUEST (OWNER GRN-IN-19, GRN-IN-20).
   actual-outcome: PR #4 merged as 28a740f; GRN-AC-01 to GRN-AC-26 PASS (checks.cue run-1); prod build success (trace.json#grn_prod_check_pr4).
   FailStatusInfo: ""
@@ -118,7 +120,69 @@ Tag: GRN-T-11
   endtime: 2026-12-01T10:12:22Z
   state: done
   directive: LINE-AUDIT of the project, product and system files gm requires against qobeat/gm@890cb30; fix every FINDING in scope (OWNER GRN-IN-20).
-  actual-outcome: 17 FINDINGS, 15 closed in PR #4 (trace.json#grn_line_audit); F-13, F-14 and the final round F-18 to F-48 moved to the second THREAD's TASKS.
+  actual-outcome: 17 FINDINGS, 15 closed in PR #4 (trace.json#grn_line_audit); F-13, F-14 and the last ROUND F-18 to F-48 moved to the second THREAD's TASKS.
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-20
+Tag: GRN-T-12
+  endtime: 2026-12-01T11:00:16Z
+  state: done
+  directive: Render the activity-task report of @gm/references/templates/activity-task-report.txt for GRN: bind its SOURCES in project.cue
+    activityTaskReportBinding, named by project-contract.txt; give project-plan.txt Release MILESTONES with task-refs; register these TASKS.
+  actual-outcome: project.cue activityTaskReportBinding and Release MILESTONES; report rendered from these records (project files activity-task-report-2026-12-01-final.txt).
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-22 "report progress status using references/templates/activity-task-report.txt"
+Tag: GRN-T-13
+  endtime: 2026-12-01T10:28:52Z
+  state: done
+  directive: Close line-audit FINDINGS F-13 (plan-file size exception) and F-14 (MODEL rows not in CUE), each by a CHANGE
+    or by a gm deviation with its reason (OWNER GRN-IN-21).
+  actual-outcome: F-13 and F-14 closed as stated GM ADAPTATIONS in project-contract.txt SECTION 04; the CUE MODEL drafts were not merged.
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-20
+Tag: GRN-T-14
+  endtime: 2026-12-01T10:10:00Z
+  state: done
+  directive: AUDITOR runs the last LINE-AUDIT ROUND over every AXIS on the governance FILES at the head of PULL REQUEST #4;
+    its FINDINGS go to the holder of GRN-T-10 and GRN-T-11.
+  actual-outcome: 31 FINDINGS F-18 to F-48 and gm fitness notes G1 to G10 (trace.json#grn_audit_final); fixed in GRN-T-16, GRN-T-17, GRN-T-18.
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-22 "add one more thread and 4 subagents to finish this work faster"
+Tag: GRN-T-15
+  endtime: 2026-12-01T10:16:43Z
+  state: done
+  directive: REVIEWER reviews the control fixes of commit fd26d7b in public/index.html against requirements.cue and acceptance.cue;
+    its FINDINGS go to the holder of GRN-T-10.
+  actual-outcome: 4 defects CONFIRMED in fd26d7b: G in BLITZ, pause during a pour, drop menu in BLITZ, test hook wording (trace.json#grn_review_fd26d7b); fixed in GRN-T-18.
   FailStatusInfo: ""
   activity-id: ACT-05
-  intent-id: GRN-IN-20
+  intent-id: GRN-IN-22 "add one more thread and 4 subagents to finish this work faster"
+Tag: GRN-T-16
+  endtime: 2026-12-01T11:00:16Z
+  state: done
+  directive: Give the project, product and system contracts and both MODELS one owner per fact along the gm NORMATIVE CONTENT boundaries;
+    every other FILE links to that owner instead of restating it.
+  actual-outcome: One owner per fact; FINDINGS F-18 to F-48 and the 25 of the second ROUND fixed (trace.json#grn_dedup, #grn_audit_round2); cue vet exit 0.
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-23 "product/project/system contracts must not duplicate each other"
+Tag: GRN-T-17
+  endtime: 2026-12-01T11:00:16Z
+  state: done
+  directive: Route agent bootstrap from AGENTS.md to README.md How To Change for change agents and How To Run for run agents, with
+    references only forward from the entry; test each route with a fresh agent as a FIXTURE INSTRUCTION; LINE-AUDIT the changed FILES.
+  actual-outcome: AGENTS.md routes to README How To Run or How To Change; GRN-PMC-03 to GRN-PMC-05 PASS (trace.json#grn_bootstrap_checks); gm PR #1 merged.
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-23 "bootstrap for change agents must go through how to change section of repo's readme"
+Tag: GRN-T-18
+  endtime: 2026-12-01T11:00:16Z
+  state: done
+  directive: DEVELOPER fixes the 4 defects GRN-T-15 confirmed in public/index.html; re-run GRN-AC-02, 03, 10 to 14, 22 and 26 on the candidate.
+  actual-outcome: 4 defects fixed; GRN-AC-02, 03, 10 to 14, 22, 26 PASS on 76f470d (checks.cue run-2, trace.json#grn_review_fixes).
+  FailStatusInfo: ""
+  activity-id: ACT-05
+  intent-id: GRN-IN-19

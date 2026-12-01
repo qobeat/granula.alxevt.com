@@ -1,18 +1,18 @@
 # PROJECT WORKS
 Template: @gm/references/templates/project-works.txt; WORK records per @gm/references/schemas/project-works.cue.
 Record convention: Tag is the work-id: <task-id>/work-<1 + count of the TASK's reopens>. status is null until a terminal PASS or FAIL;
-FailStatusInfo is nonempty only for FAIL. Writer: the DEV-LEAD (AGENTS.md Roles).
+FailStatusInfo is nonempty only for FAIL. Writer: the DEV-LEAD (agent-core.txt ROLES).
 
-1. FILE METADATA
+SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-WORKS
   file-id: GRN-PROJECT-WORKS
-  file-version: 0.0.2
+  file-version: 0.0.3
   project-id: GRN
   file-purpose: Own the GRN WORK records, their directives, criteria and status.
   file-type: PROJECT_WORKS
   normative-sources: docs/plans/project-tasks.txt
 
-2. WORK REGISTRY
+SECTION 02: WORK REGISTRY
 Tag: GRN-T-04/work-1
   work-id: GRN-T-04/work-1
   task-id: GRN-T-04
@@ -43,5 +43,53 @@ Tag: GRN-T-10/work-1
   execution-directive: docs/plans/project-tasks.txt GRN-T-10 directive
   verification-directive: docs/records/acceptance.cue GRN-AC-01 to GRN-AC-26 except GRN-AC-07, GRN-AC-08
   criteria: docs/records/acceptance.cue revision 0.0.3
+  status: PASS
+  FailStatusInfo: ""
+Tag: GRN-T-13/work-1
+  work-id: GRN-T-13/work-1
+  task-id: GRN-T-13
+  execution-directive: docs/plans/project-tasks.txt GRN-T-13 directive; two DEVELOPER SUBAGENTS, one per MODEL FILE
+  verification-directive: cue vet -c of docs/records/ with @gm/references/schemas/; lines <= 230 characters and FILE <= 8000 bytes
+  criteria: @gm/references/invariants.txt NORMATIVE CONTENT and CONFIGURATION-VALUES limits
+  status: PASS
+  FailStatusInfo: ""
+Tag: GRN-T-14/work-1
+  work-id: GRN-T-14/work-1
+  task-id: GRN-T-14
+  execution-directive: docs/plans/project-tasks.txt GRN-T-14 directive
+  verification-directive: @gm/references/invariants.txt LINE-AUDIT, last ROUND over every AXIS
+  criteria: a FINDINGS report over LINE-AUDIT AXES 1 to 6 delivered to the holders of GRN-T-16 to GRN-T-18 (trace.json#grn_audit_final)
+  status: PASS
+  FailStatusInfo: ""
+Tag: GRN-T-15/work-1
+  work-id: GRN-T-15/work-1
+  task-id: GRN-T-15
+  execution-directive: docs/plans/project-tasks.txt GRN-T-15 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-02, GRN-AC-03, GRN-AC-22 and the criteria of every input path the diff touches
+  criteria: a FINDINGS report with reproduced EVIDENCE delivered to the holder of GRN-T-18 (trace.json#grn_review_fd26d7b)
+  status: PASS
+  FailStatusInfo: ""
+Tag: GRN-T-16/work-1
+  work-id: GRN-T-16/work-1
+  task-id: GRN-T-16
+  execution-directive: docs/plans/project-tasks.txt GRN-T-16 directive; two ARCHITECT SUBAGENTS on disjoint FILE sets
+  verification-directive: cue vet -c of docs/records/; FINDINGS F-19 to F-28, F-31, F-33, F-34, F-41, F-45, F-47 re-checked in the last LINE-AUDIT ROUND
+  criteria: @gm/references/invariants.txt LINE-AUDIT AXES DEDUPLICATION and LEXICAL
+  status: PASS
+  FailStatusInfo: ""
+Tag: GRN-T-17/work-1
+  work-id: GRN-T-17/work-1
+  task-id: GRN-T-17
+  execution-directive: docs/plans/project-tasks.txt GRN-T-17 directive
+  verification-directive: project-model.txt GRN-PMC-03, GRN-PMC-04, GRN-PMC-05
+  criteria: project-model.txt GRN-PINV-03
+  status: PASS
+  FailStatusInfo: ""
+Tag: GRN-T-18/work-1
+  work-id: GRN-T-18/work-1
+  task-id: GRN-T-18
+  execution-directive: docs/plans/project-tasks.txt GRN-T-18 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-02, GRN-AC-03, GRN-AC-10 to GRN-AC-14, GRN-AC-22, GRN-AC-26 on the candidate
+  criteria: docs/records/acceptance.cue expected-result of each listed criterion
   status: PASS
   FailStatusInfo: ""

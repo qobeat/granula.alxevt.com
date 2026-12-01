@@ -1,38 +1,34 @@
 # SYSTEM COMPONENTS
 Template: @gm/references/templates/system-components.txt. Records: docs/records/system.cue, vetted with cue against @gm/references/schemas/.
-Requirement statements stay in docs/records/requirements.cue; this file indexes components, specs, interfaces and data contracts.
+Each section indexes its records by id, record type and revision; system.cue owns their text, requirements.cue the REQUIREMENT statements.
 
 SECTION 01: FILE METADATA
   file-id: GRN-SYSTEM-COMPONENTS
-  file-version: 0.0.2
+  file-version: 0.0.3
   project-id: GRN
   file-purpose: Own GRN component identities and their specifications, interfaces, data contracts and implementation locations.
   file-type: SYSTEM_COMPONENTS
   normative-sources: system-contract.txt; product-contract.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-06
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-08
 
 SECTION 02: SCOPE
-GRN-SCOPE-COMPONENTS: decompose GRN-DESIGN-01 into bounded components.
-  in-scope: public/, wrangler.toml, the Cloudflare RESOURCES of project-contract.txt DEPLOYMENT. out-of-scope: visitor browsers.
+GRN-SCOPE-COMPONENTS (system.cue scopes, gm #SCOPE_DESCRIPTION): the decomposition boundary of GRN-DESIGN-01.
 
 SECTION 03: COMPONENTS
-system.cue components (gm #COMPONENT), design-ref GRN-DESIGN-01:
-GRN-COMP-01 Simulator page (public/index.html): shaders, input, menus, PRESETS, GAME LAYER, i18n, synth.
-GRN-COMP-02 Static asset set (public/): pages, robots.txt and _headers.
-GRN-COMP-03 Worker and deployment (wrangler.toml): WORKERS, triggers and custom domains.
+system.cue components (gm #COMPONENT, revision 0.0.2), design-ref GRN-DESIGN-01:
+GRN-COMP-01 Simulator page. GRN-COMP-02 Static asset set. GRN-COMP-03 Worker and deployment.
 
 SECTION 04: SPECIFICATIONS
-system.cue specs (gm #COMPONENT_SPEC): GRN-SPEC-01 for GRN-COMP-01 (GRN-REQ-01 to 06, 09 to 26; cases GRN-AC-NN);
-GRN-SPEC-02 for GRN-COMP-02 (GRN-REQ-07); GRN-SPEC-03 for GRN-COMP-03 (GRN-REQ-07, GRN-REQ-08).
+system.cue specs (gm #COMPONENT_SPEC, revision 0.0.2), one per component:
+GRN-SPEC-01 for GRN-COMP-01. GRN-SPEC-02 for GRN-COMP-02. GRN-SPEC-03 for GRN-COMP-03.
 
 SECTION 05: INTERFACES
-system.cue interfaces (gm #INTERFACE): GRN-IF-01 Visitor controls (INBOUND to GRN-COMP-01);
-GRN-IF-02 Static HTTP delivery (OUTBOUND from GRN-COMP-03); GRN-IF-03 Acceptance observation hook ?test (OUTBOUND from GRN-COMP-01).
+system.cue interfaces (gm #INTERFACE, revision 0.0.1):
+GRN-IF-01 Visitor controls. GRN-IF-02 Static HTTP delivery. GRN-IF-03 Acceptance observation hook.
 
 SECTION 06: DATA CONTRACTS
-system.cue dataContracts (gm #DATA_CONTRACT): GRN-DC-01 GAME STATE (localStorage granula_gamification_v2);
-GRN-DC-02 Language choice (localStorage granula_lang).
+system.cue dataContracts (gm #DATA_CONTRACT, revision 0.0.1): GRN-DC-01 GAME STATE. GRN-DC-02 Language choice.
 
 SECTION 07: CONFIGURATION-VALUES
-None owned here; DEPLOYMENT values resolve through project-contract.txt and project.cue.
+None owned here; DEPLOYMENT values resolve through project-contract.txt DEPLOYMENT and project.cue configurationValues.

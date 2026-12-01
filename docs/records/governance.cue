@@ -15,6 +15,8 @@ package gmdefinitions
 	"type": #EngineeringProcess
 	// [M] "<ROLE>: <work-id>" of the current WORK, or "<ROLE>: not handed off" while project-works.txt has no WORK for the TASK.
 	"who-work": #Text
+	// [O] Title of the project THREAD that holds the TASK's current WORK; the activity-task report reads its tasks column from it (OWNER GRN-IN-22).
+	"thread"?: #Text
 	// [M] Time since the holder started waiting, HH:MM:SS, or UNKNOWN when no start time is recorded.
 	"wait-time": =~"^([0-9]{2}:[0-9]{2}:[0-9]{2}|UNKNOWN)$"
 	// [C] ROLE, and its TASK, that the holder waits on. Condition: the TASK waits on another ROLE.
@@ -28,7 +30,7 @@ package gmdefinitions
 // Semantic rule: An assignment grants no dispatch authority.
 
 // DEV_LEAD_REPORT: Report the DEV-LEAD's actual work state in its work THREAD.
-// Owner: the DEV-LEAD's work THREAD (AGENTS.md Roles); not a repository file.
+// Owner: the DEV-LEAD's work THREAD (agent-core.txt ROLES); not a repository file.
 #DEV_LEAD_REPORT: close({
 	// [M] Observed report time with offset.
 	"report-at": #Time
@@ -43,7 +45,7 @@ package gmdefinitions
 	"running-now": #Text
 	// [M] work-ids whose WORK record changed since the last report.
 	"changed-work": [...#ID]
-	// [M] "<work-id>#<attempt-no>" of ATTEMPTs appended to the WORKLOG FILES (project-contract.txt WORK FILES) since the last report.
+	// [M] "<work-id>#<attempt-no>" of ATTEMPTs recorded in trace.json (project.cue fileBindings TRACE) since the last report.
 	"new-attempts": [...#Text]
 	// [M] Current blockers, each with the ROLE that can remove it.
 	"blockers": [...#Text]

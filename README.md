@@ -1,6 +1,6 @@
 <!-- FILE_METADATA
 file-id: GRN-README
-file-version: 0.0.2
+file-version: 0.0.3
 project-id: GRN
 file-purpose: Introduce Granula and guide readers to run, change and accept it.
 file-type: README
@@ -9,7 +9,7 @@ template: @gm/references/templates/README.md
 -->
 # Granula (`granula.alxevt.com`)
 
-**Version:** 1.2.0 candidate (1.1.0 in production). Actual readiness: [product-acceptance.txt](docs/contracts/product-acceptance.txt).
+**Version:** 1.2.0 in production; release closes with OWNER VALIDATION GRN-VAL-AC01. Actual readiness: [product-acceptance.txt](docs/contracts/product-acceptance.txt).
 
 ## 01. Purpose
 
@@ -23,16 +23,20 @@ watches avalanches, switches 4 topple rules, 5 palettes and 6 presets, and plays
 | USERS | Anonymous web visitors on desktop and phone; 1 OWNER. No accounts, analytics or third-party requests. |
 | PRODUCT-CAPABILITIES | `simulation`, `game-layer`, `delivery` ([requirements.cue](docs/records/requirements.cue) capabilities) |
 | COMPETITORS | Desktop sandpile programs and static sandpile image galleries; no dated comparison has been made, so no differentiation is claimed. |
+| MARKET NICHE | Free, no-install sandpile play in a phone or desktop browser for curious visitors; no market study has been made. |
 
 ## 02. How To Run
 
-Open `public/index.html` in a browser with WebGL2, or serve the folder with the production headers:
+Run agents start here. Nothing in this section changes a REPOSITORY FILE; a change agent records results.
 
-```bash
-npx wrangler@4.123.0 dev
-```
+| Use | Prerequisite | Action | Expected result |
+|---|---|---|---|
+| View | Browser with WebGL2 | Open `public/index.html` or <https://granula.alxevt.com> | The grid renders; without WebGL2 a notice replaces it |
+| Serve with production headers | Node.js 22 | `npx wrangler@4.123.0 dev`; stop with Ctrl+C | <http://localhost:8787> serves the page with [public/_headers](public/_headers) |
+| Run the criteria | The GRN-SCOPE-ACCEPTANCE environment | Run each GRN-AC-NN of [acceptance.cue](docs/records/acceptance.cue) as written | PASS or FAIL per criterion and commit |
+| Check the hosts | HTTPS access | GET <https://granula.alxevt.com/> and <https://granula-stage.alxevt.com/> | 200 `text/html` with the CSP of `public/_headers` |
 
-Stop with Ctrl+C. Without WebGL2 the page shows a notice instead of the grid.
+Browser criteria open `public/index.html` with the query that GRN-SCOPE-ACCEPTANCE names, from any static server; control ids and `window.__granulaTest` are in that page.
 
 ### Fast Start
 
@@ -42,27 +46,33 @@ Stop with Ctrl+C. Without WebGL2 the page shows a notice instead of the grid.
 
 ### Production environment
 
-| Item | Value |
-|---|---|
-| Hosting | Cloudflare Worker `granula`, static assets from `public/` ([wrangler.toml](wrangler.toml)) |
-| Release binding | Workers Builds trigger on push to `main`: `npx wrangler@4.123.0 deploy` |
-| Domain | `granula.alxevt.com`, Workers custom domain in zone `alxevt.com` |
-| Staging | Worker `granula-staging`, push to branch `staging`, <https://granula-stage.alxevt.com> |
-| Configuration | [public/_headers](public/_headers) (CSP, nosniff, HSTS, Permissions-Policy) |
-| Data | Game progress and language stay in the visitor's localStorage (system.cue GRN-DC-01, GRN-DC-02) |
-
-Setup and rollback follow the deploy runbook named in [project-contract.txt](docs/contracts/project-contract.txt) SECTION 05.
+Production is the Cloudflare Worker `granula` at `granula.alxevt.com`, deployed from `main`; staging is `granula-stage.alxevt.com`,
+deployed from branch `staging`. Owner of the bindings, commands and runbook: [project-contract.txt](docs/contracts/project-contract.txt) SECTION 05.
+Game progress and language stay in the visitor's localStorage ([system.cue](docs/records/system.cue) GRN-DC-01, GRN-DC-02).
 
 ## 03. How To Change
+
+Change agents start here and read in this order; every step points forward only.
+
+1. gm BOOTSTRAP: @gm/AGENTS.md (gm INVARIANTS, then TERMINOLOGY).
+2. The FILES of your ROLE:
+
+| ROLE | FILES |
+|---|---|
+| PM | [agent-core.txt](docs/contracts/agent-core.txt), [project-contract.txt](docs/contracts/project-contract.txt) |
+| ARCHITECT, DEV-LEAD | the PM FILES and [architect-and-dev-lead.txt](docs/contracts/architect-and-dev-lead.txt) |
+| DEVELOPER, REVIEWER, AUDITOR, V&V | [agent-core.txt](docs/contracts/agent-core.txt) and the IMMUTABLE DIRECTIVE of the dispatch |
+
+3. The FILES your DIRECTIVE or TASK names; [project.cue](docs/records/project.cue) fileBindings give each FILE's path, subject and template-ref.
+   Load gm TEMPLATES and SCHEMAS as project-contract.txt SECTION 06 states.
 
 Sources: `public/` and `wrangler.toml`. Requirements: [requirements.cue](docs/records/requirements.cue); tasks:
 [project-tasks.txt](docs/plans/project-tasks.txt); plan: [project-plan.txt](docs/plans/project-plan.txt).
 
 ### Change Protocol
 
-[project-model.txt](docs/contracts/project-model.txt) SECTION 05 P1 to P7 under gm at the GEMS MODEL REFERENCE
-([project-contract.txt](docs/contracts/project-contract.txt) SECTION 07). Entry: an OWNER INPUT. Exit: merge into `main` by the PO.
-Authority: [AGENTS.md](AGENTS.md) and [agent-core.txt](docs/contracts/agent-core.txt).
+[project-model.txt](docs/contracts/project-model.txt) SECTION 05 P1 to P9, at the gm revision of project-contract.txt SECTION 07.
+Entry: an OWNER INPUT in [owner-inputs.txt](docs/plans/owner-inputs.txt). Exit: P9, the OWNER's VALIDATION of the release.
 
 ### ACCEPTANCE Criteria
 
@@ -72,13 +82,12 @@ inputs, action and pass predicate. Results: [checks.cue](docs/records/checks.cue
 
 ### Change Environment
 
-Branch from `main`; open `public/index.html?test` in headless Chromium with SwiftShader WebGL2 to run the criteria through
-`window.__granulaTest`; vet `docs/records/` with `cue vet -c` against `@gm/references/schemas/` (cue.mod language v0.14.0).
-Push the candidate to `staging` before merging. Change work alone does not make production ready.
+Branch from `main`; run the criteria as in section 02; vet `docs/records/` as [agent-core.txt](docs/contracts/agent-core.txt)
+REPOSITORY WORK states. Push the candidate to `staging` before merging. Change work alone does not make production ready.
 
 ## 04. Architecture
 
-One self-contained page served as static assets; details in [system-contract.txt](docs/contracts/system-contract.txt).
+One HTML page with inline scripts and styles, served as static assets; details in [system-contract.txt](docs/contracts/system-contract.txt).
 
 ### Archetype
 
@@ -105,5 +114,5 @@ Design GRN-DESIGN-01, allocations GRN-ALLOC-NN and ADRs GRN-ADR-01 to 04: [syste
 
 ### Project Contract
 
-Manifest, file bindings, deployment and OWNER INPUTS: [project-contract.txt](docs/contracts/project-contract.txt),
+Manifest, file bindings and deployment: [project-contract.txt](docs/contracts/project-contract.txt),
 records in [project.cue](docs/records/project.cue). Evidence: [trace.json](trace.json).

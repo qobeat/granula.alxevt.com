@@ -1,0 +1,56 @@
+# OWNER INPUTS
+LEDGER of the OWNER INPUTS that admit GRN work, quoted verbatim, times UTC. Writer: the PM; append only; an id is never reused.
+The PM of the THREAD that receives an OWNER message records it under the next free id and tells the other open THREADS.
+Deviation from gm INPUT_SOURCE (one FILE per input): one LEDGER holds every OWNER INPUT; the GRN-IN ids keep them apart.
+
+SECTION 01: FILE METADATA
+Tag: GRN-OWNER-INPUTS
+  file-id: GRN-OWNER-INPUTS
+  file-version: 0.0.1
+  project-id: GRN
+  file-purpose: Preserve each OWNER INPUT that admits GRN work, with its time and source THREAD.
+  file-type: INPUT_SOURCE
+  normative-sources: project-model.txt SECTION 05 P1
+
+SECTION 02: INPUTS
+OWNER INPUTS (quoted verbatim; times UTC; source: the granula.alxevt.com project THREAD "Finish granula.alxevt.com website"):
+GRN-IN-01 2026-12-01T00:54:41Z "finish this implementation" (with granula-site-pack.zip).
+GRN-IN-02 2026-12-01T00:55:09Z "use cloud flare admin mcp, same as you deployed gcm".
+GRN-IN-03 2026-12-01T00:55:46Z "copy governance model from gcm but without messages".
+GRN-IN-04 2026-12-01T00:59:46Z decision "Give qob-claude write access" for pushing to qobeat/granula.alxevt.com.
+GRN-IN-05 2026-12-01T01:21:26Z "do not duplicate governance files from gm repo, load them via @".
+GRN-IN-06 2026-12-01T01:22:58Z "its fine, go ahead" (merge PR #1 and deploy).
+GRN-IN-07 2026-12-01T01:25:19Z "setup staging environment granula-stage.alxevt.com like it is done in lich.axlevt.com".
+OWNER INPUTS (source: the granula.alxevt.com project THREAD "Improve granula color scheme and gameplay"):
+GRN-IN-08 2026-12-01T01:32:54Z "use claude design to select the best colors schema and improve gameplay of my new qobeat granula.alxevt.com  repo".
+GRN-IN-09 2026-12-01T01:34:24Z "there should be schemas with final color different from white".
+GRN-IN-10 2026-12-01T01:36:15Z "the levels are going up too fast now if i just drop 68 for less than a minute I am al telvel 9".
+GRN-IN-11 2026-12-01T01:37:27Z "add English interface".
+GRN-IN-12 2026-12-01T01:41:32Z "visible problem: horizontal scrolling works strange now , when i played with zoom the drawing area move to right and i can't center it back".
+GRN-IN-13 2026-12-01T01:42:05Z "play button does not work, not sure why".
+OWNER INPUTS (source: the granula.alxevt.com project THREAD "Improve granula color scheme and gameplay", continued):
+GRN-IN-14 2026-12-01T02:20:11Z "i see white color as final in all schemas".
+GRN-IN-15 2026-12-01T02:29:20Z "как проиграть сначала или в обратном порядке?".
+GRN-IN-16 2026-12-01T02:42:12Z "not yet, what are open tasks? is governance mode working properly?".
+GRN-IN-17 2026-12-01T08:12:18Z "i approve all merges from all PRs".
+GRN-IN-18 2026-12-01T08:12:58Z "setup latest available cue in your local container".
+GRN-IN-19 2026-12-01T08:52:34Z "after redesign, which i approve, many controls behaviour broken. for example on screenshot selected 64 drops but it does not work.
+  create proper product contract and product acceptance files with tests and requirements . run them and fix all problems
+  design acceptance tests via".
+GRN-IN-20 2026-12-01T08:55:20Z "... via gm model contract
+  do line audit of project, product, system files that must be created for the product by the gm model".
+OWNER INPUTS (source: the granula.alxevt.com project chat, relayed to the THREAD "Improve granula color scheme and gameplay"):
+GRN-IN-21 2026-12-01T09:57:20Z "do not copy templates or contract files from gm to granula.txt reference them with @ . also do not move everything blindly,
+  gm is not production proven and can be it is templates should be used wisely and may be corrected with explanation".
+OWNER INPUTS (source: the granula.alxevt.com project THREAD "Finish granula product contract and audit"):
+GRN-IN-22 2026-12-01T09:53:15Z "report progress status using references/templates/activity-task-report.txt
+  create project-tasks and other files for this
+  add one more thread and 4 subagents to finish this work faster".
+OWNER INPUTS (source: the granula.alxevt.com project chat, relayed to the THREAD "Finish granula product contract and audit"):
+GRN-IN-23 2026-12-01T10:02:15Z "Also for the gm work:
+  product/project/system contracts must not duplicate each other, they must have clear boundaries and redirect effectively to proper source
+  the boost-rapping logic for run and for change agents must be polished, deduplicated, normalized, tested, pass line audit
+  bootstrap for change agents must go through how to change section of repo's readme,  bootstrap for agents that runs functions of the repo ,
+  e.g. for testing or when call its parts in GitHub, must go through how to run section of readme
+  the above is my view, but if you have better suggestions based on your knowledge of how to setup effective agentic runtimes, pls let me know
+  any cycles, go back, loops between files in bootstrapping must be removed, with only reasonable exception based on design necessity".
