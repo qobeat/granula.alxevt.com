@@ -1,0 +1,86 @@
+PURPOSE
+Index the PROTOCOL definitions actually used by this scope.
+
+SCOPE
+One scope-level catalog of used protocols.
+
+FILE MODEL
+PROTOCOL_USE resolves a definition, exact revision, use context, scope, consumers, provisions, bindings and activation conditions. Canonical bodies are stored once in protocols/<slug>.txt under the common PROTOCOL definition template. Declared use is not evidence of execution.
+
+BASIS REFERENCES
+STD-57193 — ГОСТ Р 57193—2025 (NEQ to ISO/IEC/IEEE 15288:2023)
+Системная и программная инженерия. Процессы жизненного цикла систем
+Application: Whole-project process roles, inputs, outputs, criteria and iterative/concurrent transitions.
+Source: GOST-R-57193-2025-ISO-15288-2023.txt (STANDARD REGISTRY)
+Quote: "Параллельное использование процессов допустимо в рамках проекта".
+Scope limit: REGISTRY text observed; no ISO content; it prefers no special lifecycle model. GM phases/states are local decisions.
+
+File-specific rationale: Index used protocols and bind their stateful procedures where applicable.
+
+PAT-REGISTRY — Registry
+Mechanism: One known lookup point resolves a stable key to its canonical entity/location/revision.
+Source: https://www.martinfowler.com/eaaCatalog/registry.html
+Quote: "A well-known object that other objects can use to find common objects".
+Limit: Document discovery is an explicit adaptation of object/service discovery. Location is not approval/readiness.
+
+PAT-PROCESS-MANAGER — Process Manager
+Mechanism: A state owner selects subsequent steps from triggers, conditions and intermediate results.
+Source: https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html
+Quote: "determine the next processing step based on intermediate results".
+Limit: A process specification does not prove a running scheduler. Avoid unnecessary central orchestration.
+
+Observable fit:
+- References identify definition/version/scope.
+- Input/entry/actor/output/exit bindings resolve.
+- Declaration does not imply activation.
+
+SECTION DEFINITIONS
+Section structure is defined by this template.
+Fields below are canonical-field locators, not copied field meanings.
+
+SECTION DEFAULTS
+Required: MANDATORY
+Canonical owner: Resolve each record in its owning references/schemas/*.cue definition.
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+Check: Each applicable record resolves its canonical owner, required fields and governing references.
+Basis references: STD-57193, PAT-REGISTRY, PAT-PROCESS-MANAGER
+Omit a default field in a section when that section uses the default. Keep Applies when only for OPTIONAL sections.
+
+SECTION 01: FILE METADATA
+Purpose: Identify this file, its owning project, document role and actual version.
+Schema: references/schemas/common.cue#FILE_METADATA
+Cardinality: exactly 1
+
+SECTION 02: SCOPE
+Purpose: Explain where and why these protocols are used.
+Schema: references/schemas/common.cue#SCOPE_DESCRIPTION
+Cardinality: exactly 1
+
+SECTION 03: USED PROTOCOLS
+Purpose: Resolve every used protocol and its applicable provisions.
+Schema: references/schemas/common.cue#PROTOCOL_USE
+Cardinality: 1..n distinct scoped definition uses
+
+SECTION 04: CONFIGURATION-VALUES
+Purpose: Resolve applicable canonical configuration and file bindings without creating independently editable duplicate values.
+Schema: references/schemas/common.cue#RECORD_INDEX_ENTRY
+Cardinality: 0..n references to canonical manifest bindings or explicitly owned reusable definition parameters
+Canonical owner: PROJECT CONTRACT manifest owns project values and FILE_BINDING; a reusable definition may own parameter declarations, not caller values.
+Rules:
+- Reference canonical manifest FILE_BINDING/CONFIGURATION_VALUE identities.
+- A displayed resolved value is a read-only projection of the cited source and revision.
+- Keep reusable parameter definitions separate from caller-specific bound values.
+FILE RULES
+- Use references/templates/protocol-instance.txt for each canonical body.
+- Do not copy protocol bodies into this catalog.
+- For an existing protocol.txt definition body, preserve its PROTOCOL_DEFINITION role and bind its use registry to one different physical path governed by this catalog template. The manifest resolves that binding; it does not become the use registry or reinterpret historical bytes.
+- Resolve preparation, current views and ADD-controlled work through the consuming project's bound model and applicable procedure. Identify actual actors and authority in that instance; this template selects no coordinator or route.
+SOURCE BASIS
+- CURRENT-INPUT:2026-11-26
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/normatives/gm/references/templates/protocol.txt
+- CURRENT-EXTENSION-INPUT:2026-11-26
+- CURRENT-STATUS-INPUT:2026-11-26
+DEFINITION STATUS
+This reusable template records its inherited source provenance. OWNER, SOURCE, NORMALIZATION and COMPLETION identify origins in the source pack; they do not issue instructions to the consumer. Instantiation requires the consumer's actual scope, sources and bindings.
+

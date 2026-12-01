@@ -1,0 +1,120 @@
+PURPOSE
+Report the ACTIVITIES, TASKS and active THREADS of one PROJECT to the OWNER or PO.
+
+SCOPE
+One MESSAGE, in mode REGULAR or FULL, from the PROJECT PLAN RECORDS at the header SOURCE REVISIONS and its THREAD list at render time.
+
+FILE MODEL
+One fenced text code block holding SECTIONS 01 to 06 in order. It owns no STATE and is no FILE.
+The consumer binds its SOURCES in one references/schemas/activity-task-report.cue#ACTIVITY_TASK_REPORT_BINDING that its PROJECT-CONTRACT
+names; each hyphenated SOURCE or RULE name below is a FIELD of it. Column names are written as rendered.
+
+BASIS REFERENCES
+SWEBOK:software-engineering-management — SWEBOK Guide V4.0a, 3.6 Reporting (page 9-13)
+Application: Each row and column serves the OWNER or PO.
+Source: SWEBOK-v4.0a.txt (STANDARD REGISTRY)
+Quote: "Reports should focus on the information needs of the target audience".
+Limit: Sets no layout.
+
+AZ-DESPAT:materialized-view — Materialized View
+Mechanism: A read-only view rebuilt from SOURCE RECORDS.
+Source: https://learn.microsoft.com/en-us/azure/architecture/patterns/materialized-view
+Quote: "they can be entirely rebuilt from the source data stores".
+Limit: "Query consumers don't update the view directly."
+
+SECTION DEFINITIONS
+Section STRUCTURE is defined by this TEMPLATE; <name>.cue#<RECORD> means references/schemas/<name>.cue#<RECORD>.
+
+SECTION DEFAULTS
+Required: MANDATORY
+Canonical owner: The CUE RECORD that each cell RULE names.
+Cardinality: 0..n rows, one per ACTIVITY, TASK or THREAD; never a range or a grouped IDENTIFIER
+Rules:
+- Write every cell in English. Write "-" in a cell whose RULE gives no VALUE; report it as a FINDING to its RECORD writer, outside the block.
+- Box each table with a line of "+" and, per column, width plus 2 "-" and "+": before the header, after it and after each row.
+  A row line is "| ", its cells padded with spaces to their column widths and joined by " | ", then " |".
+- Column width: the longest cell of the column, header included, but at most its cap; "thread name" is always 30.
+- Wrap a cell over its width onto more lines of its row: fill each line with as many words as fit; a word may break after a "-"
+  only when 2 letters follow it; a part still too long breaks at the width. Other cells of those lines are spaces.
+- Cut a "thread name" over 30 characters to its first 29 characters and "~"; never wrap it.
+- Mode FULL keeps every row. Mode REGULAR omits: a "done" TASK; a TASK that regular-rule omits; an ACTIVITY with every TASK omitted
+  (at least 1); an ACTIVITY with no TASK row whose REQUIREMENT lifecycle-state is CANCELED or SUPERSEDED.
+- A part of #TASK.directive that an actual withdrawal INSTRUCTION removes, found through assignment-source,
+  is left out of that TASK row: it moves no row and raises no FINDING.
+Check: Each cell resolves to its RECORD; the decoded report passes "cue vet".
+Basis references: SWEBOK:software-engineering-management, AZ-DESPAT:materialized-view
+
+SECTION 01: HEADER
+Purpose: Name the mode, the render time and each SOURCE REVISION read.
+Schema: activity-task-report.cue#ACTIVITY_TASK_REPORT
+Cardinality: exactly 1
+Rules:
+- Line: "<Report|Full report> <YYYY-MM-DD HH:MM> <zone-label> · <project-slug> <version> (<rev7>)", then " · <repo> <rev7>" per
+  other REPOSITORY a cell is read from; rev7: the first 7 characters of its CURRENT_TASK_SOURCE.revision.
+- "Report" in mode REGULAR, "Full report" in mode FULL; the render time in time-zone, else in the consumer's CONFIGURATION-VALUES
+  Timezone; version: product-contract.cue#PROJECT.current.
+
+SECTION 02: ACTIVITIES (ordered by repo, then act-id)
+Purpose: Show one row per ACTIVITY in columns act-id, repo (cap 24), req-id (cap 24), semver (cap 16), brief (cap 30), status.
+Schema: activity-task-report.cue#REPORT_ACTIVITY_ROW
+Rules:
+- act-id: project-tasks.cue#ACTIVITY.activity-id; repo: product-contract.cue#PROJECT.repo of the PROJECT that
+  #ACTIVITY.project-slug resolves to.
+- req-id: the requirement-id of the product-contract.cue#REQUIREMENT whose slug equals #ACTIVITY.requirement-slug;
+  else the REQUIREMENT IDENTIFIER requirement-rule gives; else "UNRESOLVED" and a FINDING for the PM.
+- semver: the distinct semver cells of its TASK rows, ascending (<MAJOR>.<MINOR>.<PATCH> in SemVer 2.0.0 item 11 order,
+  gov-<N> by N), ", "-separated; "-", with no FINDING, when no TASK row has one.
+- brief: at most 8 words naming the REQUIREMENT of req-id.
+- status, first match over all its TASKS: "done" (at least 1, all "done"); "not-started" (all null, or no TASK);
+  "failed" (at least 1 "failed", none null or "in progress"); "in progress".
+
+SECTION 03: TASKS (ordered as their ACTIVITIES, then by task-id number)
+Purpose: Show one row per TASK in columns task-id, act-id, msg-id, semver (cap 16), brief (cap 30), status.
+Schema: activity-task-report.cue#REPORT_TASK_ROW
+Rules:
+- task-id: project-tasks.cue#TASK.task-id; act-id: #TASK.activity-id.
+- msg-id: the MESSAGE IDENTIFIER message-source gives for #TASK.intent-id; "pre-ledger" for an INTENT older than its first MESSAGE.
+- semver: the <id> of the project-plan.cue#MILESTONE named "Release <id>" whose task-refs hold the TASK; with none, "-",
+  with no FINDING for a "done" or "failed" TASK; with more than 1, "-".
+- brief: at most 8 words summarizing #TASK.directive, adding no FACT; spell each STEP code by its meaning.
+- status: "waiting PO" when #TASK.state is null or "in progress" and assignment-source names the OWNER or PO as a whole word for its
+  WORK and names no BLOCKER; else #TASK.state 1:1 (common.cue#TaskStatus), null as "not-started".
+
+SECTION 04: THREADS (ordered by title)
+Purpose: Show one row per active THREAD ("working" or "blocked") of thread-source in columns semver (cap 16), "thread name" (30),
+  tasks (cap 20), blockers (cap 40).
+Schema: activity-task-report.cue#REPORT_THREAD_ROW
+Rules:
+- semver and "thread name": the THREAD title split at its first " · "; with no " · ", or no #ReportSemver VALUE before it,
+  semver "-" and the whole title as "thread name".
+- tasks: ascending, ", "-separated, the task-ids whose assignment-source names the THREAD.
+- blockers: "<ROLE> (<ref>)" per BLOCKER assignment-source names for its TASKS, ref being the task-id waited on, else a subject
+  of at most 4 words; "OWNER (<task-id>)" per waiting PO TASK; with no TASK, per BLOCKER its last MESSAGE to the OWNER names;
+  then each unanswered RTO IDENTIFIER the THREAD sent to the OWNER; else "none".
+- A THREAD semver cell that no row of its tasks shows is a FINDING for the PM.
+
+SECTION 05: COMMENTS
+Purpose: Give one paragraph "<task-id>: <comment>" per TASK row, in TASKS order, at most 30 words from one RECORD.
+Schema: activity-task-report.cue#REPORT_COMMENT
+Rules:
+- "failed": #TASK.FailStatusInfo; "done": #TASK.actual-outcome; else the BLOCKER ("Blocked by ...") or the ACTOR assignment-source names.
+
+SECTION 06: NEEDS PO
+Purpose: End the block with "Needs PO: none", or with "Needs PO:" and a line "- <entry>" per waiting PO row ("<task-id> <what assignment-source
+  asks of the PO, at most 8 words>"), then per unanswered RTO IDENTIFIER the TASK or THREAD rows wait on, once and in full.
+Schema: FIELD needs-po of activity-task-report.cue#ACTIVITY_TASK_REPORT
+Cardinality: 1 line, then 0..n entry lines
+
+FILE RULES
+- Before rendering, refresh CURRENT-TASKS and each SOURCE whose SOURCE REVISION differs from the one read.
+- A TASK semver cell is gov-<N> when the repo cell of its ACTIVITY row is in governance-repos, else <MAJOR>.<MINOR>.<PATCH>;
+  any other FORMAT is a FINDING for the PM.
+- A file-version is no #ReportSemver VALUE.
+- Change TASK STATE only in PROJECT-TASKS, and PLAN_PHASES and MILESTONES only in PROJECT-PLAN.
+
+SOURCE BASIS
+- CURRENT-INPUT:2026-11-29
+- https://semver.org/spec/v2.0.0.html
+
+DEFINITION STATUS
+This reusable TEMPLATE holds no EXECUTION or ACCEPTANCE RECORD.

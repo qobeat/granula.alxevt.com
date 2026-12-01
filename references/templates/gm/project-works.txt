@@ -1,0 +1,89 @@
+PURPOSE
+Own WORK definitions, original execution/verification directives, criteria and current WORK state.
+
+SCOPE
+One PROJECT durable work registry.
+
+FILE MODEL
+One TASK cycle materializes one canonical WORK with original immutable directives and criteria. status is null until terminal PASS/FAIL; FailStatusInfo is required TEXT and nonempty only for FAIL. Actual attempts and corrections remain in the journal. Current-cycle guards protect the TASK projection from earlier WORK results.
+
+BASIS REFERENCES
+STD-57193 — ГОСТ Р 57193—2025 (NEQ to ISO/IEC/IEEE 15288:2023)
+Системная и программная инженерия. Процессы жизненного цикла систем
+Application: Whole-project process roles, inputs, outputs, criteria and iterative/concurrent transitions.
+Source: GOST-R-57193-2025-ISO-15288-2023.txt (STANDARD REGISTRY)
+Quote: "Параллельное использование процессов допустимо в рамках проекта".
+Scope limit: REGISTRY text observed; no ISO content; it prefers no special lifecycle model. GM phases/states are local decisions.
+
+STD-15489 — ISO 15489-1:2016
+Information and documentation — Records management — Part 1: Concepts and principles
+Application: Records, metadata, provenance, responsibility, capture, history and correction controls.
+Source: GOST-R-ISO-15489-1-2019-ISO-15489-1-2016.txt (STANDARD REGISTRY)
+Quote: "Поскольку метаданные накапливаются с течением времени, помимо прочего, они документируют историю документа".
+Scope limit: REGISTRY text observed (IDT to ISO 15489-1:2016); plain text is not automatically tamper-proof.
+
+File-specific rationale: Own WORK definitions/state/prescribed directives and link actual attempts.
+
+PAT-REGISTRY — Registry
+Mechanism: One known lookup point resolves a stable key to its canonical entity/location/revision.
+Source: https://www.martinfowler.com/eaaCatalog/registry.html
+Quote: "A well-known object that other objects can use to find common objects".
+Limit: Document discovery is an explicit adaptation of object/service discovery. Location is not approval/readiness.
+
+PAT-CORRELATION — Correlation Identifier
+Mechanism: Bind replies/results to their request and preserve stable parent IDs across distinct attempts.
+Source: https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html
+Quote: "a unique identifier that indicates which request message this reply is for".
+Limit: Identity scopes must be explicit. Correlation is not authorization, delivery proof or acceptance.
+
+Observable fit:
+- WORK resolves its TASK and criteria.
+- Prescribed and actual directives are distinguishable.
+- History references preserve earlier results.
+
+SECTION DEFINITIONS
+Section structure is defined by this template.
+Fields below are canonical-field locators, not copied field meanings.
+
+SECTION DEFAULTS
+Required: MANDATORY
+Canonical owner: Resolve each record in its owning references/schemas/*.cue definition.
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+Check: Each applicable record resolves its canonical owner, required fields and governing references.
+Basis references: STD-57193, STD-15489, PAT-REGISTRY, PAT-CORRELATION
+Omit a default field in a section when that section uses the default. Keep Applies when only for OPTIONAL sections.
+
+SECTION 01: FILE METADATA
+Purpose: Identify this file, its owning project, document role and actual version.
+Schema: references/schemas/common.cue#FILE_METADATA
+Cardinality: exactly 1
+
+SECTION 02: WORK REGISTRY
+Purpose: Define work boundaries, task links, prescribed directives and current status.
+Schema: references/schemas/project-works.cue#WORK
+Cardinality: 0..n stable work IDs
+
+SECTION 03: CONFIGURATION-VALUES
+Purpose: Resolve applicable canonical configuration and file bindings without creating independently editable duplicate values.
+Schema: references/schemas/common.cue#RECORD_INDEX_ENTRY
+Cardinality: 0..n references to canonical manifest bindings or explicitly owned reusable definition parameters
+Canonical owner: PROJECT CONTRACT manifest owns project values and FILE_BINDING; a reusable definition may own parameter declarations, not caller values.
+Rules:
+- Reference canonical manifest FILE_BINDING/CONFIGURATION_VALUE identities.
+- A displayed resolved value is a read-only projection of the cited source and revision.
+- Keep reusable parameter definitions separate from caller-specific bound values.
+FILE RULES
+- Use main STATUS PASS | FAIL with actual null before a terminal result; apply required FailStatusInfo.
+- Keep original directives immutable; correct the issued directive in a later ATTEMPT.
+- Do not equate GM WORK with the persistence Unit of Work pattern.
+- Use the declared WORK serialization once; historical marker conventions are not duplicated as separate owners.
+- Resolve preparation, current views and ADD-controlled work through the consuming project's bound model and applicable procedure. Identify actual actors and authority in that instance; this template selects no coordinator or route.
+SOURCE BASIS
+- CURRENT-INPUT:2026-11-26
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/normatives/gm/references/schemas/project-tasks.cue
+- CURRENT-EXTENSION-INPUT:2026-11-26
+- CURRENT-STATUS-INPUT:2026-11-26
+DEFINITION STATUS
+This reusable template records its inherited source provenance. OWNER, SOURCE, NORMALIZATION and COMPLETION identify origins in the source pack; they do not issue instructions to the consumer. Instantiation requires the consumer's actual scope, sources and bindings.
+

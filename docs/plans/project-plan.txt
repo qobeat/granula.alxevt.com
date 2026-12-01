@@ -1,0 +1,77 @@
+# PROJECT PLAN
+Template: gm references/templates/project-plan.txt (references/templates/gm/project-plan.txt); records per gm references/schemas/project-plan.cue.
+Record convention: Tag is the record id. A Common line gives the mandatory field values shared by every record of its section.
+TASK state stays in project-tasks.txt; this file plans those tasks and copies no state.
+
+1. FILE METADATA
+Tag: GRN-PROJECT-PLAN
+  file-id: GRN-PROJECT-PLAN
+  file-version: 0.0.1
+  project-id: GRN
+  file-purpose: Plan the GRN work through phases, allocations, dependencies and milestones.
+  file-type: PROJECT_PLAN
+  normative-sources: project-tasks.txt; product-contract.txt
+  lifecycle-state: PROPOSED
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
+
+2. PLAN
+Tag: GRN-PLAN-01
+  plan-id: GRN-PLAN-01
+  project-id: GRN
+  scope: Deliver GRN-O1 to GRN-O3 as product version 1.0.0.
+  baseline-ref: granula-site-pack.zip (project-contract.txt INITIAL IMPLEMENTATION SOURCE)
+  target-ref: product-contract.txt PROJECT target
+  phase-refs: GRN-PH-1; GRN-PH-2
+  milestone-refs: GRN-M-1; GRN-M-2
+  source-refs: OWNER GRN-IN-01 to GRN-IN-03
+
+3. PHASES
+Common: plan-ref GRN-PLAN-01.
+Tag: GRN-PH-1
+  name: Repository
+  sequence: 1
+  purpose: Put the SITE, deployment configuration and governance into qobeat/granula.alxevt.com through a PULL REQUEST.
+  task-refs: GRN-T-01 to GRN-T-04
+  exit-criteria-refs: GRN-M-1
+Tag: GRN-PH-2
+  name: Production
+  sequence: 2
+  purpose: Serve the SITE at the HOSTNAME from main and validate it.
+  task-refs: GRN-T-05 to GRN-T-07
+  entry-criteria-refs: GRN-M-1
+  exit-criteria-refs: GRN-M-2
+
+4. ALLOCATIONS
+Common: plan-ref GRN-PLAN-01; resource-refs []; source-ref project-tasks.txt task directive. Times are not planned.
+Tag: GRN-PA-01
+  task-ref: GRN-T-01 to GRN-T-03
+  phase-ref: GRN-PH-1
+  actor-ref: DEVELOPER
+Tag: GRN-PA-02
+  task-ref: GRN-T-04, GRN-T-06
+  actor-ref: DEV-LEAD
+Tag: GRN-PA-03
+  task-ref: GRN-T-05
+  phase-ref: GRN-PH-2
+  actor-ref: DEV-LEAD
+Tag: GRN-PA-04
+  task-ref: GRN-T-07
+  phase-ref: GRN-PH-2
+  actor-ref: OWNER
+
+5. DEPENDENCIES
+Tag: GRN-PD-01
+  from: GRN-T-05
+  to: GRN-M-1
+  reason: Workers Builds reads wrangler.toml from main (DEPLOY RUNBOOK preconditions).
+Tag: GRN-PD-02
+  from: GRN-T-06
+  to: GRN-T-05
+
+6. MILESTONES
+Tag: GRN-M-1
+  name: First PULL REQUEST merged into main
+  criteria-refs: GRN-C01 to GRN-C05 PASS on its head commit
+Tag: GRN-M-2
+  name: Production 1.0.0
+  criteria-refs: GRN-C06, GRN-C07 PASS; GRN-VAL-C01 recorded

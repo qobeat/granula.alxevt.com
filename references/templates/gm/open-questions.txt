@@ -1,0 +1,91 @@
+PURPOSE
+Preserve actual questions, sourced answers and where approved meaning was promoted.
+
+SCOPE
+One PROJECT question history.
+
+FILE MODEL
+QUESTION owns the question/answer/disposition facts. QUESTION_UPDATE preserves a later material correction. Normative content is promoted into its actual requirement/design owner and linked back. TASK state and approval decisions remain with their canonical owners.
+
+BASIS REFERENCES
+STD-15489 — ISO 15489-1:2016
+Information and documentation — Records management — Part 1: Concepts and principles
+Application: Records, metadata, provenance, responsibility, capture, history and correction controls.
+Source: GOST-R-ISO-15489-1-2019-ISO-15489-1-2016.txt (STANDARD REGISTRY)
+Quote: "Поскольку метаданные накапливаются с течением времени, помимо прочего, они документируют историю документа".
+Scope limit: REGISTRY text observed (IDT to ISO 15489-1:2016); plain text is not automatically tamper-proof.
+
+File-specific rationale: Identify questions, retained answers, decisions and promotion references.
+
+PAT-REGISTRY — Registry
+Mechanism: One known lookup point resolves a stable key to its canonical entity/location/revision.
+Source: https://www.martinfowler.com/eaaCatalog/registry.html
+Quote: "A well-known object that other objects can use to find common objects".
+Limit: Document discovery is an explicit adaptation of object/service discovery. Location is not approval/readiness.
+
+PAT-AUDIT — Audit Log
+Mechanism: Record significant actual events with event/record times, actor, target, outcome and linked corrections.
+Source: https://martinfowler.com/eaaDev/AuditLog.html
+Quote: "write some record indicating what happened and when it happened".
+Limit: Author labels the article draft. Audit Log does not prove complete state replay.
+
+Observable fit:
+- Question identities remain stable.
+- Answered entries retain answer/evidence/promoted-record references.
+- Superseded answers remain discoverable.
+
+SECTION DEFINITIONS
+Section structure is defined by this template.
+Fields below are canonical-field locators, not copied field meanings.
+
+SECTION DEFAULTS
+Required: MANDATORY
+Canonical owner: Resolve each record in its owning references/schemas/*.cue definition.
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+Check: Each applicable record resolves its canonical owner, required fields and governing references.
+Basis references: STD-15489, PAT-REGISTRY, PAT-AUDIT
+Omit a default field in a section when that section uses the default. Keep Applies when only for OPTIONAL sections.
+
+SECTION 01: FILE METADATA
+Purpose: Identify this file, its owning project, document role and actual version.
+Schema: references/schemas/common.cue#FILE_METADATA
+Cardinality: exactly 1
+
+SECTION 02: PROJECT CONTEXT
+Purpose: Identify project and source context.
+Schema: references/schemas/common.cue#SCOPE_DESCRIPTION
+Cardinality: exactly 1
+
+SECTION 03: QUESTIONS
+Purpose: Retain open and answered questions with evidence and canonical promotion links.
+Schema: references/schemas/open-questions.cue#QUESTION
+Cardinality: 0..n stable question IDs
+
+SECTION 04: UPDATE HISTORY
+Required: OPTIONAL
+Applies when: A material answer or disposition changed.
+Purpose: Preserve sourced corrections and superseding answers.
+Schema: references/schemas/open-questions.cue#QUESTION_UPDATE
+Cardinality: 0..n
+
+SECTION 05: CONFIGURATION-VALUES
+Purpose: Resolve applicable canonical configuration and file bindings without creating independently editable duplicate values.
+Schema: references/schemas/common.cue#RECORD_INDEX_ENTRY
+Cardinality: 0..n references to canonical manifest bindings or explicitly owned reusable definition parameters
+Canonical owner: PROJECT CONTRACT manifest owns project values and FILE_BINDING; a reusable definition may own parameter declarations, not caller values.
+Rules:
+- Reference canonical manifest FILE_BINDING/CONFIGURATION_VALUE identities.
+- A displayed resolved value is a read-only projection of the cited source and revision.
+- Keep reusable parameter definitions separate from caller-specific bound values.
+FILE RULES
+- Keep answered questions so an already answered question is not asked again without material new evidence.
+- Keep disposition as factual prose, as the latest source requires; do not borrow TASK status.
+- A question list introduces no additional approval gate.
+SOURCE BASIS
+- CURRENT-INPUT:2026-11-26
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/normatives/gm/references/templates/records/open-question-entries.txt
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/normatives/gm/references/templates/records/question-updates.txt
+DEFINITION STATUS
+This reusable template records its inherited source provenance. OWNER, SOURCE, NORMALIZATION and COMPLETION identify origins in the source pack; they do not issue instructions to the consumer. Instantiation requires the consumer's actual scope, sources and bindings.
+

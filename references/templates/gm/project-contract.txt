@@ -1,0 +1,112 @@
+PURPOSE
+Resolve PROJECT topology, authority, files, configuration and dependencies in both directions.
+
+SCOPE
+One PROJECT operational entrypoint.
+
+FILE MODEL
+The PROJECT CONTRACT role is a Registry of FILE_BINDING, CONFIGURATION_VALUE and DEPENDENCY records. Its PROJECT identity is a reference to product-contract.txt. The source memo profile used skills/<project>/manifest.txt. A consumer may retain its canonical project-contract.txt binding; the same scope must never maintain both as independent canonical manifests.
+
+BASIS REFERENCES
+STD-59193 — ГОСТ Р 59193—2020 (no adoption degree stated)
+Управление конфигурацией. Основные положения
+Application: Configuration identity, baselines, change control, status accounting and authority.
+Source: GOST-R-59193-2020-ISO-10007.txt (STANDARD REGISTRY)
+Quote: "Комплект утвержденной установленным порядком документации конфигурации".
+Scope limit: REGISTRY text observed; publication/approval does not imply implementation ACCEPTANCE.
+
+File-specific rationale: Resolve topology, files, revisions, dependencies and authority bindings.
+
+PAT-REGISTRY — Registry
+Mechanism: One known lookup point resolves a stable key to its canonical entity/location/revision.
+Source: https://www.martinfowler.com/eaaCatalog/registry.html
+Quote: "A well-known object that other objects can use to find common objects".
+Limit: Document discovery is an explicit adaptation of object/service discovery. Location is not approval/readiness.
+
+Observable fit:
+- Binding keys resolve uniquely.
+- Baselines/dependencies name exact revisions.
+- Locations do not imply acceptance; manifest naming follows adopted authority.
+
+SECTION DEFINITIONS
+Section structure is defined by this template.
+Fields below are canonical-field locators, not copied field meanings.
+
+SECTION DEFAULTS
+Required: MANDATORY
+Canonical owner: Resolve each record in its owning references/schemas/*.cue definition.
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+Check: Each applicable record resolves its canonical owner, required fields and governing references.
+Basis references: STD-59193, PAT-REGISTRY
+Omit a default field in a section when that section uses the default. Keep Applies when only for OPTIONAL sections.
+
+SECTION 01: FILE METADATA
+Purpose: Identify this file, its owning project, document role and actual version.
+Schema: references/schemas/common.cue#FILE_METADATA
+Cardinality: exactly 1
+
+SECTION 02: PROJECT AND AUTHORITY
+Purpose: Resolve PROJECT identity, governing revision, authority precedence and bootstrap entrypoint.
+Schema: references/schemas/common.cue#RECORD_INDEX_ENTRY
+Cardinality: one project reference; ordered authority bindings
+Canonical owner: FILE_BINDING facts are owned once in the manifest FILES AND DEFINITIONS section; this section references them.
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+- Author no independent FILE_BINDING here; use canonical record references or an explicitly read-only view.
+
+SECTION 03: TOPOLOGY
+Purpose: Bind NORMATIVE, BEHAVIOUR, REFERENCES, BUILD, STAGING and PRODUCTION.
+Schema: references/schemas/common.cue#RECORD_INDEX_ENTRY
+Cardinality: one binding per applicable logical area and required file role
+Canonical owner: FILE_BINDING facts are owned once in the manifest FILES AND DEFINITIONS section; this section references them.
+Rules:
+- Bind TERMINOLOGY and INVARIANTS to shared owners and project-specific constraints as needed.
+- Keep physical placement distinct from authority and information kind.
+- Author no independent FILE_BINDING here; use canonical record references or an explicitly read-only view.
+
+SECTION 04: FILES AND DEFINITIONS
+Purpose: Resolve contracts, models, used-model/protocol catalogs, templates, schemas and records.
+Schema: references/schemas/project-contract.cue#FILE_BINDING
+Cardinality: all applicable files; unique binding keys
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+- Resolve CRITICALITY_DOMAIN to the actual project-controlled ENUM_DEFINITION before assigning a new criticality value; preserve authorized classifications and do not invent a default.
+
+SECTION 05: CONFIGURATION-VALUES
+Purpose: Supply caller-specific values to consumers across declared interfaces.
+Schema: references/schemas/project-contract.cue#CONFIGURATION_VALUE
+Cardinality: 0..n unique keys
+
+SECTION 06: DEPENDENCIES
+Purpose: Pin external/shared sources and map them to actual consumers.
+Schema: references/schemas/project-contract.cue#DEPENDENCY
+Cardinality: 0..n
+
+SECTION 07: BASELINES
+Purpose: Keep governing and candidate revisions distinguishable.
+Schema: references/schemas/project-contract.cue#BASELINE; references/schemas/common.cue#RECORD_INDEX_ENTRY
+Cardinality: at least one governing-source reference; candidate refs when candidates exist
+Rules:
+- Current/stable/target version values remain in the canonical PROJECT record.
+
+SECTION 08: LOOKUP IN BOTH DIRECTIONS
+Purpose: Let callers enter the project and resolve dependencies back to their local consumers.
+Schema: references/schemas/common.cue#RECORD_INDEX_ENTRY
+Cardinality: one inbound and outbound explanation per applicable dependency or entrypoint
+Canonical owner: FILE_BINDING facts are owned once in the manifest FILES AND DEFINITIONS section; this section references them.
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+- Author no independent FILE_BINDING here; use canonical record references or an explicitly read-only view.
+FILE RULES
+- Bind the PROJECT CONTRACT role to one canonical manifest; an alternative filename does not create a second owner.
+- Treat a path as a locator, never as acceptance or activation authority.
+- Declare the consuming project's actual reference-root binding; preserve its approved source references when paths change.
+- Author every FILE_BINDING once in FILES AND DEFINITIONS; other manifest sections reference those records.
+SOURCE BASIS
+- CURRENT-INPUT:2026-11-26
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/skills/gm/manifest.txt
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/normatives/gm/design/information-objects.txt
+DEFINITION STATUS
+This reusable template records its inherited source provenance. OWNER, SOURCE, NORMALIZATION and COMPLETION identify origins in the source pack; they do not issue instructions to the consumer. Instantiation requires the consumer's actual scope, sources and bindings.
+

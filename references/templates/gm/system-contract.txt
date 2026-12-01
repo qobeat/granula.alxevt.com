@@ -1,0 +1,122 @@
+PURPOSE
+Own SYSTEM DESIGN and Architecture Decision Records (ADR).
+
+SCOPE
+One SYSTEM design boundary within a PROJECT.
+
+FILE MODEL
+SYSTEM_DESIGN defines structural views, component/interface relationships and design constraints. DESIGN_ALLOCATION connects REQUIREMENTS to design targets once. ADR preserves the context, chosen decision, rationale, consequences and supersession. Component specification details are referenced from system-components.txt.
+
+BASIS REFERENCES
+STD-42010 — ISO/IEC/IEEE 42010:2022 (edition 2)
+Software, systems and enterprise — Architecture description
+Application: Architecture-description concepts, views, model kinds, components/interfaces and decisions.
+Source: ISO-42010-2022-preview-15-of-32-pages.txt (STANDARD REGISTRY)
+Quote: "views, view components, viewpoints, and model kinds included in an AD".
+Scope limit: REGISTRY preview observed (15 of 32 pages); it specifies no format, media or architecting method and does not prove architecture correctness.
+
+STD-59193 — ГОСТ Р 59193—2020 (no adoption degree stated)
+Управление конфигурацией. Основные положения
+Application: Configuration identity, baselines, change control, status accounting and authority.
+Source: GOST-R-59193-2020-ISO-10007.txt (STANDARD REGISTRY)
+Quote: "Комплект утвержденной установленным порядком документации конфигурации".
+Scope limit: REGISTRY text observed; publication/approval does not imply implementation ACCEPTANCE.
+
+File-specific rationale: Keep canonical design and indexed decisions; identify ADR separately as a documentation practice.
+
+PAT-REGISTRY — Registry
+Mechanism: One known lookup point resolves a stable key to its canonical entity/location/revision.
+Source: https://www.martinfowler.com/eaaCatalog/registry.html
+Quote: "A well-known object that other objects can use to find common objects".
+Limit: Document discovery is an explicit adaptation of object/service discovery. Location is not approval/readiness.
+
+PAT-SPECIFICATION — Specification
+Mechanism: Separate matching/evaluation criteria from candidates, implementations and evaluation mechanisms.
+Source: https://martinfowler.com/apsupp/spec.pdf
+Quote: "separate the statement of how to match a candidate, from the candidate".
+Limit: A written criterion is not proof that an executable check ran. Do not weaken criteria to fit results.
+
+Observable fit:
+- Each DESIGN/ADR ID resolves one record.
+- Design constraints reference authoritative requirements/criteria.
+- ADRs preserve context, decision, status, consequences and replacement links.
+
+SECTION DEFINITIONS
+Section structure is defined by this template.
+Fields below are canonical-field locators, not copied field meanings.
+
+SECTION DEFAULTS
+Required: MANDATORY
+Canonical owner: Resolve each record in its owning references/schemas/*.cue definition.
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+Check: Each applicable record resolves its canonical owner, required fields and governing references.
+Basis references: STD-42010, STD-59193, PAT-REGISTRY, PAT-SPECIFICATION
+Omit a default field in a section when that section uses the default. Keep Applies when only for OPTIONAL sections.
+
+SECTION 01: FILE METADATA
+Purpose: Identify this file, its owning project, document role and actual version.
+Schema: references/schemas/common.cue#FILE_METADATA
+Cardinality: exactly 1
+
+SECTION 02: SCOPE
+Purpose: Introduce the system boundary, target actors, environment and design purpose.
+Schema: references/schemas/common.cue#SCOPE_DESCRIPTION
+Cardinality: exactly 1
+
+SECTION 03: DESIGN
+Purpose: Describe architecture, views, concerns, boundaries, interactions and governing constraints.
+Schema: references/schemas/system-contract.cue#SYSTEM_DESIGN
+Cardinality: 0..n; at least one when an applicable design has been defined
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+- When only ADRs exist, retain this mandatory section with an explicit absence/applicability explanation; do not invent a design.
+
+SECTION 04: REQUIREMENT ALLOCATION
+Purpose: Trace the design to canonical obligations without rewriting them.
+Schema: references/schemas/system-contract.cue#DESIGN_ALLOCATION
+Cardinality: 0..n; cover every applicable requirement/design-target allocation once when allocation is defined
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+- Absence before allocation is defined is explicit; applicable realized requirements cannot be silently left unallocated.
+
+SECTION 05: ARCHITECTURAL DECISIONS
+Required: OPTIONAL
+Applies when: At least one architectural decision has been recorded.
+Purpose: Record significant design choices and their history.
+Schema: references/schemas/system-contract.cue#ADR
+Cardinality: 0..n stable ADR identities
+Rules:
+- Keep accepted decisions immutable as historical decisions; supersede through an identified new decision.
+- Keep ADR state separate from requirement approval and product acceptance.
+
+SECTION 06: ARCHETYPE
+Required: OPTIONAL
+Applies when: A top-level architecture pattern has been selected.
+Purpose: Identify the top-level selected DESIGN-PATTERN.
+Schema: references/schemas/common.cue#ARCHETYPE_BINDING
+Cardinality: 0..1 per design scope/revision
+Rules:
+- Use SYSTEM-ARCHETYPE in its canonical meaning; do not substitute an application category.
+Check: The selected pattern resolves to one justified top-level structural choice.
+
+SECTION 07: CONFIGURATION-VALUES
+Purpose: Resolve applicable canonical configuration and file bindings without creating independently editable duplicate values.
+Schema: references/schemas/common.cue#RECORD_INDEX_ENTRY
+Cardinality: 0..n references to canonical manifest bindings or explicitly owned reusable definition parameters
+Canonical owner: PROJECT CONTRACT manifest owns project values and FILE_BINDING; a reusable definition may own parameter declarations, not caller values.
+Rules:
+- Reference canonical manifest FILE_BINDING/CONFIGURATION_VALUE identities.
+- A displayed resolved value is a read-only projection of the cited source and revision.
+- Keep reusable parameter definitions separate from caller-specific bound values.
+FILE RULES
+- Use the singular canonical filename system-contract.txt.
+- Create the file when DESIGN or ADR content exists; do not manufacture empty placeholder ADRs.
+- Reference COMPONENTS/SPECS and implementation files through stable bindings.
+SOURCE BASIS
+- CURRENT-INPUT:2026-11-26
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/skills/gm/manifest.txt
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/normatives/gm/references/terminology/system-and-contracts.txt
+DEFINITION STATUS
+This reusable template records its inherited source provenance. OWNER, SOURCE, NORMALIZATION and COMPLETION identify origins in the source pack; they do not issue instructions to the consumer. Instantiation requires the consumer's actual scope, sources and bindings.
+

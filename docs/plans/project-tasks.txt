@@ -1,0 +1,85 @@
+# PROJECT TASKS
+Template: gm references/templates/project-tasks.txt (references/templates/gm/project-tasks.txt).
+Record convention: Tag is the record id. A Common line gives the mandatory field values shared by every record of its section.
+Records follow gm references/schemas/project-tasks.cue: state is null | "in progress" | done | failed, with FailStatusInfo nonempty only for failed.
+Terminal tasks stay registered. current-tasks.txt is the derived view of the TASKS not yet done or failed.
+
+1. FILE METADATA
+Tag: GRN-PROJECT-TASKS
+  file-id: GRN-PROJECT-TASKS
+  file-version: 0.0.1
+  project-id: GRN
+  file-purpose: Own all GRN activities and tasks, open and terminal.
+  file-type: PROJECT_TASKS
+  normative-sources: product-contract.txt; system-contract.txt
+  lifecycle-state: PROPOSED
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-01
+
+2. ACTIVITIES
+Common: project-slug grn. requirement-slug is a product-contract.txt REQUIREMENT slug. One ACTIVITY per requirement group.
+Tag: ACT-01
+  requirement-slug: sandpile-simulation
+Tag: ACT-02
+  requirement-slug: static-worker-site
+Tag: ACT-03
+  requirement-slug: push-to-deploy
+
+3. TASKS
+Common: session-id and thread-id: the "Finish granula.alxevt.com website" THREAD of the granula.alxevt.com project. Empty values are "".
+Tag: GRN-T-01
+  endtime: 2026-12-01
+  state: done
+  directive: Import the OWNER's granula-site-pack.zip index.html unchanged into public/index.html as product version 1.0.0.
+  actual-outcome: public/index.html, 130 641 bytes, identical to the pack.
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-01 "finish this implementation"
+Tag: GRN-T-02
+  endtime: 2026-12-01
+  state: done
+  directive: Replace the pack's GitHub Pages delivery by Cloudflare Workers static assets: wrangler.toml, public/_headers, public/404.html,
+    public/robots.txt; remove the Pages workflow, CNAME, .nojekyll, publish.sh and publish.ps1 (GRN-ADR-02).
+  actual-outcome: Files in the first PULL REQUEST of qobeat/granula.alxevt.com.
+  FailStatusInfo: ""
+  activity-id: ACT-02
+  intent-id: GRN-IN-02 "use cloud flare admin mcp, same as you deployed gcm"
+Tag: GRN-T-03
+  endtime: 2026-12-01
+  state: done
+  directive: Copy the GCM governance model without MESSAGES (GRN-ADR-03).
+  actual-outcome: AGENTS.md, CLAUDE.md, docs/contracts/, docs/plans/, docs/records/, references/ in the first PULL REQUEST.
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-03 "copy governance model from gcm but without messages"
+Tag: GRN-T-04
+  endtime: 2026-12-01
+  state: done
+  directive: DEV-LEAD runs GRN-C01 to GRN-C05 on the PULL REQUEST head in headless Chromium and records the result in trace.json.
+  actual-outcome: GRN-T-04/work-1 PASS (trace.json#grn_browser_check); GRN-C04 Blitz duration NOT-RUN.
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-01
+Tag: GRN-T-05
+  endtime: ""
+  state: null
+  directive: After main holds wrangler.toml, run the seven steps of the DEPLOY RUNBOOK for WORKER granula, repo id 1478624282 and HOSTNAME granula.alxevt.com.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-03
+  intent-id: GRN-IN-02
+Tag: GRN-T-06
+  endtime: ""
+  state: null
+  directive: DEV-LEAD runs GRN-C06 and GRN-C07 on the HOSTNAME after GRN-T-05.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-02
+  intent-id: GRN-IN-02
+Tag: GRN-T-07
+  endtime: ""
+  state: null
+  directive: OWNER runs GRN-VAL-C01; the PO records the result in docs/records/validations.cue.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-01

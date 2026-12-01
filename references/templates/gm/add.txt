@@ -1,0 +1,121 @@
+PURPOSE
+Define the candidate-local ADD implementation plan for 1 bounded change through CANONICAL TASK, requirements, WORK and per-file APPLY/VERIFY.
+
+SCOPE
+1 ADD and PINNED CHANGE_PACK revision within 1 admitted TASK/INTENT and candidate planning scope.
+
+FILE MODEL
+1 ADD_DOCUMENT assembles 1 DATA block (CHANGE-PLAN) and 8 mandatory prose fields (ADD_SECTIONS), with separate common file metadata.
+The plan is outside IMMUTABLE product composition and remains recoverable at its recorded revision.
+
+BASIS REFERENCES
+STD-59193 — ГОСТ Р 59193—2020 (no adoption degree stated)
+Управление конфигурацией. Основные положения
+Application: Configuration identity, baselines, change control, status accounting and authority.
+Source: GOST-R-59193-2020-ISO-10007.txt (STANDARD REGISTRY)
+Quote: "Комплект утвержденной установленным порядком документации конфигурации".
+Scope limit: REGISTRY text observed; publication/APPROVAL does not imply implementation ACCEPTANCE.
+
+STD-59194 — ГОСТ Р 59194—2020 (no adoption degree stated)
+Управление требованиями. Основные положения
+Application: CANONICAL requirements, traceability, conditions, criteria, allocation and evidence.
+Source: GOST-R-59194-2020-ISO-29148.txt (STANDARD REGISTRY)
+Quote: "Каждое требование должно быть уникально идентифицировано для обеспечения прослеживаемости".
+Scope limit: REGISTRY text observed; it states no adoption degree to ISO/IEC/IEEE 29148:2018; local PRODUCT/SYSTEM and other enums need
+owner/profile authority. Draft successor does not supersede the PINNED edition.
+
+File-specific rationale: Control the reviewed change baseline, state a coherent implementation information item, and trace every prospective effect/check to GOVERNING requirements and intent.
+
+PAT-SPECIFICATION — Specification
+Mechanism: Separate matching/evaluation criteria from candidates, implementations and evaluation mechanisms.
+Source: https://martinfowler.com/apsupp/spec.pdf
+Quote: "separate the statement of how to match a candidate, from the candidate".
+Limit: A written criterion is not proof that an executable check ran. Do not weaken criteria to fit results.
+
+PAT-CORRELATION — Correlation Identifier
+Mechanism: Bind replies/results to their request and preserve stable parent IDs across distinct attempts.
+Source: https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html
+Quote: "a unique identifier that indicates which request message this reply is for".
+Limit: Identity scopes must be EXPLICIT. Correlation is not APPROVAL, delivery proof or ACCEPTANCE.
+
+Observable fit:
+- Each ADD resolves 1 TASK, admitted INTENT and PINNED CHANGE_PACK without inventing another work unit.
+- Each file effect has a concrete predicate/check and expected condition tied to CANONICAL criteria.
+- Actual decisions and observations are referenced; the plan is not a competing APPROVAL or execution ledger.
+
+SECTION DEFINITIONS
+Section structure is defined by this template.
+Fields below are CANONICAL-field locators, not copied field meanings.
+
+SECTION DEFAULTS
+Required: MANDATORY
+Schema: references/schemas/add.cue#ADD_SECTIONS
+Cardinality: exactly 1 prose value in ADD_DOCUMENT.sections
+CANONICAL owner: 1 CANONICAL field owner at the containing file/revision.
+Rules:
+- This field introduces or references the CANONICAL DATA/GOVERNING facts; it cannot change TASK, requirement, directive, criterion, authority or actual result.
+- Preserve the 8 source headings in this order.
+Check: Every APPLICABLE field and reference matches the CANONICAL owner, actual scope and declared preparation/execution boundary.
+Basis references: STD-59193, STD-59194, PAT-SPECIFICATION, PAT-CORRELATION
+Omit a default field in a section when that section uses the default. Keep Applies when only for OPTIONAL sections.
+
+SECTION 01: FILE METADATA
+Purpose: Identify the ADD file, project, role and PINNED controlled revision.
+Schema: references/schemas/common.cue#FILE_METADATA
+Cardinality: exactly 1
+Rules:
+- Resolve the CANONICAL record and PINNED source revision; do not invent a missing fact.
+
+SECTION 02: FILE DATA
+Purpose: Carry the 12 ordered source DATA fields and their nested per-file effects.
+Schema: references/schemas/add.cue#CHANGE_PLAN; references/schemas/add.cue#PLAN_CHANGE
+Cardinality: exactly 1 CHANGE-PLAN; changes contains 1..n PLAN_CHANGE entries
+Rules:
+- Decode the 1 DATA block; the nested changes list owns each PLAN_CHANGE 1 time.
+- An early draft may lack approval-ref and registered WORK; reserve approval-ref and register WORK before the ADD becomes IMMUTABLE for execution-ready review.
+- A reserved approval-ref is not an actual decision; require qualifying external ADD_DECISION before implementation.
+
+SECTION 03: Purpose
+Purpose: State the implementation outcome within the CANONICAL TASK and GOVERNING REQUIREMENTS.
+
+SECTION 04: Governance
+Purpose: Resolve TASK, IMMUTABLE CHANGE_PACK, every PINNED NORMATIVE, execution directive and actual bounded authority; explain the external independent decision lookup.
+
+SECTION 05: Governed effect
+Purpose: Prescribe conformance to existing obligations and the return of any new normative meaning to its proper owner before dependent implementation.
+
+SECTION 06: Problem and RCA
+Purpose: State the observed deficiency and evidenced cause, or the planned enhancement context without inventing an incident.
+
+SECTION 07: Architecture
+Purpose: Reference GOVERNING DESIGN and SPEC and explain this ADD implementation allocation.
+
+SECTION 08: Works
+Purpose: Reference CANONICAL current-cycle WORK in intended order and the per-file APPLY/VERIFY instructions owned by DATA.
+
+SECTION 09: Tests
+Purpose: Reference original CANONICAL criteria, positive and negative cases and actual-result carriers; keep prescribed checks distinct from observations.
+
+SECTION 10: Acceptance
+Purpose: Explain the independent pre-execution ADD decision and subsequent evidence assessment; grant no product ACCEPTANCE or new authority through plan text.
+FILE RULES
+- Use ADD as the established label without inventing an expanded acronym.
+- Keep add-id stable per references/schemas/add.cue#CHANGE_PLAN.
+- Make the ADD and CHANGE_PACK IMMUTABLE for REVIEW by a REVIEWER; keep decisions outside temporary PLAN and IMMUTABLE product.
+- A change of ADD, CHANGE_PACK, GOVERNING normative input, scope or authority invalidates reuse of an affected earlier decision;
+  obtain a new review/decision without altering original evidence.
+- Keep governed-effect Conform and new-requirements None.
+- Derive no current-tasks.txt row from an ADD; current-tasks.txt owns its rows and their refresh.
+- After plan closure preserve the last revision and external durable TASK/WORK/decision/evidence links; do not erase history or fabricate finished checks.
+FILE PLACEMENT
+1 FILE_METADATA header and 1 decoded ADD_DOCUMENT (add.cue#ADD_DOCUMENT): data in SECTION 02; sections, 1 ADD_SECTIONS field per SECTION 03 to 10.
+Each prose SECTION references only its own field. CHANGE_PACK and ADD_DECISION use 1 bound section or supporting carrier per record and revision.
+SOURCE BASIS
+- CURRENT-EXTENSION-INPUT:2026-11-26
+- https://github.com/qobeat/memo/tree/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e: normatives/gm/references/templates/plan/ADD.txt,
+  normatives/gm/references/schemas/plan.cue. Same tree: normatives/gm/models/project-model-process.txt, storage/threads/gm-tpm/thread-20261124-02/input-3.txt
+- CURRENT-STATUS-INPUT:2026-11-26
+DEFINITION STATUS
+This reusable template records its inherited source provenance. OWNER, SOURCE, NORMALIZATION and COMPLETION identify origins in the source pack;
+they do not issue instructions to the consumer. Instantiation requires the consumer's actual scope, sources and bindings.
+

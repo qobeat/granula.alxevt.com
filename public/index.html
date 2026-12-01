@@ -1,0 +1,3490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Granula — Фактурная абелева модель</title>
+  <meta name="description" content="Granula — интерактивная WebGL2-симуляция абелевой песчаной кучи с процедурными PBR-материалами, 5 цветовыми схемами и игровым режимом лавин." />
+  <meta property="og:title" content="Granula — Фактурная абелева модель" />
+  <meta property="og:description" content="Интерактивная WebGL2-симуляция абелевой песчаной кучи с пресетами сброса, 5 палитрами и режимом испытаний." />
+  <meta property="og:url" content="https://granula.alxevt.com" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0e14'/%3E%3Ccircle cx='32' cy='22' r='9' fill='%23df8e58'/%3E%3Ccircle cx='21' cy='41' r='9' fill='%232c8266'/%3E%3Ccircle cx='43' cy='41' r='9' fill='%23efe5cf'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --glass-bg: rgba(16, 18, 22, 0.74);
+      --glass-border: rgba(255, 255, 255, 0.13);
+      --glass-highlight: rgba(255, 255, 255, 0.07);
+      --text-primary: #f6f2ea;
+      --text-secondary: rgba(246, 242, 234, 0.64);
+      --accent: #df8e58;
+      --accent-soft: rgba(223, 142, 88, 0.18);
+      --accent-glow: rgba(223, 142, 88, 0.34);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #0a0b0e;
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      overscroll-behavior: none;
+    }
+
+    #gl-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    #gl-canvas.pan-mode {
+      cursor: grab;
+    }
+
+    #gl-canvas.pan-mode:active {
+      cursor: grabbing;
+    }
+
+    /* Top-left minimal telemetry pill */
+    .hud-top {
+      position: fixed;
+      top: calc(14px + var(--safe-top));
+      left: 14px;
+      right: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 20;
+      gap: 8px;
+    }
+
+    .hud-left-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-drops-pill {
+      gap: 8px;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    .hud-drops-breakdown {
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-drops-reset {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-secondary);
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .hud-drops-reset:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: var(--text-primary);
+    }
+
+    .hud-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      font-size: 13px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .hud-dot.idle {
+      opacity: 0.45;
+      box-shadow: none;
+    }
+
+    .hud-stat {
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .hud-sep {
+      width: 1px;
+      height: 12px;
+      background: var(--glass-border);
+    }
+
+    .hud-sub {
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+
+    .hud-reset-view {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      margin-left: 2px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .hud-reset-view.visible {
+      display: inline-flex;
+    }
+
+    .hud-reset-view:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Cell inspector badge (shows when zoomed in or hovering) */
+    .cell-inspector {
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+      font-size: 12px;
+      color: var(--text-secondary);
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .cell-inspector.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .swatch-mini {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      flex-shrink: 0;
+    }
+
+    /* Right-side minimal zoom rail */
+    .zoom-rail {
+      position: fixed;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      z-index: 20;
+    }
+
+    .rail-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .rail-btn:hover {
+      background: var(--glass-highlight);
+    }
+
+    .rail-btn:active {
+      transform: scale(0.92);
+    }
+
+    .rail-btn.active {
+      background: rgba(223, 142, 88, 0.24);
+      color: #f8c7a0;
+    }
+
+    /* Bottom floating dock */
+    .dock-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(16px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+      z-index: 30;
+      padding: 0 12px;
+    }
+
+    .dock {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      box-shadow: 0 16px 46px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      max-width: 100%;
+    }
+
+    .dock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.1s ease;
+    }
+
+    .dock-btn:hover {
+      background: var(--glass-highlight);
+    }
+
+    .dock-btn:active {
+      transform: scale(0.96);
+    }
+
+    .dock-btn.open {
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .dock-btn.seed-btn {
+      background: rgba(223, 142, 88, 0.14);
+      border: 1px solid rgba(223, 142, 88, 0.28);
+      color: #f8cca8;
+      font-variant-numeric: tabular-nums;
+      padding: 0 12px;
+    }
+
+    .dock-btn.seed-btn:hover,
+    .dock-btn.seed-btn.open {
+      background: rgba(223, 142, 88, 0.26);
+    }
+
+    .dock-btn.primary {
+      background: linear-gradient(135deg, #e59a66, #cf7943);
+      color: #16110d;
+      font-weight: 600;
+      padding: 0 15px;
+      box-shadow: 0 4px 18px var(--accent-glow);
+    }
+
+    .dock-btn.primary:hover {
+      background: linear-gradient(135deg, #eea774, #da844d);
+    }
+
+    .dock-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Popover menu above dock */
+    .popover {
+      pointer-events: auto;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 268px;
+      max-width: min(352px, calc(100vw - 24px));
+      padding: 9px;
+      border-radius: 22px;
+      background: rgba(18, 20, 25, 0.92);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      animation: popIn 0.16s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .popover.open {
+      display: flex;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .pop-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      padding: 4px 10px 6px;
+    }
+
+    .pop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .pop-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .pop-item.selected {
+      background: rgba(223, 142, 88, 0.16);
+      border-color: rgba(223, 142, 88, 0.34);
+    }
+
+    .pop-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pop-item-name {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .pop-item-desc {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .palette-dots {
+      display: inline-flex;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .palette-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    /* Seed drop selector inside popover */
+    .seed-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      padding: 2px 4px 6px;
+    }
+
+    .seed-chip {
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    }
+
+    .seed-chip:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .seed-chip:active {
+      transform: scale(0.95);
+    }
+
+    .seed-chip.selected {
+      background: rgba(223, 142, 88, 0.24);
+      border-color: rgba(223, 142, 88, 0.6);
+      color: #ffd7b5;
+      box-shadow: 0 0 12px rgba(223, 142, 88, 0.2);
+    }
+
+    .seed-custom-box {
+      padding: 8px 8px 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .seed-custom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .seed-custom-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .seed-num-input {
+      width: 108px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .seed-num-input:focus {
+      border-color: var(--accent);
+      background: rgba(223, 142, 88, 0.1);
+    }
+
+    .seed-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 4px;
+    }
+
+    .seed-hint {
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      padding: 0 2px;
+    }
+
+    .touch-modes-box {
+      padding: 8px 8px 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .touch-mode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .touch-mode-label {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .touch-mode-chips {
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .mini-chip {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .mini-chip:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .mini-chip.selected {
+      background: rgba(223, 142, 88, 0.24);
+      border-color: rgba(223, 142, 88, 0.6);
+      color: #ffd7b5;
+    }
+
+    .touch-stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 8px 2px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .touch-stats-reset {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .touch-stats-reset:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+
+    /* Quick-toggle bar above dock: grain presets (1..128) + color schema switch */
+    .quick-bar {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(22px) saturate(175%);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      max-width: calc(100vw - 24px);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .quick-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .quick-chip {
+      height: 28px;
+      min-width: 30px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    }
+
+    .quick-chip:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text-primary);
+    }
+
+    .quick-chip:active {
+      transform: scale(0.94);
+    }
+
+    .quick-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text-primary);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .quick-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--glass-border);
+      flex-shrink: 0;
+    }
+
+    .schema-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 28px;
+      padding: 0 10px 0 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .schema-switch:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: var(--accent);
+    }
+
+    .schema-switch:active {
+      transform: scale(0.96);
+    }
+
+    .schema-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .schema-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .schema-pips {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 1px;
+    }
+
+    .schema-pips i {
+      display: block;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.26);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .schema-pips i.on {
+      background: var(--accent);
+      transform: scale(1.35);
+    }
+
+    /* Gamification HUD & Panel */
+    .hud-right-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hud-game-pill {
+      gap: 8px;
+      padding: 7px 12px;
+      cursor: pointer;
+      border-color: rgba(255, 255, 255, 0.16);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.12s ease;
+    }
+
+    .hud-game-pill:hover {
+      border-color: var(--accent);
+      background: rgba(24, 27, 34, 0.86);
+    }
+
+    .hud-game-pill.blitz-active {
+      border-color: var(--accent);
+      box-shadow: 0 0 22px var(--accent-glow), 0 10px 34px rgba(0, 0, 0, 0.5);
+    }
+
+    .game-level-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .game-xp-track {
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .game-xp-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.35s ease;
+    }
+
+    .game-combo-badge {
+      display: none;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #111;
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .game-combo-badge.visible {
+      display: inline-flex;
+    }
+
+    .game-toast {
+      position: fixed;
+      top: calc(64px + var(--safe-top));
+      left: 50%;
+      transform: translate(-50%, -12px);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(18, 21, 28, 0.92);
+      border: 1px solid var(--accent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.58), 0 0 22px var(--accent-glow);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 45;
+      max-width: calc(100vw - 28px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .game-toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .game-panel {
+      position: fixed;
+      top: calc(60px + var(--safe-top));
+      right: 14px;
+      width: min(360px, calc(100vw - 28px));
+      max-height: calc(100dvh - 156px - var(--safe-top) - var(--safe-bottom));
+      display: none;
+      flex-direction: column;
+      border-radius: 22px;
+      background: rgba(16, 18, 24, 0.94);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.74), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      z-index: 40;
+      overflow: hidden;
+      animation: popIn 0.16s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .game-panel.open {
+      display: flex;
+    }
+
+    .game-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 14px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .game-panel-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .game-panel-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .game-panel-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .game-close-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .game-close-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .game-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .game-tab {
+      height: 30px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .game-tab:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-primary);
+    }
+
+    .game-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .game-body {
+      padding: 10px 12px 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mission-card {
+      padding: 10px 11px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mission-card.done {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .mission-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mission-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .mission-xp {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mission-desc {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .mission-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .mission-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .blitz-card {
+      padding: 12px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .blitz-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .blitz-metric {
+      padding: 8px 6px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      text-align: center;
+    }
+
+    .blitz-metric-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .blitz-metric-lbl {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .blitz-btn {
+      height: 38px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #14100c;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .blitz-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .blitz-btn:active {
+      transform: scale(0.97);
+    }
+
+    .blitz-btn.secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .badge-card {
+      padding: 9px 10px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      opacity: 0.56;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .badge-card.unlocked {
+      opacity: 1;
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .badge-icon {
+      font-size: 16px;
+      line-height: 1.1;
+    }
+
+    .badge-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .badge-desc {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+
+    .game-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* Subtle gesture hint on first load */
+    .hint-toast {
+      position: fixed;
+      bottom: calc(114px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(16, 18, 22, 0.8);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: 12px;
+      color: var(--text-secondary);
+      pointer-events: none;
+      z-index: 25;
+      white-space: nowrap;
+      transition: opacity 0.5s ease;
+    }
+
+    .hint-toast.hidden {
+      opacity: 0;
+    }
+
+    @media (max-width: 560px) {
+      .dock {
+        gap: 2px;
+        padding: 4px;
+      }
+      .dock-btn {
+        padding: 0 9px;
+        font-size: 12px;
+        height: 38px;
+        gap: 5px;
+      }
+      .dock-btn.primary {
+        padding: 0 12px;
+      }
+      .dock-btn.seed-btn {
+        padding: 0 9px;
+      }
+      .dock-btn .btn-label-hide-xs {
+        display: none;
+      }
+      .cell-inspector {
+        display: none;
+      }
+      .zoom-rail {
+        right: 10px;
+      }
+      .quick-chip {
+        min-width: 26px;
+        padding: 0 6px;
+        font-size: 11px;
+      }
+      .schema-switch-name {
+        display: none;
+      }
+      .game-xp-track {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gl-canvas"></canvas>
+
+  <div class="hud-top">
+    <div class="hud-left-group">
+      <div class="hud-pill">
+        <span id="status-dot" class="hud-dot"></span>
+        <span id="grain-count" class="hud-stat">65 536 зёрен</span>
+        <span class="hud-sep"></span>
+        <span id="zoom-readout" class="hud-sub">1.0×</span>
+        <button id="reset-view-btn" class="hud-reset-view" title="Вернуть камеру к центру">Обзор</button>
+      </div>
+
+      <div id="drops-hud-pill" class="hud-pill hud-drops-pill" title="Счётчик сбросов по типам касаний (нажмите для настройки)">
+        <span id="drops-total-stat" class="hud-stat">Сбросов: 0</span>
+        <span class="hud-sep"></span>
+        <span id="drops-breakdown" class="hud-drops-breakdown">Тап 0 · Вед. 0 · Удерж. 0</span>
+        <button id="reset-drops-btn" class="hud-drops-reset" title="Сбросить счётчик касаний" aria-label="Сбросить счётчик касаний">↺</button>
+      </div>
+    </div>
+
+    <div class="hud-right-group">
+      <div id="cell-inspector" class="cell-inspector">
+        <span id="inspector-swatch" class="swatch-mini"></span>
+        <span id="inspector-text">0 зёрен · Обсидиан</span>
+      </div>
+
+      <button id="game-hud-pill" class="hud-pill hud-game-pill" type="button" title="Испытания, Блиц 30с и награды">
+        <span id="game-level-badge" class="game-level-badge">Ур. 1</span>
+        <span id="game-hud-stat" class="hud-stat">0 XP</span>
+        <span class="game-xp-track"><span id="game-xp-fill" class="game-xp-fill"></span></span>
+        <span id="game-combo-badge" class="game-combo-badge">×1</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="game-toast" class="game-toast" role="status" aria-live="polite"></div>
+
+  <aside id="game-panel" class="game-panel" aria-hidden="true">
+    <div class="game-panel-head">
+      <div class="game-panel-title-wrap">
+        <span class="game-panel-title" id="game-rank-title">Granula · Ученик</span>
+        <span class="game-panel-sub" id="game-panel-sub">Уровень 1 · 0 / 120 XP · Рекорд блица: 0</span>
+      </div>
+      <button id="game-close-btn" class="game-close-btn" type="button" aria-label="Закрыть панель">×</button>
+    </div>
+    <div class="game-tabs" role="tablist">
+      <button class="game-tab active" data-gtab="missions" type="button">Миссии</button>
+      <button class="game-tab" data-gtab="blitz" type="button">Блиц 30с</button>
+      <button class="game-tab" data-gtab="badges" type="button">Награды</button>
+    </div>
+    <div id="game-body" class="game-body"></div>
+  </aside>
+
+  <div class="zoom-rail" aria-label="Масштаб и режим">
+    <button id="zoom-in-btn" class="rail-btn" title="Приблизить (+)">+</button>
+    <button id="zoom-out-btn" class="rail-btn" title="Отдалить (−)">−</button>
+    <button id="mode-toggle-btn" class="rail-btn" title="Переключить: Сыпать / Двигать камеру">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/>
+        <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/>
+        <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/>
+        <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+      </svg>
+    </button>
+    <button id="sound-toggle-btn" class="rail-btn" title="Звук зёрен и лавин (вкл/выкл)" aria-label="Переключить звук">
+      <svg id="icon-sound" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <line x1="23" y1="9" x2="17" y2="15"/>
+        <line x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
+    </button>
+  </div>
+
+  <div id="hint-toast" class="hint-toast">Касание — сброс зёрен · Щипок или колесо — зум к клеткам</div>
+
+  <div class="dock-wrap">
+    <div id="popover" class="popover" role="dialog" aria-hidden="true"></div>
+
+    <div class="quick-bar" role="group" aria-label="Быстрые пресеты зёрен и переключение цветовой схемы">
+      <div id="quick-grain-toggles" class="quick-group" aria-label="Пресеты зёрен: 1, 4, 16, 32, 64, 128">
+        <button class="quick-chip" data-qdrop="1" type="button">1</button>
+        <button class="quick-chip" data-qdrop="4" type="button">4</button>
+        <button class="quick-chip" data-qdrop="16" type="button">16</button>
+        <button class="quick-chip" data-qdrop="32" type="button">32</button>
+        <button class="quick-chip active" data-qdrop="64" type="button">64</button>
+        <button class="quick-chip" data-qdrop="128" type="button">128</button>
+      </div>
+      <span class="quick-divider"></span>
+      <button id="btn-schema-toggle" class="schema-switch" type="button" title="Переключить цветовую схему (5 палитр, клавиша C)">
+        <span id="schema-switch-dots" class="schema-dots">
+          <span style="background:#c87444"></span>
+          <span style="background:#2c8266"></span>
+          <span style="background:#efe5cf"></span>
+        </span>
+        <span id="schema-switch-name" class="schema-switch-name">Медь и кость</span>
+        <span id="schema-switch-pips" class="schema-pips">
+          <i class="on"></i><i></i><i></i><i></i><i></i>
+        </span>
+      </button>
+    </div>
+
+    <div class="dock" role="toolbar" aria-label="Управление симуляцией">
+      <button id="btn-rule" class="dock-btn" data-menu="rule" title="Правило автомата">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        <span id="label-rule">BTW 4</span>
+      </button>
+
+      <button id="btn-material" class="dock-btn" data-menu="material" title="Фактурная палитра">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor" opacity="0.35"/>
+        </svg>
+        <span id="label-material" class="btn-label-hide-xs">Медь и кость</span>
+      </button>
+
+      <button id="btn-play" class="dock-btn primary" title="Пауза / Старт">
+        <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16" rx="1"/>
+          <rect x="14" y="4" width="4" height="16" rx="1"/>
+        </svg>
+      </button>
+
+      <button id="btn-drop" class="dock-btn seed-btn" data-menu="drop" title="Количество зёрен за касание">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+        </svg>
+        <span id="label-drop">+64</span>
+      </button>
+
+      <button id="btn-preset" class="dock-btn" data-menu="preset" title="Пресеты и сброс">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+        <span class="btn-label-hide-xs">Пресеты</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const GRID_SIZE = 512;
+      const canvas = document.getElementById('gl-canvas');
+      const gl = canvas.getContext('webgl2', {
+        antialias: false,
+        alpha: false,
+        powerPreference: 'high-performance',
+        preserveDrawingBuffer: false
+      });
+
+      if (!gl) {
+        document.body.innerHTML = '<div style="padding:32px;color:#f5f2eb;font-family:sans-serif;text-align:center;">Требуется браузер с поддержкой WebGL2 (iOS 15+, Safari, Chrome, Firefox).</div>';
+        return;
+      }
+
+      // ------------------------------------------------------------
+      // App State
+      // ------------------------------------------------------------
+      const RULES = [
+        { id: 0, short: 'BTW 4', name: 'Абелева куча (BTW 4)', desc: 'Порог 4 · классика из видео' },
+        { id: 1, short: 'BTW Гекс', name: 'Гексагональная (6)', desc: 'Порог 6 · шестиугольные соты' },
+        { id: 2, short: 'Манна', name: 'Стохастическая (Манна)', desc: 'Порог 2 · случайный сброс' },
+        { id: 3, short: 'Лавина', name: 'Направленная лавина', desc: 'Порог 2 · каскад вниз и вправо' }
+      ];
+
+      const PALETTES = [
+        {
+          id: 0,
+          short: 'Медь и кость',
+          name: 'Медь, малахит и кость',
+          desc: 'Обсидиан · кованая медь · малахит · слоновая кость',
+          dots: ['#16181c', '#c87444', '#2c8266', '#efe5cf'],
+          names: ['Обсидиан', 'Медь', 'Малахит', 'Слоновая кость', 'Расплав'],
+          accent: '#df8e58',
+          accentSoft: 'rgba(223, 142, 88, 0.20)',
+          accentGlow: 'rgba(223, 142, 88, 0.36)'
+        },
+        {
+          id: 1,
+          short: 'Минералы',
+          name: 'Лазурит, янтарь и мрамор',
+          desc: 'Графит · лазурит · балтийский янтарь · каррарский мрамор',
+          dots: ['#14161b', '#26538d', '#d48b28', '#eceae4'],
+          names: ['Графит', 'Лазурит', 'Янтарь', 'Мрамор', 'Золото'],
+          accent: '#e09d3e',
+          accentSoft: 'rgba(224, 157, 62, 0.20)',
+          accentGlow: 'rgba(224, 157, 62, 0.36)'
+        },
+        {
+          id: 2,
+          short: 'Монохром',
+          name: 'Базальт, олово и фарфор',
+          desc: 'Базальт · матовое олово · серебро · тёплый фарфор',
+          dots: ['#111214', '#5b616a', '#9ea5ae', '#f2efe9'],
+          names: ['Базальт', 'Олово', 'Серебро', 'Фарфор', 'Платина'],
+          accent: '#a9b7c8',
+          accentSoft: 'rgba(169, 183, 200, 0.20)',
+          accentGlow: 'rgba(169, 183, 200, 0.34)'
+        },
+        {
+          id: 3,
+          short: 'Неон и нефрит',
+          name: 'Кибер-нефрит и плазма',
+          desc: 'Бездна · кибер-нефрит · плазма · сияющий жемчуг',
+          dots: ['#0b0d18', '#00bfa5', '#e83e8c', '#f0f4ff'],
+          names: ['Бездна', 'Нефрит', 'Плазма', 'Жемчуг', 'Разряд'],
+          accent: '#18dec2',
+          accentSoft: 'rgba(24, 222, 194, 0.20)',
+          accentGlow: 'rgba(24, 222, 194, 0.38)'
+        },
+        {
+          id: 4,
+          short: 'Кинцуги',
+          name: 'Кинцуги: лак, киноварь и золото',
+          desc: 'Уруси-лак · киноварь · сусальное золото · бумага васи',
+          dots: ['#120d0c', '#c83625', '#e5b543', '#f5ecda'],
+          names: ['Уруси-лак', 'Киноварь', 'Золото', 'Бумага васи', 'Лава'],
+          accent: '#ebb948',
+          accentSoft: 'rgba(235, 185, 72, 0.22)',
+          accentGlow: 'rgba(235, 185, 72, 0.40)'
+        }
+      ];
+
+      const QUICK_DROP_PRESETS = [1, 4, 16, 32, 64, 128];
+
+      const DROP_PRESETS = [
+        { value: 1, label: '1' },
+        { value: 4, label: '4' },
+        { value: 16, label: '16' },
+        { value: 32, label: '32' },
+        { value: 64, label: '64' },
+        { value: 128, label: '128' },
+        { value: 256, label: '256' },
+        { value: 1000, label: '1K' },
+        { value: 10000, label: '10K' },
+        { value: 65536, label: '65K' }
+      ];
+
+      const PRESETS = [
+        { id: 'center65k', name: '65 536 зёрен в центр', desc: 'Классический фрактальный узор' },
+        { id: 'center262k', name: '262 144 зерна в центр', desc: 'Крупный узор с тонкими швами' },
+        { id: 'center1m', name: '1 048 576 зёрен в центр', desc: 'Плотные вложенные треугольники' },
+        { id: 'identity', name: 'Единичный элемент группы', desc: 'Фрактал S(6 − S(6)) на всей сетке' },
+        { id: 'clear', name: 'Пустое поле (0 зёрен)', desc: 'Начните сыпать вручную в любую точку' },
+        { id: 'random3', name: 'Критическое поле', desc: 'Случайная насыщенность 2–3 зерна' }
+      ];
+
+      const state = {
+        ruleId: 0,
+        paletteId: 0,
+        playing: true,
+        panMode: false,
+        stepsPerFrame: 48,
+        totalGrains: 65536,
+        dropAmount: 64,
+        dragDropAmount: 16,
+        holdDropAmount: 32,
+        dropStats: {
+          tap: 0,
+          drag: 0,
+          hold: 0,
+          grains: 0
+        },
+        frameCount: 0,
+        // Camera: center (0.5, 0.5), zoom 1.0 fits full grid in smallest screen dimension
+        camX: 0.5,
+        camY: 0.5,
+        zoom: 1.05,
+        minZoom: 0.55,
+        maxZoom: 58.0,
+        openMenu: null,
+        pouring: false,
+        pourNormX: 0.5,
+        pourNormY: 0.5,
+        pourStartTime: 0,
+        lastPourTime: 0,
+        lastDropCellX: -1,
+        lastDropCellY: -1,
+        dropRippleX: 0.5,
+        dropRippleY: 0.5,
+        dropRippleStart: -10.0,
+        hoverCell: null
+      };
+
+      function formatDropShort(n) {
+        if (n >= 1000000) return '+' + (n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1) + 'M';
+        if (n >= 10000) return '+' + Math.round(n / 1000) + 'K';
+        if (n >= 1000) return '+' + (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + 'K';
+        return '+' + n;
+      }
+
+      function describeDropAmount(n) {
+        if (n === 1) return '1 зерно за касание — точечный запуск лавины';
+        if (n <= 4) return `${n} зерна за касание — мгновенный локальный обвал`;
+        if (n <= 64) return `${n} зёрен за касание — плавное рисование при удержании`;
+        if (n < 1000) return `${n} зёрен за касание — локальная волна`;
+        return `${n.toLocaleString('ru-RU')} зёрен за касание — крупный фрактал одним тапом`;
+      }
+
+      function syncQuickGrainToggles() {
+        document.querySelectorAll('#quick-grain-toggles .quick-chip').forEach((btn) => {
+          btn.classList.toggle('active', parseInt(btn.dataset.qdrop, 10) === state.dropAmount);
+        });
+      }
+
+      function setDropAmount(val) {
+        const clamped = Math.max(1, Math.min(1000000, Math.round(Number(val) || 1)));
+        state.dropAmount = clamped;
+        document.getElementById('label-drop').textContent = formatDropShort(clamped);
+        syncQuickGrainToggles();
+      }
+
+      function applyPalette(id) {
+        const idx = ((id % PALETTES.length) + PALETTES.length) % PALETTES.length;
+        state.paletteId = idx;
+        const pal = PALETTES[idx];
+        document.getElementById('label-material').textContent = pal.short;
+        document.getElementById('schema-switch-name').textContent = pal.short;
+        const dotsEl = document.getElementById('schema-switch-dots');
+        if (dotsEl) {
+          dotsEl.innerHTML = pal.dots.slice(1).map((c) => `<span style="background:${c}"></span>`).join('');
+        }
+        const pips = document.querySelectorAll('#schema-switch-pips i');
+        pips.forEach((p, i) => p.classList.toggle('on', i === idx));
+        const root = document.documentElement.style;
+        root.setProperty('--accent', pal.accent);
+        root.setProperty('--accent-soft', pal.accentSoft);
+        root.setProperty('--accent-glow', pal.accentGlow);
+        if (typeof onPaletteVisited === 'function') onPaletteVisited(idx);
+      }
+
+      // ------------------------------------------------------------
+      // WebGL2 Shaders
+      // ------------------------------------------------------------
+      const QUAD_VS = `#version 300 es
+        in vec2 a_pos;
+        out vec2 v_uv;
+        void main() {
+          v_uv = a_pos * 0.5 + 0.5;
+          gl_Position = vec4(a_pos, 0.0, 1.0);
+        }
+      `;
+
+      // Integer simulation shader (R32UI) using Pull, Don't Push
+      const SIM_FS = `#version 300 es
+        precision highp float;
+        precision highp int;
+        precision highp usampler2D;
+
+        uniform usampler2D u_state;
+        uniform int u_gridSize;
+        uniform int u_rule;
+        uniform uint u_seed;
+
+        in vec2 v_uv;
+        out uvec4 outColor;
+
+        uint getCell(ivec2 p) {
+          if (p.x < 0 || p.y < 0 || p.x >= u_gridSize || p.y >= u_gridSize) {
+            return 0u;
+          }
+          return texelFetch(u_state, p, 0).r;
+        }
+
+        uint hash(ivec2 p, uint s) {
+          uint h = uint(p.x) * 374761393u + uint(p.y) * 668265263u + s * 1442695041u;
+          h = (h ^ (h >> 13u)) * 1274126177u;
+          return h ^ (h >> 16u);
+        }
+
+        // Returns 2 distinct directions in 0..3 for Manna stochastic toppling
+        void mannaDirs(ivec2 p, uint s, out uint d1, out uint d2) {
+          uint h = hash(p, s);
+          d1 = h & 3u;
+          d2 = (d1 + 1u + ((h >> 2u) % 3u)) & 3u;
+        }
+
+        void main() {
+          ivec2 p = ivec2(gl_FragCoord.xy);
+          uint self = getCell(p);
+          uint next = self;
+
+          if (u_rule == 0) {
+            // BTW Square (threshold 4)
+            uint nN = getCell(p + ivec2(0, 1)) / 4u;
+            uint nS = getCell(p + ivec2(0, -1)) / 4u;
+            uint nE = getCell(p + ivec2(1, 0)) / 4u;
+            uint nW = getCell(p + ivec2(-1, 0)) / 4u;
+            next = (self % 4u) + nN + nS + nE + nW;
+          } else if (u_rule == 1) {
+            // BTW Hexagonal (threshold 6, odd-r offset)
+            int odd = p.y & 1;
+            int dx = odd == 1 ? 1 : -1;
+            uint sumN = 0u;
+            sumN += getCell(p + ivec2(-1, 0)) / 6u;
+            sumN += getCell(p + ivec2( 1, 0)) / 6u;
+            sumN += getCell(p + ivec2( 0,-1)) / 6u;
+            sumN += getCell(p + ivec2( 0, 1)) / 6u;
+            sumN += getCell(p + ivec2(dx,-1)) / 6u;
+            sumN += getCell(p + ivec2(dx, 1)) / 6u;
+            next = (self % 6u) + sumN;
+          } else if (u_rule == 2) {
+            // Manna Stochastic (threshold 2, 2 random neighbors of 4)
+            uint rem = self >= 2u ? (self - 2u) : self;
+            uint gain = 0u;
+            uint d1, d2;
+            // Neighbor N (0,1) sends South (dir 1)
+            if (getCell(p + ivec2(0, 1)) >= 2u) {
+              mannaDirs(p + ivec2(0, 1), u_seed, d1, d2);
+              if (d1 == 1u || d2 == 1u) gain += 1u;
+            }
+            // Neighbor S (0,-1) sends North (dir 0)
+            if (getCell(p + ivec2(0, -1)) >= 2u) {
+              mannaDirs(p + ivec2(0, -1), u_seed, d1, d2);
+              if (d1 == 0u || d2 == 0u) gain += 1u;
+            }
+            // Neighbor E (1,0) sends West (dir 3)
+            if (getCell(p + ivec2(1, 0)) >= 2u) {
+              mannaDirs(p + ivec2(1, 0), u_seed, d1, d2);
+              if (d1 == 3u || d2 == 3u) gain += 1u;
+            }
+            // Neighbor W (-1,0) sends East (dir 2)
+            if (getCell(p + ivec2(-1, 0)) >= 2u) {
+              mannaDirs(p + ivec2(-1, 0), u_seed, d1, d2);
+              if (d1 == 2u || d2 == 2u) gain += 1u;
+            }
+            next = rem + gain;
+          } else {
+            // Directed Avalanche (threshold 2 -> sends South & East)
+            uint nN = getCell(p + ivec2(0, 1)) / 2u;
+            uint nW = getCell(p + ivec2(-1, 0)) / 2u;
+            next = (self % 2u) + nN + nW;
+          }
+
+          outColor = uvec4(next, 0u, 0u, 1u);
+        }
+      `;
+
+      // Upgraded Procedural PBR Tactile Material & 3D Micro-Grain Display Shader
+      const DISPLAY_FS = `#version 300 es
+        precision highp float;
+        precision highp int;
+        precision highp usampler2D;
+
+        uniform usampler2D u_state;
+        uniform int u_gridSize;
+        uniform int u_rule;
+        uniform int u_palette;
+        uniform vec2 u_resolution;
+        uniform vec2 u_cam;
+        uniform float u_zoom;
+        uniform float u_time;
+        uniform vec2 u_dropPos;
+        uniform float u_dropAge;
+
+        in vec2 v_uv;
+        out vec4 fragColor;
+
+        float hash21(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        float noise2(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          vec2 u = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(hash21(i), hash21(i + vec2(1.0, 0.0)), u.x),
+            mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x),
+            u.y
+          );
+        }
+
+        float fbm(vec2 p) {
+          float v = 0.0;
+          float a = 0.5;
+          mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+          for (int i = 0; i < 4; i++) {
+            v += a * noise2(p);
+            p = rot * p * 2.03;
+            a *= 0.5;
+          }
+          return v;
+        }
+
+        uint fetchSafe(ivec2 p) {
+          if (p.x < 0 || p.y < 0 || p.x >= u_gridSize || p.y >= u_gridSize) return 0u;
+          return texelFetch(u_state, p, 0).r;
+        }
+
+        uint mapTier(uint g) {
+          if (u_rule == 1 && g > 0u) return min(3u, (g + 1u) / 2u);
+          if (u_rule >= 2 && g == 1u) return 2u;
+          return min(3u, g);
+        }
+
+        float tierHeight(uint g, uint threshold) {
+          if (g >= threshold) return 1.25;
+          uint t = mapTier(g);
+          if (t == 0u) return 0.0;
+          if (t == 1u) return 0.36;
+          if (t == 2u) return 0.70;
+          return 1.0;
+        }
+
+        // Studio lighting & PBR material shading for a given cell
+        vec3 shadeMaterial(
+          uint g, ivec2 cellIdx, vec2 localUV, vec2 gridUV, float cellPx, int palette
+        ) {
+          vec2 cellPos = vec2(cellIdx);
+          vec2 worldTex = gridUV * 18.0;
+          vec2 microUV = localUV * 5.0 + cellPos * 1.13;
+          float cellRand = hash21(cellPos);
+
+          uint threshold = (u_rule == 1) ? 6u : ((u_rule >= 2) ? 2u : 4u);
+
+          // Neighbor heights for 3D stepped-terrace relief & micro-AO (works even at 1x overview!)
+          uint gN = fetchSafe(cellIdx + ivec2(0, 1));
+          uint gS = fetchSafe(cellIdx + ivec2(0, -1));
+          uint gE = fetchSafe(cellIdx + ivec2(1, 0));
+          uint gW = fetchSafe(cellIdx + ivec2(-1, 0));
+
+          float hC = tierHeight(g, threshold);
+          float hN = tierHeight(gN, threshold);
+          float hS = tierHeight(gS, threshold);
+          float hE = tierHeight(gE, threshold);
+          float hW = tierHeight(gW, threshold);
+
+          // Macro relief normal from height terrace transitions
+          vec2 macroGrad = vec2(hW - hE, hS - hN);
+          float detailBlend = smoothstep(4.0, 20.0, cellPx);
+          float macroBlend = 1.0 - smoothstep(10.0, 28.0, cellPx);
+
+          // Studio key light (warm top-left) + cool rim fill (bottom-right)
+          vec3 L = normalize(vec3(-0.52, 0.68, 0.86));
+          vec3 L2 = normalize(vec3(0.60, -0.55, 0.65));
+          vec3 V = vec3(0.0, 0.0, 1.0);
+          vec3 H = normalize(L + V);
+
+          // Chamfered pillow bevel normal when zoomed in + terrace gradient at overview
+          vec2 centered = localUV - 0.5;
+          vec2 bevelN = -centered * (0.48 + 0.35 * smoothstep(0.32, 0.5, max(abs(centered.x), abs(centered.y))));
+          vec3 N = normalize(vec3(
+            macroGrad.x * 0.42 * macroBlend + bevelN.x * detailBlend,
+            macroGrad.y * 0.42 * macroBlend + bevelN.y * detailBlend,
+            1.0
+          ));
+
+          // Active unstable avalanche cell: molten incandescent gradient scaled by log2(grains)
+          if (g >= threshold) {
+            float heat = clamp(log2(float(g)) / 15.0, 0.0, 1.0);
+            float pulse = 0.94 + 0.06 * sin(u_time * 7.5 + cellRand * 6.2831);
+            vec3 cLow = (palette == 2) ? vec3(0.76, 0.86, 0.98)
+                      : (palette == 3) ? vec3(0.18, 0.96, 0.92)
+                      : (palette == 4) ? vec3(0.96, 0.26, 0.14)
+                      : vec3(0.98, 0.64, 0.24);
+            vec3 cMid = (palette == 2) ? vec3(0.92, 0.96, 1.00)
+                      : (palette == 3) ? vec3(0.98, 0.36, 0.82)
+                      : (palette == 4) ? vec3(1.00, 0.80, 0.26)
+                      : vec3(1.00, 0.84, 0.44);
+            vec3 cHot = (palette == 3) ? vec3(0.96, 0.99, 1.00) : vec3(1.0, 0.98, 0.90);
+            vec3 molten = mix(cLow, cMid, smoothstep(0.0, 0.45, heat));
+            molten = mix(molten, cHot, smoothstep(0.45, 1.0, heat));
+            float coreGlow = 1.0 + 0.16 * (1.0 - length(centered) * 1.4) * detailBlend;
+            return molten * pulse * coreGlow;
+          }
+
+          uint tier = mapTier(g);
+          vec3 col = vec3(0.06);
+
+          // Overhead gallery spotlight across the tablet for rich overview depth
+          float spot = 0.88 + 0.20 * exp(-2.2 * dot(gridUV - vec2(0.46, 0.54), gridUV - vec2(0.46, 0.54)));
+
+          if (palette == 0) {
+            // PALETTE 0: Obsidian, Hammered Copper, Banded Malachite, Carved Ivory
+            if (tier == 0u) {
+              // Volcanic Obsidian with subtle conchoidal ripple & satin sheen
+              float ripple = fbm(worldTex * 1.6);
+              float micro = noise2(microUV * 2.8);
+              vec3 nObs = normalize(N + vec3((ripple - 0.5) * 0.16, (micro - 0.5) * 0.12, 0.0));
+              float spec = pow(max(dot(nObs, H), 0.0), 42.0);
+              vec3 base = mix(vec3(0.042, 0.048, 0.060), vec3(0.088, 0.098, 0.118), ripple);
+              col = base + vec3(0.10, 0.12, 0.15) * spec * (0.35 + 0.45 * detailBlend);
+            } else if (tier == 1u) {
+              // Hammered & Brushed Burnished Copper
+              float brush = noise2(vec2(microUV.x * 1.1, microUV.y * 13.0));
+              float hammer = fbm(worldTex * 2.6 + localUV * 0.5);
+              vec3 nCop = normalize(N + vec3(
+                (brush - 0.5) * (0.14 + 0.18 * detailBlend),
+                (hammer - 0.5) * (0.20 + 0.22 * detailBlend),
+                0.0
+              ));
+              float diff = max(dot(nCop, L), 0.0);
+              float rim  = max(dot(nCop, L2), 0.0);
+              float spec = pow(max(dot(nCop, H), 0.0), 26.0);
+              vec3 copDark = vec3(0.38, 0.16, 0.08);
+              vec3 copMid  = vec3(0.82, 0.45, 0.24);
+              vec3 copHi   = vec3(1.00, 0.78, 0.58);
+              col = mix(copDark, copMid, 0.40 + 0.60 * diff);
+              col += vec3(0.18, 0.09, 0.05) * rim * 0.5;
+              col = mix(col, copHi, spec * (0.38 + 0.36 * detailBlend));
+              col *= 0.94 + 0.12 * (cellRand - 0.5);
+            } else if (tier == 2u) {
+              // Botryoidal Banded Malachite Stone
+              float warp = fbm(worldTex * 1.45);
+              float vein = worldTex.x * 1.7 + worldTex.y * 1.3 + 2.4 * warp;
+              float bands = 0.5 + 0.5 * sin(vein * 4.2);
+              float fine = 0.5 + 0.5 * sin(vein * 11.5 + 1.3);
+              vec3 malDeep  = vec3(0.035, 0.19, 0.15);
+              vec3 malRich  = vec3(0.11, 0.47, 0.35);
+              vec3 malBright = vec3(0.34, 0.76, 0.58);
+              vec3 stone = mix(malDeep, malRich, smoothstep(0.12, 0.86, bands));
+              stone = mix(stone, malBright, smoothstep(0.62, 0.97, fine) * 0.58);
+              float diff = max(dot(N, L), 0.0);
+              float spec = pow(max(dot(N, H), 0.0), 44.0);
+              col = stone * (0.76 + 0.32 * diff) + vec3(0.68, 0.95, 0.85) * spec * (0.22 + 0.26 * detailBlend);
+            } else {
+              // Carved Warm Ivory with Schreger cross-hatch & satin glow
+              float g1 = noise2(vec2(microUV.x * 9.0 + microUV.y * 2.0, microUV.y * 2.2));
+              float g2 = noise2(vec2(microUV.x * 2.2, microUV.y * 9.0 - microUV.x * 2.0));
+              float schreger = 0.5 * (g1 + g2);
+              float warmVar = fbm(worldTex * 1.3);
+              vec3 ivDeep = vec3(0.79, 0.72, 0.58);
+              vec3 ivMid  = vec3(0.95, 0.90, 0.80);
+              vec3 ivHi   = vec3(1.00, 0.98, 0.93);
+              float diff = max(dot(N, L), 0.0);
+              float spec = pow(max(dot(N, H), 0.0), 22.0);
+              col = mix(ivDeep, ivMid, 0.38 + 0.52 * diff + (warmVar - 0.5) * 0.14 + (schreger - 0.5) * 0.16 * detailBlend);
+              col = mix(col, ivHi, spec * (0.20 + 0.22 * detailBlend));
+            }
+          } else if (palette == 1) {
+            // PALETTE 1: Graphite, Lapis Lazuli, Baltic Amber, Carrara Marble
+            if (tier == 0u) {
+              float gTex = fbm(worldTex * 2.0);
+              col = mix(vec3(0.045, 0.052, 0.068), vec3(0.095, 0.105, 0.130), gTex);
+            } else if (tier == 1u) {
+              float swirl = fbm(worldTex * 1.8);
+              float pyrite = smoothstep(0.87, 0.96, noise2(microUV * 3.4 + worldTex * 0.5));
+              vec3 lapis = mix(vec3(0.06, 0.16, 0.42), vec3(0.18, 0.40, 0.76), swirl);
+              float diff = max(dot(N, L), 0.0);
+              col = lapis * (0.78 + 0.30 * diff);
+              col = mix(col, vec3(0.98, 0.84, 0.38), pyrite * (0.45 + 0.55 * detailBlend));
+              col += vec3(0.35, 0.55, 0.92) * pow(max(dot(N, H), 0.0), 28.0) * (0.18 + 0.22 * detailBlend);
+            } else if (tier == 2u) {
+              float glow = fbm(worldTex * 1.5);
+              float diff = max(dot(N, L), 0.0);
+              float spec = pow(max(dot(N, H), 0.0), 46.0);
+              col = mix(vec3(0.50, 0.22, 0.03), vec3(0.95, 0.62, 0.14), 0.30 + 0.70 * glow) * (0.80 + 0.28 * diff);
+              col += vec3(1.0, 0.94, 0.76) * spec * (0.28 + 0.36 * detailBlend);
+            } else {
+              float vein = abs(sin((worldTex.x + worldTex.y) * 2.6 + fbm(worldTex * 2.0) * 4.2));
+              float veinMask = smoothstep(0.09, 0.0, vein - 0.015);
+              vec3 marble = mix(vec3(0.94, 0.93, 0.91), vec3(0.60, 0.62, 0.67), veinMask * 0.58);
+              float diff = max(dot(N, L), 0.0);
+              float spec = pow(max(dot(N, H), 0.0), 32.0);
+              col = marble * (0.84 + 0.20 * diff) + vec3(0.12) * spec * (0.2 + 0.3 * detailBlend);
+            }
+          } else if (palette == 2) {
+            // PALETTE 2: Basalt, Pewter, Sterling Silver, Matte Porcelain
+            if (tier == 0u) {
+              col = mix(vec3(0.04, 0.044, 0.050), vec3(0.085, 0.090, 0.102), fbm(worldTex * 2.0));
+            } else if (tier == 1u) {
+              float brush = noise2(vec2(microUV.x * 1.4, microUV.y * 12.0));
+              float diff = max(dot(N, L), 0.0);
+              col = mix(vec3(0.24, 0.27, 0.32), vec3(0.45, 0.49, 0.55), 0.35 + 0.52 * diff + (brush - 0.5) * 0.16 * detailBlend);
+            } else if (tier == 2u) {
+              float diff = max(dot(N, L), 0.0);
+              float spec = pow(max(dot(N, H), 0.0), 36.0);
+              col = mix(vec3(0.50, 0.54, 0.59), vec3(0.80, 0.83, 0.88), 0.35 + 0.55 * diff) + vec3(0.28) * spec * (0.35 + 0.45 * detailBlend);
+            } else {
+              float diff = max(dot(N, L), 0.0);
+              col = mix(vec3(0.86, 0.84, 0.81), vec3(0.98, 0.97, 0.95), 0.38 + 0.52 * diff);
+            }
+          } else if (palette == 3) {
+            // PALETTE 3: Cyber Void Indigo, Neon Jade, Plasma Magenta, Luminous Pearl
+            if (tier == 0u) {
+              float nebula = fbm(worldTex * 1.9);
+              float spec = pow(max(dot(N, H), 0.0), 36.0);
+              col = mix(vec3(0.032, 0.038, 0.078), vec3(0.072, 0.085, 0.155), nebula) + vec3(0.08, 0.18, 0.28) * spec * 0.35;
+            } else if (tier == 1u) {
+              float wave = fbm(worldTex * 2.2);
+              float diff = max(dot(N, L), 0.0);
+              float spec = pow(max(dot(N, H), 0.0), 38.0);
+              vec3 jadeDeep = vec3(0.015, 0.24, 0.28);
+              vec3 jadeBright = vec3(0.04, 0.78, 0.68);
+              col = mix(jadeDeep, jadeBright, 0.32 + 0.58 * diff + (wave - 0.5) * 0.22);
+              col += vec3(0.55, 1.00, 0.94) * spec * (0.28 + 0.34 * detailBlend);
+            } else if (tier == 2u) {
+              float swirl = fbm(worldTex * 1.7 + vec2(0.0, u_time * 0.04));
+              float diff = max(dot(N, L), 0.0);
+              float rim = max(dot(N, L2), 0.0);
+              float spec = pow(max(dot(N, H), 0.0), 34.0);
+              vec3 magDeep = vec3(0.42, 0.06, 0.28);
+              vec3 magBright = vec3(0.94, 0.26, 0.58);
+              col = mix(magDeep, magBright, 0.35 + 0.55 * diff + (swirl - 0.5) * 0.20);
+              col += vec3(0.32, 0.88, 1.0) * rim * 0.18 + vec3(1.0, 0.76, 0.92) * spec * (0.26 + 0.32 * detailBlend);
+            } else {
+              float sheen = fbm(worldTex * 1.5);
+              float diff = max(dot(N, L), 0.0);
+              float spec = pow(max(dot(N, H), 0.0), 42.0);
+              col = mix(vec3(0.80, 0.86, 0.95), vec3(0.97, 0.98, 1.00), 0.42 + 0.48 * diff + (sheen - 0.5) * 0.14);
+              col += vec3(0.65, 0.95, 1.0) * spec * (0.24 + 0.26 * detailBlend);
+            }
+          } else {
+            // PALETTE 4: Kintsugi — Urushi Black Lacquer, Cinnabar Vermilion, Gold Leaf, Warm Washi
+            if (tier == 0u) {
+              float lac = fbm(worldTex * 1.8);
+              float crack = abs(sin((worldTex.x * 2.1 - worldTex.y * 1.6) + lac * 4.6));
+              float goldSeam = smoothstep(0.032, 0.0, crack - 0.005);
+              float spec = pow(max(dot(N, H), 0.0), 52.0);
+              vec3 urushi = mix(vec3(0.055, 0.038, 0.035), vec3(0.105, 0.072, 0.064), lac);
+              col = mix(urushi, vec3(0.88, 0.68, 0.24), goldSeam * (0.45 + 0.35 * detailBlend)) + vec3(0.18, 0.14, 0.12) * spec * 0.45;
+            } else if (tier == 1u) {
+              float grain = fbm(worldTex * 2.4);
+              float diff = max(dot(N, L), 0.0);
+              float spec = pow(max(dot(N, H), 0.0), 30.0);
+              vec3 cinDeep = vec3(0.42, 0.08, 0.06);
+              vec3 cinMid = vec3(0.82, 0.21, 0.14);
+              col = mix(cinDeep, cinMid, 0.38 + 0.56 * diff + (grain - 0.5) * 0.16);
+              col += vec3(1.0, 0.68, 0.48) * spec * (0.20 + 0.26 * detailBlend);
+            } else if (tier == 2u) {
+              float leaf = fbm(worldTex * 3.1 + localUV * 0.4);
+              float fleck = noise2(microUV * 4.5);
+              vec3 nGold = normalize(N + vec3((leaf - 0.5) * 0.22, (fleck - 0.5) * 0.22, 0.0));
+              float diff = max(dot(nGold, L), 0.0);
+              float spec = pow(max(dot(nGold, H), 0.0), 28.0);
+              vec3 gDark = vec3(0.54, 0.36, 0.08);
+              vec3 gMid = vec3(0.92, 0.72, 0.24);
+              vec3 gHi = vec3(1.00, 0.94, 0.68);
+              col = mix(gDark, gMid, 0.36 + 0.62 * diff);
+              col = mix(col, gHi, spec * (0.42 + 0.36 * detailBlend));
+            } else {
+              float fiber = noise2(vec2(microUV.x * 7.5, microUV.y * 2.4)) * 0.5 + fbm(worldTex * 1.4) * 0.5;
+              float diff = max(dot(N, L), 0.0);
+              col = mix(vec3(0.86, 0.80, 0.68), vec3(0.98, 0.95, 0.88), 0.42 + 0.48 * diff + (fiber - 0.5) * 0.14);
+            }
+          }
+
+          col *= spot;
+
+          // Subtle neighbor ambient occlusion & avalanche ember bleed
+          float avgNeighborH = 0.25 * (hN + hS + hE + hW);
+          float ao = 1.0 - clamp((avgNeighborH - hC) * 0.28, 0.0, 0.24);
+          col *= ao;
+
+          float hotNeighbors = float(gN >= threshold) + float(gS >= threshold) +
+                               float(gE >= threshold) + float(gW >= threshold);
+          if (hotNeighbors > 0.0) {
+            vec3 bleed = (palette == 2) ? vec3(0.55, 0.72, 0.95) : (palette == 3) ? vec3(0.20, 0.92, 0.95) : (palette == 4) ? vec3(1.00, 0.38, 0.18) : vec3(0.95, 0.52, 0.16);
+            col += bleed * (0.055 * hotNeighbors);
+          }
+
+          // Micro-zoom details: chamfered inlaid tile seams + 3D hemispherical sand-seed beads!
+          if (cellPx > 7.0) {
+            float seamAlpha = smoothstep(7.0, 22.0, cellPx);
+            float edgeDist = min(min(localUV.x, 1.0 - localUV.x), min(localUV.y, 1.0 - localUV.y));
+            float seam = smoothstep(0.0, 0.068, edgeDist);
+            float innerLip = smoothstep(0.055, 0.095, edgeDist) - smoothstep(0.095, 0.145, edgeDist);
+            col *= mix(1.0, 0.34 + 0.66 * seam, seamAlpha * 0.82);
+            // Catchlight along top-left inner tile chamfer
+            float lipLight = (localUV.y > localUV.x) ? 1.0 : -0.45;
+            col += vec3(0.065) * innerLip * lipLight * seamAlpha;
+
+            // Physical 3D sand-seed beads (1..5 raised pebbles inside the cell)
+            if (g > 0u && g < threshold && cellPx > 11.0) {
+              float pipAlpha = smoothstep(11.0, 26.0, cellPx);
+              float r = (g == 1u) ? 0.195 : ((g == 2u) ? 0.148 : 0.128);
+              vec2 bestDelta = vec2(10.0);
+              float bestD = 10.0;
+
+              if (g == 1u) {
+                bestDelta = centered;
+                bestD = length(bestDelta);
+              } else if (g == 2u) {
+                vec2 d1 = centered - vec2(-0.175, -0.135);
+                vec2 d2 = centered - vec2( 0.175,  0.135);
+                if (length(d1) < length(d2)) { bestDelta = d1; bestD = length(d1); }
+                else { bestDelta = d2; bestD = length(d2); }
+              } else if (g == 3u) {
+                vec2 p0 = centered - vec2( 0.00,  0.175);
+                vec2 p1 = centered - vec2(-0.185, -0.145);
+                vec2 p2 = centered - vec2( 0.185, -0.145);
+                bestDelta = p0; bestD = length(p0);
+                if (length(p1) < bestD) { bestDelta = p1; bestD = length(p1); }
+                if (length(p2) < bestD) { bestDelta = p2; bestD = length(p2); }
+              } else if (g == 4u) {
+                vec2 p0 = centered - vec2(-0.17, -0.17);
+                vec2 p1 = centered - vec2( 0.17, -0.17);
+                vec2 p2 = centered - vec2(-0.17,  0.17);
+                vec2 p3 = centered - vec2( 0.17,  0.17);
+                bestDelta = p0; bestD = length(p0);
+                if (length(p1) < bestD) { bestDelta = p1; bestD = length(p1); }
+                if (length(p2) < bestD) { bestDelta = p2; bestD = length(p2); }
+                if (length(p3) < bestD) { bestDelta = p3; bestD = length(p3); }
+              } else {
+                vec2 p0 = centered;
+                vec2 p1 = centered - vec2(-0.20, -0.20);
+                vec2 p2 = centered - vec2( 0.20, -0.20);
+                vec2 p3 = centered - vec2(-0.20,  0.20);
+                vec2 p4 = centered - vec2( 0.20,  0.20);
+                bestDelta = p0; bestD = length(p0);
+                if (length(p1) < bestD) { bestDelta = p1; bestD = length(p1); }
+                if (length(p2) < bestD) { bestDelta = p2; bestD = length(p2); }
+                if (length(p3) < bestD) { bestDelta = p3; bestD = length(p3); }
+                if (length(p4) < bestD) { bestDelta = p4; bestD = length(p4); }
+              }
+
+              // Soft contact shadow offset opposite to key light
+              float shadowD = length(bestDelta - vec2(0.032, -0.035));
+              float shadowMask = smoothstep(r + 0.065, r - 0.01, shadowD);
+              col *= mix(1.0, 0.56, shadowMask * pipAlpha * 0.72);
+
+              // 3D hemispherical dome shading for the sand seed
+              float pipMask = smoothstep(r + 0.022, r - 0.018, bestD);
+              if (pipMask > 0.001) {
+                vec2 nXY = bestDelta / max(r, 0.001);
+                float z = sqrt(max(0.04, 1.0 - dot(nXY, nXY)));
+                vec3 beadN = normalize(vec3(nXY.x, nXY.y, z));
+                float bDiff = max(dot(beadN, L), 0.0);
+                float bSpec = pow(max(dot(beadN, H), 0.0), 34.0);
+                float bRim = pow(1.0 - max(dot(beadN, V), 0.0), 2.2);
+                vec3 beadCol = col * (0.72 + 0.62 * bDiff) + vec3(0.45, 0.42, 0.38) * bSpec + col * 0.22 * bRim;
+                col = mix(col, beadCol, pipMask * pipAlpha * 0.92);
+              }
+            }
+          }
+
+          return col;
+        }
+
+        void main() {
+          vec2 aspect = vec2(u_resolution.x / min(u_resolution.x, u_resolution.y),
+                             u_resolution.y / min(u_resolution.x, u_resolution.y));
+          vec2 screenCentered = (v_uv - 0.5) * aspect;
+          vec2 gridUV = u_cam + screenCentered / u_zoom;
+
+          // Architectural slate void outside the 512x512 sandpile tablet
+          if (gridUV.x < 0.0 || gridUV.y < 0.0 || gridUV.x >= 1.0 || gridUV.y >= 1.0) {
+            vec2 clamped = clamp(gridUV, vec2(0.0), vec2(1.0));
+            float distOut = length(gridUV - clamped);
+            float slabShadow = exp(-distOut * 28.0);
+            float hairline = smoothstep(0.0045 / u_zoom, 0.0, distOut);
+            vec3 bg = vec3(0.032, 0.035, 0.042) * (1.0 - 0.42 * slabShadow);
+            bg += vec3(0.18, 0.14, 0.11) * hairline * 0.65;
+            fragColor = vec4(bg, 1.0);
+            return;
+          }
+
+          float gridF = float(u_gridSize);
+          float cellPx = (min(u_resolution.x, u_resolution.y) * u_zoom) / gridF;
+
+          vec2 cellCoordF = gridUV * gridF;
+          // Hexagonal row stagger for BTW Hex rule
+          if (u_rule == 1) {
+            float row = floor(cellCoordF.y);
+            if (mod(row, 2.0) >= 1.0) {
+              cellCoordF.x -= 0.5;
+            }
+          }
+
+          ivec2 cellIdx = clamp(ivec2(floor(cellCoordF)), ivec2(0), ivec2(u_gridSize - 1));
+          vec2 localUV = fract(cellCoordF);
+          uint g = texelFetch(u_state, cellIdx, 0).r;
+
+          vec3 color = shadeMaterial(g, cellIdx, localUV, gridUV, cellPx, u_palette);
+
+          // Tactile expanding golden ripple on finger drop
+          if (u_dropAge >= 0.0 && u_dropAge < 0.75) {
+            float t = u_dropAge / 0.75;
+            float dist = length(gridUV - u_dropPos);
+            float radius = (0.006 + 0.075 * (1.0 - pow(1.0 - t, 3.0))) / max(0.75, sqrt(u_zoom));
+            float thickness = (0.0045 / max(0.75, sqrt(u_zoom))) * (1.0 - t * 0.5);
+            float ring = smoothstep(thickness, 0.0, abs(dist - radius));
+            float fade = (1.0 - t) * (1.0 - t);
+            vec3 ringCol = (u_palette == 2) ? vec3(0.85, 0.92, 1.0) : (u_palette == 3) ? vec3(0.25, 0.98, 0.90) : (u_palette == 4) ? vec3(1.0, 0.82, 0.36) : vec3(1.0, 0.78, 0.42);
+            color += ringCol * ring * fade * 0.72;
+          }
+
+          // Subtle filmic tone curve + gallery vignette
+          float vig = 1.0 - 0.16 * dot(v_uv - 0.5, v_uv - 0.5);
+          color *= vig;
+          color = color / (color + vec3(0.14)) * 1.12;
+          fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+        }
+      `;
+
+      function compileShader(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          console.error(gl.getShaderInfoLog(shader));
+          gl.deleteShader(shader);
+          return null;
+        }
+        return shader;
+      }
+
+      function createProgram(vsSource, fsSource) {
+        const vs = compileShader(gl.VERTEX_SHADER, vsSource);
+        const fs = compileShader(gl.FRAGMENT_SHADER, fsSource);
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          console.error(gl.getProgramInfoLog(prog));
+          return null;
+        }
+        return prog;
+      }
+
+      const simProg = createProgram(QUAD_VS, SIM_FS);
+      const dispProg = createProgram(QUAD_VS, DISPLAY_FS);
+
+      // Fullscreen quad VAO
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      const vbo = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const posLoc = gl.getAttribLocation(simProg, 'a_pos');
+      gl.enableVertexAttribArray(posLoc);
+      gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+      // Ping-pong R32UI textures & framebuffers
+      function makeStateTexture() {
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32UI, GRID_SIZE, GRID_SIZE, 0, gl.RED_INTEGER, gl.UNSIGNED_INT, null);
+        return tex;
+      }
+
+      const textures = [makeStateTexture(), makeStateTexture()];
+      const fbos = textures.map((tex) => {
+        const fbo = gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+        return fbo;
+      });
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+      let curIdx = 0;
+
+      // ------------------------------------------------------------
+      // Grid Operations & Presets
+      // ------------------------------------------------------------
+      function uploadGrid(arr) {
+        gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, GRID_SIZE, GRID_SIZE, gl.RED_INTEGER, gl.UNSIGNED_INT, arr);
+      }
+
+      function readGrid() {
+        const buf = new Uint32Array(GRID_SIZE * GRID_SIZE);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
+        gl.readPixels(0, 0, GRID_SIZE, GRID_SIZE, gl.RED_INTEGER, gl.UNSIGNED_INT, buf);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        return buf;
+      }
+
+      function runSimSteps(count) {
+        gl.useProgram(simProg);
+        gl.bindVertexArray(vao);
+        gl.viewport(0, 0, GRID_SIZE, GRID_SIZE);
+        gl.uniform1i(gl.getUniformLocation(simProg, 'u_gridSize'), GRID_SIZE);
+        gl.uniform1i(gl.getUniformLocation(simProg, 'u_rule'), state.ruleId);
+
+        const stateLoc = gl.getUniformLocation(simProg, 'u_state');
+        const seedLoc = gl.getUniformLocation(simProg, 'u_seed');
+
+        for (let i = 0; i < count; i++) {
+          const nextIdx = 1 - curIdx;
+          gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[nextIdx]);
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+          gl.uniform1i(stateLoc, 0);
+          gl.uniform1ui(seedLoc, (state.frameCount * 97 + i * 31) >>> 0);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          curIdx = nextIdx;
+        }
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      }
+
+      function dropGrainsAt(cx, cy, amount, triggerRipple, touchKind) {
+        if (amount <= 0) return;
+        if (cx < 0 || cy < 0 || cx >= GRID_SIZE || cy >= GRID_SIZE) return;
+        const single = new Uint32Array(1);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
+        gl.readPixels(cx, cy, 1, 1, gl.RED_INTEGER, gl.UNSIGNED_INT, single);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        single[0] += amount;
+        gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, cx, cy, 1, 1, gl.RED_INTEGER, gl.UNSIGNED_INT, single);
+        state.totalGrains += amount;
+        if (touchKind && state.dropStats[touchKind] !== undefined) {
+          state.dropStats[touchKind] += 1;
+          state.dropStats.grains += amount;
+        }
+        state.lastDropCellX = cx;
+        state.lastDropCellY = cy;
+        if (triggerRipple) {
+          state.dropRippleX = (cx + 0.5) / GRID_SIZE;
+          state.dropRippleY = (cy + 0.5) / GRID_SIZE;
+          state.dropRippleStart = performance.now() * 0.001;
+          if (navigator.vibrate) {
+            try { navigator.vibrate(6); } catch (_) {}
+          }
+        }
+        if (typeof onGameDrop === 'function') {
+          onGameDrop(amount, touchKind || 'tap', cx, cy);
+        }
+        updateHUD();
+      }
+
+      function applyPreset(presetId) {
+        const arr = new Uint32Array(GRID_SIZE * GRID_SIZE);
+        const center = (GRID_SIZE >> 1) * GRID_SIZE + (GRID_SIZE >> 1);
+
+        if (presetId === 'center65k') {
+          arr[center] = 65536;
+          state.totalGrains = 65536;
+          uploadGrid(arr);
+        } else if (presetId === 'center262k') {
+          arr[center] = 262144;
+          state.totalGrains = 262144;
+          uploadGrid(arr);
+        } else if (presetId === 'center1m') {
+          arr[center] = 1048576;
+          state.totalGrains = 1048576;
+          uploadGrid(arr);
+        } else if (presetId === 'clear') {
+          state.totalGrains = 0;
+          uploadGrid(arr);
+        } else if (presetId === 'random3') {
+          let sum = 0;
+          for (let i = 0; i < arr.length; i++) {
+            const v = Math.random() < 0.5 ? 2 : 3;
+            arr[i] = v;
+            sum += v;
+          }
+          state.totalGrains = sum;
+          uploadGrid(arr);
+        } else if (presetId === 'identity') {
+          // Compute identity element S(6 - S(6)) on 192x192 center patch for fast crisp result
+          state.ruleId = 0;
+          document.getElementById('label-rule').textContent = RULES[0].short;
+          const R = 96;
+          const mid = GRID_SIZE >> 1;
+          for (let y = mid - R; y < mid + R; y++) {
+            for (let x = mid - R; x < mid + R; x++) {
+              arr[y * GRID_SIZE + x] = 6;
+            }
+          }
+          uploadGrid(arr);
+          // Stabilize S(6)
+          for (let k = 0; k < 40; k++) runSimSteps(32);
+          const s6 = readGrid();
+          let sum = 0;
+          for (let y = mid - R; y < mid + R; y++) {
+            for (let x = mid - R; x < mid + R; x++) {
+              const idx = y * GRID_SIZE + x;
+              s6[idx] = 6 - Math.min(6, s6[idx]);
+              sum += s6[idx];
+            }
+          }
+          for (let y = 0; y < GRID_SIZE; y++) {
+            for (let x = 0; x < GRID_SIZE; x++) {
+              if (x < mid - R || x >= mid + R || y < mid - R || y >= mid + R) {
+                s6[y * GRID_SIZE + x] = 0;
+              }
+            }
+          }
+          uploadGrid(s6);
+          state.totalGrains = sum;
+        }
+        state.playing = true;
+        updatePlayButton();
+        updateHUD();
+      }
+
+      // ------------------------------------------------------------
+      // Coordinate Mapping & Camera
+      // ------------------------------------------------------------
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const w = Math.floor(window.innerWidth * dpr);
+        const h = Math.floor(window.innerHeight * dpr);
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+      }
+
+      function screenToGrid(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const u = (clientX - rect.left) / rect.width;
+        const v = 1.0 - (clientY - rect.top) / rect.height;
+        const minDim = Math.min(rect.width, rect.height);
+        const aspectX = rect.width / minDim;
+        const aspectY = rect.height / minDim;
+        const gx = state.camX + ((u - 0.5) * aspectX) / state.zoom;
+        const gy = state.camY + ((v - 0.5) * aspectY) / state.zoom;
+        return { gx, gy, cx: Math.floor(gx * GRID_SIZE), cy: Math.floor(gy * GRID_SIZE) };
+      }
+
+      function zoomAt(factor, clientX, clientY) {
+        const before = screenToGrid(clientX, clientY);
+        const nextZoom = Math.max(state.minZoom, Math.min(state.maxZoom, state.zoom * factor));
+        if (nextZoom === state.zoom) return;
+        state.zoom = nextZoom;
+
+        const rect = canvas.getBoundingClientRect();
+        const u = (clientX - rect.left) / rect.width;
+        const v = 1.0 - (clientY - rect.top) / rect.height;
+        const minDim = Math.min(rect.width, rect.height);
+        const aspectX = rect.width / minDim;
+        const aspectY = rect.height / minDim;
+
+        state.camX = before.gx - ((u - 0.5) * aspectX) / state.zoom;
+        state.camY = before.gy - ((v - 0.5) * aspectY) / state.zoom;
+        clampCamera();
+        updateHUD();
+      }
+
+      function clampCamera() {
+        state.camX = Math.max(-0.1, Math.min(1.1, state.camX));
+        state.camY = Math.max(-0.1, Math.min(1.1, state.camY));
+      }
+
+      function resetCamera() {
+        state.camX = 0.5;
+        state.camY = 0.5;
+        state.zoom = 1.05;
+        updateHUD();
+      }
+
+      // ------------------------------------------------------------
+      // Pointer, Touch (Pinch + Pan), and Wheel Interactions
+      // ------------------------------------------------------------
+      const activePointers = new Map();
+      let lastPinchDist = 0;
+      let lastPinchMid = null;
+      let dragStart = null;
+      let isDraggingPan = false;
+      let wasPinchGesture = false;
+      let pendingTouch = null;
+      let hintDismissed = false;
+
+      function cancelPendingTouch() {
+        if (pendingTouch) {
+          clearTimeout(pendingTouch.timer);
+          pendingTouch = null;
+        }
+      }
+
+      function commitTouchPourStart(clientX, clientY) {
+        const nowMs = performance.now();
+        state.pouring = true;
+        state.pourNormX = clientX;
+        state.pourNormY = clientY;
+        state.pourStartTime = nowMs;
+        state.lastPourTime = nowMs;
+        const { cx, cy } = screenToGrid(clientX, clientY);
+        dropGrainsAt(cx, cy, state.dropAmount, true, 'tap');
+      }
+
+      function dismissHint() {
+        if (!hintDismissed) {
+          hintDismissed = true;
+          document.getElementById('hint-toast').classList.add('hidden');
+        }
+      }
+
+      function inspectAt(clientX, clientY) {
+        const { cx, cy } = screenToGrid(clientX, clientY);
+        const inspector = document.getElementById('cell-inspector');
+        if (cx < 0 || cy < 0 || cx >= GRID_SIZE || cy >= GRID_SIZE) {
+          inspector.classList.remove('visible');
+          return;
+        }
+        const single = new Uint32Array(1);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
+        gl.readPixels(cx, cy, 1, 1, gl.RED_INTEGER, gl.UNSIGNED_INT, single);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+        const g = single[0];
+        const pal = PALETTES[state.paletteId];
+        const tier = g >= 4 ? 4 : g;
+        const swatch = document.getElementById('inspector-swatch');
+        swatch.style.background = pal.dots[Math.min(3, tier)];
+        const grainWord = g === 1 ? 'зерно' : (g >= 2 && g <= 4 ? 'зерна' : 'зёрен');
+        document.getElementById('inspector-text').textContent = `${g} ${grainWord} · ${pal.names[tier]}`;
+        inspector.classList.add('visible');
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        dismissHint();
+        closeMenu();
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size >= 2) {
+          // Multi-touch (pinch/zoom): cancel any pending touch so zero sand is dropped
+          wasPinchGesture = true;
+          cancelPendingTouch();
+          state.pouring = false;
+          isDraggingPan = false;
+          dragStart = null;
+          if (activePointers.size === 2) {
+            const pts = Array.from(activePointers.values());
+            lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+            lastPinchMid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+          }
+          return;
+        }
+
+        if (activePointers.size === 1) {
+          if (state.panMode || e.button === 1 || e.button === 2 || e.altKey || e.shiftKey) {
+            isDraggingPan = true;
+            dragStart = { x: e.clientX, y: e.clientY };
+          } else if (e.pointerType === 'touch') {
+            // Defer touch drop briefly (120ms) so a second finger landing for pinch-zoom drops 0 grains
+            isDraggingPan = false;
+            cancelPendingTouch();
+            const pid = e.pointerId;
+            const pt = {
+              pointerId: pid,
+              curX: e.clientX,
+              curY: e.clientY,
+              timer: setTimeout(() => {
+                if (!pendingTouch || pendingTouch.pointerId !== pid) return;
+                const posX = pendingTouch.curX;
+                const posY = pendingTouch.curY;
+                pendingTouch = null;
+                if (activePointers.size === 1 && !wasPinchGesture && !state.panMode) {
+                  commitTouchPourStart(posX, posY);
+                }
+              }, 120)
+            };
+            pendingTouch = pt;
+          } else {
+            isDraggingPan = false;
+            commitTouchPourStart(e.clientX, e.clientY);
+          }
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (activePointers.has(e.pointerId)) {
+          activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        }
+
+        if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+
+          if (lastPinchMid) {
+            const rect = canvas.getBoundingClientRect();
+            const minDim = Math.min(rect.width, rect.height);
+            state.camX -= (mid.x - lastPinchMid.x) / (minDim * state.zoom);
+            state.camY += (mid.y - lastPinchMid.y) / (minDim * state.zoom);
+            clampCamera();
+          }
+          if (lastPinchDist > 0) {
+            zoomAt(dist / lastPinchDist, mid.x, mid.y);
+          }
+          lastPinchDist = dist;
+          lastPinchMid = mid;
+          return;
+        }
+
+        if (activePointers.size === 1 && !wasPinchGesture) {
+          if (isDraggingPan && dragStart) {
+            const rect = canvas.getBoundingClientRect();
+            const minDim = Math.min(rect.width, rect.height);
+            state.camX -= (e.clientX - dragStart.x) / (minDim * state.zoom);
+            state.camY += (e.clientY - dragStart.y) / (minDim * state.zoom);
+            dragStart = { x: e.clientX, y: e.clientY };
+            clampCamera();
+            updateHUD();
+          } else if (pendingTouch && pendingTouch.pointerId === e.pointerId) {
+            pendingTouch.curX = e.clientX;
+            pendingTouch.curY = e.clientY;
+          } else if (state.pouring) {
+            state.pourNormX = e.clientX;
+            state.pourNormY = e.clientY;
+            if (state.dragDropAmount > 0) {
+              const { cx, cy } = screenToGrid(e.clientX, e.clientY);
+              if (cx !== state.lastDropCellX || cy !== state.lastDropCellY) {
+                dropGrainsAt(cx, cy, state.dragDropAmount, false, 'drag');
+                state.lastPourTime = performance.now();
+              }
+            }
+          }
+        } else if (e.pointerType === 'mouse' && state.zoom >= 2.0) {
+          inspectAt(e.clientX, e.clientY);
+        }
+      });
+
+      function endPointer(e) {
+        const isCancel = e.type === 'pointercancel';
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) {
+          lastPinchDist = 0;
+          lastPinchMid = null;
+        }
+        if (pendingTouch && pendingTouch.pointerId === e.pointerId) {
+          const pt = pendingTouch;
+          cancelPendingTouch();
+          if (!isCancel && !wasPinchGesture && !state.panMode && activePointers.size === 0) {
+            const { cx, cy } = screenToGrid(pt.curX, pt.curY);
+            dropGrainsAt(cx, cy, state.dropAmount, true, 'tap');
+          }
+        }
+        if (activePointers.size === 0) {
+          state.pouring = false;
+          isDraggingPan = false;
+          dragStart = null;
+          wasPinchGesture = false;
+        }
+      }
+
+      canvas.addEventListener('pointerup', endPointer);
+      canvas.addEventListener('pointercancel', endPointer);
+      canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        dismissHint();
+        const factor = Math.exp(-e.deltaY * 0.0022);
+        zoomAt(factor, e.clientX, e.clientY);
+      }, { passive: false });
+
+      // ------------------------------------------------------------
+      // Minimal UI & Popover Menus
+      // ------------------------------------------------------------
+      const popover = document.getElementById('popover');
+      const btnRule = document.getElementById('btn-rule');
+      const btnMaterial = document.getElementById('btn-material');
+      const btnDrop = document.getElementById('btn-drop');
+      const btnPreset = document.getElementById('btn-preset');
+      const btnPlay = document.getElementById('btn-play');
+      const modeToggleBtn = document.getElementById('mode-toggle-btn');
+
+      function closeMenu() {
+        state.openMenu = null;
+        popover.classList.remove('open');
+        popover.setAttribute('aria-hidden', 'true');
+        [btnRule, btnMaterial, btnDrop, btnPreset].forEach((b) => b.classList.remove('open'));
+      }
+
+      const SUB_TOUCH_OPTIONS = [
+        { value: 0, label: 'Выкл' },
+        { value: 1, label: '+1' },
+        { value: 4, label: '+4' },
+        { value: 16, label: '+16' },
+        { value: 32, label: '+32' },
+        { value: 64, label: '+64' },
+        { value: 128, label: '+128' }
+      ];
+
+      function renderDropMenuHTML() {
+        const logPos = Math.round((Math.log10(Math.max(1, state.dropAmount)) / 6) * 1000);
+        const chips = DROP_PRESETS.map((p) => {
+          const sel = p.value === state.dropAmount ? 'selected' : '';
+          return `<button class="seed-chip ${sel}" data-action="drop" data-val="${p.value}">${p.label}</button>`;
+        }).join('');
+
+        const dragChips = SUB_TOUCH_OPTIONS.map((o) => {
+          const sel = o.value === state.dragDropAmount ? 'selected' : '';
+          return `<button class="mini-chip ${sel}" data-touch-kind="drag" data-val="${o.value}">${o.label}</button>`;
+        }).join('');
+
+        const holdChips = SUB_TOUCH_OPTIONS.map((o) => {
+          const sel = o.value === state.holdDropAmount ? 'selected' : '';
+          return `<button class="mini-chip ${sel}" data-touch-kind="hold" data-val="${o.value}">${o.label}</button>`;
+        }).join('');
+
+        const totalDrops = state.dropStats.tap + state.dropStats.drag + state.dropStats.hold;
+
+        return `
+          <div class="pop-title">Тап (одиночное касание)</div>
+          <div class="seed-grid">${chips}</div>
+          <div class="seed-custom-box">
+            <div class="seed-custom-row">
+              <span class="seed-custom-label">Точное число</span>
+              <input id="seed-custom-input" class="seed-num-input" type="number" min="1" max="1000000" step="1" value="${state.dropAmount}" aria-label="Точное число зёрен" />
+            </div>
+            <input id="seed-custom-slider" class="seed-slider" type="range" min="0" max="1000" value="${logPos}" aria-label="Шкала количества зёрен" />
+            <div id="seed-hint-text" class="seed-hint">${describeDropAmount(state.dropAmount)}</div>
+          </div>
+          <div class="touch-modes-box">
+            <div class="touch-mode-row">
+              <span class="touch-mode-label">Ведение</span>
+              <div class="touch-mode-chips">${dragChips}</div>
+            </div>
+            <div class="touch-mode-row">
+              <span class="touch-mode-label">Удержание</span>
+              <div class="touch-mode-chips">${holdChips}</div>
+            </div>
+          </div>
+          <div class="touch-stats-bar">
+            <span id="pop-touch-stats">Сбросов: ${totalDrops} (тап ${state.dropStats.tap} · вед. ${state.dropStats.drag} · удерж. ${state.dropStats.hold})</span>
+            <button id="pop-reset-stats-btn" class="touch-stats-reset" type="button">Сбросить</button>
+          </div>
+        `;
+      }
+
+      function bindDropControls() {
+        const numInput = document.getElementById('seed-custom-input');
+        const slider = document.getElementById('seed-custom-slider');
+        const hintEl = document.getElementById('seed-hint-text');
+        if (!numInput || !slider || !hintEl) return;
+
+        function syncChipsAndHint() {
+          hintEl.textContent = describeDropAmount(state.dropAmount);
+          popover.querySelectorAll('.seed-chip').forEach((chip) => {
+            chip.classList.toggle('selected', parseInt(chip.dataset.val, 10) === state.dropAmount);
+          });
+        }
+
+        slider.addEventListener('input', () => {
+          const frac = parseInt(slider.value, 10) / 1000;
+          const raw = Math.round(Math.pow(10, frac * 6));
+          setDropAmount(raw);
+          numInput.value = state.dropAmount;
+          syncChipsAndHint();
+        });
+
+        numInput.addEventListener('input', () => {
+          if (numInput.value === '') return;
+          setDropAmount(numInput.value);
+          slider.value = Math.round((Math.log10(Math.max(1, state.dropAmount)) / 6) * 1000);
+          syncChipsAndHint();
+        });
+
+        numInput.addEventListener('change', () => {
+          setDropAmount(numInput.value);
+          numInput.value = state.dropAmount;
+          slider.value = Math.round((Math.log10(Math.max(1, state.dropAmount)) / 6) * 1000);
+          syncChipsAndHint();
+        });
+      }
+
+      function openMenu(type) {
+        if (state.openMenu === type) {
+          closeMenu();
+          return;
+        }
+        state.openMenu = type;
+        [btnRule, btnMaterial, btnDrop, btnPreset].forEach((b) => b.classList.toggle('open', b.dataset.menu === type));
+
+        let html = '';
+        if (type === 'rule') {
+          html = '<div class="pop-title">Правило автомата</div>';
+          RULES.forEach((r) => {
+            const sel = r.id === state.ruleId ? 'selected' : '';
+            html += `<button class="pop-item ${sel}" data-action="rule" data-id="${r.id}">
+              <div class="pop-item-main">
+                <span class="pop-item-name">${r.name}</span>
+                <span class="pop-item-desc">${r.desc}</span>
+              </div>
+            </button>`;
+          });
+        } else if (type === 'material') {
+          html = '<div class="pop-title">Фактурная палитра</div>';
+          PALETTES.forEach((p) => {
+            const sel = p.id === state.paletteId ? 'selected' : '';
+            const dots = p.dots.map((c) => `<span style="background:${c}"></span>`).join('');
+            html += `<button class="pop-item ${sel}" data-action="palette" data-id="${p.id}">
+              <div class="pop-item-main">
+                <span class="pop-item-name">${p.name}</span>
+                <span class="pop-item-desc">${p.desc}</span>
+              </div>
+              <div class="palette-dots">${dots}</div>
+            </button>`;
+          });
+        } else if (type === 'drop') {
+          html = renderDropMenuHTML();
+        } else if (type === 'preset') {
+          html = '<div class="pop-title">Пресеты и сброс</div>';
+          PRESETS.forEach((pr) => {
+            html += `<button class="pop-item" data-action="preset" data-id="${pr.id}">
+              <div class="pop-item-main">
+                <span class="pop-item-name">${pr.name}</span>
+                <span class="pop-item-desc">${pr.desc}</span>
+              </div>
+            </button>`;
+          });
+        }
+
+        popover.innerHTML = html;
+        popover.classList.add('open');
+        popover.setAttribute('aria-hidden', 'false');
+        if (type === 'drop') {
+          bindDropControls();
+        }
+      }
+
+      function resetDropStats() {
+        state.dropStats.tap = 0;
+        state.dropStats.drag = 0;
+        state.dropStats.hold = 0;
+        state.dropStats.grains = 0;
+        updateHUD();
+      }
+
+      popover.addEventListener('click', (e) => {
+        const resetBtn = e.target.closest('#pop-reset-stats-btn');
+        if (resetBtn) {
+          resetDropStats();
+          return;
+        }
+
+        const miniChip = e.target.closest('.mini-chip');
+        if (miniChip) {
+          const kind = miniChip.dataset.touchKind;
+          const val = parseInt(miniChip.dataset.val, 10);
+          if (kind === 'drag') state.dragDropAmount = val;
+          if (kind === 'hold') state.holdDropAmount = val;
+          popover.querySelectorAll(`.mini-chip[data-touch-kind="${kind}"]`).forEach((c) => {
+            c.classList.toggle('selected', parseInt(c.dataset.val, 10) === val);
+          });
+          return;
+        }
+
+        const chip = e.target.closest('.seed-chip');
+        if (chip) {
+          setDropAmount(parseInt(chip.dataset.val, 10));
+          const numInput = document.getElementById('seed-custom-input');
+          const slider = document.getElementById('seed-custom-slider');
+          const hintEl = document.getElementById('seed-hint-text');
+          if (numInput) numInput.value = state.dropAmount;
+          if (slider) slider.value = Math.round((Math.log10(Math.max(1, state.dropAmount)) / 6) * 1000);
+          if (hintEl) hintEl.textContent = describeDropAmount(state.dropAmount);
+          popover.querySelectorAll('.seed-chip').forEach((c) => {
+            c.classList.toggle('selected', parseInt(c.dataset.val, 10) === state.dropAmount);
+          });
+          return;
+        }
+
+        const item = e.target.closest('.pop-item');
+        if (!item) return;
+        const action = item.dataset.action;
+        const id = item.dataset.id;
+
+        if (action === 'rule') {
+          state.ruleId = parseInt(id, 10);
+          document.getElementById('label-rule').textContent = RULES[state.ruleId].short;
+          if (typeof onRuleChanged === 'function') onRuleChanged(state.ruleId);
+        } else if (action === 'palette') {
+          applyPalette(parseInt(id, 10));
+        } else if (action === 'preset') {
+          applyPreset(id);
+        }
+        closeMenu();
+      });
+
+      btnRule.addEventListener('click', () => openMenu('rule'));
+      btnMaterial.addEventListener('click', () => openMenu('material'));
+      btnDrop.addEventListener('click', () => openMenu('drop'));
+      btnPreset.addEventListener('click', () => openMenu('preset'));
+
+      function updatePlayButton() {
+        const icon = document.getElementById('icon-play');
+        const dot = document.getElementById('status-dot');
+        if (state.playing) {
+          icon.innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+          dot.classList.remove('idle');
+        } else {
+          icon.innerHTML = '<polygon points="7 4 20 12 7 20 7 4"/>';
+          dot.classList.add('idle');
+        }
+      }
+
+      btnPlay.addEventListener('click', () => {
+        state.playing = !state.playing;
+        updatePlayButton();
+      });
+
+      modeToggleBtn.addEventListener('click', () => {
+        state.panMode = !state.panMode;
+        modeToggleBtn.classList.toggle('active', state.panMode);
+        canvas.classList.toggle('pan-mode', state.panMode);
+      });
+
+      document.getElementById('zoom-in-btn').addEventListener('click', () => {
+        zoomAt(1.65, window.innerWidth / 2, window.innerHeight / 2);
+      });
+
+      document.getElementById('zoom-out-btn').addEventListener('click', () => {
+        zoomAt(1 / 1.65, window.innerWidth / 2, window.innerHeight / 2);
+      });
+
+      document.getElementById('reset-view-btn').addEventListener('click', resetCamera);
+      document.getElementById('reset-drops-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        resetDropStats();
+      });
+      document.getElementById('drops-hud-pill').addEventListener('click', () => {
+        openMenu('drop');
+      });
+
+      function updateHUD() {
+        document.getElementById('grain-count').textContent =
+          state.totalGrains.toLocaleString('ru-RU') + ' зёрен';
+        document.getElementById('zoom-readout').textContent =
+          state.zoom >= 10 ? `${Math.round(state.zoom)}×` : `${state.zoom.toFixed(1)}×`;
+
+        const totalDrops = state.dropStats.tap + state.dropStats.drag + state.dropStats.hold;
+        document.getElementById('drops-total-stat').textContent = `Сбросов: ${totalDrops}`;
+        document.getElementById('drops-breakdown').textContent =
+          `Тап ${state.dropStats.tap} · Вед. ${state.dropStats.drag} · Удерж. ${state.dropStats.hold}`;
+        const popStats = document.getElementById('pop-touch-stats');
+        if (popStats) {
+          popStats.textContent = `Сбросов: ${totalDrops} (тап ${state.dropStats.tap} · вед. ${state.dropStats.drag} · удерж. ${state.dropStats.hold})`;
+        }
+
+        const moved = Math.abs(state.zoom - 1.05) > 0.15 ||
+                      Math.abs(state.camX - 0.5) > 0.04 ||
+                      Math.abs(state.camY - 0.5) > 0.04;
+        document.getElementById('reset-view-btn').classList.toggle('visible', moved);
+      }
+
+
+      // ------------------------------------------------------------
+      // Web Audio Procedural Tactile Synth (Zero external files)
+      // ------------------------------------------------------------
+      let audioCtx = null;
+      let soundEnabled = false;
+      const PENTATONIC = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99, 880.0];
+
+      function playGrainTone(amount, combo) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const idx = Math.min(PENTATONIC.length - 1, Math.max(0, Math.floor(Math.log2(Math.max(1, amount))) + Math.min(3, Math.max(0, combo - 1))));
+          const freq = PENTATONIC[idx] * (0.985 + Math.random() * 0.03);
+          osc.type = amount >= 64 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.18, now + 0.09);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.055, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.14);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } catch (_) {}
+      }
+
+      function playRewardChime() {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.065);
+            gain.gain.setValueAtTime(0.001, now + i * 0.065);
+            gain.gain.linearRampToValueAtTime(0.06, now + i * 0.065 + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.065 + 0.28);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.065);
+            osc.stop(now + i * 0.065 + 0.30);
+          });
+        } catch (_) {}
+      }
+
+      function updateSoundButton() {
+        const btn = document.getElementById('sound-toggle-btn');
+        const icon = document.getElementById('icon-sound');
+        if (!btn || !icon) return;
+        btn.classList.toggle('active', soundEnabled);
+        icon.innerHTML = soundEnabled
+          ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'
+          : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+      }
+
+      // ------------------------------------------------------------
+      // Gamification Add-On: XP, Ranks, Missions, Badges & 30s Blitz
+      // ------------------------------------------------------------
+      const GAME_STORAGE_KEY = 'granula_gamification_v1';
+      const RANKS = [
+        { minLv: 1, title: 'Ученик' },
+        { minLv: 3, title: 'Ремесленник' },
+        { minLv: 5, title: 'Алхимик' },
+        { minLv: 8, title: 'Геометр' },
+        { minLv: 12, title: 'Мастер лавин' },
+        { minLv: 16, title: 'Архитектор фракталов' }
+      ];
+
+      const MISSIONS = [
+        {
+          id: 'm_spark',
+          name: 'Первая искра',
+          desc: 'Сделайте 3 сброса зёрен в любую точку поля',
+          xp: 50,
+          target: 3,
+          progress: (g) => g.totalDrops
+        },
+        {
+          id: 'm_precision',
+          name: 'Точность хирурга',
+          desc: 'Приблизьте поле (≥ 3×) и сбросьте пресет 1 или 4',
+          xp: 80,
+          target: 1,
+          progress: (g) => g.precisionDrops
+        },
+        {
+          id: 'm_128',
+          name: 'Резонанс 128',
+          desc: 'Используйте пресет 128 зёрен 5 раз подряд',
+          xp: 110,
+          target: 5,
+          progress: (g) => g.drops128
+        },
+        {
+          id: 'm_hex',
+          name: 'Гекса-архитектор',
+          desc: 'Переключитесь на BTW Гекс и сбросьте 500+ зёрен',
+          xp: 120,
+          target: 500,
+          progress: (g) => g.hexGrains
+        },
+        {
+          id: 'm_palettes',
+          name: 'Палитра алхимика',
+          desc: 'Испробуйте все 5 цветовых схем (включая Неон и Кинцуги)',
+          xp: 140,
+          target: 5,
+          progress: (g) => g.visitedPalettes.length
+        },
+        {
+          id: 'm_mega',
+          name: 'Гранд-лавина',
+          desc: 'Зафиксируйте 60+ одновременно обрушивающихся клеток',
+          xp: 200,
+          target: 60,
+          progress: (g) => g.peakAvalanche
+        }
+      ];
+
+      const BADGES = [
+        { id: 'b_spark', icon: '✦', name: 'Первая искра', desc: 'Первый сброс на планшет', check: (g) => g.totalDrops >= 1 },
+        { id: 'b_precision', icon: '◎', name: 'Микроскоп', desc: 'Точечный сброс при зуме ≥ 3×', check: (g) => g.precisionDrops >= 1 },
+        { id: 'b_128', icon: '⚡', name: 'Шторм 128', desc: '5 сбросов пресетом 128', check: (g) => g.drops128 >= 5 },
+        { id: 'b_hex', icon: '⬡', name: 'Повелитель сот', desc: '500+ зёрен в гекс-режиме', check: (g) => g.hexGrains >= 500 },
+        { id: 'b_palettes', icon: '◈', name: 'Алхимик палитр', desc: 'Открыты все 5 цветовых схем', check: (g) => g.visitedPalettes.length >= 5 },
+        { id: 'b_combo', icon: '🔥', name: 'Мастер комбо', desc: 'Достигнуто комбо ×4', check: (g) => g.maxCombo >= 4 },
+        { id: 'b_sound', icon: '♪', name: 'Звук песка', desc: 'Включён процедурный синтезатор', check: (g) => g.usedSound },
+        { id: 'b_blitz', icon: '★', name: 'Чемпион блица', desc: 'Набрано 500+ очков в Блице 30с', check: (g) => g.bestBlitz >= 500 }
+      ];
+
+      function defaultGameState() {
+        return {
+          xp: 0,
+          totalDrops: 0,
+          precisionDrops: 0,
+          drops128: 0,
+          hexGrains: 0,
+          peakAvalanche: 0,
+          maxCombo: 1,
+          bestBlitz: 0,
+          usedSound: false,
+          visitedPalettes: [0],
+          completedMissions: [],
+          unlockedBadges: []
+        };
+      }
+
+      function loadGameState() {
+        try {
+          const raw = localStorage.getItem(GAME_STORAGE_KEY);
+          if (!raw) return defaultGameState();
+          const parsed = JSON.parse(raw);
+          return Object.assign(defaultGameState(), parsed);
+        } catch (_) {
+          return defaultGameState();
+        }
+      }
+
+      const game = loadGameState();
+      const gameRuntime = {
+        panelOpen: false,
+        activeTab: 'missions',
+        combo: 1,
+        lastDropTs: 0,
+        liveAvalanche: 0,
+        blitzActive: false,
+        blitzEndsAt: 0,
+        blitzScore: 0,
+        blitzDrops: 0,
+        blitzLastResult: null,
+        resetConfirmArmed: false,
+        toastTimer: null
+      };
+
+      const sampleBuf = new Uint32Array(32 * 32);
+
+      function saveGameState() {
+        try {
+          localStorage.setItem(GAME_STORAGE_KEY, JSON.stringify(game));
+        } catch (_) {}
+      }
+
+      function getLevelInfo(xp) {
+        let level = 1;
+        let rem = xp;
+        let need = 120;
+        while (rem >= need) {
+          rem -= need;
+          level++;
+          need = Math.round(120 * Math.pow(1.25, level - 1));
+        }
+        let rank = RANKS[0].title;
+        for (const r of RANKS) {
+          if (level >= r.minLv) rank = r.title;
+        }
+        return { level, into: rem, need, pct: Math.min(100, Math.round((rem / need) * 100)), rank };
+      }
+
+      function showGameToast(text) {
+        const el = document.getElementById('game-toast');
+        if (!el) return;
+        el.textContent = text;
+        el.classList.add('visible');
+        if (gameRuntime.toastTimer) clearTimeout(gameRuntime.toastTimer);
+        gameRuntime.toastTimer = setTimeout(() => {
+          el.classList.remove('visible');
+        }, 3000);
+      }
+
+      function awardXP(amount) {
+        if (amount <= 0) return;
+        const before = getLevelInfo(game.xp).level;
+        game.xp += amount;
+        const after = getLevelInfo(game.xp);
+        if (after.level > before) {
+          showGameToast(`Новый уровень ${after.level} · ${after.rank}`);
+          playRewardChime();
+        }
+      }
+
+      function evaluateProgression() {
+        let changed = false;
+        for (const m of MISSIONS) {
+          if (!game.completedMissions.includes(m.id) && m.progress(game) >= m.target) {
+            game.completedMissions.push(m.id);
+            awardXP(m.xp);
+            showGameToast(`Миссия выполнена: ${m.name} (+${m.xp} XP)`);
+            playRewardChime();
+            changed = true;
+          }
+        }
+        for (const b of BADGES) {
+          if (!game.unlockedBadges.includes(b.id) && b.check(game)) {
+            game.unlockedBadges.push(b.id);
+            awardXP(35);
+            showGameToast(`Награда: ${b.icon} ${b.name}`);
+            playRewardChime();
+            changed = true;
+          }
+        }
+        if (changed) saveGameState();
+      }
+
+      function onPaletteVisited(idx) {
+        if (!game.visitedPalettes.includes(idx)) {
+          game.visitedPalettes.push(idx);
+          awardXP(15);
+          evaluateProgression();
+          saveGameState();
+        }
+        updateGameHUD();
+        if (gameRuntime.panelOpen) renderGamePanel();
+      }
+
+      function onRuleChanged() {
+        updateGameHUD();
+      }
+
+      function onGameDrop(amount, touchKind) {
+        const now = performance.now();
+        if (now - gameRuntime.lastDropTs < 1400) {
+          gameRuntime.combo = Math.min(5, +(gameRuntime.combo + 0.35).toFixed(2));
+        } else {
+          gameRuntime.combo = 1;
+        }
+        gameRuntime.lastDropTs = now;
+        const comboInt = Math.floor(gameRuntime.combo);
+        if (comboInt > game.maxCombo) game.maxCombo = comboInt;
+
+        game.totalDrops += 1;
+        if (state.zoom >= 3.0 && amount <= 4) {
+          game.precisionDrops += 1;
+        }
+        if (amount === 128) {
+          game.drops128 += 1;
+        }
+        if (state.ruleId === 1) {
+          game.hexGrains += amount;
+        }
+
+        const baseXp = touchKind === 'tap' ? 4 : 1;
+        awardXP(baseXp * comboInt);
+
+        if (gameRuntime.blitzActive) {
+          gameRuntime.blitzDrops += 1;
+          gameRuntime.blitzScore += Math.round((8 + Math.log2(Math.max(1, amount)) * 3) * comboInt);
+        }
+
+        playGrainTone(amount, comboInt);
+        evaluateProgression();
+        saveGameState();
+        updateGameHUD();
+        if (gameRuntime.panelOpen) renderGamePanel();
+      }
+
+      function sampleAvalancheActivity() {
+        const half = 16;
+        const cx = state.lastDropCellX >= 0 ? state.lastDropCellX : (GRID_SIZE >> 1);
+        const cy = state.lastDropCellY >= 0 ? state.lastDropCellY : (GRID_SIZE >> 1);
+        const sx = Math.max(0, Math.min(GRID_SIZE - 32, cx - half));
+        const sy = Math.max(0, Math.min(GRID_SIZE - 32, cy - half));
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
+        gl.readPixels(sx, sy, 32, 32, gl.RED_INTEGER, gl.UNSIGNED_INT, sampleBuf);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+        const threshold = state.ruleId === 1 ? 6 : (state.ruleId >= 2 ? 2 : 4);
+        let active = 0;
+        for (let i = 0; i < sampleBuf.length; i++) {
+          if (sampleBuf[i] >= threshold) active++;
+        }
+        gameRuntime.liveAvalanche = active;
+        if (active > game.peakAvalanche) {
+          game.peakAvalanche = active;
+          evaluateProgression();
+          saveGameState();
+        }
+        if (gameRuntime.blitzActive && active > 0) {
+          gameRuntime.blitzScore += Math.round(active * 0.45 * Math.floor(gameRuntime.combo));
+        }
+      }
+
+      function startBlitz() {
+        applyPreset('random3');
+        gameRuntime.blitzActive = true;
+        gameRuntime.blitzEndsAt = performance.now() + 30000;
+        gameRuntime.blitzScore = 0;
+        gameRuntime.blitzDrops = 0;
+        gameRuntime.blitzLastResult = null;
+        gameRuntime.combo = 1;
+        setGamePanelOpen(false);
+        showGameToast('Блиц 30с начался! Вызывайте максимальные лавины');
+        updateGameHUD();
+      }
+
+      function stopBlitz(completed) {
+        if (!gameRuntime.blitzActive) return;
+        gameRuntime.blitzActive = false;
+        const score = gameRuntime.blitzScore;
+        const isRecord = completed && score > game.bestBlitz;
+        if (isRecord) {
+          game.bestBlitz = score;
+        }
+        if (completed) {
+          const bonusXp = Math.min(250, Math.max(20, Math.round(score / 12)));
+          awardXP(bonusXp);
+          gameRuntime.blitzLastResult = { score, drops: gameRuntime.blitzDrops, isRecord, bonusXp };
+          evaluateProgression();
+          saveGameState();
+          showGameToast(isRecord ? `Новый рекорд блица: ${score}! (+${bonusXp} XP)` : `Блиц завершён: ${score} (+${bonusXp} XP)`);
+          playRewardChime();
+          gameRuntime.activeTab = 'blitz';
+          setGamePanelOpen(true);
+        }
+        updateGameHUD();
+      }
+
+      function updateGameHUD() {
+        const info = getLevelInfo(game.xp);
+        const pill = document.getElementById('game-hud-pill');
+        const lvBadge = document.getElementById('game-level-badge');
+        const statEl = document.getElementById('game-hud-stat');
+        const fillEl = document.getElementById('game-xp-fill');
+        const comboEl = document.getElementById('game-combo-badge');
+
+        if (gameRuntime.blitzActive) {
+          const leftSec = Math.max(0, Math.ceil((gameRuntime.blitzEndsAt - performance.now()) / 1000));
+          pill.classList.add('blitz-active');
+          lvBadge.textContent = `⏱ ${leftSec}с`;
+          statEl.textContent = `${gameRuntime.blitzScore.toLocaleString('ru-RU')} очк.`;
+          fillEl.style.width = `${Math.round((leftSec / 30) * 100)}%`;
+        } else {
+          pill.classList.remove('blitz-active');
+          lvBadge.textContent = `Ур. ${info.level}`;
+          statEl.textContent = `${game.xp.toLocaleString('ru-RU')} XP`;
+          fillEl.style.width = `${info.pct}%`;
+        }
+
+        const comboInt = Math.floor(gameRuntime.combo);
+        comboEl.textContent = `×${comboInt}`;
+        comboEl.classList.toggle('visible', comboInt >= 2);
+
+        const rankTitle = document.getElementById('game-rank-title');
+        const panelSub = document.getElementById('game-panel-sub');
+        if (rankTitle) rankTitle.textContent = `Granula · ${info.rank}`;
+        if (panelSub) {
+          panelSub.textContent = `Уровень ${info.level} · ${info.into} / ${info.need} XP · Рекорд блица: ${game.bestBlitz.toLocaleString('ru-RU')}`;
+        }
+      }
+
+      function renderGamePanel() {
+        const body = document.getElementById('game-body');
+        if (!body) return;
+        document.querySelectorAll('.game-tab').forEach((t) => {
+          t.classList.toggle('active', t.dataset.gtab === gameRuntime.activeTab);
+        });
+
+        if (gameRuntime.activeTab === 'missions') {
+          body.innerHTML = MISSIONS.map((m) => {
+            const cur = Math.min(m.target, m.progress(game));
+            const pct = Math.round((cur / m.target) * 100);
+            const done = game.completedMissions.includes(m.id);
+            return `
+              <div class="mission-card ${done ? 'done' : ''}">
+                <div class="mission-top">
+                  <span class="mission-name">${done ? '✓ ' : ''}${m.name}</span>
+                  <span class="mission-xp">+${m.xp} XP</span>
+                </div>
+                <div class="mission-desc">${m.desc} (${cur}/${m.target})</div>
+                <div class="mission-bar"><span style="width:${pct}%"></span></div>
+              </div>
+            `;
+          }).join('');
+        } else if (gameRuntime.activeTab === 'blitz') {
+          const leftSec = gameRuntime.blitzActive
+            ? Math.max(0, Math.ceil((gameRuntime.blitzEndsAt - performance.now()) / 1000))
+            : 30;
+          const res = gameRuntime.blitzLastResult;
+          const resultHtml = res
+            ? `<div class="mission-card done">
+                <div class="mission-top">
+                  <span class="mission-name">${res.isRecord ? '★ Новый рекорд!' : 'Результат раунда'}</span>
+                  <span class="mission-xp">+${res.bonusXp} XP</span>
+                </div>
+                <div class="mission-desc">Счёт: ${res.score.toLocaleString('ru-RU')} · Сбросов: ${res.drops}</div>
+              </div>`
+            : '';
+
+          body.innerHTML = `
+            <div class="blitz-card">
+              <div class="mission-name">Режим «Лавина 30с»</div>
+              <div class="mission-desc">Поле переходит в критическое состояние. Вызывайте цепные лавины и удерживайте комбо-множитель до ×5, чтобы набрать максимум очков за 30 секунд.</div>
+              <div class="blitz-metrics">
+                <div class="blitz-metric">
+                  <div class="blitz-metric-val">${leftSec}с</div>
+                  <div class="blitz-metric-lbl">Время</div>
+                </div>
+                <div class="blitz-metric">
+                  <div class="blitz-metric-val">${(gameRuntime.blitzActive ? gameRuntime.blitzScore : game.bestBlitz).toLocaleString('ru-RU')}</div>
+                  <div class="blitz-metric-lbl">${gameRuntime.blitzActive ? 'Счёт' : 'Рекорд'}</div>
+                </div>
+                <div class="blitz-metric">
+                  <div class="blitz-metric-val">${gameRuntime.liveAvalanche}</div>
+                  <div class="blitz-metric-lbl">Лавина</div>
+                </div>
+              </div>
+              <button id="blitz-action-btn" class="blitz-btn ${gameRuntime.blitzActive ? 'secondary' : ''}" type="button">
+                ${gameRuntime.blitzActive ? 'Остановить раунд' : 'Запустить Блиц 30с'}
+              </button>
+            </div>
+            ${resultHtml}
+          `;
+        } else {
+          const grid = BADGES.map((b) => {
+            const unlocked = game.unlockedBadges.includes(b.id);
+            return `
+              <div class="badge-card ${unlocked ? 'unlocked' : ''}">
+                <span class="badge-icon">${b.icon}</span>
+                <span class="badge-name">${b.name}</span>
+                <span class="badge-desc">${b.desc}</span>
+              </div>
+            `;
+          }).join('');
+          body.innerHTML = `
+            <div class="badge-grid">${grid}</div>
+            <div class="game-footer-row">
+              <span>Открыто: ${game.unlockedBadges.length}/${BADGES.length} · Пик лавины: ${game.peakAvalanche}</span>
+              <button id="game-reset-progress-btn" class="touch-stats-reset" type="button">
+                ${gameRuntime.resetConfirmArmed ? 'Подтвердить сброс?' : 'Сбросить прогресс'}
+              </button>
+            </div>
+          `;
+        }
+      }
+
+      function setGamePanelOpen(open) {
+        gameRuntime.panelOpen = open;
+        gameRuntime.resetConfirmArmed = false;
+        const panel = document.getElementById('game-panel');
+        if (!panel) return;
+        panel.classList.toggle('open', open);
+        panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (open) {
+          closeMenu();
+          updateGameHUD();
+          renderGamePanel();
+        }
+      }
+
+      // Bind Quick-Toggle Bar, Color Schema Switch, Sound & Game Panel
+      document.getElementById('quick-grain-toggles').addEventListener('click', (e) => {
+        const chip = e.target.closest('.quick-chip');
+        if (!chip) return;
+        setDropAmount(parseInt(chip.dataset.qdrop, 10));
+      });
+
+      document.getElementById('btn-schema-toggle').addEventListener('click', () => {
+        applyPalette(state.paletteId + 1);
+      });
+
+      document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        updateSoundButton();
+        if (soundEnabled) {
+          game.usedSound = true;
+          playGrainTone(state.dropAmount, 1);
+          evaluateProgression();
+          saveGameState();
+        }
+      });
+
+      document.getElementById('game-hud-pill').addEventListener('click', () => {
+        setGamePanelOpen(!gameRuntime.panelOpen);
+      });
+
+      document.getElementById('game-close-btn').addEventListener('click', () => {
+        setGamePanelOpen(false);
+      });
+
+      document.querySelectorAll('.game-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          gameRuntime.activeTab = tab.dataset.gtab;
+          gameRuntime.resetConfirmArmed = false;
+          renderGamePanel();
+        });
+      });
+
+      document.getElementById('game-body').addEventListener('click', (e) => {
+        const blitzBtn = e.target.closest('#blitz-action-btn');
+        if (blitzBtn) {
+          if (gameRuntime.blitzActive) stopBlitz(false);
+          else startBlitz();
+          return;
+        }
+        const resetBtn = e.target.closest('#game-reset-progress-btn');
+        if (resetBtn) {
+          if (!gameRuntime.resetConfirmArmed) {
+            gameRuntime.resetConfirmArmed = true;
+            renderGamePanel();
+          } else {
+            Object.assign(game, defaultGameState());
+            game.visitedPalettes = [state.paletteId];
+            gameRuntime.combo = 1;
+            gameRuntime.blitzLastResult = null;
+            gameRuntime.resetConfirmArmed = false;
+            saveGameState();
+            updateGameHUD();
+            renderGamePanel();
+            showGameToast('Игровой прогресс сброшен');
+          }
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'c' || e.key === 'C' || e.key === 'с' || e.key === 'С') {
+          applyPalette(state.paletteId + 1);
+        } else if (e.key === 'g' || e.key === 'G' || e.key === 'п' || e.key === 'П') {
+          const curIdxPreset = QUICK_DROP_PRESETS.indexOf(state.dropAmount);
+          const nextPreset = QUICK_DROP_PRESETS[(curIdxPreset + 1) % QUICK_DROP_PRESETS.length];
+          setDropAmount(nextPreset);
+        } else if (e.key === ' ') {
+          e.preventDefault();
+          state.playing = !state.playing;
+          updatePlayButton();
+        }
+      });
+
+      // ------------------------------------------------------------
+      // Main Render Loop
+      // ------------------------------------------------------------
+      function render(now) {
+        resizeCanvas();
+        state.frameCount++;
+
+        // Continuous pour on long-press using configured holdDropAmount
+        if (state.pouring && state.holdDropAmount > 0 && !wasPinchGesture) {
+          const nowMs = performance.now();
+          const heldMs = nowMs - state.pourStartTime;
+          const intervalMs = state.holdDropAmount <= 4 ? 110 : 55;
+          if (heldMs > 240 && nowMs - state.lastPourTime >= intervalMs) {
+            const { cx, cy } = screenToGrid(state.pourNormX, state.pourNormY);
+            dropGrainsAt(cx, cy, state.holdDropAmount, false, 'hold');
+            state.lastPourTime = nowMs;
+          }
+        }
+
+        if (state.playing) {
+          runSimSteps(state.stepsPerFrame);
+          if (state.frameCount % 12 === 0) {
+            sampleAvalancheActivity();
+          }
+        }
+
+        if (gameRuntime.combo > 1 && performance.now() - gameRuntime.lastDropTs > 2200) {
+          gameRuntime.combo = 1;
+          updateGameHUD();
+        }
+
+        if (gameRuntime.blitzActive) {
+          if (performance.now() >= gameRuntime.blitzEndsAt) {
+            stopBlitz(true);
+          } else if (state.frameCount % 6 === 0) {
+            updateGameHUD();
+          }
+        }
+
+        const timeSec = now * 0.001;
+        const dropAge = timeSec - state.dropRippleStart;
+
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.useProgram(dispProg);
+        gl.bindVertexArray(vao);
+
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+        gl.uniform1i(gl.getUniformLocation(dispProg, 'u_state'), 0);
+        gl.uniform1i(gl.getUniformLocation(dispProg, 'u_gridSize'), GRID_SIZE);
+        gl.uniform1i(gl.getUniformLocation(dispProg, 'u_rule'), state.ruleId);
+        gl.uniform1i(gl.getUniformLocation(dispProg, 'u_palette'), state.paletteId);
+        gl.uniform2f(gl.getUniformLocation(dispProg, 'u_resolution'), canvas.width, canvas.height);
+        gl.uniform2f(gl.getUniformLocation(dispProg, 'u_cam'), state.camX, state.camY);
+        gl.uniform1f(gl.getUniformLocation(dispProg, 'u_zoom'), state.zoom);
+        gl.uniform1f(gl.getUniformLocation(dispProg, 'u_time'), timeSec);
+        gl.uniform2f(gl.getUniformLocation(dispProg, 'u_dropPos'), state.dropRippleX, state.dropRippleY);
+        gl.uniform1f(gl.getUniformLocation(dispProg, 'u_dropAge'), dropAge);
+
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        requestAnimationFrame(render);
+      }
+
+      // Initialize with 65,536 grains in center & pre-run steps so it opens rich
+      applyPalette(state.paletteId);
+      setDropAmount(state.dropAmount);
+      updateSoundButton();
+      updateGameHUD();
+      applyPreset('center65k');
+      runSimSteps(180);
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

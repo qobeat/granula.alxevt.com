@@ -1,0 +1,127 @@
+PURPOSE
+Specify the PRODUCT as a whole: capabilities, structure, interfaces and behaviour.
+
+SCOPE
+One PRODUCT boundary and its target actors/environment.
+
+FILE MODEL
+Apply the common authoring FILE RULES in references/templates/model.txt.
+One MODEL aggregates the eleven mandatory model sections. Its process concerns product operation and intended actor outcomes. It references canonical product capabilities, requirements, DESIGN, COMPONENT SPECS and data contracts. It does not replace detailed design or prescribe the project engineering process.
+
+BASIS REFERENCES
+STD-42010 — ISO/IEC/IEEE 42010:2022 (edition 2)
+Software, systems and enterprise — Architecture description
+Application: Architecture-description concepts, views, model kinds, components/interfaces and decisions.
+Source: ISO-42010-2022-preview-15-of-32-pages.txt (STANDARD REGISTRY)
+Quote: "views, view components, viewpoints, and model kinds included in an AD".
+Scope limit: REGISTRY preview observed (15 of 32 pages); it specifies no format, media or architecting method and does not prove architecture correctness.
+
+File-specific rationale: Describe whole-product concepts, capabilities, behavior, state and interactions.
+
+PAT-DOMAIN-MODEL — Domain Model
+Mechanism: Describe connected domain entities with data, relationships and behavior.
+Source: https://martinfowler.com/eaaCatalog/domainModel.html
+Quote: "An object model of the domain that incorporates both behavior and data".
+Limit: Specification-level application; does not mandate object-oriented implementation.
+
+Observable fit:
+- Scope/actor/concern references are explicit.
+- Concepts and relationships use canonical definitions.
+- State/record/protocol/check bindings resolve.
+
+SECTION DEFINITIONS
+Section structure is defined by this template.
+Fields below are canonical-field locators, not copied field meanings.
+
+SECTION DEFAULTS
+Required: MANDATORY
+Canonical owner: Resolve each record in its owning references/schemas/*.cue definition.
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+Check: Each applicable record resolves its canonical owner, required fields and governing references.
+Basis references: STD-42010, PAT-DOMAIN-MODEL
+Omit a default field in a section when that section uses the default. Keep Applies when only for OPTIONAL sections.
+
+SECTION 01: FILE METADATA
+Purpose: Identify this file, its owning project, document role and actual version.
+Schema: references/schemas/common.cue#FILE_METADATA
+Cardinality: exactly 1
+
+SECTION 02: SCOPE
+Purpose: State the whole-subject boundary, actors, purpose and readiness.
+Schema: references/schemas/common.cue#MODEL_SCOPE
+Cardinality: exactly 1
+
+SECTION 03: CONCEPT
+Purpose: Resolve every used concept to the canonical terminology.
+Schema: references/schemas/common.cue#MODEL_CONCEPT
+Cardinality: 0..n, with an explicit scope explanation when no instance applies
+
+SECTION 04: RELATION
+Purpose: Describe ownership, allocation, dependency and interaction relations.
+Schema: references/schemas/common.cue#MODEL_RELATION
+Cardinality: 0..n, with an explicit scope explanation when no instance applies
+
+SECTION 05: PROCESS
+Purpose: Describe ordered steps and alternate event-driven transitions.
+Schema: references/schemas/common.cue#MODEL_STEP; references/schemas/common.cue#MODEL_TRANSITION
+Cardinality: 0..n, with an explicit scope explanation when no instance applies
+
+SECTION 06: PROTOCOL
+Purpose: Bind each required protocol call, actor, input, output and readiness.
+Schema: references/schemas/common.cue#MODEL_PROTOCOL_CALL
+Cardinality: 0..n, with an explicit scope explanation when no instance applies
+
+SECTION 07: STATE
+Purpose: Define state owners, values, allowed transitions and continuation conditions.
+Schema: references/schemas/common.cue#MODEL_STATE_SET; references/schemas/common.cue#MODEL_STATE_VALUE
+Cardinality: 0..n, with an explicit scope explanation when no instance applies
+
+SECTION 08: RECORD
+Purpose: Bind canonical record carriers, schemas, authorized writers and readers.
+Schema: references/schemas/common.cue#MODEL_RECORD_BINDING
+Cardinality: 0..n, with an explicit scope explanation when no instance applies
+
+SECTION 09: RULE
+Purpose: Reference or state only locally owned rules and authority constraints.
+Schema: references/schemas/common.cue#RULE
+Cardinality: 0..n, with an explicit scope explanation when no instance applies
+
+SECTION 10: INVARIANTS
+Purpose: State local predicates preserved on normal, failure and interruption paths.
+Schema: references/schemas/common.cue#INVARIANT
+Cardinality: 1..n
+
+SECTION 11: CHECK
+Purpose: Define checks of local invariants and outcomes and any locally owned criterion companions; actual results remain in evidence records.
+Schema: references/schemas/common.cue#MODEL_CHECK; references/schemas/common.cue#CRITERION
+Cardinality: 1..n MODEL_CHECK; 0..n locally owned CRITERION companions
+Canonical owner: The bound MODEL CHECK section owns MODEL_CHECK definitions and any local CRITERION companions. Each CRITERION.owner-ref identifies exactly one canonical obligation or ISC. Resolve external criteria at their existing canonical owner.
+Rules:
+- Each check names input, action, pass predicate, expected result and required evidence.
+- Keep an unexecuted check status null with actual reason and source; an executed prerequisite failure is a separate FAIL with FailStatusInfo.
+- MODEL.checks contains only MODEL_CHECK records. A CRITERION referenced by MODEL_CHECK.criterion-ref is a separate companion definition in this section or an exact external reference; it is never a MODEL.checks entry.
+- A locally owned companion defines its predicate once and names its canonical obligation or ISC in owner-ref; use the applicable invariant for a model-conformance criterion. Matching MODEL_CHECK descriptions resolve that predicate through a reference or explicit read-only projection instead of duplicating its ownership.
+- Local CRITERION companions are the separate definitions referenced by MODEL_CHECK.criterion-ref; include their complete required and applicable conditional fields.
+Check: Each MODEL_CHECK.criterion-ref resolves one complete CRITERION with one canonical obligation or ISC owner. MODEL.checks contains only checks; criterion companions retain separate identities, complete required and applicable conditional fields, and one canonical predicate definition.
+
+SECTION 12: SOURCE
+Purpose: Resolve governing and historical sources without copying shared rules.
+Schema: references/schemas/common.cue#SOURCE_REF
+Cardinality: 1..n
+FILE RULES
+- Use the common MODEL record and section contract.
+- Keep local invariants and checks here.
+- Reference the separate project-model for change/build/acceptance procedure.
+- Assemble the single MODEL from its canonical section records; do not store another editable aggregate copy.
+FIELD PLACEMENT
+Use the MODEL field placement of model.txt. Keep local invariants and checks here.
+SOURCE BASIS
+- CURRENT-INPUT:2026-11-26
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/normatives/gm/product-model.txt
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/normatives/gm/references/templates/model.txt
+- CURRENT-STATUS-INPUT:2026-11-26
+- CURRENT-IMPROVEMENT-INPUT:2026-11-26
+DEFINITION STATUS
+This reusable template records its inherited source provenance. OWNER, SOURCE, NORMALIZATION and COMPLETION identify origins in the source pack; they do not issue instructions to the consumer. Instantiation requires the consumer's actual scope, sources and bindings.
+

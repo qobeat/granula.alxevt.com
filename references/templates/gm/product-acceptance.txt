@@ -1,0 +1,106 @@
+PURPOSE
+Index capability criteria, evidence, scoped acceptance decisions and production readiness.
+
+SCOPE
+One PROJECT capability set and explicitly identified candidate revisions.
+
+FILE MODEL
+ACCEPTANCE_INDEX rows refer to capability, candidate, contract, criteria, checks and positive decisions. Criterion definitions stay in their normative owners; actual CHECK_RESULT/EVIDENCE and ACCEPTANCE records stay in manifest-bound record carriers outside the frozen candidate. This file is a read index, not an approval source.
+
+BASIS REFERENCES
+STD-59194 — ГОСТ Р 59194—2020 (no adoption degree stated)
+Управление требованиями. Основные положения
+Application: Canonical requirements, traceability, conditions, criteria, allocation and evidence.
+Source: GOST-R-59194-2020-ISO-29148.txt (STANDARD REGISTRY)
+Quote: "Каждое требование должно быть уникально идентифицировано для обеспечения прослеживаемости".
+Scope limit: REGISTRY text observed; it states no adoption degree to ISO/IEC/IEEE 29148:2018; local PRODUCT/SYSTEM and other enums need owner/profile authority. Draft successor does not supersede the PINNED edition.
+
+STD-59193 — ГОСТ Р 59193—2020 (no adoption degree stated)
+Управление конфигурацией. Основные положения
+Application: Configuration identity, baselines, change control, status accounting and authority.
+Source: GOST-R-59193-2020-ISO-10007.txt (STANDARD REGISTRY)
+Quote: "Комплект утвержденной установленным порядком документации конфигурации".
+Scope limit: REGISTRY text observed; publication/approval does not imply implementation ACCEPTANCE.
+
+File-specific rationale: Evaluate identified candidates against canonical criteria and summarize evidence.
+
+PAT-SPECIFICATION — Specification
+Mechanism: Separate matching/evaluation criteria from candidates, implementations and evaluation mechanisms.
+Source: https://martinfowler.com/apsupp/spec.pdf
+Quote: "separate the statement of how to match a candidate, from the candidate".
+Limit: A written criterion is not proof that an executable check ran. Do not weaken criteria to fit results.
+
+PAT-MATERIALIZED-VIEW — Materialized View
+Mechanism: Build read-oriented views from canonical records with source revisions, selection and refresh rules.
+Source: https://learn.microsoft.com/en-us/azure/architecture/patterns/materialized-view
+Quote: "Generate prepopulated views over data in one or more data stores".
+Limit: Views cannot become independent authorities or mutable copies of canonical status.
+
+Observable fit:
+- Criterion source and candidate revision are explicit.
+- Evidence belongs to the stated candidate and result.
+- Summaries link rather than duplicate normative criteria.
+
+SECTION DEFINITIONS
+Section structure is defined by this template.
+Fields below are canonical-field locators, not copied field meanings.
+
+SECTION DEFAULTS
+Required: MANDATORY
+Canonical owner: Resolve each record in its owning references/schemas/*.cue definition.
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+Check: Each applicable record resolves its canonical owner, required fields and governing references.
+Basis references: STD-59194, STD-59193, PAT-SPECIFICATION, PAT-MATERIALIZED-VIEW
+Omit a default field in a section when that section uses the default. Keep Applies when only for OPTIONAL sections.
+
+SECTION 01: FILE METADATA
+Purpose: Identify this file, its owning project, document role and actual version.
+Schema: references/schemas/common.cue#FILE_METADATA
+Cardinality: exactly 1
+
+SECTION 02: PURPOSE AND BOUNDARY
+Purpose: Define the product, actors, environments and candidate boundary.
+Schema: references/schemas/common.cue#SCOPE_DESCRIPTION
+Cardinality: exactly 1
+
+SECTION 03: CAPABILITY ACCEPTANCE INDEX
+Purpose: Present readiness based on exact evidence and decision references.
+Schema: references/schemas/product-acceptance.cue#ACCEPTANCE_INDEX
+Cardinality: one row per assessed or explicitly unassessed capability/candidate/scope
+
+SECTION 04: DECISION AND EVIDENCE REFERENCES
+Purpose: Index canonical acceptance/evidence and requirement lifecycle records, keeping approval/state history distinct from positive product acceptance.
+Schema: references/schemas/common.cue#RECORD_INDEX_ENTRY
+Cardinality: 0..n canonical references; include each actual applicable lifecycle decision/history reference even before capability acceptance exists
+Rules:
+- Do not create a positive acceptance record here merely because its reference is expected.
+- Keep a missing or unexecuted check distinct from an observed failed execution.
+- A REQUIREMENT at PROPOSED or APPROVED may be indexed by LIFECYCLE_RECORD reference without fabricating an ACCEPTANCE or READY row.
+
+SECTION 05: LOOKUP CHECKS
+Purpose: Reference canonical checks of index completeness, candidate matching and decision provenance.
+Schema: references/schemas/common.cue#RECORD_INDEX_ENTRY
+Cardinality: 1..n references to canonical index-integrity MODEL_CHECK or CRITERION definitions
+Canonical owner: The owning MODEL.CHECK or normative CRITERION section; this index stores references only.
+
+SECTION 06: CONFIGURATION-VALUES
+Purpose: Resolve applicable canonical configuration and file bindings without creating independently editable duplicate values.
+Schema: references/schemas/common.cue#RECORD_INDEX_ENTRY
+Cardinality: 0..n references to canonical manifest bindings or explicitly owned reusable definition parameters
+Canonical owner: PROJECT CONTRACT manifest owns project values and FILE_BINDING; a reusable definition may own parameter declarations, not caller values.
+Rules:
+- Reference canonical manifest FILE_BINDING/CONFIGURATION_VALUE identities.
+- A displayed resolved value is a read-only projection of the cited source and revision.
+- Keep reusable parameter definitions separate from caller-specific bound values.
+FILE RULES
+- READY requires all applicable criteria and activation conditions plus qualifying PRODUCT and required stage acceptance for the same candidate.
+- Retain historical decisions when current readiness is invalidated.
+- Keep DELIVERY success independent of acceptance of unchanged content.
+SOURCE BASIS
+- CURRENT-INPUT:2026-11-26
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/build/gm/product-acceptance.txt
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/normatives/gm/references/schemas/capability-acceptance.cue
+DEFINITION STATUS
+This reusable template records its inherited source provenance. OWNER, SOURCE, NORMALIZATION and COMPLETION identify origins in the source pack; they do not issue instructions to the consumer. Instantiation requires the consumer's actual scope, sources and bindings.
+

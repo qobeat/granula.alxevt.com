@@ -1,0 +1,104 @@
+PURPOSE
+Own COMPONENT identities and their SPECIFICATIONS, interfaces and data contracts.
+
+SCOPE
+One SYSTEM decomposition within a PROJECT.
+
+FILE MODEL
+COMPONENT declares responsibility and boundary. COMPONENT_SPEC prescribes behaviour using canonical REQUIREMENT and CRITERION references. INTERFACE and DATA_CONTRACT identify shared boundaries, inputs/outputs, producers, consumers and compatibility. DESIGN_ALLOCATION is authored in system-contract.txt and only referenced here.
+
+BASIS REFERENCES
+STD-42010 — ISO/IEC/IEEE 42010:2022 (edition 2)
+Software, systems and enterprise — Architecture description
+Application: Architecture-description concepts, views, model kinds, components/interfaces and decisions.
+Source: ISO-42010-2022-preview-15-of-32-pages.txt (STANDARD REGISTRY)
+Quote: "views, view components, viewpoints, and model kinds included in an AD".
+Scope limit: REGISTRY preview observed (15 of 32 pages); it specifies no format, media or architecting method and does not prove architecture correctness.
+
+STD-59194 — ГОСТ Р 59194—2020 (no adoption degree stated)
+Управление требованиями. Основные положения
+Application: Canonical requirements, traceability, conditions, criteria, allocation and evidence.
+Source: GOST-R-59194-2020-ISO-29148.txt (STANDARD REGISTRY)
+Quote: "Каждое требование должно быть уникально идентифицировано для обеспечения прослеживаемости".
+Scope limit: REGISTRY text observed; it states no adoption degree to ISO/IEC/IEEE 29148:2018; local PRODUCT/SYSTEM and other enums need owner/profile authority. Draft successor does not supersede the PINNED edition.
+
+File-specific rationale: Specify components/interfaces independently of implementation references.
+
+PAT-SEPARATED-INTERFACE — Separated Interface
+Mechanism: Identify/version the interface independently of implementation so consumers depend on the contract.
+Source: https://martinfowler.com/eaaCatalog/separatedInterface.html
+Quote: "Defines an interface in a separate package from its implementation".
+Limit: An implementation source path is not itself an interface specification.
+
+Observable fit:
+- Interface identity/owner/version is explicit.
+- Consumers reference interface/data contracts.
+- Specifications reference requirement IDs without redefining their statements.
+
+SECTION DEFINITIONS
+Section structure is defined by this template.
+Fields below are canonical-field locators, not copied field meanings.
+
+SECTION DEFAULTS
+Required: MANDATORY
+Canonical owner: Resolve each record in its owning references/schemas/*.cue definition.
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+Check: Each applicable record resolves its canonical owner, required fields and governing references.
+Basis references: STD-42010, STD-59194, PAT-SEPARATED-INTERFACE
+Omit a default field in a section when that section uses the default. Keep Applies when only for OPTIONAL sections.
+
+SECTION 01: FILE METADATA
+Purpose: Identify this file, its owning project, document role and actual version.
+Schema: references/schemas/common.cue#FILE_METADATA
+Cardinality: exactly 1
+
+SECTION 02: SCOPE
+Purpose: Explain the decomposition boundary and how components contribute to the product.
+Schema: references/schemas/common.cue#SCOPE_DESCRIPTION
+Cardinality: exactly 1
+
+SECTION 03: COMPONENTS
+Purpose: Define bounded responsibilities and implementation locations.
+Schema: references/schemas/system-components.cue#COMPONENT
+Cardinality: 1..n unique component IDs
+
+SECTION 04: SPECIFICATIONS
+Purpose: Define behaviour, state effects, constraints, criteria and requirement allocation references.
+Schema: references/schemas/system-components.cue#COMPONENT_SPEC
+Cardinality: one current specification per specified component/revision
+
+SECTION 05: INTERFACES
+Required: OPTIONAL
+Applies when: Components expose or consume an interface.
+Purpose: Specify exchanged inputs, outputs, effects, failures and compatibility.
+Schema: references/schemas/system-components.cue#INTERFACE
+Cardinality: 0..n unique interfaces
+
+SECTION 06: DATA CONTRACTS
+Required: OPTIONAL
+Applies when: Structured data is exchanged or persisted.
+Purpose: Bind schema definitions, field semantics and producer/consumer responsibilities.
+Schema: references/schemas/system-components.cue#DATA_CONTRACT
+Cardinality: 0..n canonical contract identities
+
+SECTION 07: CONFIGURATION-VALUES
+Purpose: Resolve applicable canonical configuration and file bindings without creating independently editable duplicate values.
+Schema: references/schemas/common.cue#RECORD_INDEX_ENTRY
+Cardinality: 0..n references to canonical manifest bindings or explicitly owned reusable definition parameters
+Canonical owner: PROJECT CONTRACT manifest owns project values and FILE_BINDING; a reusable definition may own parameter declarations, not caller values.
+Rules:
+- Reference canonical manifest FILE_BINDING/CONFIGURATION_VALUE identities.
+- A displayed resolved value is a read-only projection of the cited source and revision.
+- Keep reusable parameter definitions separate from caller-specific bound values.
+FILE RULES
+- Do not duplicate requirement statements, criteria or their approval state.
+- Separate interface/specification obligations from implementation details.
+- A component list alone does not establish implementation or acceptance.
+SOURCE BASIS
+- CURRENT-INPUT:2026-11-26
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/normatives/gm/references/terminology/system-and-contracts.txt
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/normatives/gm/spec/product-assembly.txt
+DEFINITION STATUS
+This reusable template records its inherited source provenance. OWNER, SOURCE, NORMALIZATION and COMPLETION identify origins in the source pack; they do not issue instructions to the consumer. Instantiation requires the consumer's actual scope, sources and bindings.
+

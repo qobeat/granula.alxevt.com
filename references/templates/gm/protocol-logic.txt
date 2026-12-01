@@ -1,0 +1,82 @@
+PURPOSE
+Define SECTIONS 12 to 15, 20 and 21 of a protocol body of references/templates/protocol-instance.txt: its run modes and PROTOCOL-LOGIC;
+references/templates/protocol-continuation.txt defines SECTIONS 16 to 19.
+
+SCOPE
+The run-mode and PROTOCOL-LOGIC sections of 1 protocol.
+
+FILE MODEL
+protocol-instance.txt owns the protocol file, its header, section order, SECTION DEFAULTS and the fields of its SECTIONS.
+This template owns SECTIONS 12 to 15, 20 and 21, which the protocol file writes between SECTION 11 and SECTION 22 around SECTIONS 16 to 19.
+
+BASIS REFERENCES
+STD-57193: as in references/templates/protocol-instance.txt.
+
+File-specific rationale: Coordinate stateful steps with EXPLICIT records.
+
+PAT-PROCESS-MANAGER — Process Manager
+Mechanism: A state owner selects subsequent steps from triggers, conditions and intermediate results.
+Source: https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html
+Quote: "determine the next processing step based on intermediate results".
+Limit: A process SPEC does not prove a running scheduler. Avoid central orchestration that is not NECESSARY.
+
+Observable fit:
+- Every branch names its event, condition, action, next step or exit.
+- Every state has an owner and a persistent continuation binding.
+
+SECTION DEFINITIONS
+Section structure is defined by this template.
+Fields below are CANONICAL-field locators, not copied field meanings.
+A Schema #X names a definition in references/schemas/protocol-logic.cue, and <name>.cue#X one in references/schemas/<name>.cue.
+
+SECTION DEFAULTS
+Those of references/templates/protocol-instance.txt, with Basis references: STD-57193, PAT-PROCESS-MANAGER
+
+SECTION 12: INPUT-MODES
+Required: OPTIONAL
+Applies when: Leave this section out unless this protocol has more than 1 run mode.
+Purpose: State each run mode and the input parameters that select it.
+Schema: #PROTOCOL_MODE
+
+SECTION 13: ENTRY-GATE
+Purpose: State each prerequisite condition, authority, scope and input.
+Schema: #GATE
+
+SECTION 14: HALT-GATE
+Purpose: State each blocker condition and its location, and the RTO template when the blocker requires an RTO.
+Schema: #GATE
+
+SECTION 15: EXIT-GATE
+Purpose: State the conditions of PASS and FAIL. This gate creates a loop with a bound until PASS or FAIL. FAIL is explained with evidence
+and resolution steps.
+Schema: #GATE
+Rules:
+- Reaching the bound is not PASS.
+
+SECTION 20: LOGIC
+Purpose: State the protocol logic: internal loops with their bounds, gates, checks marked D or S by the FILE RULES, and the other logic.
+Schema: #PROTOCOL_LOGIC; common.cue#CRITERION
+Cardinality: 1..n PROTOCOL_LOGIC provisions; 0..n CRITERION definitions when this section is their EXPLICIT CANONICAL binding
+Rules:
+- A protocol may define local check criteria in its LOGIC section with an EXPLICIT binding; existing external criteria remain references.
+  CRITERION fields and owner rules apply without copying another criterion into a further mutable owner.
+
+SECTION 21: EXECUTION
+Purpose: State each step with its actor, action, inputs and output, in the execution order of the logic.
+Schema: #PROTOCOL_STEP
+Rules:
+- The section may start, without an identifier, with the line "EXECUTION STEPS:" and the ids of the steps of each run mode.
+
+FILE RULES
+- Prefixes here: INPUT-MODES IM, ENTRY-GATE EG, HALT-GATE HG, EXIT-GATE XG, LOGIC PL, EXECUTION PE; provision identifiers follow
+  protocol-instance.txt FILE RULES.
+- Mark a check D when a tool performs it and S when it is decided by reading.
+FIELD PLACEMENT
+Each of these PROTOCOL fields holds the entries of 1 SECTION: input-modes INPUT-MODES, entry-gates ENTRY-GATE, halt-gates HALT-GATE,
+exit-gates EXIT-GATE by GATE kind, logic LOGIC, execution EXECUTION.
+SOURCE BASIS
+- The SOURCE BASIS of references/templates/protocol-instance.txt; SECTIONS 12 to 15, 20 and 21 move from it by RTO-20261130-91 [B].
+DEFINITION STATUS
+This reusable template records its inherited source provenance. OWNER, SOURCE, NORMALIZATION and COMPLETION identify origins in the source pack;
+they do not issue instructions to the consumer. Instantiation requires the consumer's actual scope, sources and bindings.
+

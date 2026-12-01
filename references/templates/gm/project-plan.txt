@@ -1,0 +1,114 @@
+PURPOSE
+Own durable prospective ordering, phases, milestones, dependencies and allocations.
+
+SCOPE
+One PROJECT durable BUILD plan.
+
+FILE MODEL
+PROJECT_PLAN references canonical ACTIVITY/TASK identities in project-tasks. PLAN_PHASE, PLAN_ALLOCATION, PLAN_DEPENDENCY and MILESTONE organize intended work and gate criteria. Completion is derived from tasks/evidence; the plan never owns a second task state.
+
+BASIS REFERENCES
+STD-57193 — ГОСТ Р 57193—2025 (NEQ to ISO/IEC/IEEE 15288:2023)
+Системная и программная инженерия. Процессы жизненного цикла систем
+Application: Whole-project process roles, inputs, outputs, criteria and iterative/concurrent transitions.
+Source: GOST-R-57193-2025-ISO-15288-2023.txt (STANDARD REGISTRY)
+Quote: "Параллельное использование процессов допустимо в рамках проекта".
+Scope limit: REGISTRY text observed; no ISO content; it prefers no special lifecycle model. GM phases/states are local decisions.
+
+STD-59193 — ГОСТ Р 59193—2020 (no adoption degree stated)
+Управление конфигурацией. Основные положения
+Application: Configuration identity, baselines, change control, status accounting and authority.
+Source: GOST-R-59193-2020-ISO-10007.txt (STANDARD REGISTRY)
+Quote: "Комплект утвержденной установленным порядком документации конфигурации".
+Scope limit: REGISTRY text observed; publication/approval does not imply implementation ACCEPTANCE.
+
+File-specific rationale: Plan dependencies, ordering, milestones and gates using canonical activities/tasks.
+
+PAT-PROCESS-MANAGER — Process Manager
+Mechanism: A state owner selects subsequent steps from triggers, conditions and intermediate results.
+Source: https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html
+Quote: "determine the next processing step based on intermediate results".
+Limit: A process specification does not prove a running scheduler. Avoid unnecessary central orchestration.
+
+Observable fit:
+- Entries resolve project-tasks records.
+- Dependencies and entry/exit criteria are explicit.
+- Plan status is not a second execution-state authority.
+
+SECTION DEFINITIONS
+Section structure is defined by this template.
+Fields below are canonical-field locators, not copied field meanings.
+
+SECTION DEFAULTS
+Required: MANDATORY
+Canonical owner: Resolve each record in its owning references/schemas/*.cue definition.
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+Check: Each applicable record resolves its canonical owner, required fields and governing references.
+Basis references: STD-57193, STD-59193, PAT-PROCESS-MANAGER
+Omit a default field in a section when that section uses the default. Keep Applies when only for OPTIONAL sections.
+
+SECTION 01: FILE METADATA
+Purpose: Identify this file, its owning project, document role and actual version.
+Schema: references/schemas/common.cue#FILE_METADATA
+Cardinality: exactly 1
+
+SECTION 02: PLAN
+Purpose: State planning scope, governing revision and canonical registries.
+Schema: references/schemas/project-plan.cue#PROJECT_PLAN
+Cardinality: exactly 1
+
+SECTION 03: PHASES
+Purpose: Define bounded planning phases and their entry/exit criteria.
+Schema: references/schemas/project-plan.cue#PLAN_PHASE
+Cardinality: 0..n; use an empty list with a scope explanation when phase decomposition adds no useful planning distinction
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+- An empty phase list includes the no-decomposition explanation in the plan scope. Phase task/milestone lists derive from their canonical relation owners.
+
+SECTION 04: ALLOCATIONS
+Purpose: Allocate existing TASK identities to phases, actors, resources and intended schedule; group ACTIVITY through its TASKS and inherit target scope from PROJECT_PLAN.
+Schema: references/schemas/project-plan.cue#PLAN_ALLOCATION
+Cardinality: 0..n
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+- PLAN_ALLOCATION owns TASK-to-phase membership; PLAN_PHASE.task-refs is a derived index.
+
+SECTION 05: DEPENDENCIES
+Purpose: Specify ordering and required prerequisite outcomes.
+Schema: references/schemas/project-plan.cue#PLAN_DEPENDENCY
+Cardinality: 0..n acyclic edges
+
+SECTION 06: MILESTONES
+Required: OPTIONAL
+Applies when: The project uses milestones.
+Purpose: Define prospective milestones and evidence-based completion references.
+Schema: references/schemas/project-plan.cue#MILESTONE
+Cardinality: 0..n
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+- MILESTONE.phase-ref owns milestone-to-phase membership; PLAN_PHASE.milestone-refs is a derived index.
+
+SECTION 07: CONFIGURATION-VALUES
+Purpose: Resolve applicable canonical configuration and file bindings without creating independently editable duplicate values.
+Schema: references/schemas/common.cue#RECORD_INDEX_ENTRY
+Cardinality: 0..n references to canonical manifest bindings or explicitly owned reusable definition parameters
+Canonical owner: PROJECT CONTRACT manifest owns project values and FILE_BINDING; a reusable definition may own parameter declarations, not caller values.
+Rules:
+- Reference canonical manifest FILE_BINDING/CONFIGURATION_VALUE identities.
+- A displayed resolved value is a read-only projection of the cited source and revision.
+- Keep reusable parameter definitions separate from caller-specific bound values.
+FILE RULES
+- Keep this plan outside temporary candidate plan directories.
+- Keep candidate INTENT/ADD work instructions separate from durable project management.
+- Do not copy TASK state into this file.
+- Resolve preparation, current views and ADD-controlled work through the consuming project's bound model and applicable procedure. Identify actual actors and authority in that instance; this template selects no coordinator or route.
+SOURCE BASIS
+- CURRENT-INPUT:2026-11-26
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/build/gm/project-plan.txt
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/normatives/gm/references/terminology/assembly.txt
+- CURRENT-EXTENSION-INPUT:2026-11-26
+- CURRENT-STATUS-INPUT:2026-11-26
+DEFINITION STATUS
+This reusable template records its inherited source provenance. OWNER, SOURCE, NORMALIZATION and COMPLETION identify origins in the source pack; they do not issue instructions to the consumer. Instantiation requires the consumer's actual scope, sources and bindings.
+

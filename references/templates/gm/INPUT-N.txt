@@ -1,0 +1,60 @@
+PURPOSE
+Preserve one original user or admitted sender input exactly.
+
+SCOPE
+One source communication in one THREAD.
+
+FILE MODEL
+The file is the source payload itself. SOURCE_TEXT metadata, ancestry, attachments and emission/receipt evidence belong in the transcript reference layer. The uppercase requested names label this template; the inherited physical paths remain lower-case. Source numbering is separate for inputs and responses.
+
+BASIS REFERENCES
+STD-15489 — ISO 15489-1:2016
+Information and documentation — Records management — Part 1: Concepts and principles
+Application: Records, metadata, provenance, responsibility, capture, history and correction controls.
+Source: GOST-R-ISO-15489-1-2019-ISO-15489-1-2016.txt (STANDARD REGISTRY)
+Quote: "Поскольку метаданные накапливаются с течением времени, помимо прочего, они документируют историю документа".
+Scope limit: REGISTRY text observed (IDT to ISO 15489-1:2016); plain text is not automatically tamper-proof.
+
+File-specific rationale: Own the original input payload once; transcript stores references and separate normalization.
+
+PAT-CLAIM-CHECK — Claim Check
+Mechanism: Persist source payload once and pass a retrieval reference through processing.
+Source: https://www.enterpriseintegrationpatterns.com/patterns/messaging/StoreInLibrary.html
+Quote: "Store message data in a persistent store and pass a Claim Check".
+Limit: A summary cannot replace original bytes; references must identify the intended revision.
+
+Observable fit:
+- Original text remains unchanged.
+- Transcript resolves this exact source.
+- Attachment references retain identity and retrieval location.
+
+SECTION DEFINITIONS
+Section structure is defined by this template.
+Fields below are canonical-field locators, not copied field meanings.
+
+SECTION DEFAULTS
+Required: MANDATORY
+Canonical owner: The raw source body; metadata is owned outside this file.
+Rules:
+- Add no metadata header, translation, normalized wording or wrapping markers.
+- Preserve all original bytes available to the runtime; a single final LF may be added only by the inherited transport convention.
+- Link corrections as later messages instead of replacing the historical message.
+- Retain attachment identities in the SOURCE_TEXT reference metadata; never invent unobserved attachment content.
+Check: The saved payload corresponds to the actual referenced communication.
+Basis references: STD-15489, PAT-CLAIM-CHECK
+Omit a default field in a section when that section uses the default. Keep Applies when only for OPTIONAL sections.
+
+SECTION 01: BODY
+Purpose: Store the exact runtime-visible source text.
+Schema: references/schemas/INPUT-N.cue#INPUT_SOURCE_RECORD (raw UTF-8 payload; no structured record fields)
+Cardinality: exactly one source payload; an evidenced empty message remains empty
+Field refs: RAW_TEXT is the complete immutable source body; SOURCE_TEXT carries its external metadata.
+FILE RULES
+- Normalize meaning only in INPUT.normalized-text, REQUEST.prompt and INTENT.directive.
+- Use SOURCE_TEXT outside the payload for reference, identity and unavailable-source facts.
+SOURCE BASIS
+- CURRENT-INPUT:2026-11-26
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/normatives/gm/references/templates/transcript.txt
+DEFINITION STATUS
+This reusable template records its inherited source provenance. OWNER, SOURCE, NORMALIZATION and COMPLETION identify origins in the source pack; they do not issue instructions to the consumer. Instantiation requires the consumer's actual scope, sources and bindings.
+

@@ -1,0 +1,140 @@
+PURPOSE
+Define 1 CANONICAL executable PROTOCOL with bounded logic and observable gates.
+
+SCOPE
+1 protocol and its callers.
+
+FILE MODEL
+1 protocol file has the header, then 21 body sections in this order: SECTIONS 02 to 11 below, SECTIONS 12 to 21 of
+protocol-logic.txt and protocol-continuation.txt, SECTION 22 below; 14 are mandatory and 7 optional.
+Referenced references/schemas do not establish execution readiness.
+
+BASIS REFERENCES
+STD-57193 — ГОСТ Р 57193—2025 (NEQ to ISO/IEC/IEEE 15288:2023)
+Системная и программная инженерия. Процессы жизненного цикла систем
+Application: Whole-project process roles, inputs, outputs, criteria and iterative/concurrent transitions.
+Source: GOST-R-57193-2025-ISO-15288-2023.txt (STANDARD REGISTRY)
+Quote: "Параллельное использование процессов допустимо в рамках проекта".
+Scope limit: REGISTRY text observed; no ISO content; it prefers no special lifecycle model. GM phases/states are local decisions.
+
+File-specific rationale: Keep unique callable definitions.
+
+PAT-REGISTRY — Registry
+Mechanism: 1 known lookup point resolves a stable IDENTIFIER to its CANONICAL entity/location/revision.
+Source: https://www.martinfowler.com/eaaCatalog/registry.html
+Quote: "A well-known object that other objects can use to find common objects".
+Limit: Document discovery is an EXPLICIT adaptation of object/service discovery. Location is not APPROVAL/readiness.
+
+SECTION DEFINITIONS
+Section structure is defined by this template.
+Fields below are CANONICAL-field locators, not copied field meanings.
+A Schema #X names a definition in references/schemas/protocol-instance.cue, and <name>.cue#X one in references/schemas/<name>.cue.
+
+SECTION DEFAULTS
+Required: MANDATORY
+Cardinality: 1..n provisions; 0..n provisions in an OPTIONAL section
+CANONICAL owner: Resolve each record in its owning references/schemas/*.cue definition.
+Rules:
+- In SECTIONS 02 to 21, keep CANONICAL statement ownership EXPLICIT and distinguish instructions from observed execution.
+Check: Each APPLICABLE provision resolves its input, output, authority and check.
+Basis references: STD-57193, PAT-REGISTRY
+Omit a default field in a section when that section uses the default. Keep Applies when only for OPTIONAL sections.
+The Rules of a SECTION add to the default Rules.
+
+SECTION 01: FILE METADATA
+Purpose: Identify this file, its owning project, document role and actual version.
+Schema: common.cue#FILE_METADATA
+Cardinality: exactly 1
+Rules:
+- Use the referenced CANONICAL record definitions and preserve their field meanings.
+Check: Each APPLICABLE record resolves its CANONICAL owner, required fields and GOVERNING references.
+
+SECTION 02: PURPOSE
+Purpose: State the protocol solutions that address the deficiency.
+Schema: #PROTOCOL_PURPOSE
+Rules:
+- Write NEED, GOAL and REQUIREMENTS without provision identifiers. Include GOAL only when it is set.
+  When the protocol serves a product-contract need, NEED is that need's tag.
+
+SECTION 03: APPLICATION
+Purpose: State when the protocol runs and how it is triggered.
+Schema: #PROTOCOL_APPLICATION
+
+SECTION 04: TERMINOLOGY
+Required: OPTIONAL
+Applies when: Leave this section out unless this protocol uses a term that the current context does not define.
+Purpose: State each protocol term that the current context does not define.
+Schema: common.cue#TERM
+
+SECTION 05: INVARIANTS
+Required: OPTIONAL
+Applies when: Leave this section out unless this protocol states a protocol-wide condition.
+Purpose: State protocol-wide conditions that hold at each APPLICABLE step and are not defined by a caller. Enforce each through a gate or check.
+Schema: common.cue#INVARIANT
+
+SECTION 06: REQUIREMENTS
+Purpose: Prescribe this protocol's behavior. Each requirement is a Planguage statement: its Tag is its identifier, its Must is its
+condition, and its Meter names the D or S check in LOGIC that decides it.
+Schema: #PROTOCOL_REQUIREMENT
+
+SECTION 07: ROLES
+Required: OPTIONAL
+Applies when: Leave this section out unless this protocol assigns a role.
+Purpose: State each role with its obligations, permissions and authority in this protocol.
+Schema: #PROTOCOL_ROLE
+
+SECTION 08: INPUT
+Purpose: Describe the protocol input.
+Schema: #PROTOCOL_IO
+
+SECTION 09: OUTPUT
+Purpose: Describe the protocol output and deliveries, and each message this protocol prints, with its lines in order.
+Schema: #PROTOCOL_IO
+Rules:
+- A called protocol prints no message of its own unless this section names one, and returns the check-result of its exit-gate to its caller.
+
+SECTION 10: BASIS
+Purpose: Name each APPLICABLE STANDARD, each SWEBOK or MF-PRACTICE id and at least 1 design pattern, with the identifiers of the provisions
+that apply it.
+Schema: basis.cue#STANDARD_USE; basis.cue#PRACTICE_USE; basis.cue#PATTERN_USE
+Rules:
+- Name each SWEBOK or MF-PRACTICE id of the RATIONALE-BASIS in a PRACTICE_USE provision.
+
+SECTION 11: COST
+Required: OPTIONAL
+Applies when: Leave this section out unless this protocol states a reason and a cost for its use.
+Purpose: State the reason and cost of this protocol use.
+Schema: #PROTOCOL_COST
+
+SECTIONS 12 TO 21
+Defined in references/templates/protocol-logic.txt and protocol-continuation.txt.
+
+SECTION 22: CONFIGURATION-VALUES
+Required: OPTIONAL
+Applies when: Leave this section out unless this protocol binds a local file or value.
+Purpose: State the local file bindings and values used by the protocol. Do not duplicate rules.
+Schema: common.cue#RECORD_INDEX_ENTRY
+Cardinality: 0..n references to CANONICAL MANIFEST bindings or reusable definition parameters with an EXPLICIT owner
+CANONICAL owner: PROJECT CONTRACT MANIFEST owns project values and FILE_BINDING; a reusable definition may own parameter declarations, not caller values.
+Rules:
+- When 1 protocol uses more than 1 file, bind each file here. Keep 1 section order and 1 provision-identifier namespace across those files.
+FILE RULES
+- Create each protocol in the project-defined location from the templates FILE MODEL names.
+- Keep the 21 body sections in the declared order. Include every mandatory section. Leave an optional section out only when its applies-when condition says so.
+- A provision identifier is its section prefix and a number, as EG1. A note on the lines below a provision has no identifier. Prefixes here:
+  PURPOSE PS, APPLICATION PA, TERMINOLOGY PT, INVARIANTS PI, REQUIREMENTS PR, ROLES RO, INPUT IN, OUTPUT OT, BASIS BA, COST CO.
+- Write "Specializes <term>." only when the protocol has a parent protocol.
+- Place protocol-id and the Specializes preamble per FIELD PLACEMENT; assemble 1 aggregate without duplicating section records.
+FIELD PLACEMENT
+protocol-id | FILE_METADATA.file-id of the declared root body; bound modules remain within that aggregate/provision binding.
+specializes-ref | Conditional preamble below the title, before PURPOSE: Specializes <CANONICAL parent protocol term/reference>.
+Each other PROTOCOL field holds the entries of 1 SECTION: purpose PURPOSE, application APPLICATION, terminology-refs TERMINOLOGY,
+invariant-refs INVARIANTS, requirements REQUIREMENTS, roles ROLES. inputs INPUT and outputs OUTPUT by direction, standard-uses, practice-uses and pattern-uses
+BASIS, costs COST, configuration-refs CONFIGURATION-VALUES. protocol-logic.txt and protocol-continuation.txt place the fields of SECTIONS 12 to 21.
+SOURCE BASIS
+- Authority: /home/alex/dev/cursor/memo/projects/gm-tpm/templates/protocol.txt ; file-id GM-TPM-TEMPLATE-PROTOCOL ; file-version 0.0.15
+- Prior pack source: https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/normatives/gm/references/templates/protocol.txt
+DEFINITION STATUS
+This reusable template records its inherited source provenance. OWNER, SOURCE, NORMALIZATION and COMPLETION identify origins in the source pack;
+they do not issue instructions to the consumer. Instantiation requires the consumer's actual scope, sources and bindings.
+

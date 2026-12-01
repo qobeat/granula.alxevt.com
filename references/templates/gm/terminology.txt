@@ -1,0 +1,111 @@
+PURPOSE
+Define each controlled concept once, with scoped canonical designation and source.
+
+SCOPE
+One shared terminology scope, optionally composed from indexed modules.
+
+FILE MODEL
+TERM owns concept identity and definition. ABBREVIATION resolves accepted short forms. GUARDED_WORD maps uniquely resolvable non-canonical input forms. Closed sets reference ENUM_DEFINITION; ontology relations remain in their canonical relation definitions.
+
+BASIS REFERENCES
+STD-704 — ISO 704:2009
+Terminology work — Principles and methods
+Application: Canonical concepts, definitions, designations, aliases and relationships.
+Source: GOST-R-ISO-704-2010-ISO-704-2009.txt (STANDARD REGISTRY)
+Quote: "Предметы, понятия, обозначения и определения являются основными элементами терминоведения".
+Scope limit: Local casing, filenames and serialization remain project choices; REGISTRY text observed (IDT to ISO 704:2009).
+
+File-specific rationale: Maintain one canonical meaning for each scoped concept.
+
+PAT-CANONICAL — Canonical Data Model
+Mechanism: Share one representation of common concepts, fields and enums; explicitly map participant variants.
+Source: https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html
+Quote: "design a Canonical Data Model that is independent from any specific application".
+Limit: Does not justify one universal business schema or copying all domain facts centrally.
+
+Observable fit:
+- Definitions are unique by concept/scope/language.
+- Aliases/typos map explicitly.
+- Other files reference common definitions.
+
+SECTION DEFINITIONS
+Section structure is defined by this template.
+Fields below are canonical-field locators, not copied field meanings.
+
+SECTION DEFAULTS
+Required: MANDATORY
+Canonical owner: Resolve each record in its owning references/schemas/*.cue definition.
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+Check: Each applicable record resolves its canonical owner, required fields and governing references.
+Basis references: STD-704, PAT-CANONICAL
+Omit a default field in a section when that section uses the default. Keep Applies when only for OPTIONAL sections.
+
+SECTION 01: FILE METADATA
+Purpose: Identify this file, its owning project, document role and actual version.
+Schema: references/schemas/common.cue#FILE_METADATA
+Cardinality: exactly 1
+
+SECTION 02: TERMINOLOGY INVARIANTS
+Purpose: Preserve one concept/term, genus/differentia, scope and source discipline.
+Schema: references/schemas/common.cue#INVARIANT
+Cardinality: 1..n local authoring rules or references
+
+SECTION 03: ABBREVIATIONS
+Purpose: Resolve accepted abbreviations.
+Schema: references/schemas/terminology.cue#ABBREVIATION
+Cardinality: 0..n
+
+SECTION 04: CONTROLLED DICTIONARY
+Purpose: Define canonical terms once.
+Schema: references/schemas/common.cue#TERM
+Cardinality: 1..n concepts
+
+SECTION 05: ROLES
+Purpose: Resolve roles, authority and obligations through their canonical definitions.
+Schema: references/schemas/common.cue#TERM; references/schemas/common.cue#RECORD_INDEX_ENTRY
+Cardinality: 0..n role concepts
+
+SECTION 06: PROTOCOLS
+Purpose: Resolve protocol terms without duplicating procedure bodies.
+Schema: references/schemas/common.cue#TERM; references/schemas/common.cue#RECORD_INDEX_ENTRY
+Cardinality: 0..n protocol concepts
+
+SECTION 07: LIFECYCLE AND CLOSED SETS
+Purpose: Separate lifecycle, technical process, document/record status and execution/check result axes.
+Schema: references/schemas/terminology.cue#ENUM_DEFINITION; references/schemas/common.cue#RECORD_INDEX_ENTRY
+Cardinality: 1..n applicable enum entries: exact references to shared domains, or complete local ENUM_DEFINITION records only when this section is their manifest-bound canonical registry
+Canonical owner: Shared domains resolve references/schemas/common.cue or their actual external owner. A project-specific domain is owned here only under one explicit manifest binding; otherwise this section references its canonical registry.
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+- Resolve CRITICALITY_DOMAIN to the actual project-specific closed enum and revision. A locally owned definition supplies all ENUM_DEFINITION fields, one meaning per distinct value, authority and extension rule. Do not copy or independently edit a shared enum here.
+
+SECTION 08: PLANGUAGE AND CUE
+Purpose: Bind semantic notation and structural schema responsibilities.
+Schema: references/schemas/common.cue#RECORD_INDEX_ENTRY
+Cardinality: one binding per adopted notation profile
+
+SECTION 09: GUARDED-WORD
+Purpose: Map typos and superseded input forms without creating canonical synonyms.
+Schema: references/schemas/terminology.cue#GUARDED_WORD
+Cardinality: 0..n
+
+SECTION 10: CONFIGURATION-VALUES
+Purpose: Resolve applicable canonical configuration and file bindings without creating independently editable duplicate values.
+Schema: references/schemas/common.cue#RECORD_INDEX_ENTRY
+Cardinality: 0..n references to canonical manifest bindings or explicitly owned reusable definition parameters
+Canonical owner: PROJECT CONTRACT manifest owns project values and FILE_BINDING; a reusable definition may own parameter declarations, not caller values.
+Rules:
+- Reference canonical manifest FILE_BINDING/CONFIGURATION_VALUE identities.
+- A displayed resolved value is a read-only projection of the cited source and revision.
+- Keep reusable parameter definitions separate from caller-specific bound values.
+FILE RULES
+- Use the declared canonical terminology filename or its explicit manifest binding.
+- Keep the authoritative language English; translations cannot silently redefine a concept.
+- Add concepts only for necessary distinctions absent from existing terms.
+SOURCE BASIS
+- CURRENT-INPUT:2026-11-26
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/normatives/gm/references/terminology.txt
+DEFINITION STATUS
+This reusable template records its inherited source provenance. OWNER, SOURCE, NORMALIZATION and COMPLETION identify origins in the source pack; they do not issue instructions to the consumer. Instantiation requires the consumer's actual scope, sources and bindings.
+

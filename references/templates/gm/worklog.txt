@@ -1,0 +1,88 @@
+PURPOSE
+Preserve append-only observed execution and verification ATTEMPTS with independently identified supporting observations and state-decision history when explicitly bound here.
+
+SCOPE
+One PROJECT durable work execution journal.
+
+FILE MODEL
+The key (work-id, attempt-no) identifies an actual completed ATTEMPT, with immutable issued directive, actual verdict or null and required FailStatusInfo. ACTION, CHECK_RESULT, EVIDENCE, rich FAIL_STATE_INFO and explicitly bound lifecycle/decision records have separate identities and canonical carriers. Unexecuted checks have null CHECK_RESULT with reason/source, without invented ATTEMPTS. Rich failure revisions retain their prior-ref chain.
+
+BASIS REFERENCES
+STD-15489 — ISO 15489-1:2016
+Information and documentation — Records management — Part 1: Concepts and principles
+Application: Records, metadata, provenance, responsibility, capture, history and correction controls.
+Source: GOST-R-ISO-15489-1-2019-ISO-15489-1-2016.txt (STANDARD REGISTRY)
+Quote: "Поскольку метаданные накапливаются с течением времени, помимо прочего, они документируют историю документа".
+Scope limit: REGISTRY text observed (IDT to ISO 15489-1:2016); plain text is not automatically tamper-proof.
+
+STD-59193 — ГОСТ Р 59193—2020 (no adoption degree stated)
+Управление конфигурацией. Основные положения
+Application: Configuration identity, baselines, change control, status accounting and authority.
+Source: GOST-R-59193-2020-ISO-10007.txt (STANDARD REGISTRY)
+Quote: "Комплект утвержденной установленным порядком документации конфигурации".
+Scope limit: REGISTRY text observed; publication/approval does not imply implementation ACCEPTANCE.
+
+File-specific rationale: Keep append-only actual attempt and failure history.
+
+PAT-AUDIT — Audit Log
+Mechanism: Record significant actual events with event/record times, actor, target, outcome and linked corrections.
+Source: https://martinfowler.com/eaaDev/AuditLog.html
+Quote: "write some record indicating what happened and when it happened".
+Limit: Author labels the article draft. Audit Log does not prove complete state replay.
+
+Observable fit:
+- Attempts name work, actual directives, actor, event/record time and result.
+- Corrective attempts cite preserved failure information.
+- No PASS is inferred without observed check evidence.
+
+SECTION DEFINITIONS
+Section structure is defined by this template.
+Fields below are canonical-field locators, not copied field meanings.
+
+SECTION DEFAULTS
+Required: MANDATORY
+Canonical owner: Resolve each record in its owning references/schemas/*.cue definition.
+Rules:
+- Use the referenced canonical record definitions and preserve their field meanings.
+Check: Each applicable record resolves its canonical owner, required fields and governing references.
+Basis references: STD-15489, STD-59193, PAT-AUDIT
+Omit a default field in a section when that section uses the default. Keep Applies when only for OPTIONAL sections.
+
+SECTION 01: FILE METADATA
+Purpose: Identify this file, its owning project, document role and actual version.
+Schema: references/schemas/common.cue#FILE_METADATA
+Cardinality: exactly 1
+
+SECTION 02: ATTEMPT HISTORY
+Purpose: Record actual EXECUTION and VERIFICATION outcomes.
+Schema: references/schemas/worklog.cue#ATTEMPT
+Cardinality: 0..n completed attempts in append order
+Rules:
+- Record an ATTEMPT only for actual observed execution/verification; use PASS/FAIL only with an established verdict and null when that actual attempt has no established verdict.
+- An unexecuted check gets a null CHECK_RESULT with reason/source in its own carrier, not an invented ATTEMPT.
+
+SECTION 03: SUPPORTING RECORDS
+Required: OPTIONAL
+Applies when: A supporting observation, absent-result record or lifecycle/decision event is actually bound to this journal, including a null check result without an ATTEMPT.
+Purpose: Preserve required observations, criterion/candidate matching and failure correction facts.
+Schema: references/schemas/worklog.cue#ACTION; references/schemas/common.cue#CHECK_RESULT; references/schemas/worklog.cue#EVIDENCE; references/schemas/worklog.cue#FAIL_STATE_INFO; references/schemas/worklog.cue#LIFECYCLE_RECORD; references/schemas/worklog.cue#ADD_DECISION
+Cardinality: 0..n independently identified records; one immutable instance per identity/revision
+Rules:
+- Store each support record as its own identified journal entry; ATTEMPT references only records that actually support that attempt.
+- An unexecuted check can have null with actual reason/source; a separately evaluated prerequisite can FAIL with FailStatusInfo, without manufacturing dependent execution.
+- Append a later FAIL_STATE_INFO revision with prior-ref rather than rewriting its original failure facts; historical ATTEMPT references stay pinned.
+- LIFECYCLE_RECORD is permitted only under its explicit canonical carrier/writer binding and is not an execution ATTEMPT or positive ACCEPTANCE.
+FILE RULES
+- Append without an aggregate end marker that would require editing earlier history.
+- Reserve and serialize ATTEMPT numbers under the owning work protocol.
+- Corrective directives preserve original scope, outcome and criteria and cite the earlier failure.
+- Use Audit Log; this journal does not claim full event replay of all system state.
+- When ADD_DECISION is bound to this journal, append it as a distinct immutable decision entry; it is not an ATTEMPT or PRODUCT ACCEPTANCE.
+SOURCE BASIS
+- CURRENT-INPUT:2026-11-26
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/normatives/gm/references/schemas/project-tasks.cue
+- https://github.com/qobeat/memo/blob/d5494d8024e3bb2b6c0dd42c6b3e3cf06eb35c0e/skills/gm/protocols/work/recovery.txt
+- CURRENT-STATUS-INPUT:2026-11-26
+DEFINITION STATUS
+This reusable template records its inherited source provenance. OWNER, SOURCE, NORMALIZATION and COMPLETION identify origins in the source pack; they do not issue instructions to the consumer. Instantiation requires the consumer's actual scope, sources and bindings.
+
