@@ -6,7 +6,7 @@ FailStatusInfo is nonempty only for FAIL. Writer: the DEV-LEAD (agent-core.txt R
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-WORKS
   file-id: GRN-PROJECT-WORKS
-  file-version: 0.0.4
+  file-version: 0.0.6
   project-id: GRN
   file-purpose: Own the GRN WORK records, their directives, criteria and status.
   file-type: PROJECT_WORKS
@@ -100,7 +100,7 @@ Tag: GRN-T-19/work-1
   verification-directive: AUDITOR LINE-AUDIT of README.md section 03; each command checked against git, gh and wrangler 4.123.0 usage
   criteria: @gm/references/invariants.txt LINE-AUDIT AXES; docs/protocols/change.txt PE6 to PE10 each have their commands
   status: PASS
-  FailStatusInfo: "AUDITOR round 1 FAIL (F-01 to F-14), each fixed in 6281371 and checked by the DEV-LEAD; no second AUDITOR round."
+  FailStatusInfo: ""
 Tag: GRN-T-20/work-1
   work-id: GRN-T-20/work-1
   task-id: GRN-T-20
@@ -108,4 +108,125 @@ Tag: GRN-T-20/work-1
   verification-directive: cue vet -c of docs/records/; project-model.txt GRN-PMC-03 and GRN-PMC-05; AUDITOR LINE-AUDIT of the changed FILES
   criteria: project-model.txt GRN-PINV-03; @gm/references/invariants.txt LINE-AUDIT AXES; one owner per RULE
   status: PASS
-  FailStatusInfo: "AUDITOR round 1 FAIL (F-01 to F-14), each fixed in 6281371 and checked by the DEV-LEAD; no second AUDITOR round."
+  FailStatusInfo: ""
+Tag: GRN-T-21/work-1
+  work-id: GRN-T-21/work-1
+  task-id: GRN-T-21
+  execution-directive: docs/plans/project-tasks.txt GRN-T-21 directive
+  verification-directive: the OWNER decides on the research proposal
+  criteria: OWNER DECISION recorded in owner-inputs.txt
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-22/work-1
+  work-id: GRN-T-22/work-1
+  task-id: GRN-T-22
+  execution-directive: docs/plans/project-tasks.txt GRN-T-22 directive
+  verification-directive: docs/records/acceptance.cue criteria of the Labs REQUIREMENTS on staging
+  criteria: docs/records/acceptance.cue GRN-AC-40 onward
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-23/work-1
+  work-id: GRN-T-23/work-1
+  task-id: GRN-T-23
+  execution-directive: docs/plans/project-tasks.txt GRN-T-23 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-01 to GRN-AC-06, GRN-AC-09 to GRN-AC-28 on fd27678; GRN-AC-07, GRN-AC-08 after the merge
+  criteria: docs/records/acceptance.cue expected-result of each listed criterion
+  status: PASS
+  FailStatusInfo: ""
+Tag: GRN-T-24/work-1
+  work-id: GRN-T-24/work-1
+  task-id: GRN-T-24
+  execution-directive: docs/plans/project-tasks.txt GRN-T-24 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-09, GRN-AC-29, GRN-AC-30, GRN-AC-06 on the candidate
+  criteria: docs/records/acceptance.cue expected-result of each listed criterion
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-25/work-1
+  work-id: GRN-T-25/work-1
+  task-id: GRN-T-25
+  execution-directive: docs/plans/project-tasks.txt GRN-T-25 directive
+  verification-directive: the rendered report resolves against the template SECTIONS and FILE RULES
+  criteria: docs/templates/thread-task-report.txt
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-26/work-1
+  work-id: GRN-T-26/work-1
+  task-id: GRN-T-26
+  execution-directive: docs/plans/project-tasks.txt GRN-T-26 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-11 to GRN-AC-15, GRN-AC-22, GRN-AC-27 on the candidate
+  criteria: docs/records/acceptance.cue expected-result of each listed criterion
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-27/work-1
+  work-id: GRN-T-27/work-1
+  task-id: GRN-T-27
+  execution-directive: docs/plans/project-tasks.txt GRN-T-27 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-03, GRN-AC-06, GRN-AC-19, GRN-AC-27, GRN-AC-28
+  criteria: docs/records/acceptance.cue expected-result of each listed criterion
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-28/work-1
+  work-id: GRN-T-28/work-1
+  task-id: GRN-T-28
+  execution-directive: docs/plans/project-tasks.txt GRN-T-28 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-20, GRN-AC-28
+  criteria: docs/records/acceptance.cue expected-result of each listed criterion
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-41/work-1
+  work-id: GRN-T-41/work-1
+  task-id: GRN-T-41
+  execution-directive: docs/plans/project-tasks.txt GRN-T-41 directive
+  verification-directive: the REVIEWER reads project-tasks.txt against owner-inputs.txt and cue vet exits 0
+  criteria: every OWNER request of owner-inputs.txt has a TASK with its state
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-44/work-1
+  work-id: GRN-T-44/work-1
+  task-id: GRN-T-44
+  execution-directive: docs/plans/project-tasks.txt GRN-T-44 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-02 and a Manna field read with gridSum on the candidate
+  criteria: docs/records/acceptance.cue expected-result of each listed criterion
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-45/work-1
+  work-id: GRN-T-45/work-1
+  task-id: GRN-T-45
+  execution-directive: docs/plans/project-tasks.txt GRN-T-45 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-11 and a click on the field with each menu open on the candidate
+  criteria: docs/records/acceptance.cue expected-result of each listed criterion
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-46/work-1
+  work-id: GRN-T-46/work-1
+  task-id: GRN-T-46
+  execution-directive: docs/plans/project-tasks.txt GRN-T-46 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-09 on the candidate
+  criteria: docs/records/acceptance.cue expected-result of each listed criterion
+  status: null
+  FailStatusInfo: ""
+
+SECTION 03: WORK AGENTS
+Rows are docs/records/governance.cue #WORK_AGENTS records: SUBAGENTS dispatched for a WORK; a THREAD's own session is not counted.
+| work-id | thread | subagents | roles |
+|---|---|---|---|
+| GRN-T-13/work-1 | Opus-High: Release, Governance, Controls | 2 | DEVELOPER, DEVELOPER |
+| GRN-T-14/work-1 | Opus-High: Release, Governance, Controls | 1 | AUDITOR |
+| GRN-T-15/work-1 | Opus-High: Release, Governance, Controls | 1 | REVIEWER |
+| GRN-T-16/work-1 | Opus-High: Release, Governance, Controls | 3 | ARCHITECT, ARCHITECT, AUDITOR |
+| GRN-T-17/work-1 | Opus-High: Release, Governance, Controls | 2 | V&V, V&V |
+| GRN-T-18/work-1 | Opus-High: Release, Governance, Controls | 1 | V&V |
+| GRN-T-19/work-1 | Opus-High: Release, Governance, Controls | 0 | - |
+| GRN-T-20/work-1 | Opus-High: Release, Governance, Controls | 2 | AUDITOR, V&V |
+| GRN-T-21/work-1 | Opus-High: New Gameplay | 0 | - |
+| GRN-T-22/work-1 | Opus-High: New Gameplay | 0 | - |
+| GRN-T-23/work-1 | Opus-High: Release, Governance, Controls | 0 | - |
+| GRN-T-24/work-1 | Opus-High: Release, Governance, Controls | 0 | - |
+| GRN-T-25/work-1 | Opus-High: Release, Governance, Controls | 0 | - |
+| GRN-T-26/work-1 | Opus-High: Release, Governance, Controls | 1 | DEVELOPER |
+| GRN-T-27/work-1 | Opus-High - TH-2 - owner-releases, gm-governance, biology-rules | 0 | - |
+| GRN-T-28/work-1 | Opus-High - TH-2 - owner-releases, gm-governance, biology-rules | 0 | - |
+| GRN-T-41/work-1 | Opus-High - TH-2 - owner-releases, gm-governance, biology-rules | 0 | - |
+| GRN-T-44/work-1 | Opus-High - TH-2 - owner-releases, gm-governance, biology-rules | 0 | - |
+| GRN-T-45/work-1 | Opus-High - TH-2 - owner-releases, gm-governance, biology-rules | 0 | - |
+| GRN-T-46/work-1 | Opus-High - TH-2 - owner-releases, gm-governance, biology-rules | 0 | - |

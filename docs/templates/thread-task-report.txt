@@ -18,15 +18,17 @@ D2 Every THREAD of thread-source is a row, resolved ones included; the base list
 D3 New cell agents, "<running>/<dispatched>" SUBAGENTS; the base counts no SUBAGENT.
 D4 A TASK that a THREAD reports but project-tasks.txt lacks is a row with task-id "-" and a FINDING for the PM; the base has no such row.
 D5 Mode REGULAR also omits a resolved THREAD whose TASK rows are all omitted.
+D6 New cell goals, "<open>/<all>" THREAD GOALS of project-plan.txt SECTION 07, and the TH id leads "thread name" (OWNER GRN-IN-60).
 
 SECTION 01: HEADER
 Base SECTION 01, with "Thread report" in mode REGULAR and "Full thread report" in mode FULL.
 
 SECTION 02: THREADS (ordered by state: working, blocked, review_ready, then the rest; by title within a state)
-Purpose: One row per THREAD in columns "thread name" (30), state (cap 12), tasks (cap 5), agents (cap 7), blockers (cap 40).
+Purpose: One row per THREAD in columns "thread name" (30), state (cap 12), goals (cap 5), tasks (cap 5), agents (cap 7), blockers (cap 40).
 Schema: governance.cue #REPORT_THREAD_SUMMARY_ROW
 Rules:
-- "thread name" and blockers: base SECTION 04 rules.
+- "thread name": "<TH-ID> <short title>" from project-plan.txt SECTION 07; blockers: base SECTION 04 rules.
+- goals: OPEN GOALS of the THREAD, then all its GOALS, as "<open>/<all>".
 - state: the THREAD state of thread-source.
 - tasks: the number of its rows in SECTION 03; agents: the sums of their agents cells, as "<running>/<dispatched>".
 
@@ -39,6 +41,7 @@ Rules:
 - task-id, semver, brief and status: base SECTION 03 rules.
 - agents: "<running>/<dispatched>"; dispatched sums subagents over the TASK's #WORK_AGENTS records, running is the count of
   running-source for the TASK, and 0 when the THREAD is resolved.
+- agents: "-" for a TASK with no #WORK_AGENTS record, by the base "-" rule.
 - pr: "#<number>" of the PULL REQUEST of the TASK's last WORK, else "-".
 
 SECTION 04: COMMENTS
@@ -53,7 +56,7 @@ FILE RULES
 - A dispatched count that only a THREAD's report gives, with no #WORK_AGENTS record, is a FINDING for that THREAD's DEV-LEAD.
 
 SOURCE BASIS
-- OWNER GRN-IN-38 (project chat, 2026-12-01T11:21:52Z).
+- OWNER GRN-IN-38 (project chat, 2026-12-01T11:21:52Z); OWNER GRN-IN-60 (2026-12-01T13:00:53Z) for D6.
 - The base at the GEMS MODEL REFERENCE.
 
 DEFINITION STATUS
