@@ -319,7 +319,7 @@ requirements: "GRN-REQ-47": {
 // Release 1.5.0 (TH-1-G3): field size, occupied share and the Colonies LAB
 requirements: "GRN-REQ-48": {
 	slug: "occupied-share", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-22"
-	statement:                "Type: Function. Gist: occupied share. Must: Beside the HUD GRAIN total show the share of CELLS that hold at least 1 GRAIN, in percent of the GRID, with 1 decimal below 10 % and whole numbers from 10 %, updated from the GRID at least every 3 frames (OWNER GRN-IN-63)."
+	statement:                "Type: Function. Gist: occupied share. Must: Beside the HUD GRAIN total show the share of CELLS that hold at least 1 GRAIN, in percent of the GRID, with <0.1 % for a share above 0 and below 0.1 %, 1 decimal below 10 % and whole numbers from 10 %, updated from the GRID at least every 3 frames (OWNER GRN-IN-63)."
 	"goal-rationale":         "The share tells how far the pile has spread over the field, which the GRAIN total alone does not."
 	"iso-rationale":          "ISO/IEC 25010 appropriateness recognizability."
 }
