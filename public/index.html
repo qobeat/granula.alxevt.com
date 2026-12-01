@@ -1589,7 +1589,7 @@
         paletteId: 0,
         panMode: false,
         stepsPerFrame: 48,
-        totalGrains: 65536,
+        totalGrains: 0,
         dropAmount: 64,
         dragDropAmount: 16,
         holdDropAmount: 32,
@@ -4064,13 +4064,12 @@
         diag('engine: ' + (cpu ? 'CPU' + (FORCE_CPU ? ' (?cpu)' : '') : 'GPU'));
       }
 
-      // Initialize with 65,536 grains in center & pre-run steps so it opens rich
+      // Start on an empty GRID: nothing plays until the player drops GRAINS or picks a preset (OWNER GRN-IN-98)
       applyPalette(state.paletteId);
       setDropAmount(state.dropAmount);
       updateSoundButton();
       updateGameHUD();
-      applyPreset('center65k');
-      runSimSteps(180);
+      applyPreset('clear');
       requestAnimationFrame(render);
 
       // ------------------------------------------------------------

@@ -153,9 +153,10 @@ criteria: "GRN-AC-19": {
 }
 criteria: "GRN-AC-20": {
 	"owner-ref": "GRN-REQ-20"
-	inputs: ["Presets center65k, center262k, center1m, identity, random3, clear"]
-	action:            "Apply the preset and read gridSum in the same task; read state()."
-	"expected-result": "PASS when totalGrains equals gridSum, and gridSum is 65536, 262144, 1048576, above 0 under BTW 4, between 524288 and 786432, and 0 respectively. FAIL otherwise."
+	"source-refs": ["GRN-REQ-20", "GRN-IN-98"]
+	inputs: ["a fresh page load, read 1 s after the test hook appears", "Presets center65k, center262k, center1m, identity, random3, clear"]
+	action:            "Load the page, read gridSum, unstable CELLS and state(); then apply each preset and read gridSum in the same task; read state()."
+	"expected-result": "PASS when the fresh page has gridSum 0, totalGrains 0 and no unstable CELL, and for each preset totalGrains equals gridSum, and gridSum is 65536, 262144, 1048576, above 0 under BTW 4, between 524288 and 786432, and 0 respectively. FAIL otherwise."
 }
 criteria: "GRN-AC-21": {
 	"owner-ref": "GRN-REQ-21"

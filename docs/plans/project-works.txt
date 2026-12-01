@@ -6,7 +6,7 @@ FailStatusInfo is nonempty only for FAIL. Writer: the DEV-LEAD (agent-core.txt R
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-WORKS
   file-id: GRN-PROJECT-WORKS
-  file-version: 0.0.10
+  file-version: 0.0.11
   project-id: GRN
   file-purpose: Own the GRN WORK records, their directives, criteria and status.
   file-type: PROJECT_WORKS
@@ -261,6 +261,14 @@ Tag: GRN-T-64/work-1
   criteria: GRN-AC-16, GRN-AC-17 and GRN-AC-18 PASS; GRN-AC-08 PASS
   status: null
   FailStatusInfo: ""
+Tag: GRN-T-65/work-1
+  work-id: GRN-T-65/work-1
+  task-id: GRN-T-65
+  execution-directive: docs/plans/project-tasks.txt GRN-T-65 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-20 and the criteria that start from the opening GRID on the candidate, then GRN-AC-08 on main
+  criteria: GRN-AC-20 PASS with the fresh-page step; GRN-AC-08 PASS
+  status: null
+  FailStatusInfo: ""
 
 SECTION 03: WORK AGENTS
 Rows are docs/records/governance.cue #WORK_AGENTS records: SUBAGENTS dispatched for a WORK; a THREAD's own session is not counted.
@@ -293,3 +301,4 @@ Rows are docs/records/governance.cue #WORK_AGENTS records: SUBAGENTS dispatched 
 | GRN-T-52/work-1 | Opus-High - TH-2 - patch-1-3-1, gm-governance | 0 | - |
 | GRN-T-62/work-1 | Opus-High - TH-2 - patch-1-3-1, gm-governance | 0 | - |
 | GRN-T-64/work-1 | Opus-High - TH-2 - patch-1-3-2, gm-governance | 0 | - |
+| GRN-T-65/work-1 | Opus-High - TH-2 - patch-1-3-3, gm-governance | 0 | - |

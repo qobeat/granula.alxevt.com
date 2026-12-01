@@ -222,10 +222,10 @@ requirements: "GRN-REQ-19": {
 }
 requirements: "GRN-REQ-20": {
 	slug: "presets", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: start states. Must: The Presets menu resets the GRID to each of 6 PRESETS (65 536, 262 144 or 1 048 576 GRAINS in the centre, the identity element under BTW 4, an empty GRID, a random field of 2 or 3 GRAINS per CELL) and sets the HUD total to the GRID sum."
+	statement:                "Type: Function. Gist: start states. Must: The page opens on an empty GRID with a HUD total of 0, so nothing topples before the first drop or preset (OWNER GRN-IN-98); the Presets menu resets the GRID to each of 6 PRESETS (65 536, 262 144 or 1 048 576 GRAINS in the centre, the identity element under BTW 4, an empty GRID, a random field of 2 or 3 GRAINS per CELL) and sets the HUD total to the GRID sum."
 	"goal-rationale":         "PRESETS start the classic experiments in one action."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
-	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
+	revision: "0.0.7", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-19"
 }
 requirements: "GRN-REQ-26": {
 	slug: "cell-inspector", "parent-id": "GRN-O1", criticality: "LOW"

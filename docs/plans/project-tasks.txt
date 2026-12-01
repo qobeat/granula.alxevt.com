@@ -7,7 +7,7 @@ Terminal tasks stay registered. current-tasks.txt is the derived view of the TAS
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-TASKS
   file-id: GRN-PROJECT-TASKS
-  file-version: 0.0.14
+  file-version: 0.0.15
   project-id: GRN
   file-purpose: Own all GRN activities and tasks, open and terminal.
   file-type: PROJECT_TASKS
@@ -531,13 +531,21 @@ Tag: GRN-T-63
   intent-id: GRN-IN-91, GRN-IN-89
 Tag: GRN-T-64
   endtime: ""
-  state: in progress
+  state: done
   directive: Patch 1.3.2: a two-finger drag moves the GRID along an axis on which it fits the screen while it stays wholly on screen, so a
     phone in portrait moves the field up and down; recentre restores the centre (THREAD TH-2).
-  actual-outcome: ""
+  actual-outcome: Patch 1.3.2 in production from main 89d3bbd (PR #15); checks run-9 4 of 4 PASS; the OWNER confirmed two fingers work on iPad (GRN-IN-99).
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-93
+Tag: GRN-T-65
+  endtime: ""
+  state: in progress
+  directive: Patch 1.3.3: the main screen opens on an empty GRID with nothing playing; the PRESETS stay in the Presets menu (THREAD TH-2).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-98
 Tag: GRN-T-53
   endtime: ""
   state: null
