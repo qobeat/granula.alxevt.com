@@ -6,7 +6,7 @@ FailStatusInfo is nonempty only for FAIL. Writer: the DEV-LEAD (agent-core.txt R
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-WORKS
   file-id: GRN-PROJECT-WORKS
-  file-version: 0.0.6
+  file-version: 0.0.9
   project-id: GRN
   file-purpose: Own the GRN WORK records, their directives, criteria and status.
   file-type: PROJECT_WORKS
@@ -205,6 +205,54 @@ Tag: GRN-T-46/work-1
   criteria: docs/records/acceptance.cue expected-result of each listed criterion
   status: null
   FailStatusInfo: ""
+Tag: GRN-T-48/work-1
+  work-id: GRN-T-48/work-1
+  task-id: GRN-T-48
+  execution-directive: docs/plans/project-tasks.txt GRN-T-48 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-09 on the candidate
+  criteria: docs/records/acceptance.cue expected-result of each listed criterion
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-49/work-1
+  work-id: GRN-T-49/work-1
+  task-id: GRN-T-49
+  execution-directive: docs/plans/project-tasks.txt GRN-T-49 directive
+  verification-directive: docs/records/acceptance.cue criteria of GRN-LR-17 on the frozen candidate; GRN-AC-08 on production
+  criteria: docs/records/acceptance.cue expected-result of each listed criterion
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-50/work-1
+  work-id: GRN-T-50/work-1
+  task-id: GRN-T-50
+  execution-directive: docs/plans/project-tasks.txt GRN-T-50 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-06 on the candidate
+  criteria: docs/records/acceptance.cue expected-result of each listed criterion
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-51/work-1
+  work-id: GRN-T-51/work-1
+  task-id: GRN-T-51
+  execution-directive: docs/plans/project-tasks.txt GRN-T-51 directive
+  verification-directive: docs/records/acceptance.cue GRN-AC-15, GRN-AC-19, GRN-AC-28 on the candidate
+  criteria: docs/records/acceptance.cue expected-result of each listed criterion
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-52/work-1
+  work-id: GRN-T-52/work-1
+  task-id: GRN-T-52
+  execution-directive: docs/plans/project-tasks.txt GRN-T-52 directive
+  verification-directive: docs/plans/threads.txt GOALS cover every open TASK of project-tasks.txt once
+  criteria: each open TASK in exactly one GOAL
+  status: null
+  FailStatusInfo: ""
+Tag: GRN-T-62/work-1
+  work-id: GRN-T-62/work-1
+  task-id: GRN-T-62
+  execution-directive: docs/plans/project-tasks.txt GRN-T-62 directive
+  verification-directive: every OWNER INPUT of 2026-12-01 in owner-inputs.txt is the intent-id of a TASK, and the plans are on main
+  criteria: no OWNER request without a TASK; docs-only PULL REQUEST merged
+  status: null
+  FailStatusInfo: ""
 
 SECTION 03: WORK AGENTS
 Rows are docs/records/governance.cue #WORK_AGENTS records: SUBAGENTS dispatched for a WORK; a THREAD's own session is not counted.
@@ -224,9 +272,15 @@ Rows are docs/records/governance.cue #WORK_AGENTS records: SUBAGENTS dispatched 
 | GRN-T-24/work-1 | Opus-High: Release, Governance, Controls | 0 | - |
 | GRN-T-25/work-1 | Opus-High: Release, Governance, Controls | 0 | - |
 | GRN-T-26/work-1 | Opus-High: Release, Governance, Controls | 1 | DEVELOPER |
-| GRN-T-27/work-1 | Opus-High - TH-2 - owner-releases, gm-governance, biology-rules | 0 | - |
-| GRN-T-28/work-1 | Opus-High - TH-2 - owner-releases, gm-governance, biology-rules | 0 | - |
-| GRN-T-41/work-1 | Opus-High - TH-2 - owner-releases, gm-governance, biology-rules | 0 | - |
-| GRN-T-44/work-1 | Opus-High - TH-2 - owner-releases, gm-governance, biology-rules | 0 | - |
-| GRN-T-45/work-1 | Opus-High - TH-2 - owner-releases, gm-governance, biology-rules | 0 | - |
-| GRN-T-46/work-1 | Opus-High - TH-2 - owner-releases, gm-governance, biology-rules | 0 | - |
+| GRN-T-27/work-1 | Opus-High - TH-2 - patch-1-3-1, gm-governance | 0 | - |
+| GRN-T-28/work-1 | Opus-High - TH-2 - patch-1-3-1, gm-governance | 0 | - |
+| GRN-T-41/work-1 | Opus-High - TH-2 - patch-1-3-1, gm-governance | 0 | - |
+| GRN-T-44/work-1 | Opus-High - TH-2 - patch-1-3-1, gm-governance | 0 | - |
+| GRN-T-45/work-1 | Opus-High - TH-2 - patch-1-3-1, gm-governance | 0 | - |
+| GRN-T-46/work-1 | Opus-High - TH-2 - patch-1-3-1, gm-governance | 0 | - |
+| GRN-T-48/work-1 | Opus-High - TH-2 - patch-1-3-1, gm-governance | 0 | - |
+| GRN-T-49/work-1 | Opus-High - TH-2 - patch-1-3-1, gm-governance | 0 | - |
+| GRN-T-50/work-1 | Opus-High - TH-2 - patch-1-3-1, gm-governance | 0 | - |
+| GRN-T-51/work-1 | Opus-High - TH-2 - patch-1-3-1, gm-governance | 0 | - |
+| GRN-T-52/work-1 | Opus-High - TH-2 - patch-1-3-1, gm-governance | 0 | - |
+| GRN-T-62/work-1 | Opus-High - TH-2 - patch-1-3-1, gm-governance | 0 | - |
