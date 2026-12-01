@@ -523,11 +523,11 @@ Tag: GRN-T-62
   activity-id: ACT-06
   intent-id: GRN-IN-86
 Tag: GRN-T-63
-  endtime: ""
-  state: in progress
+  endtime: 2026-12-01
+  state: done
   directive: Make the LABS detect a GPU texture that stops updating on iPad WebKit (a state that repeats the one 2 steps back) and move to the
     CPU engine, so the Colonies flask no longer shows period-2 points (THREAD TH-1).
-  actual-outcome: ""
+  actual-outcome: LAB guard (GRN-REQ-55) on staging 96eca36; GRN-AC-55/run-8 PASS with ?gpufault=lab0 and lab1; the OWNER's iPad check is pending.
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-91, GRN-IN-89

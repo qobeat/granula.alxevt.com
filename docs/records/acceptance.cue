@@ -279,8 +279,8 @@ criteria: "GRN-AC-49": {
 criteria: "GRN-AC-50": {
 	"owner-ref": "GRN-REQ-50", "source-refs": ["GRN-REQ-50", "GRN-IN-52", "GRN-IN-80"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.bio() reads the Colonies LAB and bioRun(n) advances it n steps without frames."
 	inputs: ["Labs menu", "MODEL Eden colony"]
-	action:            "Open Labs and read the bio-model items; open Eden colony and read #lab-card; click #bio-start, read bio() and the dock; click #bio-pause twice; click #lab-exit and read gridSum() and lab().open."
-	"expected-result": "PASS when the items are rps-plate, rps-flask, eden, dla; the card holds a source link and #bio-start; after Watch bio().phase is bio and the dock holds #bio-pause, #bio-reset, #bio-clear, #lab-menu and #lab-exit; Stop sets paused and Resume clears it; Exit gives gridSum() 65536 and lab().open false. FAIL otherwise."
+	action:            "Read gridSum(); open Labs and read the bio-model items; open Eden colony and read #lab-card; click #bio-start, read bio() and the dock; click #bio-pause twice; click #lab-exit and read gridSum() and lab().open."
+	"expected-result": "PASS when the items are rps-plate, rps-flask, eden, dla; the card holds a source link and #bio-start; after Watch bio().phase is bio and the dock holds #bio-pause, #bio-reset, #bio-clear, #lab-menu and #lab-exit; Stop sets paused and Resume clears it; Exit gives gridSum() equal to its value before the LAB opened and lab().open false. FAIL otherwise."
 }
 criteria: "GRN-AC-51": {
 	"owner-ref": "GRN-REQ-51", "source-refs": ["GRN-REQ-51", "GRN-IN-52", "GRN-IN-80", "GRN-IN-85"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.bio() reads the Colonies LAB and bioRun(n) advances it n steps without frames."
@@ -309,8 +309,8 @@ criteria: "GRN-AC-54": {
 criteria: "GRN-AC-55": {
 	"owner-ref": "GRN-REQ-55", "source-refs": ["GRN-REQ-55", "GRN-IN-91"], condition: "Fresh context per query; page ?test&diag&lang=en loaded; window.__granulaTest present."
 	inputs: ["queries: none, gpufault=lab0, gpufault=lab1", "MODEL rock-paper-scissors: plate", "Outbreak LAB sandbox, 30 days"]
-	action:            "Per query on 1 page: open the plate, Watch, Stop; run bioRun(12); read 32 by 32 CELLS (every second of the 64 by 64 from 96,96) 4 times with bioRun(1) between and read state().engine; exit; open the Outbreak LAB sandbox, run labRun(30) and read lab() and state().engine; exit; read #diag-panel. With gpufault=lab1 Outbreak runs first, so each LAB's guard meets a fault."
-	"expected-result": "PASS when the engine is GPU without a query and CPU with each fault on both LABS, no 2 readings 2 steps apart are 90 % or more equal, #diag-panel names a GPU texture that stayed stale with a fault, Outbreak advanced 30 days with I plus R above 1, and no page error occurs. FAIL otherwise."
+	action:            "Per query on 1 page: open the plate, Watch, Stop; run bioRun(12); read 32 by 32 CELLS (every second of the 64 by 64 from 96,96) 4 times with bioRun(1) between and read state().engine; exit; open the Outbreak LAB sandbox, tap 4 sparks at 40,40, 80,40, 40,80 and 80,80 of the region, run labRun(30) and read lab() and state().engine; exit; read #diag-panel. With gpufault=lab1 Outbreak runs first, so each LAB's guard meets a fault."
+	"expected-result": "PASS when the engine is GPU without a query and CPU with each fault on both LABS, no 2 readings 2 steps apart are 90 % or more equal, #diag-panel names a GPU texture that stayed stale with a fault, Outbreak advanced 30 days with I plus R above 5, and no page error occurs. FAIL otherwise."
 }
 criteria: "GRN-VAL-AC01": {
 	"owner-ref": "GRN-NEED-01", "source-refs": ["GRN-NEED-01"], method: "DEMONSTRATION"
@@ -332,28 +332,29 @@ let REQ_15_O4 = ["50", "51", "52", "53", "55"]
 // (checks.cue run-5; run-4 on 5f3376b predates the WebKit fix); the other criteria keep their run-3 checks, since 1.3.1 changes none of the code they exercise.
 let RUN5 = ["01", "02", "04", "05", "06", "09", "10", "11", "13", "14", "15", "18", "19", "21", "22", "26", "27", "28", "31"]
 // Run-7: the release criteria on the merged candidate c9c8d93 (release 1.4.0+1.5.0 with patch 1.3.1, GPU and ?cpu; GRN-LR-25).
-let RUN7 = ["28", "31", "48", "49", "54"]
-let RUN = {for n in list.Concat([REQ_O1, REQ_O2, REQ_15_O1]) {"\(n)": [if list.Contains(RUN7, n) {"run-7"}, if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
+// Run-8: the release criteria on 01de3bb (release with main 692690c, the LAB guard and the final 1.3.1 top bar; GRN-LR-26, GRN-LR-27).
+let RUN8 = ["28", "29", "30", "31", "48", "49", "54"]
+let RUN = {for n in list.Concat([REQ_O1, REQ_O2, REQ_15_O1]) {"\(n)": [if list.Contains(RUN8, n) {"run-8"}, if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
 
 acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 	"contract-ref":  C
 	"scope-ref":     "GRN-SCOPE-ACCEPTANCE"
 	"acceptance-refs": []
 	"activation-conditions": ["VALIDATION GRN-VAL-AC01 by the OWNER"]
-	"candidate-ref":         *"qobeat/granula.alxevt.com@e7924a715d0ef009c18cf0b2d0944bc2a62b6c6b" | string
+	"candidate-ref":         *"qobeat/granula.alxevt.com@01de3bb18a46ba9d13c2476476e0af01ce47de3c" | string
 }
 acceptanceIndex: "GRN-ACC-01": {
 	"capability-ref": "simulation"
 	"check-refs": [for n in list.Concat([REQ_O1, REQ_15_O1]) {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-8 on 01de3bb, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
 	"criteria-refs": list.Concat([[for n in list.Concat([REQ_O1, REQ_15_O1]) {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-02": {
 	"capability-ref": "game-layer"
 	"check-refs": [for n in REQ_O2 {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-8 on 01de3bb, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
 	"criteria-refs": list.Concat([[for n in REQ_O2 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-03": {
@@ -365,10 +366,10 @@ acceptanceIndex: "GRN-ACC-03": {
 }
 acceptanceIndex: "GRN-ACC-04": {
 	"capability-ref": "labs"
-	"candidate-ref":  "qobeat/granula.alxevt.com@c9c8d93dbd002cf8772b24ce9d6cc687b654c09c"
-	"check-refs": [for n in list.Concat([REQ_O4, REQ_15_O4]) {"GRN-AC-\(n)/run-7"}]
+	"candidate-ref":  "qobeat/granula.alxevt.com@01de3bb18a46ba9d13c2476476e0af01ce47de3c"
+	"check-refs": [for n in list.Concat([REQ_O4, REQ_15_O4]) {"GRN-AC-\(n)/run-8"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on c9c8d93, GPU and CPU engine; VALIDATION GRN-VAL-AC01 of the LABS by the OWNER on the STAGING HOSTNAME not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on 01de3bb (run-8, GPU; CPU engine for Colonies); VALIDATION GRN-VAL-AC01 of the LABS by the OWNER on the STAGING HOSTNAME not recorded."
 	"criteria-refs": list.Concat([[for n in list.Concat([REQ_O4, REQ_15_O4]) {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 
