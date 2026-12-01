@@ -91,7 +91,7 @@
       padding: 0 4px 0 8px;
       font-size: 12px;
       white-space: nowrap;
-      cursor: pointer;
+      cursor: default;
     }
 
 
@@ -199,7 +199,8 @@
 
     /* Cell inspector badge (shows when zoomed in or hovering) */
     .cell-inspector {
-      pointer-events: none;
+      pointer-events: auto;
+      cursor: help;
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -364,6 +365,11 @@
       gap: 4px;
       min-width: 268px;
       max-width: min(352px, calc(100vw - 24px));
+      /* A long menu (presets) scrolls inside the window instead of leaving it */
+      max-height: calc(100vh - 200px);
+      max-height: calc(100dvh - 200px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
       padding: 9px;
       border-radius: 22px;
       background: rgba(18, 20, 25, 0.92);
@@ -442,20 +448,21 @@
     .palette-dots span {
       width: 11px;
       height: 11px;
-      border-radius: 50%;
+      border-radius: 2px;
       border: 1px solid rgba(255, 255, 255, 0.24);
     }
 
-    /* Seed drop selector inside popover */
+    /* Drop menu: Tap, Drag and Hold rows of equal chips, aligned left; clicking the selected chip turns that touch off */
     .seed-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 6px;
-      padding: 2px 4px 6px;
     }
 
     .seed-chip {
+      min-width: 0;
       height: 36px;
+      padding: 0;
       border-radius: 11px;
       border: 1px solid rgba(255, 255, 255, 0.1);
       background: rgba(255, 255, 255, 0.05);
@@ -482,88 +489,46 @@
       box-shadow: 0 0 12px rgba(223, 142, 88, 0.2);
     }
 
-    .seed-custom-box {
-      padding: 8px 8px 6px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    .touch-modes-box {
+      padding: 2px 4px 4px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-    }
-
-    .seed-custom-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .seed-custom-label {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    .seed-num-input {
-      width: 108px;
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-primary);
-      font-size: 13px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      text-align: right;
-      outline: none;
-      user-select: text;
-      -webkit-user-select: text;
-    }
-
-    .seed-num-input:focus {
-      border-color: var(--accent);
-      background: rgba(223, 142, 88, 0.1);
-    }
-
-    .seed-slider {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-      height: 4px;
-    }
-
-    .seed-hint {
-      font-size: 11px;
-      color: var(--text-secondary);
-      line-height: 1.35;
-      padding: 0 2px;
-    }
-
-    .touch-modes-box {
-      padding: 8px 8px 4px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
     }
 
     .touch-mode-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .touch-mode-row + .touch-mode-row {
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .touch-mode-head {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding: 0 2px;
     }
 
     .touch-mode-label {
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
     }
 
-    .touch-mode-chips {
-      display: inline-flex;
-      gap: 4px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+    .touch-mode-hint,
+    .touch-mode-note {
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--text-secondary);
+    }
+
+    .touch-mode-note {
+      padding: 0 2px;
     }
 
     .mini-chip {
@@ -590,16 +555,22 @@
       color: #ffd7b5;
     }
 
-    .touch-stats-bar {
+    .grid-size-row {
+      padding: 4px 6px 2px;
+      border-bottom: 1px solid var(--glass-border);
+      margin-bottom: 4px;
+    }
+
+    .rule-settings {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 8px 2px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 11px;
-      color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
+      gap: 6px;
+      padding: 2px 4px 6px;
+    }
+
+    .rule-settings .mini-chip {
+      min-width: 44px;
+      height: 32px;
+      font-size: 15px;
     }
 
     .touch-stats-reset {
@@ -631,7 +602,7 @@
     .schema-dots span {
       width: 8px;
       height: 8px;
-      border-radius: 50%;
+      border-radius: 2px;
       border: 1px solid rgba(255, 255, 255, 0.28);
     }
 
@@ -1124,6 +1095,7 @@
       transition: opacity 0.12s ease;
     }
     .tip-balloon.visible { opacity: 1; }
+    .tip-area, .area-code { font-weight: 800; color: var(--text-primary); }
     .tip-code {
       display: block;
       margin-top: 4px;
@@ -1135,6 +1107,233 @@
 
     .hint-toast.hidden {
       opacity: 0;
+    }
+
+    /* LABS (GRN-REQ-40): the LAB bar, dock and card replace the SANDBOX controls while a LAB is open */
+    .lab-top,
+    .lab-dock,
+    .lab-card {
+      display: none;
+    }
+    .lab-top {
+      position: fixed;
+      top: calc(14px + var(--safe-top));
+      left: 14px;
+      right: 14px;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 20;
+    }
+    body.lab-mode .hud-top,
+    body.lab-mode .dock:not(.lab-dock),
+    body.lab-mode .game-panel,
+    body.lab-mode .game-toast,
+    body.lab-mode .hint-toast {
+      display: none;
+    }
+    body.lab-mode .lab-top {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .lab-legend {
+      max-width: calc(100vw - 28px);
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    .lab-legend[hidden],
+    #lab-chart[hidden] {
+      display: none;
+    }
+    .lab-legend .bio-dot,
+    .bio-share .bio-dot {
+      width: 9px;
+      height: 9px;
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+    .bio-share + .bio-share {
+      margin-left: 10px;
+    }
+    body.lab-mode .lab-dock {
+      display: inline-flex;
+    }
+    /* The Scenarios menu opens above a SCENARIO card */
+    body.lab-mode .dock-wrap {
+      z-index: 40;
+    }
+    .lab-bar {
+      max-width: calc(100vw - 28px);
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 6px;
+      border-radius: 18px;
+    }
+    #lab-title {
+      font-weight: 600;
+    }
+    #lab-chart {
+      width: 96px;
+      height: 24px;
+    }
+    .lab-dock {
+      flex-wrap: wrap;
+      justify-content: center;
+      border-radius: 24px;
+    }
+    .lab-btn-dock b {
+      font-variant-numeric: tabular-nums;
+    }
+    .lab-btn-dock.selected,
+    .lab-btn-dock.active {
+      background: var(--accent-soft);
+      color: #ffd7b5;
+    }
+    .lab-btn-dock.primary {
+      background: var(--accent);
+      color: #1a1209;
+      font-weight: 600;
+    }
+    .lab-btn-dock.lab-exit {
+      color: var(--text-secondary);
+    }
+    .lab-levels {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3px;
+      padding: 0 4px;
+    }
+    .lab-levels .mini-chip:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    .lab-card {
+      position: fixed;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      top: calc(70px + var(--safe-top));
+      z-index: 35;
+      width: min(440px, calc(100vw - 32px));
+      max-height: calc(100vh - 210px - var(--safe-top) - var(--safe-bottom));
+      overflow-y: auto;
+      padding: 16px 18px 14px;
+      border-radius: 22px;
+      background: rgba(18, 20, 25, 0.94);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.45;
+      animation: popIn 0.16s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    .lab-card.open {
+      display: block;
+    }
+    .lab-card-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+    .lab-card-title {
+      font-size: 19px;
+      font-weight: 650;
+      margin: 3px 0 8px;
+    }
+    .lab-card-body p {
+      margin: 0 0 9px;
+    }
+    .lab-card-body .lab-howto,
+    .lab-card-body .lab-bet-line {
+      color: var(--text-secondary);
+    }
+    .lab-card-body a {
+      color: #f8c7a0;
+    }
+    .lab-stars {
+      font-size: 26px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .lab-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .lab-btn {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .lab-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .lab-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #1a1209;
+      font-weight: 600;
+    }
+    .bio-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .lab-menu-head {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 11px 2px;
+    }
+    .lab-menu-stars {
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+    .lab-menu-stars[data-stars="0"] {
+      color: var(--text-secondary);
+      opacity: 0.6;
+    }
+    .pop-item.lab-soon {
+      opacity: 0.5;
+      cursor: default;
+    }
+    .pop-item.lab-soon:hover {
+      background: transparent;
+    }
+    .lab-param {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    .lab-param input {
+      width: 100%;
+      accent-color: var(--accent);
     }
 
     /* The top bar holds every board stat (OWNER GRN-IN-84) and must fit on one line: below 1100 px the drop breakdown stays in the drop menu,
@@ -1167,6 +1366,14 @@
     }
 
     @media (max-width: 560px) {
+      .lab-card {
+        top: calc(96px + var(--safe-top));
+        max-height: calc(100vh - 250px - var(--safe-top) - var(--safe-bottom));
+        font-size: 13.5px;
+      }
+      #lab-chart {
+        width: 72px;
+      }
       .dock {
         gap: 2px;
         padding: 4px;
@@ -1216,13 +1423,14 @@
     <div class="hud-pill hud-bar">
       <span id="status-dot" class="hud-dot"></span>
       <span id="grain-count" class="hud-stat">65 536 зёрен</span>
+      <span id="occupied-pct" class="hud-sub">0 %</span>
       <span class="hud-sep"></span>
       <span id="zoom-readout" class="hud-sub">1.0×</span>
       <button id="reset-view-btn" class="hud-reset-view" title="Вернуть камеру к центру">Обзор</button>
       <span class="hud-sep hud-sep-inspector"></span>
       <div id="cell-inspector" class="cell-inspector">
         <span id="inspector-swatch" class="swatch-mini"></span>
-        <span id="inspector-text">0 зёрен · Лагуна</span>
+        <span id="inspector-text">0 зёрен · цвет Лагуна</span>
       </div>
       <span class="hud-sep"></span>
       <div id="drops-hud-pill" class="hud-drops-pill" title="Счётчик сбросов по типам касаний">
@@ -1241,12 +1449,25 @@
     </div>
   </div>
 
+  <div id="lab-top" class="lab-top">
+    <!-- The LAB bar takes the place of the top bar while a LAB is open (GRN-REQ-46) -->
+    <div class="hud-pill lab-bar">
+      <span id="lab-title" class="hud-stat"></span>
+      <span class="hud-sep"></span>
+      <span id="lab-day" class="hud-sub"></span>
+      <span class="hud-sep"></span>
+      <span id="lab-stat" class="hud-stat"></span>
+      <canvas id="lab-chart" width="96" height="24"></canvas>
+    </div>
+    <div id="lab-legend" class="hud-pill lab-legend" hidden></div>
+  </div>
+
   <div id="game-toast" class="game-toast" role="status" aria-live="polite"></div>
 
   <aside id="game-panel" class="game-panel" aria-hidden="true">
     <div class="game-panel-head">
       <div class="game-panel-title-wrap">
-        <span class="game-panel-title" id="game-rank-title">Granula · Ученик</span>
+        <span class="game-panel-title" id="game-rank-title"><b class="area-code">Игра</b> · Ученик</span>
         <span class="game-panel-sub" id="game-panel-sub">Уровень 1 · 0 / 120 XP · Рекорд блица: 0</span>
       </div>
       <button id="game-close-btn" class="game-close-btn" type="button" aria-label="Закрыть панель">×</button>
@@ -1316,19 +1537,40 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
         </svg>
-        <span id="label-drop">+64</span>
+        <span id="label-drop">64</span>
       </button>
 
       <button id="btn-material" class="dock-btn" data-menu="material" title="Фактурная палитра">
         <span id="schema-switch-dots" class="schema-dots">
-          <span style="background:#2c8266"></span>
-          <span style="background:#efe5cf"></span>
-          <span style="background:#1d5c58"></span>
+          <span style="background:#203e3c"></span>
+          <span style="background:#26635f"></span>
+          <span style="background:#cf6d4a"></span>
+          <span style="background:#dfbf84"></span>
         </span>
         <span id="label-material" class="btn-label-hide-xs">Глина и бирюза</span>
       </button>
+
+      <button id="btn-labs" class="dock-btn lab-entry" data-menu="labs" title="Лаборатории: реальные задачи">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/>
+          <path d="M7.5 15h9"/>
+        </svg>
+        <span class="btn-label-hide-xs">Лаборатории</span>
+      </button>
+
+      <!-- One press empties the field to 0 GRAINS (OWNER GRN-IN-80); the rule stays -->
+      <button id="btn-clear" class="dock-btn" title="Очистить поле">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>
+        </svg>
+        <span class="btn-label-hide-xs">Очистить</span>
+      </button>
     </div>
+
+    <div id="lab-dock" class="dock lab-dock" role="toolbar"></div>
   </div>
+
+  <div id="lab-card" class="lab-card" role="dialog" aria-hidden="true"></div>
 
   <script>
     (function () {
@@ -1361,6 +1603,14 @@
         };
         tables.forEach(walk);
       }
+      // Short area codes (OWNER GRN-IN-47, GRN-IN-48): a balloon starts with its area in bold, and the menu or panel the control opens
+      // has the same word in its title, so a code names a visible title.
+      const AREAS = {
+        game: T('Игра', 'Game'), rule: T('Правило', 'Rule'), palette: T('Палитра', 'Palette'), grains: T('Зёрна', 'Grains'),
+        presets: T('Пресеты', 'Presets'), view: T('Вид', 'View'), settings: T('Настройки', 'Settings'),
+        labs: T('Лаборатория', 'Lab')
+      };
+      localize(AREAS);
       function uiLocale() { return lang === 'en' ? 'en-US' : 'ru-RU'; }
       function ruPlural(n, one, few, many) {
         const m10 = n % 10, m100 = n % 100;
@@ -1379,7 +1629,8 @@
         return 'зёрен';
       }
 
-      const GRID_SIZE = 512;
+      // GRID side in CELLS; setGridSize() changes it (OWNER GRN-IN-62, GRN-IN-64)
+      let GRID_SIZE = 512;
       const canvas = document.getElementById('gl-canvas');
       const gl = canvas.getContext('webgl2', {
         antialias: false,
@@ -1392,6 +1643,34 @@
         document.body.innerHTML = '<div style="padding:32px;color:#f5f2eb;font-family:sans-serif;text-align:center;">' +
           L('Требуется браузер с поддержкой WebGL2 (iOS 15+, Safari, Chrome, Firefox).', 'A browser with WebGL2 is required (iOS 15+, Safari, Chrome, Firefox).') + '</div>';
         return;
+      }
+
+      // GRID sizes the device can run: within MAX_TEXTURE_SIZE, and phones stop at 1024 to keep the frame rate (GRN-REQ-49).
+      // The portrait field 512x1024 (phones, OWNER GRN-IN-64) uses a 1024 texture whose middle 512 columns are the active field.
+      const GRID_SIZES = [
+        { id: '256', g: 256, w: 256, h: 256 }, { id: '512', g: 512, w: 512, h: 512 },
+        { id: '1024', g: 1024, w: 1024, h: 1024 }, { id: '2048', g: 2048, w: 2048, h: 2048 },
+        { id: '512x1024', g: 1024, w: 512, h: 1024 }
+      ];
+      const GRID_STORAGE_KEY = 'granula_grid_v1';
+      const GRID_SIZE_CAP = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE) || 2048,
+        window.matchMedia && window.matchMedia('(pointer: coarse)').matches ? 1024 : 2048);
+      const gridSizesAllowed = GRID_SIZES.filter((o) => o.g <= GRID_SIZE_CAP);
+      let gridOption = GRID_SIZES[1];
+      try {
+        const saved = gridSizesAllowed.find((o) => o.id === String(localStorage.getItem(GRID_STORAGE_KEY)));
+        if (saved) gridOption = saved;
+      } catch (_) {}
+      GRID_SIZE = gridOption.g;
+      // The active field in CELLS, centred in the texture: [x0, x1) by [y0, y1)
+      function gridActive() {
+        const o = gridOption;
+        const x0 = (o.g - o.w) >> 1, y0 = (o.g - o.h) >> 1;
+        return { x0, y0, x1: x0 + o.w, y1: y0 + o.h, w: o.w, h: o.h };
+      }
+      function inActive(cx, cy) {
+        const a = gridActive();
+        return cx >= a.x0 && cy >= a.y0 && cx < a.x1 && cy < a.y1;
       }
 
       // English texts of the static markup; the Russian ones are read from the markup on the first call
@@ -1417,7 +1696,9 @@
         ['#btn-drop', null, { title: 'Grains per touch' }],
         ['#btn-preset', null, { title: 'Presets and reset' }],
         ['#btn-preset .btn-label-hide-xs', 'Presets'],
-        ['#inspector-text', '0 grains'],
+        ['#btn-clear', null, { title: 'Clear the field' }],
+        ['#btn-clear .btn-label-hide-xs', 'Clear'],
+        ['#inspector-text', '0 grains · colour Lagoon'],
       ];
       const staticRu = new Map();
       function applyStaticLanguage() {
@@ -1455,6 +1736,7 @@
         } catch (_) {}
         applyStaticLanguage();
         applyTips(document);
+        labRelabel();
         updateRuleLabel();
         applyPalette(state.paletteId);
         updateHUD();
@@ -1475,14 +1757,53 @@
       const RULES = [
         { id: 0, short: 'BTW 4', name: T('Абелева куча (BTW 4)', 'Abelian sandpile (BTW 4)'), desc: T('Вместимость клетки: 3 зерна · классика из видео', 'Cell capacity: 3 grains · the classic') },
         { id: 1, short: T('BTW Гекс', 'BTW Hex'), name: T('Гексагональная (6)', 'Hexagonal (6)'), desc: T('Вместимость клетки: 5 зёрен · шестиугольные соты', 'Cell capacity: 5 grains · honeycomb') },
-        { id: 2, short: T('Манна', 'Manna'), name: T('Стохастическая (Манна)', 'Stochastic (Manna)'), desc: T('Вместимость клетки: 1 зерно · случайный сброс', 'Cell capacity: 1 grain · random toppling') },
-        { id: 3, short: T('Молния', 'Lightning'), name: T('Молния · направленный каскад', 'Lightning · directed cascade'), desc: T('Вместимость клетки: 1 зерно · каскад вниз и вправо', 'Cell capacity: 1 grain · cascades down and right') }
+        { id: 2, short: T('Манна', 'Manna'), name: T('Стохастическая (Манна)', 'Stochastic (Manna)'), desc: T('Вместимость клетки: 1 зерно (разброс 2) или 2 (разброс 3) · случайные соседи', 'Cell capacity: 1 grain (spread 2) or 2 (spread 3) · random neighbours') },
+        { id: 3, short: T('Молния', 'Lightning'), name: T('Молния · направленный каскад', 'Lightning · directed cascade'), desc: T('Вместимость клетки: 1 зерно · каскад в выбранную сторону', 'Cell capacity: 1 grain · cascades the chosen way') }
       ];
-      localize(RULES);
+
+      // Per-rule settings (OWNER GRN-IN-32, GRN-ADR-05). Grid y grows upwards on screen, so sy -1 is screen-down.
+      // Directed: a toppling CELL sends 1 GRAIN to (x + sx, y) and 1 to (x, y + sy). Manna: threshold = spread,
+      // and a toppling CELL sends 1 GRAIN to each of `spread` distinct random neighbours of 4.
+      const DIRECTED_DIRS = [
+        { arrow: '↘', sx: 1, sy: -1, name: T('вниз и вправо', 'down and right') },
+        { arrow: '↙', sx: -1, sy: -1, name: T('вниз и влево', 'down and left') },
+        { arrow: '↖', sx: -1, sy: 1, name: T('вверх и влево', 'up and left') },
+        { arrow: '↗', sx: 1, sy: 1, name: T('вверх и вправо', 'up and right') }
+      ];
+      const MANNA_SPREADS = [2, 3];
+      // RULE_SETTINGS: the settings each rule offers in the rule menu, keyed by rule id. Each setting names its state
+      // field, title and options; runSimSteps passes the fields to the shaders. A model with parameters adds an entry here.
+      const RULE_SETTINGS = {
+        2: [{ key: 'mannaSpread', id: 'rule-spread', title: T('Разброс: соседей на обрушение', 'Spread: neighbours per toppling'),
+          options: MANNA_SPREADS.map((v) => ({ value: v, label: String(v), name: T(`${v} соседа`, `${v} neighbours`) })) }],
+        3: [{ key: 'directedDir', id: 'rule-dir', title: T('Направление каскада', 'Cascade direction'),
+          options: DIRECTED_DIRS.map((d, i) => ({ value: i, label: d.arrow, name: d.name })) }]
+      };
+      localize(RULES, DIRECTED_DIRS, RULE_SETTINGS);
       // The Rule menu lists rules by cell capacity (GRAINS a CELL holds without toppling), smallest first (OWNER GRN-IN-72, GRN-IN-73)
       const RULE_MENU_ORDER = [2, 3, 0, 1];
+      function ruleThreshold(id) {
+        return id === 1 ? 6 : (id === 2 ? state.mannaSpread : (id === 3 ? 2 : 4));
+      }
+      function ruleLabel(id) {
+        const r = RULES[id];
+        if (id === 3) return `${r.short} ${DIRECTED_DIRS[state.directedDir].arrow}`;
+        if (id === 2 && state.mannaSpread !== 2) return `${r.short} ${state.mannaSpread}`;
+        return r.short;
+      }
+      // The rule label a preset switches to, with its setting (for the preset menu)
+      function ruleLabelFor(pr) {
+        const r = RULES[pr.rule];
+        if (pr.rule === 3) return `${r.short} ${DIRECTED_DIRS[pr.directedDir || 0].arrow}`;
+        if (pr.rule === 2 && pr.mannaSpread === 3) return `${r.short} 3`;
+        return r.short;
+      }
+      function updateRuleLabel() {
+        document.getElementById('label-rule').textContent = ruleLabel(state.ruleId);
+      }
 
-      // Tier 0 (empty CELLS) is a deep tone of the palette, not black (OWNER GRN-IN-25).
+      // Tier 0 (empty CELLS) is a deep tone of the palette, not black (OWNER GRN-IN-25). Darks are lifted to OKLab L 0.34
+      // and tier 3 lowered by 0.045 to 0.05, by 0.02 to 0.025 for Minerals and Monochrome, so palettes look balanced (OWNER GRN-IN-47).
       // Each palette: tiers 0..3 rise monotonically in lightness so the fractal reads at any zoom
       // and tier 3 (one grain from toppling) is always the most salient colour. Finals vary by palette.
       // hot: toppling glow (low, mid, peak); topple colours stay distinct from every tier colour.
@@ -1492,7 +1813,7 @@
           short: T('Глина и бирюза', 'Clay & Teal'),
           name: T('Глина, бирюза и песчаник', 'Clay, teal and sandstone'),
           desc: T('Лагуна · глубокая бирюза · обожжённая глина · тёплый песчаник', 'Lagoon · deep teal · fired clay · warm sandstone'),
-          dots: ['#12302e', '#1d5c58', '#cf6d4a', '#f0cf94'],
+          dots: ['#203e3c', '#26635f', '#cf6d4a', '#dfbf84'],
           hot: ['#6fe8ff', '#c4f8ff', '#ffffff'],
           names: T(['Лагуна', 'Бирюза', 'Глина', 'Песчаник', 'Расплав'], ['Lagoon', 'Teal', 'Clay', 'Sandstone', 'Molten']),
           accent: '#e0875f',
@@ -1504,7 +1825,7 @@
           short: T('Минералы', 'Minerals'),
           name: T('Лазурит, нефрит и розовый кварц', 'Lapis, jade and rose quartz'),
           desc: T('Индиго · лазурит · нефрит · розовый кварц', 'Indigo · lapis lazuli · jade · rose quartz'),
-          dots: ['#161d3d', '#2a4c9c', '#3a9c78', '#f2b8c6'],
+          dots: ['#2d3658', '#3053a3', '#3a9c78', '#eab0be'],
           hot: ['#ffd24a', '#fff0a0', '#fffbe8'],
           names: T(['Индиго', 'Лазурит', 'Нефрит', 'Розовый кварц', 'Искра'], ['Indigo', 'Lapis', 'Jade', 'Rose quartz', 'Spark']),
           accent: '#ec9bb0',
@@ -1516,7 +1837,7 @@
           short: T('Монохром', 'Monochrome'),
           name: T('Графит, олово и фарфор', 'Graphite, pewter and porcelain'),
           desc: T('Графит · матовое олово · серебро · тёплый фарфор', 'Graphite · matte pewter · silver · warm porcelain'),
-          dots: ['#22262d', '#4b5058', '#9097a1', '#f2efe9'],
+          dots: ['#343840', '#535860', '#9097a1', '#ebe8e2'],
           hot: ['#4d8dff', '#86b3ff', '#b8d3ff'],
           names: T(['Графит', 'Олово', 'Серебро', 'Фарфор', 'Платина'], ['Graphite', 'Pewter', 'Silver', 'Porcelain', 'Platinum']),
           accent: '#a9b7c8',
@@ -1528,7 +1849,7 @@
           short: T('Неон', 'Neon'),
           name: T('Ультрафиолет, плазма и неон', 'Ultraviolet, plasma and neon'),
           desc: T('Бездна · ультрафиолет · плазма · неоновый циан', 'Void · ultraviolet · plasma · neon cyan'),
-          dots: ['#1a1040', '#4a25b8', '#e23d82', '#5ee6f5'],
+          dots: ['#362f62', '#5334c5', '#e23d82', '#4ad5e4'],
           hot: ['#ffd84a', '#fff1a0', '#ffffff'],
           names: T(['Бездна', 'Ультрафиолет', 'Плазма', 'Неон', 'Разряд'], ['Void', 'Ultraviolet', 'Plasma', 'Neon', 'Discharge']),
           accent: '#4fe6f5',
@@ -1540,7 +1861,7 @@
           short: T('Кинцуги', 'Kintsugi'),
           name: T('Кинцуги: лак, киноварь и золото', 'Kintsugi: lacquer, cinnabar and gold'),
           desc: T('Уруси-лак · бычья кровь · киноварь · сусальное золото', 'Urushi lacquer · oxblood · cinnabar · gold leaf'),
-          dots: ['#2e1512', '#7a1d16', '#d64a2b', '#f2c04c'],
+          dots: ['#4b302c', '#92352b', '#d64a2b', '#e3b13b'],
           hot: ['#8fe3ff', '#d4f6ff', '#ffffff'],
           names: T(['Уруси-лак', 'Бычья кровь', 'Киноварь', 'Золото', 'Лава'], ['Urushi', 'Oxblood', 'Cinnabar', 'Gold', 'Lava']),
           accent: '#ebb948',
@@ -1561,35 +1882,52 @@
 
       const QUICK_DROP_PRESETS = [1, 4, 16, 32, 64, 128];
 
+      // Drop menu chips: Drag, Hold and the first Tap row share DROP_PRESETS; the second Tap row adds TAP_MORE_PRESETS.
+      // An amount of 0 means that touch kind is off: clicking the selected chip turns it off.
       const DROP_PRESETS = [
         { value: 1, label: '1' },
         { value: 4, label: '4' },
         { value: 16, label: '16' },
         { value: 32, label: '32' },
         { value: 64, label: '64' },
-        { value: 128, label: '128' },
+        { value: 128, label: '128' }
+      ];
+      const TAP_MORE_PRESETS = [
         { value: 256, label: '256' },
+        { value: 512, label: '512' },
         { value: 1000, label: '1K' },
+        { value: 4000, label: '4K' },
         { value: 10000, label: '10K' },
         { value: 65536, label: '65K' }
       ];
+      const TAP_PRESETS = DROP_PRESETS.concat(TAP_MORE_PRESETS);
 
+      // Presets (OWNER GRN-IN-51): each shows a known pattern or a real-life case and sets its rule (rule null keeps the rule).
       const PRESETS = [
-        { id: 'center65k', name: T('65 536 зёрен в центр', '65,536 grains in the centre'), desc: T('Классический фрактальный узор', 'Classic fractal pattern') },
-        { id: 'center262k', name: T('262 144 зерна в центр', '262,144 grains in the centre'), desc: T('Крупный узор с тонкими швами', 'Large pattern with fine seams') },
-        { id: 'center1m', name: T('1 048 576 зёрен в центр', '1,048,576 grains in the centre'), desc: T('Плотные вложенные треугольники', 'Dense nested triangles') },
-        { id: 'identity', name: T('Единичный элемент группы', 'Group identity element'), desc: T('Фрактал S(6 − S(6)) на всей сетке', 'Fractal S(6 − S(6)) on the grid') },
-        { id: 'clear', name: T('Пустое поле (0 зёрен)', 'Empty field (0 grains)'), desc: T('Начните сыпать вручную в любую точку', 'Start pouring anywhere by hand') },
-        { id: 'random3', name: T('Критическое поле', 'Critical field'), desc: T('Случайная насыщенность 2–3 зерна', 'Random 2–3 grains per cell') }
+        { id: 'center65k', rule: 0, name: T('Фрактал: 65 536 зёрен в центр', 'Fractal: 65,536 grains in the centre'), desc: T('Классическая абелева куча: одна стопка рассыпается в самоподобный узор', 'The classic Abelian sandpile: one stack spreads into a self-similar pattern') },
+        { id: 'center262k', rule: 0, name: T('Фрактал: 262 144 зерна', 'Fractal: 262,144 grains'), desc: T('Тот же узор крупнее: видны тонкие швы и вложенные треугольники', 'The same pattern, larger: fine seams and nested triangles') },
+        { id: 'center1m', rule: 0, name: T('Фрактал: 1 048 576 зёрен', 'Fractal: 1,048,576 grains'), desc: T('Миллион зёрен: узор заполняет почти всё поле', 'A million grains: the pattern fills most of the field') },
+        { id: 'twoPiles', rule: 0, name: T('Две кучи по 32 768', 'Two piles of 32,768'), desc: T('Два узора растут навстречу и сливаются по прямому шву, как встречные дюны', 'Two patterns grow towards each other and merge along a straight seam, like meeting dunes') },
+        { id: 'identity', rule: 0, name: T('Единичный элемент группы', 'Group identity element'), desc: T('Фрактал S(6 − S(6)): «ноль» группы песочных куч, его сложение ничего не меняет', 'Fractal S(6 − S(6)): the zero of the sandpile group, adding it changes nothing') },
+        { id: 'random3', rule: 0, name: T('Критическое поле', 'Critical field'), desc: T('Случайно 2–3 зерна: лавины всех размеров, как землетрясения по закону Гутенберга — Рихтера', 'Random 2 to 3 grains: avalanches of all sizes, like earthquakes under the Gutenberg-Richter law') },
+        { id: 'maxStable', rule: 0, name: T('Поле на пределе: везде по 3', 'Field on the edge: 3 everywhere'), desc: T('Каждая клетка на грани: одно зерно сносит всё поле, как снег на перегруженном склоне', 'Every cell is on the edge: one grain sweeps the whole field, like snow on an overloaded slope') },
+        { id: 'hex65k', rule: 1, name: T('Снежинка: 65 536 зёрен', 'Snowflake: 65,536 grains'), desc: T('Шестиугольная решётка растит шестилучевой узор, как кристалл льда', 'The hexagonal lattice grows a six-fold pattern, like an ice crystal') },
+        { id: 'mannaRice', rule: 2, mannaSpread: 2, name: T('Рисовая куча', 'Rice pile'), desc: T('Случайные обрушения по 1 зерну: та же критичность, что в опыте с рисом (Frette, 1996)', 'Random single-grain topplings: the criticality of the rice-pile experiment (Frette, 1996)') },
+        { id: 'directedSlope', rule: 3, directedDir: 0, name: T('Снег на склоне', 'Snow on a slope'), desc: T('Зёрна сходят только вниз: тап даёт лавину-треугольник, как оползень', 'Grains only move downhill: a tap starts a triangular avalanche, like a landslide') },
+        { id: 'clear', rule: null, name: T('Пустое поле (0 зёрен)', 'Empty field (0 grains)'), desc: T('Начните сыпать вручную; правило не меняется', 'Start pouring by hand; the rule stays') }
       ];
       localize(PRESETS);
 
       const state = {
         ruleId: 0,
+        directedDir: 0,
+        mannaSpread: 2,
         paletteId: 0,
         panMode: false,
         stepsPerFrame: 48,
         totalGrains: 0,
+        occupied: 0,
+        presetId: 'clear',
         dropAmount: 64,
         dragDropAmount: 16,
         holdDropAmount: 32,
@@ -1619,42 +1957,58 @@
         dropRippleStart: -10.0,
         hoverCell: null
       };
+      // LAB runtime (GRN-REQ-40): filled by the LABS section below; declared here because the pointer and menu code reads it
+      const labRuntime = { open: false };
 
+      // Chip label of an amount, with no "+" (64, 1K, 65K); 0 (tap off) shows 0
       function formatDropShort(n) {
-        if (n >= 1000000) return '+' + (n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1) + 'M';
-        if (n >= 10000) return '+' + Math.round(n / 1000) + 'K';
-        if (n >= 1000) return '+' + (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + 'K';
-        return '+' + n;
+        const preset = TAP_PRESETS.find((p) => p.value === n);
+        if (preset) return preset.label;
+        if (n >= 1000000) return (n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1) + 'M';
+        if (n >= 10000) return Math.round(n / 1000) + 'K';
+        if (n >= 1000) return (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + 'K';
+        return String(n);
       }
 
-      function describeDropAmount(n) {
-        const head = `${n.toLocaleString(uiLocale())} ${grainsWord(n)} ${L('за касание', 'per touch')}`;
-        if (n === 1) return `${head} — ${L('точечный запуск лавины', 'pinpoint avalanche trigger')}`;
-        if (n <= 4) return `${head} — ${L('мгновенный локальный обвал', 'instant local collapse')}`;
-        if (n <= 64) return `${head} — ${L('плавное рисование при удержании', 'smooth drawing while held')}`;
-        if (n < 1000) return `${head} — ${L('локальная волна', 'local wave')}`;
-        return `${head} — ${L('крупный фрактал одним тапом', 'a large fractal in one tap')}`;
+      // True when v is 0 (off) or a chip value of that touch kind ('tap', 'drag' or 'hold')
+      function isTouchAmount(kind, v) {
+        return v === 0 || (kind === 'tap' ? TAP_PRESETS : DROP_PRESETS).some((p) => p.value === v);
       }
 
       // The amount the visitor chose: during a Blitz it waits in blitzPrevDrop while every tap drops 1 grain
       function chosenDropAmount() {
-        return gameRuntime.blitzActive && gameRuntime.blitzPrevDrop ? gameRuntime.blitzPrevDrop : state.dropAmount;
+        return gameRuntime.blitzActive && gameRuntime.blitzPrevDrop != null ? gameRuntime.blitzPrevDrop : state.dropAmount;
       }
 
+      // Grains per tap; 0 turns tap off (a tap then drops nothing)
       function setDropAmount(val, force) {
-        const clamped = Math.max(1, Math.min(1000000, Math.round(Number(val) || 1)));
+        const amount = Math.max(0, Math.min(1000000, Math.round(Number(val) || 0)));
         // Blitz taps drop exactly 1 grain: a chosen amount waits until the Blitz ends instead of showing a label the tap ignores
         if (!force && gameRuntime.blitzActive) {
-          gameRuntime.blitzPrevDrop = clamped;
-          showGameToast(L('В Блице каждый тап — 1 зерно; ', 'In Blitz every tap is 1 grain; ') + formatDropShort(clamped) + L(' включится после Блица', ' applies after the Blitz'));
+          gameRuntime.blitzPrevDrop = amount;
+          showGameToast(L('В Блице каждый тап — 1 зерно; ', 'In Blitz every tap is 1 grain; ') +
+            (amount ? formatDropShort(amount) + L(' включится после Блица', ' applies after the Blitz') : L('тап выключится после Блица', 'tap turns off after the Blitz')));
+          syncDropChips('tap');
           return;
         }
-        state.dropAmount = clamped;
-        document.getElementById('label-drop').textContent = formatDropShort(clamped);
+        state.dropAmount = amount;
+        document.getElementById('label-drop').textContent = formatDropShort(amount);
+        syncDropChips('tap');
       }
 
-      function updateRuleLabel() {
-        document.getElementById('label-rule').textContent = RULES[state.ruleId].short;
+      // Amount of a touch kind as the drop menu shows it
+      function touchAmount(kind) {
+        if (kind === 'drag') return state.dragDropAmount;
+        if (kind === 'hold') return state.holdDropAmount;
+        return chosenDropAmount();
+      }
+
+      // Mark the selected chip of one row of the open drop menu (none when that touch is off)
+      function syncDropChips(kind) {
+        const cur = touchAmount(kind);
+        document.querySelectorAll(`#popover .seed-chip[data-touch-kind="${kind}"]`).forEach((c) => {
+          c.classList.toggle('selected', parseInt(c.dataset.val, 10) === cur);
+        });
       }
 
       function applyPalette(id) {
@@ -1664,7 +2018,7 @@
         document.getElementById('label-material').textContent = pal.short;
         const dotsEl = document.getElementById('schema-switch-dots');
         if (dotsEl) {
-          dotsEl.innerHTML = pal.dots.slice(1).map((c) => `<span style="background:${c}"></span>`).join('');
+          dotsEl.innerHTML = pal.dots.map((c) => `<span style="background:${c}"></span>`).join('');
         }
         const root = document.documentElement.style;
         root.setProperty('--accent', pal.accent);
@@ -1696,6 +2050,9 @@
         uniform int u_gridSize;
         uniform int u_rule;
         uniform uint u_seed;
+        uniform ivec2 u_dir;
+        uniform uint u_spread;
+        uniform ivec4 u_act;
 
         in vec2 v_uv;
         layout(location = 0) out uvec4 outColor;
@@ -1703,7 +2060,7 @@
         layout(location = 1) out uvec4 outOdo;
 
         uint getCell(ivec2 p) {
-          if (p.x < 0 || p.y < 0 || p.x >= u_gridSize || p.y >= u_gridSize) {
+          if (p.x < u_act.x || p.y < u_act.y || p.x >= u_act.z || p.y >= u_act.w) {
             return 0u;
           }
           return texelFetch(u_state, p, 0).r;
@@ -1715,11 +2072,14 @@
           return h ^ (h >> 16u);
         }
 
-        // Returns 2 distinct directions in 0..3 for Manna stochastic toppling
-        void mannaDirs(ivec2 p, uint s, out uint d1, out uint d2) {
-          uint h = hash(p, s);
-          d1 = h & 3u;
-          d2 = (d1 + 1u + ((h >> 2u) % 3u)) & 3u;
+        // Directions 0 N (0,1), 1 S (0,-1), 2 E (1,0), 3 W (-1,0). Manna: does the toppling CELL q send a GRAIN in dir?
+        // Spread 2: 2 distinct random directions; spread 3: every direction but 1 random one.
+        bool mannaSends(ivec2 q, uint dir) {
+          uint h = hash(q, u_seed);
+          uint d1 = h & 3u;
+          if (u_spread == 3u) return dir != d1;
+          uint d2 = (d1 + 1u + ((h >> 2u) % 3u)) & 3u;
+          return dir == d1 || dir == d2;
         }
 
         void main() {
@@ -1747,51 +2107,37 @@
             sumN += getCell(p + ivec2(dx, 1)) / 6u;
             next = (self % 6u) + sumN;
           } else if (u_rule == 2) {
-            // Manna Stochastic (threshold 2, 2 random neighbors of 4)
-            uint rem = self >= 2u ? (self - 2u) : self;
+            // Manna (threshold = spread; 1 GRAIN to each of spread distinct random neighbours)
+            uint rem = self >= u_spread ? (self - u_spread) : self;
             uint gain = 0u;
-            uint d1, d2;
-            // Neighbor N (0,1) sends South (dir 1)
-            if (getCell(p + ivec2(0, 1)) >= 2u) {
-              mannaDirs(p + ivec2(0, 1), u_seed, d1, d2);
-              if (d1 == 1u || d2 == 1u) gain += 1u;
-            }
-            // Neighbor S (0,-1) sends North (dir 0)
-            if (getCell(p + ivec2(0, -1)) >= 2u) {
-              mannaDirs(p + ivec2(0, -1), u_seed, d1, d2);
-              if (d1 == 0u || d2 == 0u) gain += 1u;
-            }
-            // Neighbor E (1,0) sends West (dir 3)
-            if (getCell(p + ivec2(1, 0)) >= 2u) {
-              mannaDirs(p + ivec2(1, 0), u_seed, d1, d2);
-              if (d1 == 3u || d2 == 3u) gain += 1u;
-            }
-            // Neighbor W (-1,0) sends East (dir 2)
-            if (getCell(p + ivec2(-1, 0)) >= 2u) {
-              mannaDirs(p + ivec2(-1, 0), u_seed, d1, d2);
-              if (d1 == 2u || d2 == 2u) gain += 1u;
-            }
+            // The neighbour at (0,1) sends South (dir 1) to reach p; and so on for the other 3
+            if (getCell(p + ivec2(0, 1)) >= u_spread && mannaSends(p + ivec2(0, 1), 1u)) gain += 1u;
+            if (getCell(p + ivec2(0, -1)) >= u_spread && mannaSends(p + ivec2(0, -1), 0u)) gain += 1u;
+            if (getCell(p + ivec2(1, 0)) >= u_spread && mannaSends(p + ivec2(1, 0), 3u)) gain += 1u;
+            if (getCell(p + ivec2(-1, 0)) >= u_spread && mannaSends(p + ivec2(-1, 0), 2u)) gain += 1u;
             next = rem + gain;
           } else {
-            // Directed Avalanche (threshold 2 -> sends South & East)
-            uint nN = getCell(p + ivec2(0, 1)) / 2u;
-            uint nW = getCell(p + ivec2(-1, 0)) / 2u;
-            next = (self % 2u) + nN + nW;
+            // Directed cascade (threshold 2): sends to (x + sx, y) and (x, y + sy), so p receives from (-sx, 0) and (0, -sy)
+            uint nA = getCell(p - ivec2(u_dir.x, 0)) / 2u;
+            uint nB = getCell(p - ivec2(0, u_dir.y)) / 2u;
+            next = (self % 2u) + nA + nB;
           }
 
           uint topples = (u_rule == 0) ? self / 4u
                        : (u_rule == 1) ? self / 6u
-                       : (u_rule == 2) ? (self >= 2u ? 1u : 0u)
+                       : (u_rule == 2) ? (self >= u_spread ? 1u : 0u)
                        : self / 2u;
+          // Outside the active field GRAINS fall off the edge, as at the border of the texture
+          if (p.x < u_act.x || p.y < u_act.y || p.x >= u_act.z || p.y >= u_act.w) next = 0u;
           outColor = uvec4(next, 0u, 0u, 1u);
           outOdo = uvec4(texelFetch(u_odo, p, 0).r + topples, 0u, 0u, 1u);
         }
       `;
 
       // Reduction: each output texel summarises a 32x32 block of the grid
-      // r = sum of odometer (wrapping uint), g = cells currently unstable
+      // r = sum of odometer (wrapping uint), g = cells currently unstable, b = occupied cells (at least 1 grain)
       const RED_BLOCK = 32;
-      const RED_SIZE = 16;
+      let RED_SIZE = GRID_SIZE / RED_BLOCK;
       const REDUCE_FS = `#version 300 es
         precision highp float;
         precision highp int;
@@ -1804,14 +2150,17 @@
           ivec2 b = ivec2(gl_FragCoord.xy) * ${RED_BLOCK};
           uint odo = 0u;
           uint unstable = 0u;
+          uint occ = 0u;
           for (int y = 0; y < ${RED_BLOCK}; y++) {
             for (int x = 0; x < ${RED_BLOCK}; x++) {
               ivec2 q = b + ivec2(x, y);
               odo += texelFetch(u_odo, q, 0).r;
-              unstable += texelFetch(u_state, q, 0).r >= u_threshold ? 1u : 0u;
+              uint v = texelFetch(u_state, q, 0).r;
+              unstable += v >= u_threshold ? 1u : 0u;
+              occ += v > 0u ? 1u : 0u;
             }
           }
-          outColor = uvec4(odo, unstable, 0u, 1u);
+          outColor = uvec4(odo, unstable, occ, 1u);
         }
       `;
 
@@ -1825,6 +2174,7 @@
         uniform int u_gridSize;
         uniform int u_rule;
         uniform int u_palette;
+        uniform uint u_threshold;
         uniform vec2 u_resolution;
         uniform vec2 u_cam;
         uniform float u_zoom;
@@ -1833,6 +2183,7 @@
         uniform float u_dropAge;
         uniform vec3 u_tier[4];
         uniform vec3 u_hot[3];
+        uniform vec4 u_act;
 
         in vec2 v_uv;
         out vec4 fragColor;
@@ -1872,8 +2223,9 @@
         }
 
         uint mapTier(uint g) {
-          if (u_rule == 1 && g > 0u) return min(3u, (g + 1u) / 2u);
-          if (u_rule >= 2 && g == 1u) return 2u;
+          if (u_threshold == 6u && g > 0u) return min(3u, (g + 1u) / 2u);
+          if (u_threshold == 2u && g == 1u) return 2u;
+          if (u_threshold == 3u && g > 0u) return min(3u, g + 1u);
           return min(3u, g);
         }
 
@@ -1895,7 +2247,7 @@
           vec2 microUV = localUV * 5.0 + cellPos * 1.13;
           float cellRand = hash21(cellPos);
 
-          uint threshold = (u_rule == 1) ? 6u : ((u_rule >= 2) ? 2u : 4u);
+          uint threshold = u_threshold;
 
           // Neighbor heights for 3D stepped-terrace relief & micro-AO (works even at 1x overview!)
           uint gN = fetchSafe(cellIdx + ivec2(0, 1));
@@ -2098,8 +2450,8 @@
           vec2 gridUV = u_cam + screenCentered / u_zoom;
 
           // Architectural slate void outside the 512x512 sandpile tablet
-          if (gridUV.x < 0.0 || gridUV.y < 0.0 || gridUV.x >= 1.0 || gridUV.y >= 1.0) {
-            vec2 clamped = clamp(gridUV, vec2(0.0), vec2(1.0));
+          if (gridUV.x < u_act.x || gridUV.y < u_act.y || gridUV.x >= u_act.z || gridUV.y >= u_act.w) {
+            vec2 clamped = clamp(gridUV, u_act.xy, u_act.zw);
             float distOut = length(gridUV - clamped);
             float slabShadow = exp(-distOut * 28.0);
             float hairline = smoothstep(0.0045 / u_zoom, 0.0, distOut);
@@ -2214,31 +2566,44 @@
         return tex;
       }
 
-      const textures = [makeStateTexture(), makeStateTexture()];
-      const odoTextures = [makeStateTexture(), makeStateTexture()];
-      const fbos = textures.map((tex, i) => {
-        const fbo = gl.createFramebuffer();
-        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, odoTextures[i], 0);
-        gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
-        gl.readBuffer(gl.COLOR_ATTACHMENT0);
-        return fbo;
-      });
-
+      // GRID textures, framebuffers and the reduction target; allocGridResources() rebuilds them for a new GRID_SIZE
+      const textures = [null, null];
+      const odoTextures = [null, null];
+      const fbos = [null, null];
       const reduceProg = createProgram(QUAD_VS, REDUCE_FS);
-      const reduceTex = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, reduceTex);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32UI, RED_SIZE, RED_SIZE, 0, gl.RGBA_INTEGER, gl.UNSIGNED_INT, null);
+      let reduceTex = null;
       const reduceFbo = gl.createFramebuffer();
-      gl.bindFramebuffer(gl.FRAMEBUFFER, reduceFbo);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, reduceTex, 0);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      const reduceBuf = new Uint32Array(RED_SIZE * RED_SIZE * 4);
-      const prevOdo = new Uint32Array(RED_SIZE * RED_SIZE);
+      let reduceBuf = null;
+      let prevOdo = null;
       let odoBaselineValid = false;
+      function allocGridResources() {
+        [...textures, ...odoTextures, reduceTex].forEach((t) => { if (t) gl.deleteTexture(t); });
+        fbos.forEach((f) => { if (f) gl.deleteFramebuffer(f); });
+        RED_SIZE = GRID_SIZE / RED_BLOCK;
+        for (let i = 0; i < 2; i++) {
+          textures[i] = makeStateTexture();
+          odoTextures[i] = makeStateTexture();
+          const fbo = gl.createFramebuffer();
+          gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, textures[i], 0);
+          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, odoTextures[i], 0);
+          gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
+          gl.readBuffer(gl.COLOR_ATTACHMENT0);
+          fbos[i] = fbo;
+        }
+        reduceTex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, reduceTex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32UI, RED_SIZE, RED_SIZE, 0, gl.RGBA_INTEGER, gl.UNSIGNED_INT, null);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, reduceFbo);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, reduceTex, 0);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        reduceBuf = new Uint32Array(RED_SIZE * RED_SIZE * 4);
+        prevOdo = new Uint32Array(RED_SIZE * RED_SIZE);
+        odoBaselineValid = false;
+      }
+      allocGridResources();
 
       function clearOdometer() {
         if (cpu) { cpu.topples = 0; cpu.skipMeasure = true; }
@@ -2268,20 +2633,23 @@
         gl.bindTexture(gl.TEXTURE_2D, odoTextures[curIdx]);
         gl.uniform1i(gl.getUniformLocation(reduceProg, 'u_state'), 0);
         gl.uniform1i(gl.getUniformLocation(reduceProg, 'u_odo'), 1);
-        gl.uniform1ui(gl.getUniformLocation(reduceProg, 'u_threshold'), state.ruleId === 1 ? 6 : (state.ruleId >= 2 ? 2 : 4));
+        gl.uniform1ui(gl.getUniformLocation(reduceProg, 'u_threshold'), ruleThreshold(state.ruleId));
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         gl.readPixels(0, 0, RED_SIZE, RED_SIZE, gl.RGBA_INTEGER, gl.UNSIGNED_INT, reduceBuf);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.activeTexture(gl.TEXTURE0);
         let topples = 0;
         let active = 0;
+        let occupied = 0;
         for (let i = 0; i < RED_SIZE * RED_SIZE; i++) {
           const o = reduceBuf[i * 4];
           if (odoBaselineValid) topples += (o - prevOdo[i]) >>> 0;
           prevOdo[i] = o;
           active += reduceBuf[i * 4 + 1];
+          occupied += reduceBuf[i * 4 + 2];
         }
         odoBaselineValid = true;
+        setOccupied(occupied);
         return { topples, active };
       }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -2300,10 +2668,14 @@
       const GPU_FAULT = new URLSearchParams(location.search).get('gpufault');
       const GPU_FAULT_STATE = !!GPU_FAULT && GPU_FAULT.startsWith('state');
       const GPU_FAULT_IDX = GPU_FAULT && GPU_FAULT.endsWith('1') ? 1 : 0;
+      // The LABS step on the CPU unless ?labgpu: on the OWNER's iPad the GPU lost LAB writes even in One spark,
+      // where a turn writes a DOSE every day and the GPU guard never sees 3 steps in a row (GRN-REQ-55 0.0.2)
+      const LAB_GPU = new URLSearchParams(location.search).has('labgpu');
+      function labCpu() { return !!cpu || !LAB_GPU; }
       let gpuFaultOn = !!GPU_FAULT && GPU_FAULT.startsWith('init');
+      // ?gpufault=lab0 or lab1 loses only the LAB writes into texture 0 or 1, as the OWNER's iPad did in Colonies (GRN-IN-91)
+      const LAB_FAULT = !!GPU_FAULT && GPU_FAULT.startsWith('lab');
       let cpu = null;
-
-      function ruleThreshold(r) { return r === 1 ? 6 : (r >= 2 ? 2 : 4); }
 
       function hashU(x, y, s) {
         let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 1442695041)) >>> 0;
@@ -2311,13 +2683,18 @@
         return (h ^ (h >>> 16)) >>> 0;
       }
 
-      // Manna: does the CELL at (x, y) send a GRAIN in direction dir (0 N, 1 S, 2 E, 3 W) at seed s
-      function mannaSends(x, y, s, dir) {
+      // Manna: does the CELL at (x, y) send a GRAIN in direction dir (0 N, 1 S, 2 E, 3 W) at seed s; as mannaSends of SIM_FS,
+      // spread 2 sends to 2 distinct random directions and spread 3 to every direction but 1 random one (GRN-REQ-30)
+      function mannaSends(x, y, s, dir, spread) {
         const h = hashU(x, y, s);
         const d1 = h & 3;
+        if (spread === 3) return dir !== d1;
         const d2 = (d1 + 1 + ((h >>> 2) % 3)) & 3;
         return d1 === dir || d2 === dir;
       }
+
+      // A rule or a Manna spread change alters the threshold, so the box of unstable CELLS is scanned again
+      function cpuRuleKey() { return state.ruleId * 10 + state.mannaSpread; }
 
       function createCpuEngine() {
         const n = GRID_SIZE * GRID_SIZE;
@@ -2345,19 +2722,22 @@
             }
           }
         }
-        cpu.rule = state.ruleId;
+        cpu.rule = cpuRuleKey();
         cpu.unstable = count;
         cpu.live = x1 >= 0;
         if (cpu.live) { cpu.x0 = x0; cpu.y0 = y0; cpu.x1 = x1; cpu.y1 = y1; }
       }
 
       function cpuStep(seed) {
-        if (cpu.rule !== state.ruleId) cpuRescan();
+        if (cpu.rule !== cpuRuleKey()) cpuRescan();
         if (!cpu.live) return;
         const N = GRID_SIZE, g = cpu.g, nx = cpu.nx, rule = state.ruleId, th = ruleThreshold(rule);
-        const x0 = Math.max(0, cpu.x0 - 1), y0 = Math.max(0, cpu.y0 - 1);
-        const x1 = Math.min(N - 1, cpu.x1 + 1), y1 = Math.min(N - 1, cpu.y1 + 1);
-        const at = (x, y) => (x < 0 || y < 0 || x >= N || y >= N) ? 0 : g[y * N + x];
+        // The active field (the portrait field uses the middle columns of the texture, GRN-REQ-49); GRAINS leave it at its edges
+        const act = gridActive();
+        const sp = state.mannaSpread, dd = DIRECTED_DIRS[state.directedDir], sx = dd.sx, sy = dd.sy;
+        const x0 = Math.max(act.x0, cpu.x0 - 1), y0 = Math.max(act.y0, cpu.y0 - 1);
+        const x1 = Math.min(act.x1 - 1, cpu.x1 + 1), y1 = Math.min(act.y1 - 1, cpu.y1 + 1);
+        const at = (x, y) => (x < act.x0 || y < act.y0 || x >= act.x1 || y >= act.y1) ? 0 : g[y * N + x];
         let topples = 0, count = 0, bx0 = N, by0 = N, bx1 = -1, by1 = -1;
         for (let y = y0; y <= y1; y++) {
           for (let x = x0; x <= x1; x++) {
@@ -2372,14 +2752,15 @@
                 + Math.floor(at(x, y + 1) / 6) + Math.floor(at(x + dx, y - 1) / 6) + Math.floor(at(x + dx, y + 1) / 6);
               topples += Math.floor(self / 6);
             } else if (rule === 2) {
-              next = self >= 2 ? self - 2 : self;
-              if (at(x, y + 1) >= 2 && mannaSends(x, y + 1, seed, 1)) next++;
-              if (at(x, y - 1) >= 2 && mannaSends(x, y - 1, seed, 0)) next++;
-              if (at(x + 1, y) >= 2 && mannaSends(x + 1, y, seed, 3)) next++;
-              if (at(x - 1, y) >= 2 && mannaSends(x - 1, y, seed, 2)) next++;
-              if (self >= 2) topples++;
+              next = self >= sp ? self - sp : self;
+              if (at(x, y + 1) >= sp && mannaSends(x, y + 1, seed, 1, sp)) next++;
+              if (at(x, y - 1) >= sp && mannaSends(x, y - 1, seed, 0, sp)) next++;
+              if (at(x + 1, y) >= sp && mannaSends(x + 1, y, seed, 3, sp)) next++;
+              if (at(x - 1, y) >= sp && mannaSends(x - 1, y, seed, 2, sp)) next++;
+              if (self >= sp) topples++;
             } else {
-              next = (self & 1) + (at(x, y + 1) >>> 1) + (at(x - 1, y) >>> 1);
+              // Directed: a toppling CELL sends to (x + sx, y) and (x, y + sy), so a CELL receives from (x - sx, y) and (x, y - sy)
+              next = (self & 1) + (at(x - sx, y) >>> 1) + (at(x, y - sy) >>> 1);
               topples += self >>> 1;
             }
             nx[y * N + x] = next;
@@ -2471,6 +2852,30 @@
         uploadGrid(ref.g);
         diag(`engine: CPU, switched at run time: GPU step differs at CELL ${bad % GRID_SIZE},${Math.floor(bad / GRID_SIZE)} (GPU ${after[bad]}, CPU ${ref.g[bad]})`);
       }
+      // LAB guard: when WebKit leaves one ping-pong texture stale, every second LAB step shows the state of 2 steps before while the
+      // other texture changes. A checksum of a window of the LAB region per GPU step finds it; the LAB then goes on from the texture
+      // that changed on the CPU engine (OWNER GRN-IN-91; GRN-REQ-55).
+      const labWatch = { h: [], hits: 0, miss: 0 };
+      function labWatchReset() { labWatch.h = []; labWatch.hits = 0; labWatch.miss = 0; }
+      function labWatchStep(r) {
+        if (cpu || !r) return false;
+        const w = Math.min(64, r.w), h = Math.min(64, r.h);
+        const c = readCells(r.x0 + ((r.w - w) >> 1), r.y0 + ((r.h - h) >> 1), w, h);
+        let sum = 0;
+        for (let i = 0; i < c.length; i++) sum = (Math.imul(sum, 31) + c[i]) | 0;
+        const H = labWatch.h;
+        H.push(sum);
+        if (H.length > 3) H.shift();
+        if (H.length < 3) return false;
+        if (H[2] === H[0] && H[2] !== H[1]) { labWatch.hits++; labWatch.miss = 0; }
+        else if (++labWatch.miss >= 2) labWatch.hits = 0;
+        if (labWatch.hits < 3) return false;
+        // The texture shown now repeats the older state; the other one holds the last good step
+        curIdx = 1 - curIdx;
+        switchToCpu('LAB steps repeated the state of 2 steps before: a GPU texture stayed stale');
+        labWatchReset();
+        return true;
+      }
 
       // Copies the changed rectangle of the JS GRID into the texture the display reads
       function cpuFlush() {
@@ -2523,6 +2928,16 @@
         return readCells(0, 0, GRID_SIZE, GRID_SIZE);
       }
 
+      // Writes a GRID rectangle into the CPU engine's GRID and both ping-pong textures; the LABS write through it (GRN-T-56)
+      function writeCells(x, y, w, h, arr) {
+        labWatchReset();
+        if (cpu) for (let r = 0; r < h; r++) cpu.g.set(arr.subarray(r * w, r * w + w), (y + r) * GRID_SIZE + x);
+        textures.forEach((t) => {
+          gl.bindTexture(gl.TEXTURE_2D, t);
+          gl.texSubImage2D(gl.TEXTURE_2D, 0, x, y, w, h, gl.RED_INTEGER, gl.UNSIGNED_INT, arr);
+        });
+      }
+
       // budgetMs bounds the CPU engine's time per frame; the GPU runs every step
       function runSimSteps(count, budgetMs) {
         if (cpu) {
@@ -2531,14 +2946,19 @@
             cpuStep((state.frameCount * 97 + i * 31) >>> 0);
             if (budgetMs && performance.now() - t0 > budgetMs) break;
           }
-          if (cpu.rule !== state.ruleId) cpuRescan();
+          if (cpu.rule !== cpuRuleKey()) cpuRescan();
           return;
         }
         gl.useProgram(simProg);
         gl.bindVertexArray(vao);
         gl.viewport(0, 0, GRID_SIZE, GRID_SIZE);
         gl.uniform1i(gl.getUniformLocation(simProg, 'u_gridSize'), GRID_SIZE);
+        const act = gridActive();
+        gl.uniform4i(gl.getUniformLocation(simProg, 'u_act'), act.x0, act.y0, act.x1, act.y1);
         gl.uniform1i(gl.getUniformLocation(simProg, 'u_rule'), state.ruleId);
+        const dir = DIRECTED_DIRS[state.directedDir];
+        gl.uniform2i(gl.getUniformLocation(simProg, 'u_dir'), dir.sx, dir.sy);
+        gl.uniform1ui(gl.getUniformLocation(simProg, 'u_spread'), state.mannaSpread);
 
         const stateLoc = gl.getUniformLocation(simProg, 'u_state');
         const odoLoc = gl.getUniformLocation(simProg, 'u_odo');
@@ -2554,7 +2974,7 @@
           gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
           gl.uniform1i(stateLoc, 0);
           gl.uniform1ui(seedLoc, (state.frameCount * 97 + i * 31) >>> 0);
-          const faulty = gpuFaultOn && nextIdx === GPU_FAULT_IDX;
+          const faulty = gpuFaultOn && !LAB_FAULT && nextIdx === GPU_FAULT_IDX;
           if (faulty && GPU_FAULT_STATE) {
             gl.drawBuffers([gl.NONE, gl.COLOR_ATTACHMENT1]);
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -2567,7 +2987,7 @@
 
       function dropGrainsAt(cx, cy, amount, triggerRipple, touchKind) {
         if (amount <= 0) return;
-        if (cx < 0 || cy < 0 || cx >= GRID_SIZE || cy >= GRID_SIZE) return;
+        if (!inActive(cx, cy)) return;
         if (cpu) {
           cpu.g[cy * GRID_SIZE + cx] += amount;
           cpuMarkDirty(cx, cy, cx, cy);
@@ -2608,6 +3028,21 @@
       function applyPreset(presetId) {
         const arr = new Uint32Array(GRID_SIZE * GRID_SIZE);
         const center = (GRID_SIZE >> 1) * GRID_SIZE + (GRID_SIZE >> 1);
+        const preset = PRESETS.find((p) => p.id === presetId);
+        if (preset && preset.rule !== null) {
+          state.ruleId = preset.rule;
+          if (preset.mannaSpread) state.mannaSpread = preset.mannaSpread;
+          if (preset.directedDir !== undefined) state.directedDir = preset.directedDir;
+          updateRuleLabel();
+          if (typeof onRuleChanged === 'function') onRuleChanged(state.ruleId);
+        }
+        // Fill every CELL with v(i) and upload; returns the GRAIN sum
+        const fill = (v) => {
+          let sum = 0;
+          for (let i = 0; i < arr.length; i++) { arr[i] = v(i); sum += arr[i]; }
+          state.totalGrains = sum;
+          uploadGrid(arr);
+        };
 
         if (presetId === 'center65k') {
           arr[center] = 65536;
@@ -2621,6 +3056,22 @@
           arr[center] = 1048576;
           state.totalGrains = 1048576;
           uploadGrid(arr);
+        } else if (presetId === 'hex65k') {
+          arr[center] = 65536;
+          state.totalGrains = 65536;
+          uploadGrid(arr);
+        } else if (presetId === 'twoPiles') {
+          arr[center - 60] = 32768;
+          arr[center + 60] = 32768;
+          state.totalGrains = 65536;
+          uploadGrid(arr);
+        } else if (presetId === 'maxStable') {
+          fill(() => 3);
+        } else if (presetId === 'mannaRice') {
+          // Just below the Manna critical density of about 0.68 GRAINS per CELL at threshold 2
+          fill(() => (Math.random() < 0.66 ? 1 : 0));
+        } else if (presetId === 'directedSlope') {
+          fill(() => (Math.random() < 0.75 ? 1 : 0));
         } else if (presetId === 'clear') {
           state.totalGrains = 0;
           uploadGrid(arr);
@@ -2679,11 +3130,42 @@
           state.totalGrains = sum;
         }
         clearOdometer();
+        // A portrait field keeps GRAINS only inside its active columns
+        if (gridOption.w !== GRID_SIZE || gridOption.h !== GRID_SIZE) {
+          const g = readGrid();
+          const a = gridActive();
+          let sum = 0;
+          for (let y = 0; y < GRID_SIZE; y++) {
+            for (let x = 0; x < GRID_SIZE; x++) {
+              const i = y * GRID_SIZE + x;
+              if (x < a.x0 || x >= a.x1 || y < a.y0 || y >= a.y1) g[i] = 0; else sum += g[i];
+            }
+          }
+          uploadGrid(g);
+          state.totalGrains = sum;
+        }
         gpuWatch.base = state.totalGrains;
         gpuWatch.pending = 0;
         gpuWatch.drops = [];
         if (typeof onPresetApplied === 'function') onPresetApplied();
         updateHUD();
+      }
+
+      // Change the GRID side: rebuild the textures, refill with the current preset and frame the camera (OWNER GRN-IN-62, GRN-IN-64)
+      function setGridSize(id) {
+        const o = gridSizesAllowed.find((x) => x.id === String(id));
+        if (!o || o === gridOption || labRuntime.open) return;
+        gridOption = o;
+        GRID_SIZE = o.g;
+        try { localStorage.setItem(GRID_STORAGE_KEY, o.id); } catch (_) {}
+        curIdx = 0;
+        allocGridResources();
+        if (cpu) cpu = createCpuEngine();
+        gameRuntime.aval = null;
+        gameRuntime.pendingDrop = null;
+        applyPreset(state.presetId);
+        syncGrainTotal();
+        resetCamera();
       }
 
       // ------------------------------------------------------------
@@ -2756,10 +3238,22 @@
       }
 
       function resetCamera() {
+        if (labRuntime.open && labRuntime.region) {
+          labFitCamera();
+          return;
+        }
         state.camX = 0.5;
         state.camY = 0.5;
-        state.zoom = 1.05;
+        state.zoom = defaultZoom();
         updateHUD();
+      }
+
+      // The zoom that shows the whole active field: 1.05 for a square GRID, a fit for the portrait field
+      function defaultZoom() {
+        const a = gridActive();
+        if (a.w === a.h) return 1.05;
+        const w = window.innerWidth || 1, h = window.innerHeight || 1, m = Math.min(w, h);
+        return 0.95 * Math.min((w / m) / (a.w / GRID_SIZE), (h / m) / (a.h / GRID_SIZE));
       }
 
       // ------------------------------------------------------------
@@ -2783,12 +3277,20 @@
 
       function commitTouchPourStart(clientX, clientY) {
         const nowMs = performance.now();
+        if (labRuntime.open) {
+          state.pouring = true;
+          labPointer(clientX, clientY, 'down');
+          return;
+        }
         state.pouring = true;
         state.pourNormX = clientX;
         state.pourNormY = clientY;
         state.pourStartTime = nowMs;
         state.lastPourTime = nowMs;
         const { cx, cy } = screenToGrid(clientX, clientY);
+        // Drag pours only into the cells the pointer moves into, also when tap is off (tap amount 0 drops nothing)
+        state.lastDropCellX = cx;
+        state.lastDropCellY = cy;
         dropGrainsAt(cx, cy, tapAmount(), true, 'tap');
       }
 
@@ -2806,7 +3308,7 @@
       function inspectAt(clientX, clientY) {
         const { cx, cy } = screenToGrid(clientX, clientY);
         const inspector = document.getElementById('cell-inspector');
-        if (cx < 0 || cy < 0 || cx >= GRID_SIZE || cy >= GRID_SIZE) {
+        if (!inActive(cx, cy)) {
           inspector.classList.remove('visible');
           return;
         }
@@ -2815,7 +3317,7 @@
         const tier = g >= 4 ? 4 : g;
         const swatch = document.getElementById('inspector-swatch');
         swatch.style.background = pal.dots[Math.min(3, tier)];
-        document.getElementById('inspector-text').textContent = `${g} ${grainsWord(g)} · ${pal.names[tier]}`;
+        document.getElementById('inspector-text').textContent = `${g} ${grainsWord(g)} · ${L('цвет', 'colour')} ${pal.names[tier]}`;
         inspector.classList.add('visible');
       }
 
@@ -2913,6 +3415,8 @@
           } else if (pendingTouch && pendingTouch.pointerId === e.pointerId) {
             pendingTouch.curX = e.clientX;
             pendingTouch.curY = e.clientY;
+          } else if (state.pouring && labRuntime.open) {
+            labPointer(e.clientX, e.clientY, 'move');
           } else if (state.pouring) {
             state.pourNormX = e.clientX;
             state.pourNormY = e.clientY;
@@ -2924,7 +3428,7 @@
               }
             }
           }
-        } else if (e.pointerType === 'mouse' && state.zoom >= 2.0) {
+        } else if (e.pointerType === 'mouse' && state.zoom >= 2.0 && !labRuntime.open) {
           inspectAt(e.clientX, e.clientY);
         }
       });
@@ -2940,8 +3444,12 @@
           const pt = pendingTouch;
           cancelPendingTouch();
           if (!isCancel && !wasPinchGesture && !state.panMode && activePointers.size === 0) {
-            const { cx, cy } = screenToGrid(pt.curX, pt.curY);
-            dropGrainsAt(cx, cy, tapAmount(), true, 'tap');
+            if (labRuntime.open) {
+              labPointer(pt.curX, pt.curY, 'down');
+            } else {
+              const { cx, cy } = screenToGrid(pt.curX, pt.curY);
+              dropGrainsAt(cx, cy, tapAmount(), true, 'tap');
+            }
           }
         }
         if (activePointers.size === 0) {
@@ -2988,6 +3496,7 @@
       const btnMaterial = document.getElementById('btn-material');
       const btnDrop = document.getElementById('btn-drop');
       const btnPreset = document.getElementById('btn-preset');
+      const btnLabs = document.getElementById('btn-labs');
       const modeToggleBtn = document.getElementById('mode-toggle-btn');
 
       // Menus and panels that a press on the field closes. A Lab panel registers itself with registerFieldOverlay.
@@ -3007,120 +3516,53 @@
         state.openMenu = null;
         popover.classList.remove('open');
         popover.setAttribute('aria-hidden', 'true');
-        [btnRule, btnMaterial, btnDrop, btnPreset].forEach((b) => b.classList.remove('open'));
+        [btnRule, btnMaterial, btnDrop, btnPreset, btnLabs].forEach((b) => b.classList.remove('open'));
       }
 
-      const SUB_TOUCH_OPTIONS = [
-        { value: 0, label: T('Выкл', 'Off') },
-        { value: 1, label: '+1' },
-        { value: 4, label: '+4' },
-        { value: 16, label: '+16' },
-        { value: 32, label: '+32' },
-        { value: 64, label: '+64' },
-        { value: 128, label: '+128' }
-      ];
-      localize(SUB_TOUCH_OPTIONS);
-
-      function popStatsText() {
-        const d = state.dropStats;
-        const total = d.tap + d.drag + d.hold;
-        return `${L('Сбросов', 'Drops')}: ${total} (${L('тап', 'tap')} ${d.tap} · ${L('вед.', 'drag')} ${d.drag} · ${L('удерж.', 'hold')} ${d.hold})`;
+      // One row of the drop menu: label, short hint and chip rows; TIPS gives the row its balloon and criteria codes
+      function touchRowHTML(kind, name, hint, chipRows) {
+        const cur = touchAmount(kind);
+        const rows = chipRows.map((presets) => `<div class="seed-grid">${presets.map((p) =>
+          `<button class="seed-chip ${p.value === cur ? 'selected' : ''}" type="button" data-touch-kind="${kind}" data-val="${p.value}">${p.label}</button>`).join('')}</div>`).join('');
+        return `<div class="touch-mode-row" id="drop-row-${kind}">
+            <div class="touch-mode-head"><span class="touch-mode-label">${name}</span><span class="touch-mode-hint">${hint}</span></div>
+            ${rows}
+          </div>`;
       }
 
       function renderDropMenuHTML() {
-        const logPos = Math.round((Math.log10(Math.max(1, chosenDropAmount())) / 6) * 1000);
-        const chips = DROP_PRESETS.map((p) => {
-          const sel = p.value === chosenDropAmount() ? 'selected' : '';
-          return `<button class="seed-chip ${sel}" data-action="drop" data-val="${p.value}">${p.label}</button>`;
-        }).join('');
-
-        const dragChips = SUB_TOUCH_OPTIONS.map((o) => {
-          const sel = o.value === state.dragDropAmount ? 'selected' : '';
-          return `<button class="mini-chip ${sel}" data-touch-kind="drag" data-val="${o.value}">${o.label}</button>`;
-        }).join('');
-
-        const holdChips = SUB_TOUCH_OPTIONS.map((o) => {
-          const sel = o.value === state.holdDropAmount ? 'selected' : '';
-          return `<button class="mini-chip ${sel}" data-touch-kind="hold" data-val="${o.value}">${o.label}</button>`;
-        }).join('');
-
-        const totalDrops = state.dropStats.tap + state.dropStats.drag + state.dropStats.hold;
-
         return `
-          <div class="pop-title">${L('Зёрен за тап', 'Grains per tap')}</div>
-          <div class="seed-grid">${chips}</div>
-          <div class="seed-custom-box">
-            <div class="seed-custom-row">
-              <span class="seed-custom-label">${L('Точное число', 'Exact amount')}</span>
-              <input id="seed-custom-input" class="seed-num-input" type="number" min="1" max="1000000" step="1" value="${chosenDropAmount()}" aria-label="${L('Точное число зёрен', 'Exact grain amount')}" />
-            </div>
-            <input id="seed-custom-slider" class="seed-slider" type="range" min="0" max="1000" value="${logPos}" aria-label="${L('Шкала количества зёрен', 'Grain amount scale')}" />
-            <div id="seed-hint-text" class="seed-hint">${describeDropAmount(chosenDropAmount())}</div>
-          </div>
+          ${popTitle('grains', L('за касание', 'per touch'))}
           <div class="touch-modes-box">
-            <div class="touch-mode-row">
-              <span class="touch-mode-label">${L('Ведение', 'Drag')}</span>
-              <div class="touch-mode-chips">${dragChips}</div>
-            </div>
-            <div class="touch-mode-row">
-              <span class="touch-mode-label">${L('Удержание', 'Hold')}</span>
-              <div class="touch-mode-chips">${holdChips}</div>
-            </div>
-          </div>
-          <div class="touch-stats-bar">
-            <span id="pop-touch-stats">${popStatsText()}</span>
-            <button id="pop-reset-stats-btn" class="touch-stats-reset" type="button">${L('Сбросить', 'Reset')}</button>
+            ${touchRowHTML('tap', L('Тап', 'Tap'), L('Один клик или тап бросает N зёрен в одну клетку.', 'One click or tap drops N grains on one cell.'), [DROP_PRESETS, TAP_MORE_PRESETS])}
+            ${touchRowHTML('drag', L('Ведение', 'Drag'), L('Сыплет N зёрен в каждую клетку, пока вы ведёте указатель по полю.', 'Pours N grains into each cell while you drag the pointer across the grid.'), [DROP_PRESETS])}
+            ${touchRowHTML('hold', L('Удержание', 'Hold'), L('Сыплет N зёрен снова и снова, пока вы держите нажатие.', 'Pours N grains repeatedly while you press and hold.'), [DROP_PRESETS])}
+            <div class="touch-mode-note">${L('Нажмите выбранное число ещё раз, чтобы выключить это касание.', 'Click the selected amount again to turn that touch off.')}</div>
           </div>
         `;
       }
 
+      // Give the rows of the drop menu their hint balloons from TIPS (the menu is rebuilt on each opening)
       function bindDropControls() {
-        const numInput = document.getElementById('seed-custom-input');
-        const slider = document.getElementById('seed-custom-slider');
-        const hintEl = document.getElementById('seed-hint-text');
-        if (!numInput || !slider || !hintEl) return;
-
-        function syncChipsAndHint() {
-          hintEl.textContent = describeDropAmount(chosenDropAmount());
-          popover.querySelectorAll('.seed-chip').forEach((chip) => {
-            chip.classList.toggle('selected', parseInt(chip.dataset.val, 10) === chosenDropAmount());
-          });
-        }
-
-        slider.addEventListener('input', () => {
-          const frac = parseInt(slider.value, 10) / 1000;
-          const raw = Math.round(Math.pow(10, frac * 6));
-          setDropAmount(raw);
-          numInput.value = chosenDropAmount();
-          syncChipsAndHint();
-        });
-
-        numInput.addEventListener('input', () => {
-          if (numInput.value === '') return;
-          setDropAmount(numInput.value);
-          slider.value = Math.round((Math.log10(Math.max(1, chosenDropAmount())) / 6) * 1000);
-          syncChipsAndHint();
-        });
-
-        numInput.addEventListener('change', () => {
-          setDropAmount(numInput.value);
-          numInput.value = chosenDropAmount();
-          slider.value = Math.round((Math.log10(Math.max(1, chosenDropAmount())) / 6) * 1000);
-          syncChipsAndHint();
-        });
+        applyTips(popover);
       }
 
       function openMenu(type) {
+        if (type === 'lab-settings') {
+          state.openMenu = null;
+          openLabSettings();
+          return;
+        }
         if (state.openMenu === type) {
           closeMenu();
           return;
         }
         state.openMenu = type;
-        [btnRule, btnMaterial, btnDrop, btnPreset].forEach((b) => b.classList.toggle('open', b.dataset.menu === type));
+        [btnRule, btnMaterial, btnDrop, btnPreset, btnLabs].forEach((b) => b.classList.toggle('open', b.dataset.menu === type));
 
         let html = '';
         if (type === 'rule') {
-          html = `<div class="pop-title">${L('Правило автомата', 'Automaton rule')}</div>`;
+          html = popTitle('rule', L('как обрушается клетка', 'how a cell topples'));
           RULE_MENU_ORDER.map((i) => RULES[i]).forEach((r) => {
             const sel = r.id === state.ruleId ? 'selected' : '';
             html += `<button class="pop-item ${sel}" data-action="rule" data-id="${r.id}">
@@ -3130,8 +3572,9 @@
               </div>
             </button>`;
           });
+          html += renderRuleSettingsHTML();
         } else if (type === 'material') {
-          html = `<div class="pop-title">${L('Фактурная палитра', 'Textured palette')}</div>`;
+          html = popTitle('palette', L('5 цветовых схем', '5 colour schemes'));
           PALETTES.forEach((p) => {
             const sel = p.id === state.paletteId ? 'selected' : '';
             const dots = p.dots.map((c) => `<span style="background:${c}"></span>`).join('');
@@ -3145,13 +3588,16 @@
           });
         } else if (type === 'drop') {
           html = renderDropMenuHTML();
+        } else if (type === 'labs') {
+          html = renderLabsMenuHTML();
         } else if (type === 'preset') {
-          html = `<div class="pop-title">${L('Пресеты и сброс', 'Presets and reset')}</div>`;
+          html = popTitle('presets', L('узоры и сброс', 'patterns and reset'));
+          html += renderGridSizeHTML();
           PRESETS.forEach((pr) => {
             html += `<button class="pop-item" data-action="preset" data-id="${pr.id}">
               <div class="pop-item-main">
                 <span class="pop-item-name">${pr.name}</span>
-                <span class="pop-item-desc">${pr.desc}</span>
+                <span class="pop-item-desc">${pr.desc}${pr.rule === null ? '' : ` · <b>${ruleLabelFor(pr)}</b>`}</span>
               </div>
             </button>`;
           });
@@ -3160,9 +3606,23 @@
         popover.innerHTML = html;
         popover.classList.add('open');
         popover.setAttribute('aria-hidden', 'false');
-        if (type === 'drop') {
+        if (type === 'drop' || type === 'preset') {
           bindDropControls();
         }
+      }
+
+      // Field size row of the Presets menu: one chip per allowed size; a change refills the field with the current preset (GRN-REQ-49)
+      function renderGridSizeHTML() {
+        const chips = gridSizesAllowed.map((o) => `<button id="grid-size-${o.id}" class="mini-chip grid-size-chip ${o === gridOption ? 'selected' : ''}" data-action="grid-size" data-val="${o.id}">${o.id.replace('x', '×')}</button>`).join('');
+        return `<div class="grid-size-row" id="grid-size-row"><span class="pop-item-desc">${L('Размер поля, клеток', 'Field size, cells')}</span><div class="rule-settings">${chips}</div></div>`;
+      }
+
+      // Settings of the current rule, shown under the rule list; BTW 4 and Hex have none (GRN-REQ-29, GRN-REQ-30)
+      function renderRuleSettingsHTML() {
+        return (RULE_SETTINGS[state.ruleId] || []).map((set) => {
+          const chips = set.options.map((o) => `<button id="${set.id}-${o.value}" class="mini-chip rule-set-chip ${o.value === state[set.key] ? 'selected' : ''}" data-setting="${set.key}" data-val="${o.value}" title="${o.name}" aria-label="${o.name}">${o.label}</button>`).join('');
+          return `<div class="pop-title">${set.title}</div><div class="rule-settings">${chips}</div>`;
+        }).join('');
       }
 
       function resetDropStats() {
@@ -3174,42 +3634,41 @@
       }
 
       popover.addEventListener('click', (e) => {
-        const resetBtn = e.target.closest('#pop-reset-stats-btn');
-        if (resetBtn) {
-          resetDropStats();
-          return;
-        }
-
-        const miniChip = e.target.closest('.mini-chip');
-        if (miniChip) {
-          const kind = miniChip.dataset.touchKind;
-          const val = parseInt(miniChip.dataset.val, 10);
-          if (kind === 'drag') state.dragDropAmount = val;
-          if (kind === 'hold') state.holdDropAmount = val;
-          popover.querySelectorAll(`.mini-chip[data-touch-kind="${kind}"]`).forEach((c) => {
+        const ruleChip = e.target.closest('.rule-set-chip');
+        if (ruleChip) {
+          const val = parseInt(ruleChip.dataset.val, 10);
+          const set = (RULE_SETTINGS[state.ruleId] || []).find((x) => x.key === ruleChip.dataset.setting);
+          if (set && set.options.some((o) => o.value === val)) state[set.key] = val;
+          popover.querySelectorAll(`.rule-set-chip[data-setting="${ruleChip.dataset.setting}"]`).forEach((c) => {
             c.classList.toggle('selected', parseInt(c.dataset.val, 10) === val);
           });
+          updateRuleLabel();
           return;
         }
 
+        const sizeChip = e.target.closest('.grid-size-chip');
+        if (sizeChip) {
+          setGridSize(sizeChip.dataset.val);
+          popover.querySelectorAll('.grid-size-chip').forEach((c) => c.classList.toggle('selected', c.dataset.val === gridOption.id));
+          return;
+        }
+
+        // A chip selects its amount; the selected chip turns its touch kind off (amount 0)
         const chip = e.target.closest('.seed-chip');
         if (chip) {
-          setDropAmount(parseInt(chip.dataset.val, 10));
-          const numInput = document.getElementById('seed-custom-input');
-          const slider = document.getElementById('seed-custom-slider');
-          const hintEl = document.getElementById('seed-hint-text');
-          const chosen = chosenDropAmount();
-          if (numInput) numInput.value = chosen;
-          if (slider) slider.value = Math.round((Math.log10(Math.max(1, chosen)) / 6) * 1000);
-          if (hintEl) hintEl.textContent = describeDropAmount(chosen);
-          popover.querySelectorAll('.seed-chip').forEach((c) => {
-            c.classList.toggle('selected', parseInt(c.dataset.val, 10) === chosen);
-          });
+          const kind = chip.dataset.touchKind;
+          const val = parseInt(chip.dataset.val, 10);
+          if (!isTouchAmount(kind, val)) return;
+          const next = touchAmount(kind) === val ? 0 : val;
+          if (kind === 'tap') setDropAmount(next);
+          if (kind === 'drag') state.dragDropAmount = next;
+          if (kind === 'hold') state.holdDropAmount = next;
+          syncDropChips(kind);
           return;
         }
 
         const item = e.target.closest('.pop-item');
-        if (!item) return;
+        if (!item || item.classList.contains('lab-soon')) return;
         const action = item.dataset.action;
         const id = item.dataset.id;
 
@@ -3217,10 +3676,23 @@
           state.ruleId = parseInt(id, 10);
           updateRuleLabel();
           if (typeof onRuleChanged === 'function') onRuleChanged(state.ruleId);
+          if (RULE_SETTINGS[state.ruleId]) {
+            // A rule with settings keeps the menu open, so its settings show at once
+            state.openMenu = null;
+            openMenu('rule');
+            return;
+          }
         } else if (action === 'palette') {
           applyPalette(parseInt(id, 10));
         } else if (action === 'preset') {
+          state.presetId = id;
           applyPreset(id);
+        } else if (action === 'lab-scenario') {
+          openScenario(id);
+        } else if (action === 'lab-sandbox') {
+          openLabSandbox();
+        } else if (action === 'bio-model') {
+          openBioModel(id);
         }
         closeMenu();
       });
@@ -3255,6 +3727,7 @@
       function updateHUD() {
         document.getElementById('grain-count').textContent =
           state.totalGrains.toLocaleString(uiLocale()) + ' ' + grainsWord(state.totalGrains);
+        document.getElementById('occupied-pct').textContent = occupiedText();
         document.getElementById('zoom-readout').textContent =
           state.zoom >= 10 ? `${Math.round(state.zoom)}×` : `${state.zoom.toFixed(1)}×`;
 
@@ -3263,12 +3736,8 @@
         document.getElementById('drops-total-num').textContent = totalDrops;
         document.getElementById('drops-breakdown').textContent =
           `${L('Тап', 'Tap')} ${state.dropStats.tap} · ${L('Вед.', 'Drag')} ${state.dropStats.drag} · ${L('Удерж.', 'Hold')} ${state.dropStats.hold}`;
-        const popStats = document.getElementById('pop-touch-stats');
-        if (popStats) {
-          popStats.textContent = popStatsText();
-        }
 
-        const moved = Math.abs(state.zoom - 1.05) > 0.15 ||
+        const moved = Math.abs(state.zoom - defaultZoom()) > 0.15 ||
                       Math.abs(state.camX - 0.5) > 0.04 ||
                       Math.abs(state.camY - 0.5) > 0.04;
         document.getElementById('reset-view-btn').classList.toggle('visible', moved);
@@ -3666,10 +4135,26 @@
       function syncGrainTotal() {
         const buf = readGrid();
         let sum = 0;
-        for (let i = 0; i < buf.length; i++) sum += buf[i];
+        let occupied = 0;
+        for (let i = 0; i < buf.length; i++) { sum += buf[i]; if (buf[i]) occupied++; }
         sum += checkGpuSum(sum);
         state.totalGrains = sum;
+        state.occupied = occupied;
         updateHUD();
+      }
+
+      // Share of CELLS with at least 1 GRAIN (OWNER GRN-IN-63), shown beside the GRAIN total
+      function occupiedText() {
+        const a = gridActive();
+        const p = 100 * state.occupied / (a.w * a.h);
+        if (p > 0 && p < 0.1) return '<0.1 %'.replace('.', (0.5).toLocaleString(uiLocale()).charAt(1));
+        const v = p < 10 ? Math.round(p * 10) / 10 : Math.round(p);
+        return v.toLocaleString(uiLocale(), { maximumFractionDigits: 1 }) + ' %';
+      }
+      function setOccupied(n) {
+        if (n === state.occupied) return;
+        state.occupied = n;
+        document.getElementById('occupied-pct').textContent = occupiedText();
       }
 
       // Called every few frames: exact topple count from the odometer reduction
@@ -3755,7 +4240,7 @@
       function stopBlitz(completed) {
         if (!gameRuntime.blitzActive) return;
         gameRuntime.blitzActive = false;
-        if (gameRuntime.blitzPrevDrop) setDropAmount(gameRuntime.blitzPrevDrop, true);
+        if (gameRuntime.blitzPrevDrop != null) setDropAmount(gameRuntime.blitzPrevDrop, true);
         const score = gameRuntime.blitzScore;
         const isRecord = completed && score > game.bestBlitz;
         if (isRecord) {
@@ -3802,7 +4287,7 @@
 
         const rankTitle = document.getElementById('game-rank-title');
         const panelSub = document.getElementById('game-panel-sub');
-        if (rankTitle) rankTitle.textContent = `Granula · ${info.rank}`;
+        if (rankTitle) rankTitle.innerHTML = `<b class="area-code">${AREAS.game}</b> · ${info.rank}`;
         if (panelSub) {
           panelSub.textContent = `${L('Уровень', 'Level')} ${info.level} · ${info.into} / ${info.need} XP · ${L('Рекорд блица', 'Blitz record')}: ${game.bestBlitz.toLocaleString(uiLocale())}`;
         }
@@ -3912,7 +4397,7 @@
         }
       }
 
-      // Bind Color Schema Switch, Sound & Game Panel
+      // Bind Sound & Game Panel
 
       document.getElementById('sound-toggle-btn').addEventListener('click', () => {
         soundEnabled = !soundEnabled;
@@ -3969,6 +4454,8 @@
 
       window.addEventListener('keydown', (e) => {
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        // Escape closes an open menu or panel, as a press on the field does (GRN-T-61 sweep)
+        if (e.key === 'Escape') { closeFieldOverlays(); return; }
         if (e.key === 'c' || e.key === 'C' || e.key === 'с' || e.key === 'С') {
           applyPalette(state.paletteId + 1);
         } else if (e.key === 'g' || e.key === 'G' || e.key === 'п' || e.key === 'П') {
@@ -3981,11 +4468,1562 @@
       });
 
       // ------------------------------------------------------------
+      // LABS: real-life problems as MODELS on the GRID (OWNER GRN-IN-36, GRN-IN-40; system.cue GRN-ADR-10).
+      // A LAB saves the SANDBOX field, runs its own step, count and display shaders on the same GRID textures
+      // and restores the field when it closes. SCENARIOS are data (OUTBREAK_SCENARIOS); progress is GRN-DC-04.
+      // ------------------------------------------------------------
+      // HOUSEHOLD states of the Outbreak LAB (GRN-REQ-42): bits 0..3 state, bits 8..15 age (I) or days left (Q)
+      const EPI = { S: 0, I: 1, R: 2, V: 3, Q: 4, X: 5 };
+      const EPI_QUARANTINE_DAYS = 14;
+      const EPI_SIM_FS = `#version 300 es
+        precision highp float;
+        precision highp int;
+        precision highp usampler2D;
+        uniform usampler2D u_state;
+        uniform usampler2D u_odo;
+        uniform int u_gridSize;
+        uniform uint u_seed;
+        uniform float u_beta;
+        uniform uint u_days;
+        in vec2 v_uv;
+        layout(location = 0) out uvec4 outColor;
+        // Odometer: how many times each HOUSEHOLD was infected
+        layout(location = 1) out uvec4 outOdo;
+        uint getV(ivec2 p) {
+          if (p.x < 0 || p.y < 0 || p.x >= u_gridSize || p.y >= u_gridSize) return 5u;
+          return texelFetch(u_state, p, 0).r;
+        }
+        uint hash(ivec2 p, uint s) {
+          uint h = uint(p.x) * 374761393u + uint(p.y) * 668265263u + s * 1442695041u;
+          h = (h ^ (h >> 13u)) * 1274126177u;
+          return h ^ (h >> 16u);
+        }
+        float rnd(ivec2 p, uint s) { return float(hash(p, s) >> 8u) / 16777216.0; }
+        void main() {
+          ivec2 p = ivec2(gl_FragCoord.xy);
+          uint v = getV(p);
+          uint s = v & 15u;
+          uint age = v >> 8u;
+          uint nv = v;
+          uint inf = 0u;
+          if (s == 0u) {
+            // Each infected neighbour passes the infection on with probability u_beta, independently
+            bool got = false;
+            if ((getV(p + ivec2(0, 1)) & 15u) == 1u && rnd(p, u_seed) < u_beta) got = true;
+            if ((getV(p + ivec2(0, -1)) & 15u) == 1u && rnd(p, u_seed + 0x9E3779B9u) < u_beta) got = true;
+            if ((getV(p + ivec2(1, 0)) & 15u) == 1u && rnd(p, u_seed + 0x3C6EF372u) < u_beta) got = true;
+            if ((getV(p + ivec2(-1, 0)) & 15u) == 1u && rnd(p, u_seed + 0xDAA66D2Bu) < u_beta) got = true;
+            if (got) { nv = 1u; inf = 1u; }
+          } else if (s == 1u) {
+            uint a = age + 1u;
+            nv = a >= u_days ? 2u : (1u | (a << 8u));
+          } else if (s == 4u) {
+            nv = age <= 1u ? 0u : (4u | ((age - 1u) << 8u));
+          }
+          outColor = uvec4(nv, 0u, 0u, 1u);
+          outOdo = uvec4(texelFetch(u_odo, p, 0).r + inf, 0u, 0u, 1u);
+        }
+      `;
+      // Counts per 32x32 block: r = S | I << 16, g = R | V << 16, b = Q | X << 16, a = infections
+      const EPI_REDUCE_FS = `#version 300 es
+        precision highp float;
+        precision highp int;
+        precision highp usampler2D;
+        uniform usampler2D u_state;
+        uniform usampler2D u_odo;
+        out uvec4 outColor;
+        void main() {
+          ivec2 b = ivec2(gl_FragCoord.xy) * ${RED_BLOCK};
+          uint c[6] = uint[6](0u, 0u, 0u, 0u, 0u, 0u);
+          uint odo = 0u;
+          for (int y = 0; y < ${RED_BLOCK}; y++) {
+            for (int x = 0; x < ${RED_BLOCK}; x++) {
+              ivec2 q = b + ivec2(x, y);
+              uint s = min(texelFetch(u_state, q, 0).r & 15u, 5u);
+              c[int(s)] += 1u;
+              odo += texelFetch(u_odo, q, 0).r;
+            }
+          }
+          outColor = uvec4(c[0] | (c[1] << 16u), c[2] | (c[3] << 16u), c[4] | (c[5] << 16u), odo);
+        }
+      `;
+      const EPI_DISPLAY_FS = `#version 300 es
+        precision highp float;
+        precision highp int;
+        precision highp usampler2D;
+        uniform usampler2D u_state;
+        uniform int u_gridSize;
+        uniform vec2 u_resolution;
+        uniform vec2 u_cam;
+        uniform float u_zoom;
+        uniform float u_time;
+        uniform vec3 u_col[6];
+        uniform vec3 u_bg;
+        uniform int u_plain;
+        uniform int u_front;
+        in vec2 v_uv;
+        out vec4 fragColor;
+        uint epiAt(ivec2 p) {
+          if (p.x < 0 || p.y < 0 || p.x >= u_gridSize || p.y >= u_gridSize) return 5u;
+          return texelFetch(u_state, p, 0).r & 15u;
+        }
+        void main() {
+          vec2 aspect = vec2(u_resolution.x / min(u_resolution.x, u_resolution.y),
+                             u_resolution.y / min(u_resolution.x, u_resolution.y));
+          vec2 gridUV = u_cam + (v_uv - 0.5) * aspect / u_zoom;
+          if (gridUV.x < 0.0 || gridUV.y < 0.0 || gridUV.x >= 1.0 || gridUV.y >= 1.0) {
+            fragColor = vec4(u_bg * 0.55, 1.0);
+            return;
+          }
+          float gridF = float(u_gridSize);
+          float cellPx = (min(u_resolution.x, u_resolution.y) * u_zoom) / gridF;
+          vec2 cf = gridUV * gridF;
+          ivec2 c = clamp(ivec2(floor(cf)), ivec2(0), ivec2(u_gridSize - 1));
+          vec2 l = fract(cf);
+          uint s = min(texelFetch(u_state, c, 0).r & 15u, 5u);
+          if (s == 5u) {
+            fragColor = vec4(u_bg * 0.8, 1.0);
+            return;
+          }
+          vec3 col = u_col[int(s)];
+          vec2 d = abs(l - 0.5);
+          if (u_plain == 0 && s == 1u) col *= 0.82 + 0.3 * (0.5 + 0.5 * sin(u_time * 6.0 + float(c.x + c.y) * 0.7));
+          if (u_plain == 0 && s == 4u) col *= 0.72 + 0.4 * step(0.5, fract((l.x + l.y) * 2.0));
+          if (u_plain == 0 && s == 3u && cellPx > 10.0) {
+            bool plus = (d.x < 0.07 && d.y < 0.27) || (d.y < 0.07 && d.x < 0.27);
+            col = mix(col, vec3(1.0), plus ? 0.65 : 0.0);
+          }
+          // One spark: a healthy HOUSEHOLD beside an infected one is outlined, since the infection reaches it tomorrow (GRN-REQ-43)
+          if (u_front == 1 && s == 0u && (epiAt(c + ivec2(1, 0)) == 1u || epiAt(c - ivec2(1, 0)) == 1u || epiAt(c + ivec2(0, 1)) == 1u || epiAt(c - ivec2(0, 1)) == 1u)) {
+            float ring = cellPx > 8.0 ? step(0.30, max(d.x, d.y)) : 1.0;
+            col = mix(col, vec3(1.0, 0.82, 0.3), ring * (0.75 + 0.25 * sin(u_time * 5.0)));
+          }
+          // A gap of about one pixel between HOUSEHOLDS once a cell is 9 px wide; none below that, so no moire
+          float gap = cellPx >= 9.0 ? min(0.1, 0.6 / cellPx) : 0.0;
+          float inside = step(max(d.x, d.y), 0.5 - gap);
+          fragColor = vec4(mix(u_bg, col, inside), 1.0);
+        }
+      `;
+      const epiSimProg = createProgram(QUAD_VS, EPI_SIM_FS);
+      const epiReduceProg = createProgram(QUAD_VS, EPI_REDUCE_FS);
+      const epiDispProg = createProgram(QUAD_VS, EPI_DISPLAY_FS);
+      // Healthy, infected, recovered, vaccinated, quarantined, no household
+      const EPI_COLORS = ['#3d8b6e', '#ff5b4f', '#5d6472', '#4aa3ff', '#f2b441', '#0d1117'];
+      const epiColRgb = new Float32Array([].concat(...EPI_COLORS.map(hexToRgb01)));
+      let epiReduceBuf = new Uint32Array(RED_SIZE * RED_SIZE * 4);
+
+      const LAB_STORAGE_KEY = 'granula_labs_v1';
+      let labProgress = { v: 1, stars: {}, best: {} };
+      try {
+        const raw = JSON.parse(localStorage.getItem(LAB_STORAGE_KEY) || 'null');
+        if (raw && raw.v === 1 && raw.stars && raw.best) labProgress = raw;
+      } catch (_) {}
+      function saveLabProgress() {
+        try { localStorage.setItem(LAB_STORAGE_KEY, JSON.stringify(labProgress)); } catch (_) {}
+      }
+
+      const LAB_SOURCES = {
+        firefighter: { title: 'Feldheim, Hod. 3/2 Firefighters are not enough. arXiv:1005.1694', url: 'https://arxiv.org/abs/1005.1694' },
+        lattice: { title: 'Epidemic models on lattices. Wikipedia', url: 'https://en.wikipedia.org/wiki/Epidemic_models_on_lattices' },
+        placement: { title: 'Barnett et al. COVID on trees and infinite grids. arXiv:2409.14303', url: 'https://arxiv.org/abs/2409.14303' },
+        whn: { title: 'Salathé, Case. What Happens Next? COVID-19 Futures, Explained With Playable Simulations', url: 'https://ncase.me/covid-19/' }
+      };
+
+      // The four SCENARIOS of the Outbreak LAB (GRN-REQ-44). Coordinates are local to the region; the region is centred on the GRID.
+      // Numbers were tuned on a replica of EPI_SIM_FS (trace.json grn_labs_tuning).
+      const OUTBREAK_SCENARIOS = [
+        {
+          id: 'ob1', w: 41, h: 41, seed: 1, beta: 1, days: 1, mode: 'turn', dosesPerDay: 2, dayMs: 6000, sparks: [[20, 20]],
+          name: T('Одна искра', 'One spark'),
+          short: T('2 дозы в день против одной искры', '2 doses a day against one spark'),
+          brief: T('Вы — санитарный врач посёлка из 1 681 дома. В центре заболел один дом. Каждый день (6 секунд) вы прививаете 2 дома, затем болезнь переходит на всех незащищённых соседей больных домов, а больные выздоравливают. Остановите вспышку, пока она не дошла до края посёлка.',
+            'You are the health officer of a town of 1,681 households. One household in the centre is infected. Each day (6 seconds) you vaccinate 2 households; then the infection passes to every unprotected neighbour of an infected household, and the infected recover. Stop the outbreak before it reaches the edge of the town.'),
+          howto: T('Жёлтая рамка — дома, которые заболеют завтра. Прививайте 2 из них в день, сначала с одной стороны. Часы пойдут после первой дозы: 6 секунд на день.',
+            'A yellow frame marks the households infected tomorrow. Vaccinate 2 of them a day, one side first. The clock starts with your first dose: 6 seconds a day.'),
+          bet: { q: T('Хватит ли 2 доз в день, чтобы остановить одну искру?', 'Are 2 doses a day enough to stop one spark?'), options: [T('Да', 'Yes'), T('Нет', 'No')], answer: 0 },
+          why: T('За день вспышка продвигается только на один дом. Две дозы в день позволяют строить стену быстрее, чем растёт фронт; одной дозы в день не хватает.',
+            'Each day the outbreak moves only one household further. Two doses a day build a wall faster than the front grows; one dose a day does not.'),
+          real: T('Это задача о пожарных из теории графов, её применяют и к вакцинации: на бесконечной квадратной сетке 2 защиты за ход сдерживают один очаг, а 1 — нет.',
+            'This is the firefighter problem of graph theory, also used for vaccination: on an endless square grid 2 protections a turn can contain a single source and 1 cannot.'),
+          limits: T('В жизни заражение при контакте не гарантировано, а люди встречают не только 4 соседей.', 'Real infection is not certain on every contact, and people meet more than their 4 neighbours.'),
+          source: 'firefighter'
+        },
+        {
+          id: 'ob2', w: 96, h: 96, seed: 7, beta: 0.2, days: 5, mode: 'level', rate: 16, sparks: [[44, 50], [52, 45], [47, 40], [55, 53], [40, 47]],
+          name: T('Порог', 'Threshold'),
+          short: T('Сколько дистанцирования достаточно', 'How much distancing is enough'),
+          brief: T('В городе из 9 216 домов пять заражённых домов. Больной дом заражает каждого здорового соседа с шансом 20 % в день и болеет 5 дней. До начала вспышки выберите уровень дистанцирования: он снижает этот шанс. Каждые 10 % дистанцирования стоят 4 очка.',
+            'A town of 9,216 households has five infected households. An infected household infects each healthy neighbour with a 20 % chance a day and stays infected for 5 days. Before the outbreak runs, choose a level of distancing, which lowers that chance. Each 10 % of distancing costs 4 points.'),
+          howto: T('Выберите уровень внизу и нажмите «Запуск».', 'Choose a level below and press Run.'),
+          bet: { q: T('Какой наименьший уровень дистанцирования спасёт большинство домов?', 'What is the least distancing that saves most households?'), options: ['20 %', '50 %', '80 %'], answer: 1 },
+          why: T('Каждый больной дом передаёт болезнь с некоторым шансом. Ниже критического значения цепочки затухают сами, выше — соединяются и пересекают город. Около порога малое изменение решает всё, а сверх порога дистанцирование почти ничего не добавляет.',
+            'Each infected household passes the infection on with some chance. Below a critical value the chains die out on their own; above it they join up and cross the town. Near the threshold a small change decides everything, and distancing beyond it adds almost nothing.'),
+          real: T('Модели эпидемий на решётке показывают этот порог; это тот же переход, что и перколяция.', 'Epidemic models on lattices show this threshold; it is the same transition as percolation.'),
+          limits: T('Здесь у дома 4 контакта; у реальных людей есть дальние связи, и болезнь распространяется легче.', 'Here a household has 4 contacts; real people also have long-range contacts, which make spread easier.'),
+          source: 'lattice'
+        },
+        {
+          id: 'ob3', w: 96, h: 64, seed: 5, beta: 0.2, days: 5, mode: 'place', rate: 10, doses: 8, sparks: [], runSparks: [[12, 20], [30, 52], [22, 34]],
+          river: { x0: 46, x1: 50, bridges: [[14, 17], [46, 49]] },
+          name: T('Мало доз', 'Too few doses'),
+          short: T('8 доз до вспышки', '8 doses before the outbreak'),
+          brief: T('Город разделён рекой на два района, их соединяют два моста. Скоро болезнь придёт в западный район, неизвестно куда. У вас 8 доз; привейте 8 домов до начала вспышки.',
+            'A river splits the town into two districts joined by two bridges. Soon the infection will arrive somewhere in the western district. You have 8 doses; vaccinate 8 households before the outbreak starts.'),
+          howto: T('Нажмите на дома, чтобы привить их, затем «Запуск». «Наугад» раздаст оставшиеся дозы случайно.', 'Tap households to vaccinate them, then press Run. Scatter gives the remaining doses at random.'),
+          bet: { q: T('Где 8 доз защитят больше домов?', 'Where do 8 doses protect more households?'), options: [T('Разбросать по городу', 'Spread across the town'), T('Там, где районы соединяются', 'Where the districts meet')], answer: 1 },
+          why: T('Районы соприкасаются только на мостах. Привитые дома на обоих мостах перекрывают все пути, и болезнь не переходит реку; дозы, разбросанные по городу, оставляют пути открытыми. Стена с одной дырой — не стена.',
+            'The districts touch only at the bridges. Vaccinated households across both bridges cut every path, so the outbreak cannot cross; doses spread across the town leave the paths open. A wall with one gap is no wall.'),
+          real: T('Куда поставить защиту, чтобы остановить распространение, изучают как задачу вакцинации и пожарных на графах и сетках.', 'Where to place protection so that spread stops is studied as vaccination and firefighting on graphs and grids.'),
+          limits: T('Реальные города редко делятся так чисто, и люди перемещаются мимо любой преграды.', 'Real towns are rarely split this cleanly, and people travel past any single barrier.'),
+          source: 'placement'
+        },
+        {
+          id: 'ob4', w: 96, h: 96, seed: 3, beta: 0.2, days: 5, mode: 'timing', rate: 3, budget: 20, factor: 0.1, sparks: [[30, 35], [60, 28], [45, 62], [68, 66]],
+          name: T('Действуй рано', 'Act early'),
+          short: T('20 дней сильного дистанцирования', '20 days of strong distancing'),
+          brief: T('В городе четыре заражённых дома. У вас 20 дней сильного дистанцирования: оно снижает передачу в 10 раз, пока включено. Каждый день стоит пол-очка. Когда больных не останется, вспышка закончится.',
+            'A town has four infected households. You have 20 days of strong distancing, which cuts transmission tenfold while it is on. Each day used costs half a point. The outbreak ends when no infected household remains.'),
+          howto: T('Нажмите «Запуск». Кнопка «Дистанцирование» включает и выключает меры; бюджет расходуется, пока они включены.', 'Press Run. The Distancing button switches the measure on and off; the budget drains while it is on.'),
+          bet: { q: T('Когда лучше начать 20 дней дистанцирования?', 'When should the 20 days of distancing start?'), options: [T('Сразу', 'At once'), T('Когда рост станет заметен', 'When cases clearly rise'), T('На пике', 'At the peak')], answer: 0 },
+          why: T('Дистанцирование работает, обрывая цепочки заражений. Включённое рано, оно за несколько дней обрывает несколько цепочек; включённое поздно, должно оборвать многие, длится дольше, и часть цепочек уходит. Выключенное, пока остались больные, оно даёт вспышке вернуться.',
+            'Distancing works by breaking chains of infection. Started early it breaks a few chains in a few days; started late it must break many, takes longer, and some escape. Switched off while infected households remain, it lets the outbreak return.'),
+          real: T('Интерактивное объяснение «What Happens Next?» показывает те же механизмы на стандартной модели эпидемии.', 'The playable explanation What Happens Next? shows the same mechanisms with a standard epidemic model.'),
+          limits: T('Здесь дистанцирование идеально и стоит одинаково каждый день; реальные меры протекают, а их цена растёт.', 'Here distancing is perfect and costs the same every day; real measures leak and their costs grow.'),
+          source: 'whn'
+        }
+      ];
+      const OUTBREAK_SANDBOX = { id: 'sandbox', w: 128, h: 128, seed: 9, beta: 0.2, days: 5, mode: 'sandbox', rate: 10, sparks: [[64, 64]] };
+      const LAB_LIST = [
+        { id: 'outbreak', ready: true, name: T('Эпидемия', 'Outbreak'), desc: T('Контроль эпидемии: прививки, карантин, дистанцирование', 'Epidemic control: vaccines, quarantine, distancing') },
+        { id: 'colonies', ready: true, name: T('Колонии', 'Colonies'), desc: T('Бактерии: штаммы-соперники и рост колоний', 'Bacteria: rival strains and colony growth') },
+        { id: 'blackout', ready: false, name: T('Блэкаут', 'Blackout'), desc: T('Каскадные отказы в сети — скоро', 'Cascading failures in a network: coming next') },
+        { id: 'swarm', ready: false, name: T('Рой', 'Swarm'), desc: T('Управление роем без лидера — скоро', 'Steering a swarm with no leader: coming') },
+        { id: 'wildfire', ready: false, name: T('Пожар', 'Wildfire'), desc: T('Профилактика против тушения — скоро', 'Prevention against suppression: coming') }
+      ];
+
+      localize(OUTBREAK_SCENARIOS, LAB_LIST);
+
+      Object.assign(labRuntime, {
+        open: false, labId: null, sc: null, scenarioId: null, phase: null, running: false, snapshot: null,
+        region: null, step: 0, day: 0, acc: 0, lastTs: 0, tool: 'vaccinate', bet: null, result: null,
+        dosesToday: 0, dosesLeft: 0, level: 0, distOn: false, distLeft: 0, distUsed: 0, distStart: -1,
+        counts: { S: 0, I: 0, R: 0, V: 0, Q: 0, X: 0 }, infections: 0, sparked: 0, households: 0, escaped: false,
+        history: [], lastCell: -1, advancing: false,
+        params: { beta: 0.2, days: 5, dist: 0 }
+      });
+
+      const labTop = document.getElementById('lab-top');
+      const labDock = document.getElementById('lab-dock');
+      const labCard = document.getElementById('lab-card');
+      const labChart = document.getElementById('lab-chart');
+      // A language switch relabels the Labs control and redraws an open LAB in place (setLanguage)
+      function labRelabel() {
+        btnLabs.querySelector('span').textContent = L('Лаборатории', 'Labs');
+        labDock.setAttribute('aria-label', L('Управление лабораторией', 'Lab controls'));
+        labCard.setAttribute('aria-label', L('Сценарий', 'Scenario'));
+        if (!labRuntime.open) return;
+        renderLabCard();
+        renderLabDock();
+        updateLabTop();
+      }
+      labRelabel();
+
+      function labCellWrite(x, y, v) {
+        writeCells(x, y, 1, 1, new Uint32Array([v >>> 0]));
+        if (labRuntime.labId !== 'outbreak') return;
+        const r = labRuntime.region, g = labRuntime.cpuGrid;
+        if (g && labInRegion(x, y)) g[(y - r.y0) * r.w + x - r.x0] = v >>> 0;
+        else labRuntime.cpuGrid = null;
+      }
+      // The LABS read and write the GRID like the SANDBOX: the CPU engine's GRID when the GPU failed its self-test, else RGBA_INTEGER read-back
+      function labReadRegion(x0, y0, w, h) {
+        return readCells(x0, y0, w, h);
+      }
+      function labCellRead(x, y) {
+        return labReadRegion(x, y, 1, 1)[0];
+      }
+      function labInRegion(x, y) {
+        const r = labRuntime.region;
+        return r && x >= r.x0 && y >= r.y0 && x < r.x0 + r.w && y < r.y0 + r.h;
+      }
+
+      // Build the world of a SCENARIO: X outside the region, S inside, the river with its bridges, then the sparks
+      function labBuildWorld(sc) {
+        const G = GRID_SIZE;
+        const x0 = (G >> 1) - (sc.w >> 1);
+        const y0 = (G >> 1) - (sc.h >> 1);
+        const arr = new Uint32Array(G * G).fill(EPI.X);
+        for (let y = 0; y < sc.h; y++) arr.fill(EPI.S, (y0 + y) * G + x0, (y0 + y) * G + x0 + sc.w);
+        if (sc.river) {
+          for (let y = 0; y < sc.h; y++) {
+            const onBridge = sc.river.bridges.some(([a, b]) => y >= a && y < b);
+            if (!onBridge) for (let x = sc.river.x0; x < sc.river.x1; x++) arr[(y0 + y) * G + x0 + x] = EPI.X;
+          }
+        }
+        labRuntime.sparked = 0;
+        sc.sparks.forEach(([x, y]) => {
+          const i = (y0 + y) * G + x0 + x;
+          if (arr[i] === EPI.S) { arr[i] = EPI.I; labRuntime.sparked++; }
+        });
+        labRuntime.region = { x0, y0, w: sc.w, h: sc.h };
+        uploadGrid(arr);
+        clearOdometer();
+        labRuntime.cpuInf = 0;
+        labRuntime.cpuGrid = new Uint32Array(sc.w * sc.h);
+        for (let y = 0; y < sc.h; y++) labRuntime.cpuGrid.set(arr.subarray((y0 + y) * G + x0, (y0 + y) * G + x0 + sc.w), y * sc.w);
+      }
+
+      // CPU replica of EPI_SIM_FS over the LAB region (every CELL outside it is X): same hash of the GRID position, same draws per neighbour
+      function epiRnd(x, y, s) { return (hashU(x, y, s >>> 0) >>> 8) / 16777216; }
+      function epiStepCpu(beta, days, seed) {
+        const r = labRuntime.region, W = r.w, H = r.h;
+        const g = labRuntime.cpuGrid || (labRuntime.cpuGrid = readCells(r.x0, r.y0, W, H));
+        const nx = new Uint32Array(W * H);
+        const st = (x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? 5 : (g[y * W + x] & 15);
+        let inf = 0;
+        for (let y = 0; y < H; y++) {
+          for (let x = 0; x < W; x++) {
+            const v = g[y * W + x], s = v & 15, age = v >>> 8, gx = r.x0 + x, gy = r.y0 + y;
+            let nv = v;
+            if (s === 0) {
+              if ((st(x, y + 1) === 1 && epiRnd(gx, gy, seed) < beta) || (st(x, y - 1) === 1 && epiRnd(gx, gy, seed + 0x9E3779B9) < beta)
+                || (st(x + 1, y) === 1 && epiRnd(gx, gy, seed + 0x3C6EF372) < beta) || (st(x - 1, y) === 1 && epiRnd(gx, gy, seed + 0xDAA66D2B) < beta)) { nv = 1; inf++; }
+            } else if (s === 1) {
+              const a = age + 1;
+              nv = a >= days ? 2 : (1 | (a << 8));
+            } else if (s === 4) {
+              nv = age <= 1 ? 0 : (4 | ((age - 1) << 8));
+            }
+            nx[y * W + x] = nv;
+          }
+        }
+        labRuntime.cpuGrid = nx;
+        labRuntime.cpuInf += inf;
+        writeCells(r.x0, r.y0, W, H, nx);
+      }
+
+      function labFitCamera() {
+        const r = labRuntime.region;
+        if (!r) return;
+        state.camX = (r.x0 + r.w / 2) / GRID_SIZE;
+        state.camY = (r.y0 + r.h / 2) / GRID_SIZE;
+        state.zoom = Math.min(state.maxZoom, (0.74 * GRID_SIZE) / Math.max(r.w, r.h));
+        clampCamera();
+      }
+
+      function labMeasure() {
+        if (labCpu()) {
+          const G = GRID_SIZE, r = labRuntime.region;
+          const g = labRuntime.cpuGrid || (labRuntime.cpuGrid = readCells(r.x0, r.y0, r.w, r.h));
+          const n = [0, 0, 0, 0, 0, 0];
+          for (let i = 0; i < g.length; i++) { const s = g[i] & 15; if (s < 6) n[s]++; }
+          const c = { S: n[0], I: n[1], R: n[2], V: n[3], Q: n[4], X: G * G - n[0] - n[1] - n[2] - n[3] - n[4] };
+          labRuntime.counts = c;
+          labRuntime.households = G * G - c.X;
+          labRuntime.infections = (labRuntime.cpuInf || 0) + labRuntime.sparked;
+          return c;
+        }
+        gl.useProgram(epiReduceProg);
+        gl.bindVertexArray(vao);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, reduceFbo);
+        gl.viewport(0, 0, RED_SIZE, RED_SIZE);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, odoTextures[curIdx]);
+        gl.uniform1i(gl.getUniformLocation(epiReduceProg, 'u_state'), 0);
+        gl.uniform1i(gl.getUniformLocation(epiReduceProg, 'u_odo'), 1);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        if (epiReduceBuf.length !== RED_SIZE * RED_SIZE * 4) epiReduceBuf = new Uint32Array(RED_SIZE * RED_SIZE * 4);
+        gl.readPixels(0, 0, RED_SIZE, RED_SIZE, gl.RGBA_INTEGER, gl.UNSIGNED_INT, epiReduceBuf);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.activeTexture(gl.TEXTURE0);
+        const c = { S: 0, I: 0, R: 0, V: 0, Q: 0, X: 0 };
+        let inf = 0;
+        for (let i = 0; i < RED_SIZE * RED_SIZE; i++) {
+          const r = epiReduceBuf[i * 4], g = epiReduceBuf[i * 4 + 1], b = epiReduceBuf[i * 4 + 2];
+          c.S += r & 0xffff; c.I += r >>> 16; c.R += g & 0xffff; c.V += g >>> 16; c.Q += b & 0xffff; c.X += b >>> 16;
+          inf += epiReduceBuf[i * 4 + 3];
+        }
+        labRuntime.counts = c;
+        labRuntime.households = GRID_SIZE * GRID_SIZE - c.X;
+        labRuntime.infections = inf + labRuntime.sparked;
+        return c;
+      }
+
+      function labBeta() {
+        const sc = labRuntime.sc;
+        if (sc.mode === 'sandbox') return labRuntime.params.beta * (1 - labRuntime.params.dist / 100);
+        if (sc.mode === 'level') return sc.beta * (1 - labRuntime.level / 100);
+        if (sc.mode === 'timing' && labRuntime.distOn) return sc.beta * sc.factor;
+        return sc.beta;
+      }
+
+      // One day of the OUTBREAK RULE (GRN-REQ-42); the distancing budget drains while distancing is on (GRN-REQ-43)
+      function labStepDay() {
+        const sc = labRuntime.sc;
+        if (sc.mode === 'timing' && labRuntime.distOn) {
+          if (labRuntime.distLeft <= 0) labRuntime.distOn = false;
+          else {
+            labRuntime.distLeft--;
+            labRuntime.distUsed++;
+            if (labRuntime.distStart < 0) labRuntime.distStart = labRuntime.day;
+          }
+        }
+        const beta = labBeta();
+        if (sc.mode === 'timing' && labRuntime.distLeft <= 0 && labRuntime.distOn) labRuntime.distOn = false;
+        if (labCpu()) {
+          epiStepCpu(beta, sc.mode === 'sandbox' ? labRuntime.params.days : sc.days, (Math.imul(sc.seed, 2654435761) + Math.imul(labRuntime.step, 40503)) >>> 0);
+          labRuntime.step++;
+          labRuntime.day++;
+          return;
+        }
+        gl.useProgram(epiSimProg);
+        gl.bindVertexArray(vao);
+        gl.viewport(0, 0, GRID_SIZE, GRID_SIZE);
+        gl.uniform1i(gl.getUniformLocation(epiSimProg, 'u_gridSize'), GRID_SIZE);
+        gl.uniform1f(gl.getUniformLocation(epiSimProg, 'u_beta'), beta);
+        gl.uniform1ui(gl.getUniformLocation(epiSimProg, 'u_days'), sc.mode === 'sandbox' ? labRuntime.params.days : sc.days);
+        gl.uniform1ui(gl.getUniformLocation(epiSimProg, 'u_seed'), (Math.imul(sc.seed, 2654435761) + Math.imul(labRuntime.step, 40503)) >>> 0);
+        const nextIdx = 1 - curIdx;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[nextIdx]);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, odoTextures[curIdx]);
+        gl.uniform1i(gl.getUniformLocation(epiSimProg, 'u_odo'), 1);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+        gl.uniform1i(gl.getUniformLocation(epiSimProg, 'u_state'), 0);
+        if (!(LAB_FAULT && nextIdx === GPU_FAULT_IDX)) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        curIdx = nextIdx;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        labRuntime.cpuGrid = null;
+        labRuntime.step++;
+        labRuntime.day++;
+        if (labWatchStep(labRuntime.region)) { labRuntime.cpuGrid = null; labRuntime.cpuInf = Math.max(0, (labRuntime.infections || 0) - labRuntime.sparked); }
+      }
+
+      function labRecordDay() {
+        const c = labRuntime.counts;
+        labRuntime.history.push([labRuntime.day, c.I, labRuntime.infections]);
+        if (labRuntime.history.length > 2000) labRuntime.history.shift();
+      }
+
+      function labBorderInfected() {
+        const r = labRuntime.region;
+        const buf = labReadRegion(r.x0, r.y0, r.w, r.h);
+        for (let x = 0; x < r.w; x++) {
+          if ((buf[x] & 15) === EPI.I || (buf[(r.h - 1) * r.w + x] & 15) === EPI.I) return true;
+        }
+        for (let y = 0; y < r.h; y++) {
+          if ((buf[y * r.w] & 15) === EPI.I || (buf[y * r.w + r.w - 1] & 15) === EPI.I) return true;
+        }
+        return false;
+      }
+
+      // Turn mode (One spark): the day advances after the doses of the day or Skip day
+      function labAdvanceTurn() {
+        if (!labRuntime.open || !labRuntime.running) return;
+        labStepDay();
+        labMeasure();
+        labRecordDay();
+        if (labBorderInfected()) labRuntime.escaped = true;
+        labRuntime.dosesToday = labRuntime.sc.dosesPerDay;
+        labRuntime.dayClock = 0;
+        labRuntime.clockStarted = true;
+        if (labRuntime.counts.I === 0 || labRuntime.escaped || labRuntime.day >= 80) labFinish();
+        else renderLabDock();
+        updateLabTop();
+      }
+
+      function labStars(sc, v) {
+        if (sc.id === 'ob1') return v.escaped || v.I > 0 ? 0 : v.lost <= 24 ? 3 : v.lost <= 50 ? 2 : 1;
+        if (sc.id === 'ob2') return v.score >= 78 ? 3 : v.score >= 70 ? 2 : v.score >= 50 ? 1 : 0;
+        if (sc.id === 'ob3') return v.saved >= 0.5 ? 3 : v.saved >= 0.25 ? 2 : v.saved >= 0.05 ? 1 : 0;
+        return v.score >= 96 ? 3 : v.score >= 90 ? 2 : v.score >= 50 ? 1 : 0;
+      }
+
+      // Score of a finished SCENARIO (GRN-REQ-44): the outcome of the MODEL, never activity
+      function labFinish() {
+        const sc = labRuntime.sc;
+        labRuntime.running = false;
+        const c = labMeasure();
+        const hh = labRuntime.households;
+        const v = { I: c.I, escaped: labRuntime.escaped, lost: hh - c.S - c.V - c.Q, saved: (c.S + c.V + c.Q) / hh, days: labRuntime.day };
+        if (sc.id === 'ob1') v.score = v.lost;
+        else if (sc.id === 'ob2') v.score = Math.round(100 * v.saved - 0.4 * labRuntime.level);
+        else if (sc.id === 'ob3') v.score = Math.round(1000 * v.saved) / 10;
+        else v.score = Math.round(100 * v.saved - labRuntime.distUsed / 2);
+        v.stars = labStars(sc, v);
+        v.betRight = labRuntime.bet === sc.bet.answer;
+        labRuntime.result = v;
+        if (v.stars > (labProgress.stars[sc.id] || 0)) labProgress.stars[sc.id] = v.stars;
+        const better = sc.id === 'ob1' ? (labProgress.best[sc.id] === undefined || (v.stars > 0 && v.score < labProgress.best[sc.id])) : (labProgress.best[sc.id] === undefined || v.score > labProgress.best[sc.id]);
+        if (better && (sc.id !== 'ob1' || v.stars > 0)) labProgress.best[sc.id] = v.score;
+        saveLabProgress();
+        labSetPhase('result');
+      }
+
+      function pct(x) { return (Math.round(x * 1000) / 10).toLocaleString(uiLocale()) + ' %'; }
+      function starText(n) { return '★'.repeat(n) + '☆'.repeat(3 - n); }
+
+      function labResultLines() {
+        const sc = labRuntime.sc, v = labRuntime.result;
+        if (sc.id === 'ob1') {
+          if (v.escaped) return [L(`Вспышка дошла до края посёлка на ${v.days}-й день.`, `The outbreak reached the edge of the town on day ${v.days}.`)];
+          return [L(`Вспышка остановлена на ${v.days}-й день. Потеряно домов: ${v.lost}.`, `Outbreak stopped on day ${v.days}. Households lost: ${v.lost}.`),
+            L('3 звезды: не больше 24 потерь; 2 звезды: не больше 50.', '3 stars: at most 24 lost; 2 stars: at most 50.')];
+        }
+        if (sc.id === 'ob2') return [L(`Дистанцирование ${labRuntime.level} %: никогда не болели ${pct(v.saved)} домов за ${v.days} дн.`, `Distancing ${labRuntime.level} %: ${pct(v.saved)} of households were never infected, in ${v.days} days.`),
+          L(`Очки: ${Math.round(100 * v.saved)} за спасённых минус ${Math.round(0.4 * labRuntime.level)} за дистанцирование = ${v.score}.`, `Score: ${Math.round(100 * v.saved)} for households saved minus ${Math.round(0.4 * labRuntime.level)} for distancing = ${v.score}.`)];
+        if (sc.id === 'ob3') return [L(`Никогда не болели ${pct(v.saved)} домов.`, `${pct(v.saved)} of households were never infected.`),
+          L('3 звезды: не меньше 50 %.', '3 stars: at least 50 %.')];
+        const started = labRuntime.distStart < 0 ? L('не включалось', 'was never used') : L(`началось на ${labRuntime.distStart}-й день и длилось ${labRuntime.distUsed} дн.`, `started on day ${labRuntime.distStart} and lasted ${labRuntime.distUsed} days`);
+        return [L(`Дистанцирование ${started}. Никогда не болели ${pct(v.saved)} домов.`, `Distancing ${started}. ${pct(v.saved)} of households were never infected.`),
+          L(`Очки: ${Math.round(100 * v.saved)} минус ${labRuntime.distUsed / 2} за дни мер = ${v.score}.`, `Score: ${Math.round(100 * v.saved)} minus ${labRuntime.distUsed / 2} for the days used = ${v.score}.`)];
+      }
+
+      function esc(s) { return String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch])); }
+      function tipAttr(text, code) { return ` data-tip="${esc(text)}" data-tip-code="${code}" data-tip-area="${esc(AREAS.labs)}"`; }
+
+      // Brief, bet, result and debrief cards (GRN-REQ-41)
+      function renderLabCard() {
+        if (labRuntime.labId === 'colonies') { renderBioCard(); return; }
+        const sc = labRuntime.sc;
+        const ph = labRuntime.phase;
+        const show = labRuntime.open && sc && sc.mode !== 'sandbox' && ['brief', 'bet', 'result', 'debrief'].includes(ph);
+        labCard.classList.toggle('open', !!show);
+        labCard.setAttribute('aria-hidden', show ? 'false' : 'true');
+        if (!show) return;
+        const idx = OUTBREAK_SCENARIOS.indexOf(sc) + 1;
+        let kicker = `${L('Эпидемия', 'Outbreak')} · ${idx}/4`;
+        let title = sc.name, body = '', actions = '';
+        if (ph === 'brief') {
+          body = `<p>${esc(sc.brief)}</p><p class="lab-howto">${esc(sc.howto)}</p>`;
+          actions = `<button id="lab-start" class="lab-btn primary" type="button">${L('Начать', 'Start')}</button>`;
+        } else if (ph === 'bet') {
+          kicker += ` · ${L('Ставка', 'Your bet')}`;
+          body = `<p>${esc(sc.bet.q)}</p>`;
+          actions = sc.bet.options.map((o, i) => `<button class="lab-btn lab-bet-option" data-i="${i}" type="button">${esc(o)}</button>`).join('');
+        } else if (ph === 'result') {
+          const v = labRuntime.result;
+          kicker += ` · ${L('Итог', 'Result')}`;
+          body = `<div class="lab-stars" aria-label="${v.stars} ${L('из 3', 'of 3')}">${starText(v.stars)}</div>` +
+            labResultLines().map((t) => `<p>${esc(t)}</p>`).join('') +
+            `<p class="lab-bet-line">${L('Ваша ставка', 'Your bet')}: ${esc(sc.bet.options[labRuntime.bet] || '—')} — ${v.betRight ? L('верно', 'right') : L('неверно', 'wrong')}.</p>`;
+          actions = `<button id="lab-debrief" class="lab-btn primary" type="button">${L('Разбор', 'Debrief')}</button>` +
+            `<button id="lab-replay" class="lab-btn" type="button">${L('Ещё раз', 'Replay')}</button>`;
+        } else if (ph === 'debrief') {
+          kicker += ` · ${L('Разбор', 'Debrief')}`;
+          const src = LAB_SOURCES[sc.source];
+          body = `<p><b>${L('Что произошло', 'What happened')}.</b> ${esc(labResultLines()[0])}</p>` +
+            `<p><b>${L('Почему', 'Why')}.</b> ${esc(sc.why)}</p>` +
+            `<p><b>${L('Где это в жизни', 'Where it is real')}.</b> ${esc(sc.real)} <a class="lab-source" href="${src.url}" target="_blank" rel="noopener noreferrer">${esc(src.title)}</a></p>` +
+            `<p><b>${L('Чего нет в модели', 'What the model leaves out')}.</b> ${esc(sc.limits)}</p>`;
+          const next = OUTBREAK_SCENARIOS[idx];
+          actions = `<button id="lab-replay" class="lab-btn" type="button">${L('Ещё раз', 'Replay')}</button>` +
+            `<button id="lab-next" class="lab-btn primary" type="button">${next ? L('Дальше: ', 'Next: ') + esc(next.name) : L('Песочница', 'Sandbox')}</button>`;
+        }
+        labCard.innerHTML = `<div class="lab-card-kicker">${esc(kicker)}</div><div class="lab-card-title">${esc(title)}</div>` +
+          `<div class="lab-card-body">${body}</div><div class="lab-card-actions">${actions}</div>`;
+      }
+
+      const LAB_TIP = {
+        exit: [T('Закрыть лабораторию и вернуть песчаное поле как было.', 'Close the Lab and return the sandpile field as it was.'), 'GRN-AC-40'],
+        menu: [T('Выбрать другой сценарий или песочницу.', 'Choose another scenario or the sandbox.'), 'GRN-AC-40'],
+        vaccinate: [T('Привить дом: нажмите на зелёный дом. Привитый дом не заболеет.', 'Vaccinate: tap a green household. A vaccinated household cannot be infected.'), 'GRN-AC-43'],
+        spark: [T('Заразить дом: нажмите на зелёный дом.', 'Infect: tap a green household.'), 'GRN-AC-45'],
+        quarantine: [T('Карантин: проведите по домам; 14 дней они не заражаются и не заражают.', 'Quarantine: drag over households; for 14 days they cannot be infected or infect.'), 'GRN-AC-43'],
+        skip: [T('Начать следующий день сейчас; оставшиеся дозы сгорают. Число — секунды до следующего дня.', 'Start the next day now; the doses left are lost. The number counts the seconds to the next day.'), 'GRN-AC-43'],
+        run: [T('Запустить вспышку.', 'Run the outbreak.'), 'GRN-AC-44'],
+        scatter: [T('Раздать оставшиеся дозы наугад.', 'Give the remaining doses at random.'), 'GRN-AC-44'],
+        level: [T('Уровень дистанцирования: на сколько процентов снижается передача.', 'Distancing level: how many percent transmission drops.'), 'GRN-AC-44'],
+        dist: [T('Дистанцирование: вкл или выкл. Бюджет расходуется, пока оно включено.', 'Distancing: on or off. The budget drains while it is on.'), 'GRN-AC-43'],
+        settings: [T('Параметры модели: передача, дни болезни, дистанцирование.', 'Model settings: transmission, days infected, distancing.'), 'GRN-AC-45'],
+        reset: [T('Начать заново: все дома здоровы, один больной в центре.', 'Start again: every household healthy, one infected in the centre.'), 'GRN-AC-45']
+      };
+      localize(LAB_TIP);
+      const ICON = {
+        exit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+        menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+        vaccinate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
+        spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
+        quarantine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16"/></svg>'
+      };
+      function labBtn(id, cls, label, tip, extra) {
+        return `<button ${id ? `id="${id}" ` : ''}class="dock-btn lab-btn-dock ${cls || ''}" type="button"${tip ? tipAttr(tip[0], tip[1]) : ''}${extra || ''}>${label}</button>`;
+      }
+
+      // The LAB dock replaces the SANDBOX dock while a LAB is open (GRN-REQ-40, GRN-REQ-43)
+      function renderLabDock() {
+        if (!labRuntime.open) { labDock.innerHTML = ''; return; }
+        if (labRuntime.labId === 'colonies') { renderBioDock(); return; }
+        const sc = labRuntime.sc;
+        const ph = labRuntime.phase;
+        let html = '';
+        if (ph === 'play' || ph === 'sandbox') {
+          if (sc.mode === 'turn') {
+            html += labBtn('lab-tool-vaccinate', 'lab-tool selected', `${ICON.vaccinate}<span>${L('Привить', 'Vaccinate')} · <b id="lab-doses">${labRuntime.dosesToday}</b></span>`, LAB_TIP.vaccinate, ' data-tool="vaccinate"');
+            const clock = sc.dayMs ? ` · <b id="lab-clock">${Math.max(0, Math.ceil((sc.dayMs - labRuntime.dayClock) / 1000))}</b>` : '';
+            html += labBtn('lab-skip-day', '', `<span>${L('Пропустить день', 'Skip day')}${clock}</span>`, LAB_TIP.skip);
+          } else if (sc.mode === 'level') {
+            const chips = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90].map((lv) =>
+              `<button class="mini-chip lab-level${lv === labRuntime.level ? ' selected' : ''}" data-level="${lv}" type="button"${labRuntime.running || labRuntime.day > 0 ? ' disabled' : ''}${tipAttr(LAB_TIP.level[0], LAB_TIP.level[1])}>${lv}%</button>`).join('');
+            html += `<div class="lab-levels" role="group" aria-label="${L('Уровень дистанцирования', 'Distancing level')}">${chips}</div>`;
+            if (!labRuntime.running && labRuntime.day === 0) html += labBtn('lab-run', 'primary', L('Запуск', 'Run'), LAB_TIP.run);
+          } else if (sc.mode === 'place') {
+            html += labBtn('lab-tool-vaccinate', 'lab-tool selected', `${ICON.vaccinate}<span>${L('Привить', 'Vaccinate')} · <b id="lab-doses">${labRuntime.dosesLeft}</b></span>`, LAB_TIP.vaccinate, ' data-tool="vaccinate"');
+            if (!labRuntime.running && labRuntime.day === 0) {
+              html += labBtn('lab-scatter', '', L('Наугад', 'Scatter'), LAB_TIP.scatter);
+              html += labBtn('lab-run', 'primary', L('Запуск', 'Run'), LAB_TIP.run);
+            }
+          } else if (sc.mode === 'timing') {
+            html += labBtn('lab-distancing', labRuntime.distOn ? 'active' : '', `<span>${L('Дистанцирование', 'Distancing')}: <b>${labRuntime.distOn ? L('вкл', 'on') : L('выкл', 'off')}</b> · <b id="lab-dist-left">${labRuntime.distLeft}</b> ${L('дн.', 'd')}</span>`, LAB_TIP.dist);
+            if (!labRuntime.running && labRuntime.day === 0) html += labBtn('lab-run', 'primary', L('Запуск', 'Run'), LAB_TIP.run);
+          } else if (sc.mode === 'sandbox') {
+            ['spark', 'vaccinate', 'quarantine'].forEach((t) => {
+              const label = { spark: L('Заразить', 'Infect'), vaccinate: L('Привить', 'Vaccinate'), quarantine: L('Карантин', 'Quarantine') }[t];
+              html += labBtn(`lab-tool-${t}`, `lab-tool${labRuntime.tool === t ? ' selected' : ''}`, `${ICON[t]}<span class="btn-label-hide-xs">${label}</span>`, LAB_TIP[t], ` data-tool="${t}"`);
+            });
+            html += labBtn('lab-settings', '', L('Параметры', 'Settings'), LAB_TIP.settings);
+            html += labBtn('lab-reset', '', L('Заново', 'Reset'), LAB_TIP.reset);
+          }
+        }
+        html += labBtn('lab-menu', '', `${ICON.menu}<span class="btn-label-hide-xs">${L('Сценарии', 'Scenarios')}</span>`, LAB_TIP.menu, ' data-menu="labs"');
+        html += labBtn('lab-exit', 'lab-exit', `${ICON.exit}<span class="btn-label-hide-xs">${L('Выйти', 'Exit')}</span>`, LAB_TIP.exit);
+        labDock.innerHTML = html;
+      }
+
+      // The LAB bar takes the place of the top bar (GRN-REQ-28, GRN-REQ-46)
+      function updateLabTop() {
+        if (!labRuntime.open) return;
+        if (labRuntime.labId === 'colonies') { updateBioTop(); return; }
+        const sc = labRuntime.sc;
+        // While a SCENARIO plays, the second line of the LAB bar keeps its how-to, so a visitor who closed the brief knows the next move (GRN-REQ-46)
+        const hint = document.getElementById('lab-legend');
+        const showHint = labRuntime.phase === 'play' && !!sc.howto;
+        hint.hidden = !showHint;
+        if (showHint) hint.textContent = sc.howto;
+        labChart.hidden = false;
+        const c = labRuntime.counts;
+        const hh = Math.max(1, labRuntime.households);
+        document.getElementById('lab-title').textContent = `${L('Эпидемия', 'Outbreak')} · ${sc.mode === 'sandbox' ? L('Песочница', 'Sandbox') : sc.name}`;
+        document.getElementById('lab-day').textContent = `${L('День', 'Day')} ${labRuntime.day}`;
+        const lost = hh - c.S - c.V - c.Q;
+        document.getElementById('lab-stat').textContent =
+          `${L('Больны', 'Infected')} ${c.I.toLocaleString(uiLocale())} · ${L('Не болели', 'Never infected')} ${pct((hh - lost) / hh)}`;
+        drawLabChart();
+      }
+
+      function drawLabChart() {
+        const ctx = labChart.getContext('2d');
+        const W = labChart.width, H = labChart.height;
+        ctx.clearRect(0, 0, W, H);
+        const h = labRuntime.history;
+        if (!h.length) return;
+        const hh = Math.max(1, labRuntime.households);
+        const maxI = Math.max(1, ...h.map((p) => p[1]));
+        const n = h.length;
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(200, 205, 215, 0.55)';
+        ctx.beginPath();
+        h.forEach((p, i) => { const x = n === 1 ? 0 : (i / (n - 1)) * W; const y = H - (p[2] / hh) * (H - 2) - 1; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+        ctx.stroke();
+        ctx.strokeStyle = EPI_COLORS[1];
+        ctx.beginPath();
+        h.forEach((p, i) => { const x = n === 1 ? 0 : (i / (n - 1)) * W; const y = H - (p[1] / maxI) * (H - 2) - 1; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+        ctx.stroke();
+      }
+
+      function labSetPhase(ph) {
+        labRuntime.phase = ph;
+        renderLabCard();
+        renderLabDock();
+        updateLabTop();
+      }
+
+      function enterLab() {
+        if (!labRuntime.open) {
+          if (gameRuntime.blitzActive) stopBlitz(false);
+          if (gameRuntime.panelOpen) setGamePanelOpen(false);
+          labRuntime.snapshot = { grid: readGrid(), totalGrains: state.totalGrains, camX: state.camX, camY: state.camY, zoom: state.zoom };
+          state.pouring = false;
+          labRuntime.open = true;
+          document.body.classList.add('lab-mode');
+        }
+        closeMenu();
+      }
+
+      function exitLab() {
+        if (!labRuntime.open) return;
+        const s = labRuntime.snapshot;
+        uploadGrid(s.grid);
+        clearOdometer();
+        state.totalGrains = s.totalGrains;
+        state.camX = s.camX;
+        state.camY = s.camY;
+        state.zoom = s.zoom;
+        gameRuntime.pendingDrop = null;
+        gameRuntime.aval = null;
+        bio.model = null;
+        bio.dla = null;
+        Object.assign(labRuntime, { open: false, sc: null, scenarioId: null, labId: null, phase: null, running: false, snapshot: null, region: null, history: [] });
+        document.body.classList.remove('lab-mode');
+        closeMenu();
+        renderLabCard();
+        renderLabDock();
+        clampCamera();
+        updateHUD();
+      }
+
+      function labReset(sc) {
+        Object.assign(labRuntime, {
+          labId: 'outbreak', sc, scenarioId: sc.id, running: false, step: 0, day: 0, acc: 0, lastTs: 0, result: null,
+          dosesToday: sc.dosesPerDay || 0, dosesLeft: sc.doses || 0, level: 0, distOn: false, distLeft: sc.budget || 0,
+          distUsed: 0, distStart: -1, escaped: false, history: [], lastCell: -1, advancing: false, dayClock: 0, clockStarted: false,
+          tool: sc.mode === 'sandbox' ? (labRuntime.tool || 'spark') : 'vaccinate'
+        });
+        labBuildWorld(sc);
+        labMeasure();
+        labRecordDay();
+      }
+
+      function openScenario(id) {
+        const sc = OUTBREAK_SCENARIOS.find((s) => s.id === id);
+        if (!sc) return;
+        enterLab();
+        labRuntime.bet = null;
+        labReset(sc);
+        labFitCamera();
+        labSetPhase('brief');
+      }
+
+      function openLabSandbox() {
+        enterLab();
+        labRuntime.tool = 'spark';
+        labReset(OUTBREAK_SANDBOX);
+        labRuntime.running = true;
+        labFitCamera();
+        labSetPhase('sandbox');
+      }
+
+      function labStartPlay() {
+        const sc = labRuntime.sc;
+        labSetPhase('play');
+        if (sc.mode === 'turn') labRuntime.running = true;
+      }
+
+      function labRun() {
+        const sc = labRuntime.sc;
+        if (labRuntime.running || labRuntime.day > 0) return;
+        if (sc.runSparks) {
+          const r = labRuntime.region;
+          sc.runSparks.forEach(([x, y]) => {
+            if ((labCellRead(r.x0 + x, r.y0 + y) & 15) === EPI.S) { labCellWrite(r.x0 + x, r.y0 + y, EPI.I); labRuntime.sparked++; }
+          });
+          labMeasure();
+        }
+        labRuntime.running = true;
+        labRuntime.lastTs = 0;
+        renderLabDock();
+      }
+
+      function labScatter() {
+        const r = labRuntime.region;
+        let guard = 0;
+        while (labRuntime.dosesLeft > 0 && guard++ < 5000) {
+          const x = r.x0 + Math.floor(Math.random() * r.w), y = r.y0 + Math.floor(Math.random() * r.h);
+          if ((labCellRead(x, y) & 15) === EPI.S) { labCellWrite(x, y, EPI.V); labRuntime.dosesLeft--; }
+        }
+        labMeasure();
+        renderLabDock();
+        updateLabTop();
+      }
+
+      // A tap or drag on the field applies the selected tool to one HOUSEHOLD (GRN-REQ-43, GRN-REQ-45)
+      function labPointer(clientX, clientY, kind) {
+        if (labRuntime.labId === 'colonies') { bioPointer(clientX, clientY, kind); return; }
+        const sc = labRuntime.sc;
+        const ph = labRuntime.phase;
+        if (!sc || (ph !== 'play' && ph !== 'sandbox')) return;
+        if (kind === 'move' && sc.mode !== 'sandbox') return;
+        const { cx, cy } = screenToGrid(clientX, clientY);
+        if (!labInRegion(cx, cy)) return;
+        const key = cy * GRID_SIZE + cx;
+        if (kind === 'move' && key === labRuntime.lastCell) return;
+        labRuntime.lastCell = key;
+        const v = labCellRead(cx, cy);
+        if ((v & 15) !== EPI.S) return;
+        const tool = sc.mode === 'sandbox' ? labRuntime.tool : 'vaccinate';
+        if (sc.mode === 'turn') {
+          if (!labRuntime.running || labRuntime.dosesToday <= 0 || labRuntime.advancing) return;
+          labCellWrite(cx, cy, EPI.V);
+          labRuntime.dosesToday--;
+          labRuntime.clockStarted = true;
+          if (labRuntime.dosesToday === 0) {
+            labRuntime.advancing = true;
+            setTimeout(() => { labRuntime.advancing = false; labAdvanceTurn(); }, 220);
+          }
+        } else if (sc.mode === 'place') {
+          if (labRuntime.running || labRuntime.day > 0 || labRuntime.dosesLeft <= 0) return;
+          labCellWrite(cx, cy, EPI.V);
+          labRuntime.dosesLeft--;
+        } else if (sc.mode === 'sandbox') {
+          if (tool === 'spark') { if (kind === 'move') return; labCellWrite(cx, cy, EPI.I); labRuntime.sparked++; }
+          else if (tool === 'vaccinate') labCellWrite(cx, cy, EPI.V);
+          else labCellWrite(cx, cy, EPI.Q | (EPI_QUARANTINE_DAYS << 8));
+        } else {
+          return;
+        }
+        labMeasure();
+        const d = document.getElementById('lab-doses');
+        if (d) d.textContent = sc.mode === 'turn' ? labRuntime.dosesToday : labRuntime.dosesLeft;
+        updateLabTop();
+      }
+
+      // One spark: a day lasts dayMs, so the outbreak does not wait for the visitor (OWNER question of 2026-12-01T18:49:12Z).
+      // The clock starts with the first DOSE, so the brief can be read; ?test stops it until the test hook labClock(true) starts it
+      let labClockOn = !new URLSearchParams(location.search).has('test');
+      function labTurnClock(now) {
+        const sc = labRuntime.sc;
+        const dt = labRuntime.lastTs ? Math.min(0.25, (now - labRuntime.lastTs) / 1000) : 0;
+        labRuntime.lastTs = now;
+        if (!sc.dayMs || !labClockOn || !labRuntime.clockStarted || !labRuntime.running || labRuntime.advancing || labRuntime.phase !== 'play') return;
+        labRuntime.dayClock += dt * 1000;
+        if (labRuntime.dayClock >= sc.dayMs) { labAdvanceTurn(); return; }
+        const el = document.getElementById('lab-clock');
+        const left = String(Math.ceil((sc.dayMs - labRuntime.dayClock) / 1000));
+        if (el && el.textContent !== left) el.textContent = left;
+      }
+
+      // Continuous modes advance at the SCENARIO rate in days per second
+      function labFrame(now) {
+        if (labRuntime.labId === 'colonies') { bioFrame(now); return; }
+        const sc = labRuntime.sc;
+        if (sc && sc.mode === 'turn') { labTurnClock(now); return; }
+        if (!sc || !labRuntime.running) { labRuntime.lastTs = now; return; }
+        const dt = labRuntime.lastTs ? Math.min(0.25, (now - labRuntime.lastTs) / 1000) : 0;
+        labRuntime.lastTs = now;
+        labRuntime.acc += dt * (sc.rate || 10);
+        let n = Math.min(12, Math.floor(labRuntime.acc));
+        labRuntime.acc -= n;
+        if (n <= 0) return;
+        while (n-- > 0) {
+          labStepDay();
+          if (sc.mode !== 'sandbox') { labMeasure(); labRecordDay(); if (labRuntime.counts.I === 0) break; }
+        }
+        if (sc.mode === 'sandbox') { labMeasure(); labRecordDay(); }
+        const dl = document.getElementById('lab-dist-left');
+        if (dl) dl.textContent = labRuntime.distLeft;
+        if (sc.mode === 'timing' && !labRuntime.distOn && labRuntime.phase === 'play') {
+          const btn = document.getElementById('lab-distancing');
+          if (btn && btn.classList.contains('active')) renderLabDock();
+        }
+        if (sc.mode !== 'sandbox' && (labRuntime.counts.I === 0 || labRuntime.day >= 1500)) labFinish();
+        else updateLabTop();
+      }
+
+      // Test hook helper: run a continuous SCENARIO to its end without waiting for frames
+      function labRunDays(maxDays) {
+        const sc = labRuntime.sc;
+        if (!sc) return -1;
+        let n = 0;
+        if (sc.mode === 'turn') {
+          while (labRuntime.running && n < maxDays) { labAdvanceTurn(); n++; }
+          return labRuntime.day;
+        }
+        while (labRuntime.running && n < maxDays) {
+          labStepDay();
+          labMeasure();
+          labRecordDay();
+          n++;
+          if (sc.mode !== 'sandbox' && labRuntime.counts.I === 0) { labFinish(); break; }
+        }
+        updateLabTop();
+        return labRuntime.day;
+      }
+
+      function labFrontOn() {
+        return labRuntime.labId === 'outbreak' && !!labRuntime.sc && labRuntime.sc.mode === 'turn' && labRuntime.phase === 'play';
+      }
+      function drawLab(timeSec) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.useProgram(epiDispProg);
+        gl.bindVertexArray(vao);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+        gl.uniform1i(gl.getUniformLocation(epiDispProg, 'u_state'), 0);
+        gl.uniform1i(gl.getUniformLocation(epiDispProg, 'u_gridSize'), GRID_SIZE);
+        gl.uniform2f(gl.getUniformLocation(epiDispProg, 'u_resolution'), canvas.width, canvas.height);
+        gl.uniform2f(gl.getUniformLocation(epiDispProg, 'u_cam'), state.camX, state.camY);
+        gl.uniform1f(gl.getUniformLocation(epiDispProg, 'u_zoom'), state.zoom);
+        gl.uniform1f(gl.getUniformLocation(epiDispProg, 'u_time'), timeSec);
+        const bioOn = labRuntime.labId === 'colonies' && bio.model;
+        gl.uniform3fv(gl.getUniformLocation(epiDispProg, 'u_col'), bioOn ? bioColRgb[bio.model.kind === 'rps' ? 'rps' : 'grow'] : epiColRgb);
+        gl.uniform1i(gl.getUniformLocation(epiDispProg, 'u_plain'), bioOn ? 1 : 0);
+        gl.uniform1i(gl.getUniformLocation(epiDispProg, 'u_front'), labFrontOn() ? 1 : 0);
+        const bg = PALETTES[state.paletteId].tierRgb;
+        gl.uniform3f(gl.getUniformLocation(epiDispProg, 'u_bg'), bg[0] * 0.7, bg[1] * 0.7, bg[2] * 0.7);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      function renderLabsMenuHTML() {
+        let html = popTitle('labs', L('реальные задачи', 'real-life problems'));
+        LAB_LIST.forEach((lab) => {
+          if (lab.id === 'colonies') {
+            html += `<div class="lab-menu-head"><span class="pop-item-name">${esc(lab.name)}</span><span class="pop-item-desc">${esc(lab.desc)}</span></div>`;
+            BIO_MODELS.forEach((m) => {
+              html += `<button class="pop-item lab-scenario-item" data-action="bio-model" data-id="${m.id}" type="button">
+                <div class="pop-item-main"><span class="pop-item-name">${esc(m.name)}</span><span class="pop-item-desc">${esc(m.short)}</span></div></button>`;
+            });
+            return;
+          }
+          if (!lab.ready) {
+            html += `<div class="pop-item lab-soon" aria-disabled="true"><div class="pop-item-main"><span class="pop-item-name">${esc(lab.name)}</span><span class="pop-item-desc">${esc(lab.desc)}</span></div></div>`;
+            return;
+          }
+          html += `<div class="lab-menu-head"><span class="pop-item-name">${esc(lab.name)}</span><span class="pop-item-desc">${esc(lab.desc)}</span></div>`;
+          OUTBREAK_SCENARIOS.forEach((sc, i) => {
+            const stars = labProgress.stars[sc.id] || 0;
+            html += `<button class="pop-item lab-scenario-item" data-action="lab-scenario" data-id="${sc.id}" type="button">
+              <div class="pop-item-main"><span class="pop-item-name">${i + 1}. ${esc(sc.name)}</span><span class="pop-item-desc">${esc(sc.short)}</span></div>
+              <span class="lab-menu-stars" data-stars="${stars}">${starText(stars)}</span></button>`;
+          });
+          html += `<button class="pop-item" data-action="lab-sandbox" data-id="outbreak" type="button"><div class="pop-item-main"><span class="pop-item-name">${L('Песочница', 'Sandbox')}</span><span class="pop-item-desc">${L('Все инструменты и параметры модели', 'Every tool and every model setting')}</span></div></button>`;
+        });
+        return html;
+      }
+
+      function openLabSettings() {
+        if (state.openMenu === 'lab-settings') { closeMenu(); return; }
+        state.openMenu = 'lab-settings';
+        const p = labRuntime.params;
+        popover.innerHTML = `${popTitle('labs', L('параметры модели', 'model settings'))}
+          <label class="lab-param">${L('Передача за день', 'Transmission a day')} <b id="lab-beta-val">${Math.round(p.beta * 100)} %</b>
+            <input id="lab-beta" type="range" min="5" max="60" step="1" value="${Math.round(p.beta * 100)}"></label>
+          <label class="lab-param">${L('Дней болезни', 'Days infected')} <b id="lab-days-val">${p.days}</b>
+            <input id="lab-days" type="range" min="1" max="10" step="1" value="${p.days}"></label>
+          <label class="lab-param">${L('Дистанцирование', 'Distancing')} <b id="lab-dist-val">${p.dist} %</b>
+            <input id="lab-dist" type="range" min="0" max="90" step="10" value="${p.dist}"></label>`;
+        popover.classList.add('open');
+        popover.setAttribute('aria-hidden', 'false');
+      }
+      popover.addEventListener('input', (e) => {
+        const p = labRuntime.params;
+        if (e.target.id === 'lab-beta') { p.beta = parseInt(e.target.value, 10) / 100; document.getElementById('lab-beta-val').textContent = `${e.target.value} %`; }
+        if (e.target.id === 'lab-days') { p.days = parseInt(e.target.value, 10); document.getElementById('lab-days-val').textContent = e.target.value; }
+        if (e.target.id === 'lab-dist') { p.dist = parseInt(e.target.value, 10); document.getElementById('lab-dist-val').textContent = `${e.target.value} %`; }
+      });
+
+      labDock.addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b || !labRuntime.open) return;
+        const sc = labRuntime.sc;
+        if (b.id === 'lab-exit') { exitLab(); return; }
+        if (b.id === 'lab-menu') { openMenu('labs'); return; }
+        if (labRuntime.labId === 'colonies') { bioDockClick(b); return; }
+        if (b.id === 'lab-skip-day') { if (!labRuntime.advancing) labAdvanceTurn(); return; }
+        if (b.id === 'lab-run') { labRun(); return; }
+        if (b.id === 'lab-scatter') { labScatter(); return; }
+        if (b.id === 'lab-settings') { openLabSettings(); return; }
+        if (b.id === 'lab-reset') { closeMenu(); labReset(sc); labRuntime.running = true; labSetPhase('sandbox'); return; }
+        if (b.id === 'lab-distancing') {
+          if (labRuntime.distLeft > 0) labRuntime.distOn = !labRuntime.distOn;
+          renderLabDock();
+          return;
+        }
+        if (b.classList.contains('lab-level')) {
+          if (labRuntime.running || labRuntime.day > 0) return;
+          labRuntime.level = parseInt(b.dataset.level, 10);
+          renderLabDock();
+          return;
+        }
+        if (b.dataset.tool) {
+          // Picking a tool is a deliberate action: it closes an open Lab menu, so the next field press acts (OWNER GRN-IN-71)
+          if (state.openMenu) closeMenu();
+          labRuntime.tool = b.dataset.tool;
+          renderLabDock();
+        }
+      });
+
+      labCard.addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        const sc = labRuntime.sc;
+        if (b.id === 'bio-start') { labSetPhase('bio'); return; }
+        if (b.id === 'bio-again') { bioBuildWorld(bio.model); bio.paused = false; bio.winner = 0; labSetPhase('bio'); return; }
+        if (b.id === 'bio-models') { openMenu('labs'); return; }
+        if (b.id === 'lab-start') labSetPhase('bet');
+        else if (b.classList.contains('lab-bet-option')) { labRuntime.bet = parseInt(b.dataset.i, 10); labStartPlay(); }
+        else if (b.id === 'lab-debrief') labSetPhase('debrief');
+        else if (b.id === 'lab-replay') { labReset(sc); labStartPlay(); }
+        else if (b.id === 'lab-next') {
+          const next = OUTBREAK_SCENARIOS[OUTBREAK_SCENARIOS.indexOf(sc) + 1];
+          if (next) openScenario(next.id); else openLabSandbox();
+        }
+      });
+
+      btnLabs.addEventListener('click', () => openMenu('labs'));
+      document.getElementById('btn-clear').addEventListener('click', () => {
+        closeMenu();
+        if (gameRuntime.blitzActive) stopBlitz(false);
+        state.presetId = 'clear';
+        applyPreset('clear');
+      });
+
+      // ------------------------------------------------------------
+      // COLONIES LAB: biology rules on the LAB engine (OWNER GRN-IN-52; GRN-REQ-50 to GRN-REQ-53; system.cue GRN-ADR-10)
+      // Rock-paper-scissors strains and Eden growth run in BIO_SIM_FS on the GRID textures; DLA walkers run on the CPU.
+      // ------------------------------------------------------------
+      const BIO = { E: 0, C: 1, S: 2, R: 3, X: 5 };
+      // Kerr et al. 2002 death rates per step; colicin adds tox times the share of killer neighbours to S (trace.json grn_bio_tuning)
+      const BIO_RPS = { dC: 1 / 3, dS: 0.25, dR: 0.30, tox: 1.5 };
+      const BIO_SIM_FS = `#version 300 es
+        precision highp float;
+        precision highp int;
+        precision highp usampler2D;
+        uniform usampler2D u_state;
+        uniform usampler2D u_odo;
+        uniform int u_gridSize;
+        uniform uint u_seed;
+        uniform int u_kind;
+        uniform int u_mixed;
+        uniform ivec4 u_region;
+        uniform vec4 u_death;
+        uniform float u_grow;
+        layout(location = 0) out uvec4 outColor;
+        layout(location = 1) out uvec4 outOdo;
+        uint getV(ivec2 p) {
+          if (p.x < 0 || p.y < 0 || p.x >= u_gridSize || p.y >= u_gridSize) return 5u;
+          return texelFetch(u_state, p, 0).r & 15u;
+        }
+        uint hash(ivec2 p, uint s) {
+          uint h = uint(p.x) * 374761393u + uint(p.y) * 668265263u + s * 1442695041u;
+          h = (h ^ (h >> 13u)) * 1274126177u;
+          return h ^ (h >> 16u);
+        }
+        float rnd(ivec2 p, uint s) { return float(hash(p, s) >> 8u) / 16777216.0; }
+        // The 8 neighbours by index 0 to 7, without a constant array (WebKit compiles this form on every GPU)
+        ivec2 n8(int k) {
+          if (k < 3) return ivec2(k - 1, -1);
+          if (k == 3) return ivec2(-1, 0);
+          if (k == 4) return ivec2(1, 0);
+          return ivec2(k - 6, 1);
+        }
+        void main() {
+          ivec2 p = ivec2(gl_FragCoord.xy);
+          uint v = getV(p);
+          uint nv = v;
+          if (v == 5u) {
+            nv = 5u;
+          } else if (u_kind == 0) {
+            if (v == 0u) {
+              // An empty spot takes the strain of one random neighbour (plate) or of one random spot of the whole dish (flask)
+              ivec2 q = p + n8(int(hash(p, u_seed + 11u) % 8u));
+              if (u_mixed == 1) q = u_region.xy + ivec2(int(hash(p, u_seed + 13u) % uint(u_region.z)), int(hash(p, u_seed + 17u) % uint(u_region.w)));
+              uint n = getV(q);
+              if (n >= 1u && n <= 3u) nv = n;
+            } else {
+              float d = v == 1u ? u_death.x : (v == 3u ? u_death.z : u_death.y);
+              if (v == 2u) {
+                float c = 0.0;
+                for (int i = 0; i < 8; i++) c += getV(p + n8(i)) == 1u ? 1.0 : 0.0;
+                d += u_death.w * c / 8.0;
+              }
+              if (rnd(p, u_seed) < d) nv = 0u;
+            }
+          } else {
+            // Eden growth: an empty spot next to the colony joins it with probability u_grow; 1 is the rim, 2 the inside
+            bool touches = false;
+            bool rimOpen = false;
+            for (int i = 0; i < 8; i++) {
+              uint n = getV(p + n8(i));
+              if (n == 1u || n == 2u) touches = true;
+              if (n == 0u && (i == 1 || i == 3 || i == 4 || i == 6)) rimOpen = true;
+            }
+            if (v == 0u) { if (touches && rnd(p, u_seed) < u_grow) nv = 1u; }
+            else if (v == 1u && !rimOpen) nv = 2u;
+          }
+          outColor = uvec4(nv, 0u, 0u, 1u);
+          outOdo = uvec4(texelFetch(u_odo, p, 0).r, 0u, 0u, 1u);
+        }
+      `;
+      const bioSimProg = createProgram(QUAD_VS, BIO_SIM_FS);
+      // Empty spot, killer C, sensitive S, resistant R (or colony rim and inside), unused, outside the dish
+      const BIO_COLORS = {
+        rps: ['#161b22', '#ff5b4f', '#4aa3ff', '#f2b441', '#161b22', '#0d1117'],
+        grow: ['#161b22', '#c9f27b', '#5fae5b', '#5fae5b', '#161b22', '#0d1117']
+      };
+      const bioColRgb = {
+        rps: new Float32Array([].concat(...BIO_COLORS.rps.map(hexToRgb01))),
+        grow: new Float32Array([].concat(...BIO_COLORS.grow.map(hexToRgb01)))
+      };
+      const BIO_SOURCES = {
+        kerr: { title: 'Kerr, Riley, Feldman, Bohannan. Local dispersal promotes biodiversity in a real-life game of rock-paper-scissors. Nature 418, 171-174 (2002)', url: 'https://doi.org/10.1038/nature00823' },
+        eden: { title: 'Eden growth model. Wikipedia', url: 'https://en.wikipedia.org/wiki/Eden_growth_model' },
+        dla: { title: 'Witten, Sander. Diffusion-limited aggregation, a kinetic critical phenomenon. Phys. Rev. Lett. 47, 1400 (1981)', url: 'https://doi.org/10.1103/PhysRevLett.47.1400' },
+        bacillus: { title: 'Fujikawa, Matsushita. Fractal growth of Bacillus subtilis on agar plates. J. Phys. Soc. Jpn. 58, 3875 (1989)', url: 'https://doi.org/10.1143/JPSJ.58.3875' }
+      };
+      // The MODELS of the Colonies LAB; w and h are the dish in CELLS, rate the steps a second
+      const BIO_MODELS = [
+        { id: 'rps-plate', kind: 'rps', mixed: false, w: 256, h: 256, seed: 21, rate: 6, src: 'kerr',
+          name: T('Камень-ножницы-бумага: чашка', 'Rock-paper-scissors: plate'),
+          short: T('Три штамма E. coli соседствуют на агаре', 'Three E. coli strains side by side on agar'),
+          brief: T('Три штамма кишечной палочки играют в камень-ножницы-бумагу. Красный выделяет яд колицин и убивает синего. Синий растёт быстрее жёлтого. Жёлтый устойчив к яду и обгоняет красного. На чашке каждый растёт только рядом с собой.',
+            'Three E. coli strains play rock-paper-scissors. Red makes the toxin colicin and kills blue. Blue grows faster than yellow. Yellow resists the toxin and outgrows red. On a plate each strain grows only next to itself.'),
+          howto: T('Смотрите, как пятна гоняются друг за другом. Нажмите на чашку, чтобы посеять выбранный штамм. Затем откройте «Колбу» и сравните.',
+            'Watch the patches chase each other. Tap the dish to seed the chosen strain. Then open Flask and compare.'),
+          lesson: T('На чашке все три штамма живут долго: каждый прячется от врага в своих пятнах. Так и в опыте Керра 2002 года.',
+            'On a plate all three strains last: each hides from its enemy in its own patches. So it was in the 2002 experiment of Kerr and colleagues.') },
+        { id: 'rps-flask', kind: 'rps', mixed: true, w: 256, h: 256, seed: 21, rate: 6, src: 'kerr',
+          name: T('Камень-ножницы-бумага: колба', 'Rock-paper-scissors: flask'),
+          short: T('Те же штаммы в перемешанной колбе', 'The same strains in a shaken flask'),
+          brief: T('Те же три штамма, но колбу всё время встряхивают: потомок попадает в любое место. Убежать от врага негде.',
+            'The same three strains, but the flask is shaken all the time: offspring land anywhere. There is nowhere to hide from an enemy.'),
+          howto: T('Следите за долями в верхней строке. Через несколько сотен шагов останется один цвет.',
+            'Watch the shares in the top bar. After a few hundred steps one colour is left.'),
+          lesson: T('В колбе разнообразие гибнет: красный убивает синих, затем жёлтый вытесняет красного. Перемешивание губит то, что сохраняет соседство.',
+            'In the flask diversity dies: red kills blue, then yellow pushes red out. Mixing destroys what local neighbourhoods keep.') },
+        { id: 'eden', kind: 'eden', w: 256, h: 256, seed: 5, rate: 30, grow: 0.25, src: 'eden',
+          name: T('Колония Идена', 'Eden colony'),
+          short: T('Клетки делятся на краю колонии', 'Cells divide at the colony edge'),
+          brief: T('Колония растёт делением на краю: свободное место рядом с колонией занимает новая клетка. Еды вдоволь.',
+            'The colony grows by division at its edge: a free spot next to the colony gets a new cell. Food is plentiful.'),
+          howto: T('Светлая кайма — край, где идёт рост. Нажмите на чашку, чтобы посадить ещё одну клетку.',
+            'The light rim is the edge where growth happens. Tap the dish to plant one more cell.'),
+          lesson: T('Колония почти круглая и сплошная, но край у неё шероховатый. Так растут бактерии на богатом агаре.',
+            'The colony is nearly round and solid, but its edge is rough. Bacteria grow this way on rich agar.') },
+        { id: 'dla', kind: 'dla', w: 192, h: 192, seed: 9, rate: 60000, src: 'dla',
+          name: T('Ветвистая колония (DLA)', 'Branching colony (DLA)'),
+          short: T('Еда приходит издалека и прилипает к кончикам', 'Food diffuses in and sticks to the tips'),
+          brief: T('На бедном агаре еда приходит медленно, случайными блужданиями. Частица прилипает к колонии там, где первой её коснётся.',
+            'On poor agar food arrives slowly, by random walks. A particle sticks to the colony where it first touches it.'),
+          howto: T('Смотрите, как растут ветви. Нажмите на чашку, чтобы посадить второе зерно колонии.',
+            'Watch the branches grow. Tap the dish to plant a second seed of the colony.'),
+          lesson: T('Кончики ветвей ловят еду раньше впадин, поэтому колония ветвится. Так растёт Bacillus subtilis на бедном агаре.',
+            'Branch tips catch food before the gaps do, so the colony branches. Bacillus subtilis grows this way on poor agar.') }
+      ];
+      localize(BIO_MODELS);
+      const BIO_TIP = {
+        seed: [T('Посеять: нажмите на чашку.', 'Seed: tap the dish.'), 'GRN-AC-51'],
+        reset: [T('Начать заново с начального посева.', 'Start again from the first seeding.'), 'GRN-AC-50'],
+        clear: [T('Очистить чашку: посейте сами нажатием.', 'Empty the dish: seed it yourself with a tap.'), 'GRN-AC-50'],
+        pause: [T('Остановить или продолжить рост.', 'Stop or continue the growth.'), 'GRN-AC-50'],
+        menu: [T('Выбрать другую модель или лабораторию.', 'Choose another model or Lab.'), 'GRN-AC-50']
+      };
+      localize(BIO_TIP);
+      const bio = { model: null, step: 0, acc: 0, lastTs: 0, paused: false, strain: BIO.C, counts: [0, 0, 0, 0], dla: null, briefed: false, hist: [], multi: false };
+
+      function bioRegionArray(m) {
+        const G = GRID_SIZE;
+        const w = Math.min(m.w, G), h = Math.min(m.h, G);
+        const x0 = (G - w) >> 1, y0 = (G - h) >> 1;
+        return { G, x0, y0, w, h, arr: new Uint32Array(G * G).fill(BIO.X) };
+      }
+      // A small seeded generator for the first seeding, so a MODEL starts the same way every time
+      function bioRng(seed) {
+        let s = seed >>> 0;
+        return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+      }
+      function bioBuildWorld(m) {
+        const { G, x0, y0, w, h, arr } = bioRegionArray(m);
+        const rand = bioRng(m.seed);
+        // Strains start in 16 by 16 patches with half the spots empty, as streaks of a mixed culture on a dish
+        const bw = Math.ceil(w / 16);
+        const patch = Array.from({ length: bw * Math.ceil(h / 16) }, () => 1 + Math.floor(rand() * 3));
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            arr[(y0 + y) * G + x0 + x] = m.kind === 'rps' ? (rand() < 0.5 ? BIO.E : patch[(y >> 4) * bw + (x >> 4)]) : BIO.E;
+          }
+        }
+        const cx = x0 + (w >> 1), cy = y0 + (h >> 1);
+        if (m.kind !== 'rps') arr[cy * G + cx] = 2;
+        labRuntime.region = { x0, y0, w, h };
+        uploadGrid(arr);
+        clearOdometer();
+        bio.dla = m.kind === 'dla' ? { grid: new Uint8Array(w * h), w, h, x0, y0, rMax: 1, cx: w >> 1, cy: h >> 1, n: 1, walker: null, rand: bioRng(m.seed + 1), recent: [] } : null;
+        if (bio.dla) bio.dla.grid[bio.dla.cy * w + bio.dla.cx] = 1;
+        bio.step = 0;
+        bio.acc = 0;
+        bio.lastTs = 0;
+        bio.cpu = null;
+        bio.winner = 0;
+        bio.hist = [];
+        bio.multi = false;
+        bioMeasure();
+      }
+
+      // CPU replica of BIO_SIM_FS, used with the CPU engine (GPU self-test failed, or ?cpu)
+      function bioGpu() { return !!bioSimProg && !labCpu(); }
+      function bioStepCpu() {
+        const m = bio.model;
+        const r = labRuntime.region;
+        const W = r.w, H = r.h;
+        if (!bio.cpu) {
+          const buf = labReadRegion(r.x0, r.y0, W, H);
+          bio.cpu = Uint8Array.from(buf, (v) => v & 15);
+          bio.cpuRand = bioRng(m.seed + 7 + bio.step);
+        }
+        const g = bio.cpu, rnd = bio.cpuRand, next = new Uint8Array(W * H);
+        const get = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? 5 : g[y * W + x]);
+        const NX = [-1, 0, 1, -1, 1, -1, 0, 1], NY = [-1, -1, -1, 0, 0, 1, 1, 1];
+        for (let y = 0; y < H; y++) {
+          for (let x = 0; x < W; x++) {
+            const i = y * W + x, v = g[i];
+            let nv = v;
+            if (v === 5) { next[i] = 5; continue; }
+            if (m.kind === 'rps') {
+              if (v === 0) {
+                let n;
+                if (m.mixed) n = g[Math.floor(rnd() * H) * W + Math.floor(rnd() * W)];
+                else { const k = Math.floor(rnd() * 8); n = get(x + NX[k], y + NY[k]); }
+                if (n >= 1 && n <= 3) nv = n;
+              } else {
+                let d = v === 1 ? BIO_RPS.dC : v === 3 ? BIO_RPS.dR : BIO_RPS.dS;
+                if (v === 2) { let c = 0; for (let k = 0; k < 8; k++) if (get(x + NX[k], y + NY[k]) === 1) c++; d += BIO_RPS.tox * c / 8; }
+                if (rnd() < d) nv = 0;
+              }
+            } else {
+              let touches = false, rimOpen = false;
+              for (let k = 0; k < 8; k++) {
+                const n = get(x + NX[k], y + NY[k]);
+                if (n === 1 || n === 2) touches = true;
+                if (n === 0 && (k === 1 || k === 3 || k === 4 || k === 6)) rimOpen = true;
+              }
+              if (v === 0) { if (touches && rnd() < (m.grow || 0.25)) nv = 1; } else if (v === 1 && !rimOpen) nv = 2;
+            }
+            next[i] = nv;
+          }
+        }
+        bio.cpu = next;
+        writeCells(r.x0, r.y0, W, H, Uint32Array.from(next));
+        bio.step++;
+      }
+
+      function bioStep() {
+        const m = bio.model;
+        const r = labRuntime.region;
+        if (!bioGpu()) { bioStepCpu(); return; }
+        gl.useProgram(bioSimProg);
+        gl.bindVertexArray(vao);
+        gl.viewport(0, 0, GRID_SIZE, GRID_SIZE);
+        gl.uniform1i(gl.getUniformLocation(bioSimProg, 'u_gridSize'), GRID_SIZE);
+        gl.uniform1i(gl.getUniformLocation(bioSimProg, 'u_kind'), m.kind === 'rps' ? 0 : 1);
+        gl.uniform1i(gl.getUniformLocation(bioSimProg, 'u_mixed'), m.mixed ? 1 : 0);
+        gl.uniform4i(gl.getUniformLocation(bioSimProg, 'u_region'), r.x0, r.y0, r.w, r.h);
+        gl.uniform4f(gl.getUniformLocation(bioSimProg, 'u_death'), BIO_RPS.dC, BIO_RPS.dS, BIO_RPS.dR, BIO_RPS.tox);
+        gl.uniform1f(gl.getUniformLocation(bioSimProg, 'u_grow'), m.grow || 0.25);
+        gl.uniform1ui(gl.getUniformLocation(bioSimProg, 'u_seed'), (Math.imul(m.seed, 2654435761) + Math.imul(bio.step, 40503)) >>> 0);
+        const nextIdx = 1 - curIdx;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[nextIdx]);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, odoTextures[curIdx]);
+        gl.uniform1i(gl.getUniformLocation(bioSimProg, 'u_odo'), 1);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+        gl.uniform1i(gl.getUniformLocation(bioSimProg, 'u_state'), 0);
+        if (!(LAB_FAULT && nextIdx === GPU_FAULT_IDX)) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        curIdx = nextIdx;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        bio.step++;
+        labWatchStep(r);
+      }
+
+      // DLA (Witten and Sander 1981): one walker at a time starts on a circle around the colony, walks at random and sticks on first touch
+      function bioDlaWalk(budget) {
+        const d = bio.dla;
+        const W = d.w, H = d.h;
+        const R0 = Math.min(W, H) / 2 - 3;
+        if (d.rMax + 6 >= R0) return 0;
+        let stuck = 0;
+        while (budget > 0) {
+          if (!d.walker) {
+            const a = d.rand() * Math.PI * 2;
+            const r = d.rMax + 5;
+            d.walker = { x: Math.round(d.cx + r * Math.cos(a)), y: Math.round(d.cy + r * Math.sin(a)) };
+          }
+          const w = d.walker;
+          const dx = w.x - d.cx, dy = w.y - d.cy;
+          const dist2 = dx * dx + dy * dy;
+          const kill = d.rMax * 2 + 20;
+          if (dist2 > kill * kill || w.x < 1 || w.y < 1 || w.x >= W - 1 || w.y >= H - 1) { d.walker = null; continue; }
+          // Far from the colony a walker takes long strides, which keeps the walk fair and fast
+          const far = Math.sqrt(dist2) - d.rMax - 3;
+          const stride = far > 4 ? Math.floor(far / 2) : 1;
+          const dir = Math.floor(d.rand() * 4);
+          w.x += dir === 0 ? stride : dir === 1 ? -stride : 0;
+          w.y += dir === 2 ? stride : dir === 3 ? -stride : 0;
+          budget--;
+          if (stride > 1 || w.x < 1 || w.y < 1 || w.x >= W - 1 || w.y >= H - 1) continue;
+          const g = d.grid;
+          const i = w.y * W + w.x;
+          if (g[i - 1] || g[i + 1] || g[i - W] || g[i + W] || g[i - W - 1] || g[i - W + 1] || g[i + W - 1] || g[i + W + 1]) {
+            g[i] = 1;
+            d.n++;
+            stuck++;
+            labCellWrite(d.x0 + w.x, d.y0 + w.y, 1);
+            d.recent.push(i);
+            if (d.recent.length > 120) {
+              const old = d.recent.shift();
+              labCellWrite(d.x0 + (old % W), d.y0 + Math.floor(old / W), 2);
+            }
+            const r = Math.sqrt((w.x - d.cx) * (w.x - d.cx) + (w.y - d.cy) * (w.y - d.cy));
+            if (r > d.rMax) d.rMax = r;
+            d.walker = null;
+            if (d.rMax + 6 >= R0) break;
+          }
+        }
+        return stuck;
+      }
+
+      function bioMeasure() {
+        const r = labRuntime.region;
+        if (!r) return;
+        const buf = !bioGpu() && bio.cpu ? bio.cpu : labReadRegion(r.x0, r.y0, r.w, r.h);
+        const c = [0, 0, 0, 0];
+        for (let i = 0; i < buf.length; i++) { const s = buf[i] & 15; if (s < 4) c[s]++; }
+        bio.counts = c;
+        // The winner stop needs 2 or more strains alive since the last build or Clear (GRN-REQ-51)
+        if ((c[1] > 0) + (c[2] > 0) + (c[3] > 0) > 1) bio.multi = true;
+        // Share history of the 3 strains for the LAB bar chart
+        if (bio.model && bio.model.kind === 'rps') {
+          const n = Math.max(1, r.w * r.h);
+          const last = bio.hist[bio.hist.length - 1];
+          if (!last || last.step !== bio.step) bio.hist.push({ step: bio.step, f: [c[1] / n, c[2] / n, c[3] / n] });
+          if (bio.hist.length > 96) bio.hist.shift();
+        }
+      }
+
+      function bioFrame(now) {
+        const m = bio.model;
+        if (!m || bio.paused || labRuntime.phase !== 'bio') { bio.lastTs = now; return; }
+        const dt = bio.lastTs ? Math.min(0.25, (now - bio.lastTs) / 1000) : 0;
+        bio.lastTs = now;
+        if (m.kind === 'dla') {
+          bioDlaWalk(Math.floor(m.rate * dt));
+          bio.step++;
+        } else {
+          bio.acc += dt * m.rate;
+          let n = Math.min(8, Math.floor(bio.acc));
+          bio.acc -= n;
+          if (n <= 0) return;
+          while (n-- > 0) bioStep();
+        }
+        if (bio.step % 4 === 0) { bioMeasure(); updateBioTop(); bioCheckWinner(); }
+      }
+
+      // When one strain is left the run stops and the card names the winner, so the flask does not churn on as noise
+      function bioCheckWinner() {
+        const m = bio.model;
+        if (!m || m.kind !== 'rps' || labRuntime.phase !== 'bio') return;
+        const alive = [1, 2, 3].filter((k) => bio.counts[k] > 0);
+        // A dish the visitor seeded with 1 strain after Clear is not a result; the stop needs 2 or more strains first
+        if (alive.length > 1) bio.multi = true;
+        if (alive.length !== 1 || !bio.multi) return;
+        bio.winner = alive[0];
+        bio.paused = true;
+        labSetPhase('bio-done');
+      }
+
+      // Test hook helper: advance a MODEL without waiting for frames
+      function bioRun(steps) {
+        const m = bio.model;
+        if (!m) return -1;
+        for (let i = 0; i < steps; i++) {
+          if (m.kind === 'dla') { bioDlaWalk(60000); bio.step++; } else bioStep();
+        }
+        bioMeasure();
+        updateBioTop();
+        bioCheckWinner();
+        return bio.step;
+      }
+
+      function bioPointer(clientX, clientY, kind) {
+        const m = bio.model;
+        if (!m || labRuntime.phase !== 'bio' || kind === 'move') return;
+        const { cx, cy } = screenToGrid(clientX, clientY);
+        if (!labInRegion(cx, cy)) return;
+        const r = labRuntime.region;
+        if (m.kind === 'rps') {
+          // Seed a 5 by 5 patch of the chosen strain
+          for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) if (labInRegion(cx + x, cy + y)) labCellWrite(cx + x, cy + y, bio.strain);
+        } else if (m.kind === 'eden') {
+          labCellWrite(cx, cy, 1);
+        } else {
+          const d = bio.dla;
+          const lx = cx - r.x0, ly = cy - r.y0;
+          d.grid[ly * d.w + lx] = 1;
+          d.n++;
+          labCellWrite(cx, cy, 1);
+          const rr = Math.sqrt((lx - d.cx) * (lx - d.cx) + (ly - d.cy) * (ly - d.cy));
+          if (rr > d.rMax) d.rMax = rr;
+        }
+        bio.cpu = null;
+        bioMeasure();
+        updateBioTop();
+      }
+
+      function openBioModel(id) {
+        const m = BIO_MODELS.find((x) => x.id === id);
+        if (!m) return;
+        enterLab();
+        Object.assign(labRuntime, { labId: 'colonies', sc: m, scenarioId: m.id, running: true, history: [] });
+        bio.model = m;
+        bio.paused = false;
+        bioBuildWorld(m);
+        labFitCamera();
+        labSetPhase('bio-brief');
+      }
+
+      function bioPct(n) {
+        const r = labRuntime.region;
+        return pct(n / Math.max(1, r.w * r.h));
+      }
+
+      function updateBioTop() {
+        const m = bio.model;
+        if (!m) return;
+        const c = bio.counts;
+        document.getElementById('lab-title').textContent = `${L('Колонии', 'Colonies')} · ${m.name}`;
+        document.getElementById('lab-day').textContent = `${L('Шаг', 'Step')} ${bio.step}`;
+        const stat = document.getElementById('lab-stat');
+        const legend = document.getElementById('lab-legend');
+        const dot = (k) => `<span class="bio-dot" style="background:${BIO_COLORS.rps[k]}"></span>`;
+        const names = bioStrainNames();
+        if (m.kind === 'rps') {
+          stat.innerHTML = [1, 2, 3].map((k) => `<span class="bio-share">${dot(k)}${names[k]} ${bioPct(c[k])}</span>`).join('');
+          // Legend: colour, strain and the strain it beats (Kerr et al. 2002)
+          legend.innerHTML = `${dot(1)}${L('Красный травит синего', 'Red poisons Blue')}<span class="hud-sep"></span>` +
+            `${dot(2)}${L('синий обгоняет жёлтого', 'Blue outgrows Yellow')}<span class="hud-sep"></span>` +
+            `${dot(3)}${L('жёлтый не боится яда и обгоняет красного', 'Yellow resists the poison and outgrows Red')}`;
+        } else {
+          stat.textContent = `${L('Клеток', 'Cells')} ${(c[1] + c[2]).toLocaleString(uiLocale())}`;
+        }
+        legend.hidden = m.kind !== 'rps';
+        labChart.hidden = m.kind !== 'rps';
+        const ctx = labChart.getContext('2d');
+        const W = labChart.width, H = labChart.height;
+        ctx.clearRect(0, 0, W, H);
+        if (m.kind !== 'rps' || bio.hist.length < 2) return;
+        // Shares of the 3 strains over the last 96 measures, one line per strain
+        for (let k = 0; k < 3; k++) {
+          ctx.strokeStyle = BIO_COLORS.rps[k + 1];
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          bio.hist.forEach((h, i) => {
+            const x = (i / (bio.hist.length - 1)) * (W - 2) + 1;
+            const y = H - 1 - h.f[k] * (H - 2);
+            if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+          });
+          ctx.stroke();
+        }
+      }
+
+      function bioStrainNames() {
+        return { 1: L('Красный', 'Red'), 2: L('Синий', 'Blue'), 3: L('Жёлтый', 'Yellow') };
+      }
+
+      function renderBioCard() {
+        const m = bio.model;
+        const show = labRuntime.open && m && (labRuntime.phase === 'bio-brief' || labRuntime.phase === 'bio-done');
+        labCard.classList.toggle('open', !!show);
+        labCard.setAttribute('aria-hidden', show ? 'false' : 'true');
+        if (!show) return;
+        if (labRuntime.phase === 'bio-done') {
+          const names = { 1: L('красный', 'red'), 2: L('синий', 'blue'), 3: L('жёлтый', 'yellow') }; // lower case inside the sentence
+          labCard.innerHTML = `<div class="lab-card-kicker">${L('Колонии', 'Colonies')} · ${L('Итог', 'Result')}</div><div class="lab-card-title">${esc(m.name)}</div>` +
+            `<div class="lab-card-body"><p>${L('Остался один штамм', 'One strain is left')}: <b>${names[bio.winner]}</b>, ${L('шаг', 'step')} ${bio.step}.</p><p>${esc(m.lesson)}</p></div>` +
+            `<div class="lab-card-actions"><button id="bio-again" class="lab-btn primary" type="button">${L('Ещё раз', 'Again')}</button>` +
+            `<button id="bio-models" class="lab-btn" type="button">${L('Модели', 'Models')}</button></div>`;
+          return;
+        }
+        const s = BIO_SOURCES[m.src];
+        const extra = m.kind === 'dla' ? BIO_SOURCES.bacillus : null;
+        const link = (x) => `<a class="lab-source" href="${x.url}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`;
+        const body = `<p>${esc(m.brief)}</p><p class="lab-howto">${esc(m.howto)}</p>` +
+          `<p><b>${L('Что вы увидите', 'What you will see')}.</b> ${esc(m.lesson)}</p>` +
+          `<p>${link(s)}${extra ? '<br>' + link(extra) : ''}</p>`;
+        labCard.innerHTML = `<div class="lab-card-kicker">${L('Колонии', 'Colonies')}</div><div class="lab-card-title">${esc(m.name)}</div>` +
+          `<div class="lab-card-body">${body}</div><div class="lab-card-actions"><button id="bio-start" class="lab-btn primary" type="button">${L('Смотреть', 'Watch')}</button></div>`;
+      }
+
+      function renderBioDock() {
+        const m = bio.model;
+        let html = '';
+        if (labRuntime.phase === 'bio') {
+          if (m.kind === 'rps') {
+            [[BIO.C, L('Красный', 'Red')], [BIO.S, L('Синий', 'Blue')], [BIO.R, L('Жёлтый', 'Yellow')]].forEach(([s, label]) => {
+              html += labBtn(`bio-strain-${s}`, `lab-tool${bio.strain === s ? ' selected' : ''}`,
+                `<span class="bio-dot" style="background:${BIO_COLORS.rps[s]}"></span><span class="btn-label-hide-xs">${label}</span>`, BIO_TIP.seed, ` data-strain="${s}"`);
+            });
+          }
+          html += labBtn('bio-pause', bio.paused ? 'active' : '', bio.paused ? L('Дальше', 'Resume') : L('Стоп', 'Stop'), BIO_TIP.pause);
+          html += labBtn('bio-reset', '', L('Заново', 'Reset'), BIO_TIP.reset);
+          html += labBtn('bio-clear', '', L('Очистить', 'Clear'), BIO_TIP.clear);
+        }
+        html += labBtn('lab-menu', '', `${ICON.menu}<span class="btn-label-hide-xs">${L('Модели', 'Models')}</span>`, BIO_TIP.menu, ' data-menu="labs"');
+        html += labBtn('lab-exit', 'lab-exit', `${ICON.exit}<span class="btn-label-hide-xs">${L('Выйти', 'Exit')}</span>`, LAB_TIP.exit);
+        labDock.innerHTML = html;
+      }
+
+      // Dock buttons of the Colonies LAB; true when the press was one of them
+      function bioDockClick(b) {
+        if (b.dataset.strain) {
+          if (state.openMenu) closeMenu();
+          bio.strain = parseInt(b.dataset.strain, 10);
+          renderBioDock();
+          return true;
+        }
+        if (b.id === 'bio-pause') { bio.paused = !bio.paused; bio.lastTs = 0; renderBioDock(); return true; }
+        if (b.id === 'bio-reset') { closeMenu(); bioBuildWorld(bio.model); updateBioTop(); return true; }
+        if (b.id === 'bio-clear') { closeMenu(); bioClear(); return true; }
+        return false;
+      }
+
+      // An empty dish: every spot of the region empty; DLA restarts with no colony until a tap plants a seed
+      function bioClear() {
+        const r = labRuntime.region;
+        writeCells(r.x0, r.y0, r.w, r.h, new Uint32Array(r.w * r.h));
+        if (bio.dla) { bio.dla.grid.fill(0); bio.dla.n = 0; bio.dla.rMax = 1; bio.dla.walker = null; bio.dla.recent = []; }
+        bio.cpu = null;
+        bio.step = 0;
+        bio.winner = 0;
+        bio.hist = [];
+        bio.multi = false;
+        bioMeasure();
+        updateBioTop();
+      }
+
+      function bioStateForTest() {
+        return { gpu: bioGpu(), model: bio.model ? bio.model.id : null, step: bio.step, paused: bio.paused, strain: bio.strain, counts: bio.counts.slice(),
+          region: labRuntime.region, phase: labRuntime.phase, dla: bio.dla ? { n: bio.dla.n, rMax: bio.dla.rMax } : null };
+      }
+
+      function labStateForTest() {
+        const r = labRuntime;
+        return {
+          open: r.open, labId: r.labId, scenarioId: r.scenarioId, phase: r.phase, running: r.running, day: r.day,
+          region: r.region, tool: r.tool, dayClock: r.dayClock || 0, clockStarted: !!r.clockStarted, front: labFrontOn(), labCpu: labCpu(), dosesToday: r.dosesToday, dosesLeft: r.dosesLeft, level: r.level,
+          distOn: r.distOn, distLeft: r.distLeft, distUsed: r.distUsed, distStart: r.distStart, counts: r.counts,
+          households: r.households, infections: r.infections, escaped: r.escaped, bet: r.bet, result: r.result,
+          historyLength: r.history.length, params: r.params, beta: r.sc ? labBeta() : null
+        };
+      }
+
+      // ------------------------------------------------------------
       // Main Render Loop
       // ------------------------------------------------------------
       function render(now) {
         resizeCanvas();
         state.frameCount++;
+
+        // An open LAB runs its MODEL instead of the sandpile; the SANDBOX field waits in the LAB snapshot (GRN-REQ-40)
+        if (labRuntime.open) {
+          labFrame(now);
+          drawLab(now * 0.001);
+          requestAnimationFrame(render);
+          return;
+        }
 
         // Continuous pour on long-press using configured holdDropAmount
         if (state.pouring && state.holdDropAmount > 0 && !wasPinchGesture && !gameRuntime.blitzActive) {
@@ -4000,7 +6038,8 @@
         }
 
         // The simulation always runs: no pause control (OWNER GRN-IN-28, GRN-IN-29)
-        runSimSteps(state.stepsPerFrame, 12);
+        // Bigger GRIDS take fewer steps a frame, so one frame costs at most 4 times the 512 GRID (GRN-REQ-49); the CPU engine has 12 ms
+        runSimSteps(GRID_SIZE >= 2048 ? 12 : GRID_SIZE >= 1024 ? 24 : state.stepsPerFrame, 12);
         cpuFlush();
         if (state.frameCount % 3 === 0) {
           sampleAvalancheActivity();
@@ -4031,8 +6070,11 @@
         gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
         gl.uniform1i(gl.getUniformLocation(dispProg, 'u_state'), 0);
         gl.uniform1i(gl.getUniformLocation(dispProg, 'u_gridSize'), GRID_SIZE);
+        const actD = gridActive();
+        gl.uniform4f(gl.getUniformLocation(dispProg, 'u_act'), actD.x0 / GRID_SIZE, actD.y0 / GRID_SIZE, actD.x1 / GRID_SIZE, actD.y1 / GRID_SIZE);
         gl.uniform1i(gl.getUniformLocation(dispProg, 'u_rule'), state.ruleId);
         gl.uniform1i(gl.getUniformLocation(dispProg, 'u_palette'), state.paletteId);
+        gl.uniform1ui(gl.getUniformLocation(dispProg, 'u_threshold'), ruleThreshold(state.ruleId));
         gl.uniform2f(gl.getUniformLocation(dispProg, 'u_resolution'), canvas.width, canvas.height);
         gl.uniform2f(gl.getUniformLocation(dispProg, 'u_cam'), state.camX, state.camY);
         gl.uniform1f(gl.getUniformLocation(dispProg, 'u_zoom'), state.zoom);
@@ -4051,14 +6093,15 @@
       // Any difference, GL error or missing program switches the field to the CPU engine (OWNER GRN-IN-80, GRN-IN-83).
       function gpuSelfTest() {
         if (!simProg || !dispProg || !reduceProg) return 'program link failed';
-        const N = GRID_SIZE, savedRule = state.ruleId, R = 24, c = 12;
+        // The pattern lies in the active field, which the portrait field starts at column 256 (GRN-REQ-49)
+        const N = GRID_SIZE, savedRule = state.ruleId, R = 24, act = gridActive(), ox = act.x0, oy = act.y0, c = 12;
         const pattern = new Uint32Array(N * N);
-        pattern[c * N + c] = 23;
-        pattern[c * N + c + 1] = 7;
-        pattern[(c + 1) * N + c] = 5;
-        pattern[(c - 2) * N + c - 1] = 3;
+        pattern[(oy + c) * N + ox + c] = 23;
+        pattern[(oy + c) * N + ox + c + 1] = 7;
+        pattern[(oy + c + 1) * N + ox + c] = 5;
+        pattern[(oy + c - 2) * N + ox + c - 1] = 3;
         // A large pile, as in the 262 144 preset: its neighbours get 65 536 GRAINS after one step (GRN-IN-100)
-        pattern[(c + 6) * N + c + 6] = 262144;
+        pattern[(oy + c + 6) * N + ox + c + 6] = 262144;
         let fail = '';
         cpu = createCpuEngine();
         const ref = cpu;
@@ -4075,10 +6118,10 @@
             for (let step = 1; step <= 2 && !fail; step++) {
               cpu = null;
               runSimSteps(1);
-              const gpuCells = readCells(0, 0, R, R);
+              const gpuCells = readCells(ox, oy, R, R);
               cpu = ref;
               runSimSteps(1);
-              const cpuCells = readCells(0, 0, R, R);
+              const cpuCells = readCells(ox, oy, R, R);
               for (let i = 0; i < gpuCells.length; i++) {
                 if (gpuCells[i] !== cpuCells[i]) { fail = `rule ${r} step ${step} texture ${step % 2}: cell ${i % R},${Math.floor(i / R)} GPU ${gpuCells[i]} CPU ${cpuCells[i]}`; break; }
               }
@@ -4105,6 +6148,8 @@
       const selfTestFail = gpuSelfTest();
       if (GPU_FAULT !== null) gpuFaultOn = true;
       if (selfTestFail || FORCE_CPU) cpu = createCpuEngine();
+      // A LAB program that does not link also selects the CPU engine, which the LABS share (GRN-T-56)
+      if (!cpu && (!epiSimProg || !epiReduceProg || !bioSimProg)) cpu = createCpuEngine();
       if (DIAG) {
         const dbg = gl.getExtension('WEBGL_debug_renderer_info');
         diag('renderer: ' + (dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)));
@@ -4125,13 +6170,18 @@
       updateSoundButton();
       updateGameHUD();
       applyPreset('clear');
+      if (gridOption.w !== gridOption.h) state.zoom = defaultZoom();
       requestAnimationFrame(render);
 
       // ------------------------------------------------------------
       // Hint balloons: one text per control replaces the native title and names its acceptance criteria (OWNER GRN-IN-24, GRN-IN-26)
       // ------------------------------------------------------------
       const TIPS = {
-        '#grain-count': [T('Сколько зёрен сейчас на поле и текущий масштаб.', 'Grains now on the field and the current zoom.'), 'GRN-AC-16'],
+        '#grain-count': [T('Сколько зёрен сейчас на всём поле. Точка мигает, пока идёт лавина.', 'Grains now on the whole field. The dot pulses while an avalanche runs.'), 'GRN-AC-16'],
+        '#grid-size-row': [T('Размер поля в клетках; 512×1024 — вертикальное поле для телефона. Смена размера заново кладёт текущий узор. На телефоне до 1024.', 'Field size in cells; 512×1024 is a portrait field for phones. A new size lays the current pattern again. Phones go up to 1024.'), 'GRN-AC-49'],
+        '#occupied-pct': [T('Доля клеток поля, где есть хотя бы одно зерно.', 'Share of the field cells that hold at least one grain.'), 'GRN-AC-48'],
+        '#zoom-readout': [T('Текущий масштаб: 1× — всё поле на экране.', 'Current zoom: 1× shows the whole field.'), 'GRN-AC-16'],
+        '#cell-inspector': [T('Клетка под указателем: сколько в ней зёрен и название её цвета в текущей палитре (например, Бездна — пустая клетка Неона). Чем больше зёрен, тем светлее цвет.', 'The cell under the pointer: its grains and the name of its colour in the current palette (for example, Void is an empty Neon cell). More grains, lighter colour.'), 'GRN-AC-26'],
         '#reset-view-btn': [T('Обзор: показать всё поле по центру.', 'Overview: show the whole field, centred.'), 'GRN-AC-18'],
         '#drops-hud-pill': [T('Сколько раз вы бросали зёрна: тапом, ведением и удержанием.', 'How many times you dropped grains: by tap, drag and hold.'), 'GRN-AC-15'],
         '#reset-drops-btn': [T('Обнулить счётчик бросков.', 'Reset the drop counter to zero.'), 'GRN-AC-15'],
@@ -4142,21 +6192,37 @@
         '#recenter-btn': [T('Вернуть всё поле в центр (клавиши 0 или Home).', 'Bring the whole field back to the centre (0 or Home key).'), 'GRN-AC-18'],
         '#lang-toggle-btn': [T('Переключить язык интерфейса.', 'Switch the interface language.'), 'GRN-AC-06'],
         '#sound-toggle-btn': [T('Звук зёрен и лавин: вкл или выкл.', 'Sound of grains and avalanches: on or off.'), 'GRN-AC-24'],
-        '#btn-rule': [T('Правило обрушения клетки: BTW 4 отдаёт по зерну 4 соседям, Гекс — 6, Манна — 2 случайным, Молния — вниз и вправо.', 'How a full cell topples: BTW 4 gives a grain to each of 4 neighbours, Hex to 6, Manna to 2 random ones, Lightning down and right.'), 'GRN-AC-09'],
+        '#btn-rule': [T('Правило обрушения клетки: BTW 4 отдаёт по зерну 4 соседям, Гекс — 6, Манна — 2 или 3 случайным (разброс), Молния — двум соседям в выбранную сторону.', 'How a full cell topples: BTW 4 gives a grain to each of 4 neighbours, Hex to 6, Manna to 2 or 3 random ones (spread), Lightning to 2 neighbours the chosen way.'), 'GRN-AC-09, GRN-AC-29, GRN-AC-30'],
         '#btn-material': [T('Палитра: 5 цветовых схем, клавиша C — следующая. Чем светлее клетка, тем больше в ней зёрен.', 'Palette: 5 colour schemes, the C key picks the next. The lighter a cell, the more grains it holds.'), 'GRN-AC-19'],
-        '#btn-drop': [T('Сколько зёрен падает за тап: 1–128 одним нажатием, точное число до 1 000 000, а также зёрна для ведения и удержания. Клавиша G перебирает 1–128.', 'Grains per tap: 1 to 128 in one click, an exact number up to 1,000,000, and the grains for drag and hold. The G key cycles 1 to 128.'), 'GRN-AC-11, GRN-AC-12, GRN-AC-13, GRN-AC-14'],
-        '#btn-preset': [T('Пресеты: заполнить поле классическим узором или очистить его.', 'Presets: fill the field with a classic pattern or clear it.'), 'GRN-AC-20']
+        '#btn-drop': [T('Сколько зёрен падает за касание: тап от 1 до 65 536, ведение и удержание от 1 до 128. Выбранное число, нажатое ещё раз, выключает это касание. Клавиша G перебирает 1–128.', 'Grains per touch: tap 1 to 65,536, drag and hold 1 to 128. Clicking the selected amount again turns that touch off. The G key cycles 1 to 128.'), 'GRN-AC-11, GRN-AC-12, GRN-AC-13, GRN-AC-14'],
+        '#drop-row-tap': [T('Тап: 1–128 в первом ряду, 256–65 536 во втором. Клавиша G перебирает 1–128.', 'Tap: 1 to 128 in the first row, 256 to 65,536 in the second. The G key cycles 1 to 128.'), 'GRN-AC-11, GRN-AC-12'],
+        '#drop-row-drag': [T('Ведение: зёрна в каждую клетку под указателем, 1–128.', 'Drag: grains into each cell under the pointer, 1 to 128.'), 'GRN-AC-13'],
+        '#drop-row-hold': [T('Удержание: зёрна раз за разом, пока нажатие держится, 1–128.', 'Hold: grains again and again while the press is held, 1 to 128.'), 'GRN-AC-14'],
+        '#btn-preset': [T('Пресеты: известные узоры и случаи из жизни. Каждый пресет сам включает своё правило; пустое поле правило не меняет.', 'Presets: known patterns and real-life cases. Each preset switches to its own rule; the empty field keeps the rule.'), 'GRN-AC-20'],
+        '#btn-clear': [T('Очистить: убрать все зёрна с поля. Правило и размер поля не меняются.', 'Clear: remove every grain from the field. The rule and the field size stay.'), 'GRN-AC-54'],
+        '#btn-labs': [T('Лаборатории: реальные задачи на модели, например как остановить эпидемию.', 'Labs: real-life problems on a model, such as how to stop an outbreak.'), 'GRN-AC-40, GRN-AC-41'],
       };
       localize(TIPS);
-      // Each hint ends with the acceptance criteria of docs/records/acceptance.cue that test the control; re-run on a language switch
+      const TIP_AREAS = {
+        '#grain-count': 'view', '#occupied-pct': 'view', '#grid-size-row': 'presets', '#zoom-readout': 'view', '#cell-inspector': 'view', '#reset-view-btn': 'view', '#zoom-in-btn': 'view', '#zoom-out-btn': 'view',
+        '#mode-toggle-btn': 'view', '#recenter-btn': 'view', '#game-hud-pill': 'game', '#btn-rule': 'rule',
+        '#btn-material': 'palette', '#drops-hud-pill': 'grains', '#reset-drops-btn': 'grains',
+        '#btn-drop': 'grains', '#drop-row-tap': 'grains', '#drop-row-drag': 'grains', '#drop-row-hold': 'grains',
+        '#btn-preset': 'presets', '#lang-toggle-btn': 'settings', '#sound-toggle-btn': 'settings', '#btn-labs': 'labs', '#btn-clear': 'presets'
+      };
+      // Each hint ends with the acceptance criteria of docs/records/acceptance.cue that test the control
       function applyTips(root) {
         Object.entries(TIPS).forEach(([sel, [text, code]]) => {
           const el = root.querySelector(sel);
           if (!el) return;
           el.dataset.tip = text;
           el.dataset.tipCode = code;
+          el.dataset.tipArea = AREAS[TIP_AREAS[sel]];
           el.removeAttribute('title');
         });
+      }
+      function popTitle(area, sub) {
+        return `<div class="pop-title"><b class="area-code">${AREAS[area]}</b>${sub ? ' · ' + sub : ''}</div>`;
       }
       (function initTips() {
         const balloon = document.getElementById('tip-balloon');
@@ -4167,6 +6233,12 @@
         function show(el) {
           clearTimeout(hideTimer);
           balloon.innerHTML = '';
+          if (el.dataset.tipArea) {
+            const areaEl = document.createElement('b');
+            areaEl.className = 'tip-area';
+            areaEl.textContent = el.dataset.tipArea;
+            balloon.append(areaEl, ' · ');
+          }
           balloon.append(el.dataset.tip);
           const codeEl = document.createElement('span');
           codeEl.className = 'tip-code';
@@ -4242,15 +6314,21 @@
             for (let i = 0; i < g.length; i++) sum += g[i];
             return sum;
           },
+          occupied() {
+            const g = readGrid();
+            let n = 0;
+            for (let i = 0; i < g.length; i++) if (g[i]) n++;
+            return n;
+          },
           unstable() {
             const g = readGrid();
-            const th = state.ruleId === 1 ? 6 : (state.ruleId >= 2 ? 2 : 4);
+            const th = ruleThreshold(state.ruleId);
             let n = 0;
             for (let i = 0; i < g.length; i++) if (g[i] >= th) n++;
             return n;
           },
           settle(maxSteps) {
-            const th = state.ruleId === 1 ? 6 : (state.ruleId >= 2 ? 2 : 4);
+            const th = ruleThreshold(state.ruleId);
             for (let done = 0; done < (maxSteps || 20000); done += 200) {
               runSimSteps(200);
               const g = readGrid();
@@ -4262,9 +6340,9 @@
           },
           state() {
             return JSON.parse(JSON.stringify({
-              engine: cpu ? 'CPU' : 'GPU', ruleId: state.ruleId, paletteId: state.paletteId, panMode: state.panMode,
+              engine: cpu ? 'CPU' : 'GPU', ruleId: state.ruleId, directedDir: state.directedDir, mannaSpread: state.mannaSpread, paletteId: state.paletteId, panMode: state.panMode,
               dropAmount: state.dropAmount, dragDropAmount: state.dragDropAmount, holdDropAmount: state.holdDropAmount,
-              zoom: state.zoom, camX: state.camX, camY: state.camY, totalGrains: state.totalGrains, dropStats: state.dropStats,
+              zoom: state.zoom, camX: state.camX, camY: state.camY, totalGrains: state.totalGrains, dropStats: state.dropStats, occupied: state.occupied, occupiedText: document.getElementById('occupied-pct').textContent,
               lang, soundEnabled
             }));
           },
@@ -4282,6 +6360,34 @@
           },
           setBlitzEnd(msFromNow) {
             if (gameRuntime.blitzActive) gameRuntime.blitzEndsAt = performance.now() + msFromNow;
+          },
+          // LAB reads (GRN-AC-40 to GRN-AC-47): coordinates are local to the LAB region; labRun runs days without frames
+          lab() {
+            return JSON.parse(JSON.stringify(labStateForTest()));
+          },
+          labCell(x, y) {
+            const r = labRuntime.region;
+            if (!r) return null;
+            const v = labCellRead(r.x0 + x, r.y0 + y);
+            return { state: v & 15, age: v >>> 8 };
+          },
+          // States of a region rectangle in one read-back (GRN-AC-55)
+          labCells(x, y, w, h) {
+            const r = labRuntime.region;
+            return r ? Array.from(labReadRegion(r.x0 + x, r.y0 + y, w, h), (v) => v & 15) : null;
+          },
+          labCellToClient(x, y) {
+            const r = labRuntime.region;
+            return r ? gridToScreen((r.x0 + x + 0.5) / GRID_SIZE, (r.y0 + y + 0.5) / GRID_SIZE) : null;
+          },
+          labRun(maxDays) {
+            return labRunDays(maxDays || 2000);
+          },
+          labClock(on) { labClockOn = !!on; return labClockOn; },
+          bio() { return bioStateForTest(); },
+          bioRun(steps) { return bioRun(steps || 1); },
+          labProgress() {
+            return JSON.parse(JSON.stringify(labProgress));
           }
         };
       }
