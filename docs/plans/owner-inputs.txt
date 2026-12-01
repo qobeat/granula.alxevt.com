@@ -1,17 +1,18 @@
 # OWNER INPUTS
 LEDGER of the OWNER INPUTS that admit GRN work, quoted verbatim, times UTC. Writer: the PM; append only; an id is never reused.
-A THREAD records each OWNER message it receives under the next free id and tells the other open THREADS.
+The PM of the THREAD that receives an OWNER message records it under the next free id and tells the other open THREADS.
+Deviation from gm INPUT_SOURCE (one FILE per input): one LEDGER holds every OWNER INPUT; the GRN-IN ids keep them apart.
 
-1. FILE METADATA
+SECTION 01: FILE METADATA
 Tag: GRN-OWNER-INPUTS
   file-id: GRN-OWNER-INPUTS
   file-version: 0.0.1
   project-id: GRN
   file-purpose: Preserve each OWNER INPUT that admits GRN work, with its time and source THREAD.
-  file-type: LEDGER
-  normative-sources: project-contract.txt SECTION 02 Authority
+  file-type: INPUT_SOURCE
+  normative-sources: project-model.txt SECTION 05 P1
 
-2. INPUTS
+SECTION 02: INPUTS
 OWNER INPUTS (quoted verbatim; times UTC; source: the granula.alxevt.com project THREAD "Finish granula.alxevt.com website"):
 GRN-IN-01 2026-12-01T00:54:41Z "finish this implementation" (with granula-site-pack.zip).
 GRN-IN-02 2026-12-01T00:55:09Z "use cloud flare admin mcp, same as you deployed gcm".

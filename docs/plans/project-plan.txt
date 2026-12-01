@@ -57,7 +57,7 @@ Tag: GRN-PH-3
 Tag: GRN-PH-4
   name: Release 1.2.0
   sequence: 4
-  purpose: Deliver one singular REQUIREMENT and FIXTURE criterion per control, the control fixes and the audited governance FILES.
+  purpose: Deliver one SINGULAR REQUIREMENT and FIXTURE criterion per control, the control fixes and the audited governance FILES.
   entry-criteria-refs: GRN-M-3
   exit-criteria-refs: GRN-M-4
   task-refs: GRN-T-07; GRN-T-10; GRN-T-11; GRN-T-12; GRN-T-13; GRN-T-14; GRN-T-15; GRN-T-16; GRN-T-17; GRN-T-18

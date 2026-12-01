@@ -23,18 +23,18 @@ and engineering ROLES through agent-core.txt ROLES.
 SECTION 04: RELATION
 project-contract.txt resolves local and external dependencies and the owner of each FILE (project.cue fileBindings).
 product-contract.txt indexes requirements.cue; product-acceptance.txt indexes acceptance.cue and checks.cue.
-system-contract.txt and system-components.txt index system.cue. ARCHITECT controls canonical meaning; DEVELOPER implements; REVIEWER reviews.
+system-contract.txt and system-components.txt index system.cue. ARCHITECT controls CANONICAL meaning; DEVELOPER implements; REVIEWER reviews.
 
 SECTION 05: PROCESS
 | Step | Actor | Event/source | Condition | Action | Outcome/next |
 |---|---|---|---|---|---|
 | P1 | PM | OWNER INPUT | Repository identified | Record the INPUT in owner-inputs.txt; plan TASKS in project-tasks.txt | Resolved sources/P2 |
-| P2 | ARCHITECT | P1 or contract gap | Scope known | Write or revise REQUIREMENT and CRITERION records as PROPOSED | Bounded change surface/P3 |
+| P2 | ARCHITECT | P1 or contract gap | Scope known | Write or revise REQUIREMENT and CRITERION records as PROPOSED | Bounded CHANGE SURFACE/P3 |
 | P3 | ARCHITECT and REVIEWER | P2 | Owners identified | Review meaning; cue vet docs/records against @gm schemas | PASS/P4; FAIL/P2 |
 | P4 | DEVELOPER | P3 | Branch from main | Implement the REQUIREMENTS allocated in system.cue | Commits/P5 |
 | P5 | DEV-LEAD | P4 | Criteria available | Run criteria; record checks.cue and trace.json | PASS/P6; FAIL/P4 |
-| P6 | DEV-LEAD | P5 | Visible PRODUCT CHANGE | Push to branch staging; run GRN-AC-02 at the STAGING HOSTNAME | PASS/P7; FAIL/P4 |
-| P7 | PO | P5 or P6/PULL REQUEST | OWNER approval | Merge into main; this approves the PROPOSED revision | LIFECYCLE_RECORD/P8 |
+| P6 | DEV-LEAD | P5 | Candidate commit | Push it to branch staging; check its staging build; run GRN-AC-02 at the STAGING HOSTNAME | PASS/P7; FAIL/P4 |
+| P7 | PO | P6/PULL REQUEST | OWNER approval | Merge into main; this approves the PROPOSED revision | LIFECYCLE_RECORD/P8 |
 | P8 | DEV-LEAD | P7 | Build stopped | Run GRN-AC-07, GRN-AC-08; record approval and results | Scoped report/P9 |
 | P9 | OWNER, PO | P8 | Release candidate served | OWNER runs GRN-VAL-AC01; PO records it in validations.cue | Release milestone reached |
 
@@ -56,16 +56,16 @@ GRN-RULE-APPROVED: only an OWNER INPUT or a PO merge changes a lifecycle-state t
 SECTION 10: INVARIANTS
 GRN-PINV-01: Every REQUIREMENT has exactly one CRITERION in acceptance.cue and at least one allocation in system.cue.
 GRN-PINV-02: docs/records/ vets with cue against @gm/references/schemas at the GEMS MODEL REFERENCE.
-GRN-PINV-03: Bootstrap links go one way: the ENTRY FILES (project.cue fileBindings CLAUDE-ENTRY, ENTRY, README), then the FILES they
-  name. No other FILE links back to an ENTRY FILE, except registries (project.cue fileBindings, project-contract.txt SECTION 03,
-  lifecycle.cue subjects), a DIRECTIVE that sends a new AGENT to its entry (GRN-ADL-03) and plan LEDGER text (OWNER GRN-IN-23).
+GRN-PINV-03: Bootstrap links go one way: the ENTRY FILES (project.cue fileBindings CLAUDE-ENTRY, ENTRY, README), then the FILES they name.
+  No other FILE links back to an ENTRY FILE, except the registries and GUARDED-AREA lists named below.
+  Exceptions: project.cue fileBindings and dependencies; project-contract.txt SECTIONS 02 to 04; lifecycle.cue subjects; GRN-ADL-03; plan LEDGER text.
 
 SECTION 11: CHECK
 GRN-PMC-01 checks GRN-PINV-01 by comparing the keys of requirements, criteria and allocations; GRN-PMC-02 runs cue vet -c.
 GRN-PMC-03 checks GRN-PINV-03: git grep -nwE 'CLAUDE\.md|AGENTS\.md|README\.md' -- '*.md' docs; every hit is a link of an ENTRY FILE,
   a gm FILE (@gm/, qobeat/gm) or a GRN-PINV-03 exception.
-GRN-PMC-04 run route: a fresh AGENT with only this REPOSITORY and the task "run GRN-AC-02" reads the ENTRY FILES up to How To Run,
-  then acceptance.cue and public/index.html; it opens no ROLE FILE, reads no FILE twice and changes no FILE.
+GRN-PMC-04 run route: a fresh AGENT with only this REPOSITORY and the task "run GRN-AC-02" reads the ENTRY FILES up to How To Run.
+  It then reads acceptance.cue and public/index.html, opens no ROLE FILE, reads no FILE twice and changes no FILE.
 GRN-PMC-05 change route: a fresh AGENT with the task "plan a new GRN TERM, write nothing" reads the ENTRY FILES up to How To Change,
   @gm/AGENTS.md, its ROLE FILES, then terminology.txt; no FILE sends it back to an earlier one.
 Results: trace.json entries naming the check.

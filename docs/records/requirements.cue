@@ -26,7 +26,7 @@ criticalityDomain: #ENUM_DEFINITION & {
 
 need: "GRN-NEED-01": #NEED & {
 	"need-id":               "GRN-NEED-01"
-	revision:                "0.0.1"
+	revision:                "0.0.2"
 	"project-id":            "GRN"
 	"parent-id":             null
 	"root-goal-id":          null
@@ -34,7 +34,7 @@ need: "GRN-NEED-01": #NEED & {
 	"superseded-by":         null
 	"verified-in-baseline":  null
 	"validated-in-baseline": null
-	"lifecycle-state":       "APPROVED"
+	"lifecycle-state":       "PROPOSED"
 	criticality:             "HIGH"
 	"root-type":             "NEED"
 	"scope-type":            "CROSSCUTTING"
@@ -44,25 +44,25 @@ need: "GRN-NEED-01": #NEED & {
 	"root-goal-part":         null
 	"goal-rationale":         "One static page keeps the product cheap to host and fast to load."
 	"component-name":         "granula-site"
-	"lifecycle-record-ref":   "docs/records/lifecycle.cue GRN-LR-02"
+	"lifecycle-record-ref":   "docs/records/lifecycle.cue GRN-LR-08"
 }
 
 objectives: [ID=string]: #OBJECTIVE & {
 	"objective-id":          ID
 	"root-goal-id":          ID
-	revision:                "0.0.1"
+	revision:                "0.0.2"
 	"project-id":            "GRN"
 	"parent-id":             null
 	"tier-level":            1
 	"superseded-by":         null
 	"verified-in-baseline":  null
 	"validated-in-baseline": null
-	"lifecycle-state":       "APPROVED"
+	"lifecycle-state":       "PROPOSED"
 	"root-type":             "OBJECTIVE"
 	"scope-type":            "CROSSCUTTING"
 	"root-goal-part":        null
 	"validation-directive":  VAL
-	"lifecycle-record-ref":  "docs/records/lifecycle.cue GRN-LR-02"
+	"lifecycle-record-ref":  "docs/records/lifecycle.cue GRN-LR-08"
 }
 objectives: "GRN-O1": {
 	criticality:              "HIGH"
@@ -94,19 +94,19 @@ requirements: [ID=string]: #REQUIREMENT & {
 	"root-goal-id":          P
 	"root-goal-part":        strings.SplitN(objectives[P].statement, "Must: ", 2)[1]
 	criticality:             or(criticalityDomain.values)
-	revision:                *"0.0.3" | string
+	revision:                *"0.0.4" | string
 	"project-id":            "GRN"
 	"tier-level":            2
 	"superseded-by":         null
 	"verified-in-baseline":  null
 	"validated-in-baseline": null
-	"lifecycle-state":       *"APPROVED" | "PROPOSED"
+	"lifecycle-state":       *"PROPOSED" | "APPROVED"
 	"req-type":              *"COMPONENT" | "CROSSCUTTING"
 	"root-type":             *"PRODUCT" | "SYSTEM"
 	"component-name":        *"simulator-page" | string
 	iso:                     *"STD-25010" | string
 	"validation-directive":  VAL
-	"lifecycle-record-ref":  *"docs/records/lifecycle.cue GRN-LR-07" | string
+	"lifecycle-record-ref":  *"docs/records/lifecycle.cue GRN-LR-08" | string
 	"verification-directive": *"Run criterion \(strings.Replace(ID, "REQ", "AC", 1)) of docs/records/acceptance.cue in the GRN-SCOPE-ACCEPTANCE environment; record its #CHECK_RESULT with the candidate commit in docs/records/checks.cue." | string
 }
 
@@ -114,7 +114,7 @@ requirements: [ID=string]: #REQUIREMENT & {
 requirements: "GRN-REQ-01": {
 	slug: "sandpile-simulation", "parent-id": "GRN-O1", criticality: "HIGH"
 	statement:                "Type: Function. Gist: simulate. Must: Run the sandpile on a GRID of 512 x 512 CELLS on the GPU with WebGL2 under 4 TOPPLE RULES: BTW 4 (threshold 4, 4 neighbours), hexagonal (threshold 6, 6 neighbours), stochastic Manna (threshold 2) and directed avalanche (threshold 2); a TOPPLE conserves GRAINS away from the GRID edge."
-	"goal-rationale":         "The sandpile is the PRODUCT; conservation makes the fractal exact."
+	"goal-rationale":         "The sandpile is the PRODUCT; conservation keeps every GRAIN, so the fractal is the true one."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness of the simulation."
 }
 requirements: "GRN-REQ-02": {
@@ -161,19 +161,19 @@ requirements: "GRN-REQ-11": {
 }
 requirements: "GRN-REQ-12": {
 	slug: "drop-menu-amount", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: exact amount. Must: The drop menu sets the DROP AMOUNT by 10 chips (1 to 65536), an exact number input clamped to 1 to 1 000 000, and a logarithmic slider (position 500 of 1000 gives 1000)."
+	statement:                "Type: Function. Gist: chosen amount. Must: The drop menu sets the DROP AMOUNT by 10 chips (1 to 65536), a number input (\"Exact amount\") clamped to 1 to 1 000 000, and a logarithmic slider (position 500 of 1000 gives 1000)."
 	"goal-rationale":         "Large single drops grow the classic fractal in one tap."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness and user error protection."
 }
 requirements: "GRN-REQ-13": {
 	slug: "drag-pour", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: drag pours. Must: Dragging across the GRID adds the drag amount (Off, 1, 4, 16, 32, 64 or 128) once per newly entered CELL; Off adds nothing."
+	statement:                "Type: Function. Gist: drag pours. Must: Dragging across the GRID adds the drag amount (Off, 1, 4, 16, 32, 64 or 128) once per newly entered CELL; Off adds nothing; a drag does not resume a paused simulation."
 	"goal-rationale":         "Drawing lines of GRAINS shapes AVALANCHES."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
 }
 requirements: "GRN-REQ-14": {
 	slug: "hold-pour", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: hold pours. Must: Holding a touch longer than 240 ms adds the hold amount (Off, 1, 4, 16, 32, 64 or 128) repeatedly at the held CELL until release; Off adds nothing."
+	statement:                "Type: Function. Gist: hold pours. Must: Holding a touch longer than 240 ms adds the hold amount (Off, 1, 4, 16, 32, 64 or 128) repeatedly at the held CELL until release; Off adds nothing; a hold does not resume a paused simulation."
 	"goal-rationale":         "A steady pour feeds a growing pile."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
 }
@@ -223,7 +223,7 @@ requirements: "GRN-REQ-26": {
 // Game layer (GRN-O2)
 requirements: "GRN-REQ-04": {
 	slug: "avalanche-xp", "parent-id": "GRN-O2", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: measured rewards. Must: Measure each AVALANCHE started by a drop as its exact TOPPLE count, show the count at the drop point, award XP of max(0, floor(log2(size+1)) - 3) for it, award at most 1 XP per 700 ms for taps, and award no XP for a drag or hold drop itself (OWNER GRN-IN-10)."
+	statement:                "Type: Function. Gist: measured rewards. Must: Measure each AVALANCHE started by a drop as its full TOPPLE count, show the count at the drop point, award XP of max(0, floor(log2(size+1)) - 3) for it, award at most 1 XP per 700 ms for taps, and award no XP for a drag or hold drop itself (OWNER GRN-IN-10)."
 	"goal-rationale":         "Rewards follow AVALANCHES, the phenomenon the page teaches; pouring for a minute must not level a visitor up (OWNER GRN-IN-10)."
 	"iso-rationale":          "ISO/IEC 25010 functional appropriateness."
 }
@@ -235,7 +235,7 @@ requirements: "GRN-REQ-21": {
 }
 requirements: "GRN-REQ-22": {
 	slug: "avalanche-blitz", "parent-id": "GRN-O2", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: 30 s BLITZ. Must: Start a 30 s BLITZ on a near-critical field under BTW 4 at zoom 3.2; each tap adds exactly 1 GRAIN and the dock shows +1 while amount controls defer their choice to the end; score AVALANCHE size times combo; at 30 s or Stop end the BLITZ, record the best score and restore the previous DROP AMOUNT."
+	statement:                "Type: Function. Gist: 30 s BLITZ. Must: Start a 30 s BLITZ on a near-critical field under BTW 4 at zoom 3.2; each tap adds 1 GRAIN and the dock shows +1; score AVALANCHE size times combo; at 30 s or Stop end the BLITZ, record the best score and set the DROP AMOUNT chosen during the BLITZ, else the one before it."
 	"goal-rationale":         "A timed challenge rewards aiming at critical CELLS."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
 }
@@ -261,7 +261,7 @@ requirements: "GRN-REQ-25": {
 // Delivery (GRN-O3)
 requirements: "GRN-REQ-07": {
 	slug: "static-worker-site", "parent-id": "GRN-O3", criticality: "HIGH"
-	revision: "0.0.1", "lifecycle-state": "APPROVED", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-02"
+	revision: "0.0.2", "lifecycle-state": "PROPOSED", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-08"
 	"root-type": "SYSTEM", "component-name": "static-asset-set", iso: "STD-25010"
 	statement:                    "Type: Function. Gist: hosting. Must: Serve public/ as static assets of the WORKER at https://HOSTNAME with HTTP 200 for / and the security headers of public/_headers; the page loads no third-party RESOURCE."
 	"goal-rationale":             "Static assets need no server code (system-contract.txt GRN-ADR-01)."
@@ -271,7 +271,7 @@ requirements: "GRN-REQ-07": {
 }
 requirements: "GRN-REQ-08": {
 	slug: "push-to-deploy", "parent-id": "GRN-O3", criticality: "HIGH"
-	revision: "0.0.1", "lifecycle-state": "APPROVED", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-02"
+	revision: "0.0.2", "lifecycle-state": "PROPOSED", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-08"
 	"root-type": "SYSTEM", "component-name": "worker-deployment", iso: "STD-25010"
 	statement:                    "Type: Function. Gist: continuous deployment. Must: Build and deploy the WORKER on each push to main through the Workers Builds trigger."
 	"goal-rationale":             "The OWNER changes the page only through the repository (OWNER GRN-IN-02; GRN-ADR-02)."

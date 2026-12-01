@@ -43,7 +43,7 @@ SECTION 07: STATE
 Simulation: running or paused; a tap DROP or a PRESET sets running (GRN-REQ-02, GRN-REQ-20); drag and hold DROPS keep the state;
   Play, Space and the paused badge toggle it (GRN-REQ-10). Input mode: drop or pan; pan mode drops nothing (GRN-REQ-17).
 BLITZ: idle, active, ended; its time limit or Stop ends it (GRN-REQ-22). While active, each tap DROP adds 1 GRAIN and the dock shows +1;
-  amount controls and G set the chosen DROP AMOUNT, which the drop menu shows and the end restores.
+  amount controls and G set the chosen DROP AMOUNT, which the drop menu shows; the end sets it, else the amount before the BLITZ.
 AVALANCHE: none, pending (after a DROP), live, finished; finished is scored once.
 
 SECTION 08: RECORD

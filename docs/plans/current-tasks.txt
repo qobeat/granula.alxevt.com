@@ -1,6 +1,6 @@
 # CURRENT TASKS
 Template: @gm/references/templates/current-tasks.txt; records per @gm/references/schemas/current-tasks.cue.
-Record convention: Tag is the record id; in section 5 Tag is the task-id of the row it extends (docs/records/governance.cue #CURRENT_TASK_ASSIGNMENT).
+Record convention: Tag is the record id; in SECTION 05 Tag is the task-id of the row it extends (docs/records/governance.cue #CURRENT_TASK_ASSIGNMENT).
 Writer: the PM. A derived view: change project-tasks.txt first, then regenerate this file. A row grants no dispatch authority.
 
 SECTION 01: FILE METADATA

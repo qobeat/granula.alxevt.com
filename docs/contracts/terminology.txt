@@ -58,6 +58,8 @@ SECTION 09: GUARDED-WORD
 @gm/references/terminology/guarded-word.txt maps each GUARDED-WORD of GRN prose to its TERM.
 Exempt and kept verbatim: OWNER quotes, UI labels (such as the Rule, Material and Blitz controls), code literals, keyboard and storage keys, BRANCH names.
 Deviation from @gm/references/terminology.txt TERMINOLOGY INVARIANTS: the exemption keeps each quote, label and literal equal to its source.
+Deviation: differentia may use plain domain nouns (sand, sandpile, lattice, page, colour, threshold, neighbour, tap, click, drag, hold,
+  internet host). Reason: each keeps its dictionary sense, so a TERM for each would add definitions no reader needs.
 RULE => TOPPLE RULE where it names the threshold and neighbours of a TOPPLE; reason: superseded in 0.0.2, as the gm TERM RULE is a statement.
 Blitz => BLITZ outside a UI label; reason: TERM letter case.
 

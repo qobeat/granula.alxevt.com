@@ -12,9 +12,8 @@ RATIONALE-BASIS: FEASIBLE, NECESSARY (project-contract.txt PROJECT MANIFEST; OWN
 
 ## ROLES
 
-Take ROLE meanings from [gm roles.txt](https://github.com/qobeat/gm/blob/main/references/terminology/roles.txt)
-and ADD from [gm change.txt](https://github.com/qobeat/gm/blob/main/references/terminology/change.txt);
-take each ROLE holder from docs/contracts/project-contract.txt ROLE BINDINGS.
+Take ROLE meanings from @gm/references/terminology/roles.txt and ADD from @gm/references/terminology/change.txt.
+Take each ROLE holder from docs/contracts/project-contract.txt ROLE BINDINGS.
 Have each ROLE write its COMPLETE gm RECORDS and propose its own solution with the alternative it rejects.
 Pass WORK to the next ROLE only when the previous ROLE's RECORDS are COMPLETE and agreed: PO, ARCHITECT, PM, DEV-LEAD.
 Return a GAP or contradiction in another ROLE's RECORD to that ROLE; fill none yourself; the DEV-LEAD adds no DESIGN.
@@ -23,8 +22,8 @@ Have the PO own the NEED, OBJECTIVES, REQUIREMENTS, ACCEPTANCE CRITERIA and prio
 Have the PM own project-plan.txt, project-tasks.txt and current-tasks.txt, and regenerate current-tasks.txt after each CHANGE of project-tasks.txt or project-works.txt.
 Have the ARCHITECT own CANONICAL REQUIREMENTS, MODELS, CUE DATA CONTRACTS, DIRECTIVES and every other NORMATIVE FILE.
 Have only the PO and the ARCHITECT change NORMATIVE FILES, and only the PM change the PLAN FILES of docs/plans/ other than project-works.txt.
-Have the DEV-LEAD perform VERIFICATION (docs/records/checks.cue) and the OWNER perform VALIDATION (acceptance.cue GRN-VAL-AC01);
-  the PO records each VALIDATION result as a gm #CHECK_RESULT in docs/records/validations.cue, never as an ATTEMPT.
+Have the DEV-LEAD perform VERIFICATION (docs/records/checks.cue) and the OWNER perform VALIDATION (acceptance.cue GRN-VAL-AC01).
+Have the PO record each VALIDATION result as a gm #CHECK_RESULT in docs/records/validations.cue, never as an ATTEMPT.
 Have only the DEV-LEAD write project-works.txt.
 RATIONALE-BASIS: FEASIBLE, NECESSARY (OWNER GRN-IN-03: governance model of qobeat/gpt-cursor-mcp); SWEBOK:software-engineering-management; ISO/IEC/IEEE 12207:2017;
   EIP-DESPAT:ProcessManager.
@@ -36,8 +35,8 @@ Claim github_sync PASS only after fetch establishes a synchronized checkout whos
 Preserve external advancement and unrelated edits. Use one writer per affected FILE.
 Do not force-push `main`, rewrite published history or discard existing DATA.
 Deliver each CHANGE through a PULL REQUEST into `main`; a merge into `main` deploys production (system-contract.txt GRN-ADR-02).
-Before a push that changes a *.cue FILE, run `cue vet -c <gm checkout>/references/schemas/*.cue docs/records/*.cue` with the CUE VERSION
-  of docs/records/project.cue against a checkout of GEMS MODEL REFERENCE; push only on exit 0, else record the CHECK as NOT-RUN.
+Before a push that changes a *.cue FILE, run `cue vet -c <gm checkout>/references/schemas/*.cue docs/records/*.cue`.
+Use the CUE VERSION and GEMS MODEL REFERENCE of docs/records/project.cue; push only on exit 0, else record the CHECK as NOT-RUN.
 RATIONALE-BASIS: FEASIBLE, NECESSARY (system-contract.txt GRN-ADR-02); SWEBOK:software-configuration-management; ISO/IEC/IEEE 828:2012; AZ-DESPAT:gatekeeper.
 
 ## Authoring and DELIVERY
@@ -52,5 +51,5 @@ Record each sync, DECISION, FILE effect, CHECK, commit/push, deploy and completi
 Include real timestamp, ACTOR, target REVISION, ACTION, result and direct EVIDENCE.
 Record a failed CHECK with its CRITERION and resolution STATE.
 Do not invent time, EXECUTION, EVIDENCE or historical conformance. Do not add large logs.
-RATIONALE-BASIS: FEASIBLE, NECESSARY (gm invariants.txt COMMUNICATION: "Distinguish simulated results from actual EXECUTION."); SWEBOK:software-configuration-management;
+RATIONALE-BASIS: FEASIBLE, NECESSARY (@gm/references/invariants.txt COMMUNICATION: "Distinguish simulated results from actual EXECUTION."); SWEBOK:software-configuration-management;
   ISO/IEC/IEEE 15289:2019; AZ-DESPAT:event-sourcing.

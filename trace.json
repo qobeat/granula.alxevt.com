@@ -464,15 +464,27 @@
   },
   {
    "id": "grn_bootstrap_checks",
-   "start": "2026-12-01T10:29:20Z",
+   "start": "2026-12-01T10:49:25Z",
    "type": "CHECK",
    "actor": "DEV-LEAD",
-   "action": "Ran project-model.txt GRN-PMC-03 (reference graph) and GRN-PMC-04, GRN-PMC-05 (fresh SUBAGENTS starting from CLAUDE.md, one per route) on the working tree.",
+   "action": "Ran project-model.txt GRN-PMC-03 (reference graph) on the candidate after the second LINE-AUDIT ROUND; GRN-PMC-04 and GRN-PMC-05 ran at 10:24Z with fresh SUBAGENTS starting from CLAUDE.md, one per route.",
    "criterion": "project-model.txt GRN-PINV-03",
-   "result": "GRN-PMC-03 PASS: 0 back-links, 0 cycles among the start FILES. GRN-PMC-04 PASS: CLAUDE.md, AGENTS.md, README 02, acceptance.cue, index.html; GRN-AC-02 PASS. GRN-PMC-05 PASS: 13 FILES, no loop.",
+   "result": "GRN-PMC-03 PASS: 0 back-links outside the GRN-PINV-03 exceptions, 0 cycles among the start FILES (first run missed 2 project.cue dependency hits, found by the AUDITOR). GRN-PMC-04 PASS: CLAUDE.md, AGENTS.md, README 02, acceptance.cue, index.html; GRN-AC-02 PASS. GRN-PMC-05 PASS: 13 FILES, no loop.",
    "status": "PASS",
    "fail-state-info": "",
    "time-source": "session clock"
+  },
+  {
+   "id": "grn_audit_round2",
+   "start": "2026-12-01T10:39:48Z",
+   "type": "CHECK",
+   "actor": "AUDITOR",
+   "action": "Second LINE-AUDIT ROUND over every AXIS of the FILES changed by candidate 76f470d (GUARDED-AREA CHANGE before publishing), by an independent SUBAGENT.",
+   "criterion": "@gm/references/invariants.txt LINE-AUDIT AXES 1 to 6",
+   "result": "FAIL: 25 FINDINGS (record revisions, staging step, BLITZ restore rule, sentence length, single owners, GUARDED-WORDS). All 25 fixed in the next commit; cue vet exit 0; sentence check 0 over 230 characters.",
+   "status": "FAIL",
+   "fail-state-info": "Resolved by the CHANGES recorded in grn_dedup.",
+   "time-source": "audit scratch file modification time"
   }
  ]
 }

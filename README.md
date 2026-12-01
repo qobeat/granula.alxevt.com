@@ -33,10 +33,10 @@ Run agents start here. Nothing in this section changes a REPOSITORY FILE; a chan
 |---|---|---|---|
 | View | Browser with WebGL2 | Open `public/index.html` or <https://granula.alxevt.com> | The grid renders; without WebGL2 a notice replaces it |
 | Serve with production headers | Node.js 22 | `npx wrangler@4.123.0 dev`; stop with Ctrl+C | <http://localhost:8787> serves the page with [public/_headers](public/_headers) |
-| Run the criteria | Playwright Chromium, SwiftShader WebGL2 | Open `public/index.html?test`; run each GRN-AC-NN of [acceptance.cue](docs/records/acceptance.cue) via `window.__granulaTest` | PASS or FAIL per criterion and commit |
+| Run the criteria | The GRN-SCOPE-ACCEPTANCE environment | Run each GRN-AC-NN of [acceptance.cue](docs/records/acceptance.cue) as written | PASS or FAIL per criterion and commit |
 | Check the hosts | HTTPS access | GET <https://granula.alxevt.com/> and <https://granula-stage.alxevt.com/> | 200 `text/html` with the CSP of `public/_headers` |
 
-Any static server can serve `public/` for the criteria; control ids and the `?test` hook are in `public/index.html`.
+Browser criteria open `public/index.html?test` from any static server; control ids and `window.__granulaTest` are in that page.
 
 ### Fast Start
 
@@ -63,16 +63,16 @@ Change agents start here and read in this order; every step points forward only.
 | ARCHITECT, DEV-LEAD | the PM FILES and [architect-and-dev-lead.txt](docs/contracts/architect-and-dev-lead.txt) |
 | DEVELOPER, REVIEWER, AUDITOR, V&V | [agent-core.txt](docs/contracts/agent-core.txt) and the IMMUTABLE DIRECTIVE of the dispatch |
 
-3. The FILES your DIRECTIVE or TASK names; [project.cue](docs/records/project.cue) fileBindings give each FILE's path, owner subject and template-ref.
-   For a FILE that instantiates a gm TEMPLATE, load that TEMPLATE and only the SCHEMA definitions it names for the SECTIONS you change.
+3. The FILES your DIRECTIVE or TASK names; [project.cue](docs/records/project.cue) fileBindings give each FILE's path, subject and template-ref.
+   Load gm TEMPLATES and SCHEMAS as project-contract.txt SECTION 06 states.
 
 Sources: `public/` and `wrangler.toml`. Requirements: [requirements.cue](docs/records/requirements.cue); tasks:
 [project-tasks.txt](docs/plans/project-tasks.txt); plan: [project-plan.txt](docs/plans/project-plan.txt).
 
 ### Change Protocol
 
-[project-model.txt](docs/contracts/project-model.txt) SECTION 05 P1 to P7. Entry: an OWNER INPUT in
-[owner-inputs.txt](docs/plans/owner-inputs.txt). Exit: merge into `main` by the PO.
+[project-model.txt](docs/contracts/project-model.txt) SECTION 05 P1 to P9, at the gm revision of project-contract.txt SECTION 07.
+Entry: an OWNER INPUT in [owner-inputs.txt](docs/plans/owner-inputs.txt). Exit: P9, the OWNER's VALIDATION of the release.
 
 ### ACCEPTANCE Criteria
 
@@ -114,5 +114,5 @@ Design GRN-DESIGN-01, allocations GRN-ALLOC-NN and ADRs GRN-ADR-01 to 04: [syste
 
 ### Project Contract
 
-Manifest, file bindings, deployment and OWNER INPUTS: [project-contract.txt](docs/contracts/project-contract.txt),
+Manifest, file bindings and deployment: [project-contract.txt](docs/contracts/project-contract.txt),
 records in [project.cue](docs/records/project.cue). Evidence: [trace.json](trace.json).

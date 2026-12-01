@@ -110,15 +110,15 @@ criteria: "GRN-AC-12": {
 }
 criteria: "GRN-AC-13": {
 	"owner-ref": "GRN-REQ-13"
-	inputs: ["drag amount 16 then Off", "mouse drag of 60 px through the centre in 12 steps"]
-	action:            "Set drag 16; drag; read dropStats.drag. Set drag Off; drag again; read dropStats.drag."
-	"expected-result": "PASS when the first drag adds at least 5 drag drops and the Off drag adds 0. FAIL otherwise."
+	inputs: ["drag amount 16 then Off", "mouse drag of 60 px through the centre in 12 steps", "Space pressed during a drag"]
+	action:            "Set drag 16; drag; read dropStats.drag. Set drag Off; drag again; read dropStats.drag. Set drag 16; press Space mid-drag; finish the drag; read playing."
+	"expected-result": "PASS when the first drag adds at least 5 drag drops, the Off drag adds 0 and playing is false after the paused drag. FAIL otherwise."
 }
 criteria: "GRN-AC-14": {
 	"owner-ref": "GRN-REQ-14"
-	inputs: ["Presets > Empty field", "quick chip 1", "hold amount 32 then Off", "mouse held 4 s, then 3 s"]
-	action:            "Set hold 32; hold the centre 4 s; read dropStats.hold and gridSum. Set Off; hold 3 s; read dropStats.hold."
-	"expected-result": "PASS when hold drops are at least 1, gridSum equals 1 + 32 x hold drops, and Off adds none. FAIL otherwise."
+	inputs: ["Presets > Empty field", "quick chip 1", "hold amount 32 then Off", "mouse held 4 s, then 3 s", "Space pressed 1 s into a 3 s hold"]
+	action:            "Set hold 32; hold the centre 4 s; read dropStats.hold and gridSum. Set Off; hold 3 s; read dropStats.hold. Set hold 32; hold 3 s pressing Space after 1 s; read playing."
+	"expected-result": "PASS when hold drops are at least 1, gridSum equals 1 + 32 x hold drops, Off adds none and playing is false after the paused hold. FAIL otherwise."
 }
 criteria: "GRN-AC-15": {
 	"owner-ref": "GRN-REQ-15"
@@ -164,9 +164,9 @@ criteria: "GRN-AC-21": {
 }
 criteria: "GRN-AC-22": {
 	"owner-ref": "GRN-REQ-22"
-	inputs: ["quick chip 64", "Blitz tab Start", "quick chip 64 during BLITZ", "13 clicks near the centre", "__granulaTest.setBlitzEnd(0)", "Start and Stop"]
-	action:            "Start BLITZ; read rule, zoom and label; click chip 64; click once reading totalGrains; click 12 more; end the timer; read game(); start and stop again."
-	"expected-result": "PASS when BLITZ runs under BTW 4 at zoom 3.2 with label +1 that chip 64 does not change, one click adds 1 GRAIN, the end records bestBlitz at least the score and restores amount 64, and Stop ends a running Blitz. FAIL otherwise."
+	inputs: ["quick chip 64", "Blitz tab Start", "quick chip 16 during BLITZ", "13 clicks near the centre", "__granulaTest.setBlitzEnd(0)", "Start and Stop"]
+	action:            "Click chip 64; start BLITZ; read rule, zoom and label; click chip 16; click once reading totalGrains; click 12 more; end the timer; read game(), dropAmount and label; start and stop again; read dropAmount."
+	"expected-result": "PASS when BLITZ runs under BTW 4 at zoom 3.2 with label +1 that chip 16 does not change, one click adds 1 GRAIN, the end records bestBlitz at least the score and sets amount 16 (label +16), and Stop ends a running BLITZ with amount 16. FAIL otherwise."
 }
 criteria: "GRN-AC-23": {
 	"owner-ref": "GRN-REQ-23"

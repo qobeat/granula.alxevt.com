@@ -111,8 +111,8 @@ lifecycle: "GRN-LR-07": {
 }
 
 lifecycle: "GRN-LR-08": {
-	"subject-ref": "README.md 0.0.3; agent-core.txt 0.0.2; project-contract.txt 0.0.4; project-model.txt 0.0.3; product-contract.txt 0.0.4; product-acceptance.txt 0.0.4; product-model.txt 0.0.3; terminology.txt 0.0.2; system-contract.txt 0.0.3; system-components.txt 0.0.3; requirements.cue, acceptance.cue and system.cue wording, GRN-AC-26 steps, GRN-SCOPE-SYSTEM, GRN-SCOPE-COMPONENTS"
-	"subject-revision": "0.0.4"
+	"subject-ref": "TXT: README.md 0.0.3, agent-core.txt 0.0.2, project-contract.txt 0.0.4, project-model.txt 0.0.3, product-contract.txt 0.0.4, product-acceptance.txt 0.0.4, product-model.txt 0.0.3, terminology.txt 0.0.2, system-contract.txt 0.0.3, system-components.txt 0.0.3. Records: GRN-NEED-01 and GRN-O1 to GRN-O3 0.0.2; GRN-REQ-01 to GRN-REQ-06 and GRN-REQ-09 to GRN-REQ-26 0.0.4; GRN-REQ-07, GRN-REQ-08 0.0.2; GRN-ADR-01 to GRN-ADR-04 0.0.2; GRN-DESIGN-01, components and specs 0.0.3; interfaces and data contracts 0.0.2; acceptance.cue criteria GRN-AC-13, GRN-AC-14, GRN-AC-22, GRN-AC-26."
+	"subject-revision": "the revision named per subject in subject-ref"
 	"previous-record-ref": "GRN-LR-07"
 	"previous-state": "APPROVED"
 	"requested-state": "PROPOSED"
@@ -121,5 +121,5 @@ lifecycle: "GRN-LR-08": {
 	"decision-source-refs": ["GRN-IN-21", "GRN-IN-22", "GRN-IN-23"]
 	"evidence-refs": ["trace.json#grn_audit_final", "trace.json#grn_dedup", "trace.json#grn_bootstrap_checks"]
 	"recorded-at": "2026-12-01T10:28:52Z"
-	"reason": "One owner per fact across the contracts and models, one-way agent bootstrap, and the final LINE-AUDIT FINDINGS F-18 to F-48. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+	"reason": "One owner per fact across the contracts and models, one-way agent bootstrap, and the last LINE-AUDIT ROUND FINDINGS F-18 to F-48. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }

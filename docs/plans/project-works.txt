@@ -58,7 +58,7 @@ Tag: GRN-T-14/work-1
   task-id: GRN-T-14
   execution-directive: docs/plans/project-tasks.txt GRN-T-14 directive
   verification-directive: @gm/references/invariants.txt LINE-AUDIT, last ROUND over every AXIS
-  criteria: @gm/references/invariants.txt CONFIGURATION-VALUES LINE-AUDIT AXES 1 to 6
+  criteria: a FINDINGS report over LINE-AUDIT AXES 1 to 6 delivered to the holders of GRN-T-16 to GRN-T-18 (trace.json#grn_audit_final)
   status: PASS
   FailStatusInfo: ""
 Tag: GRN-T-15/work-1
@@ -66,14 +66,14 @@ Tag: GRN-T-15/work-1
   task-id: GRN-T-15
   execution-directive: docs/plans/project-tasks.txt GRN-T-15 directive
   verification-directive: docs/records/acceptance.cue GRN-AC-02, GRN-AC-03, GRN-AC-22 and the criteria of every input path the diff touches
-  criteria: docs/records/requirements.cue revision 0.0.3
+  criteria: a FINDINGS report with reproduced EVIDENCE delivered to the holder of GRN-T-18 (trace.json#grn_review_fd26d7b)
   status: PASS
   FailStatusInfo: ""
 Tag: GRN-T-16/work-1
   work-id: GRN-T-16/work-1
   task-id: GRN-T-16
   execution-directive: docs/plans/project-tasks.txt GRN-T-16 directive; two ARCHITECT SUBAGENTS on disjoint FILE sets
-  verification-directive: cue vet -c of docs/records/; FINDINGS F-19 to F-28, F-31, F-33, F-34, F-41, F-45, F-47 re-checked in the final LINE-AUDIT
+  verification-directive: cue vet -c of docs/records/; FINDINGS F-19 to F-28, F-31, F-33, F-34, F-41, F-45, F-47 re-checked in the last LINE-AUDIT ROUND
   criteria: @gm/references/invariants.txt LINE-AUDIT AXES DEDUPLICATION and LEXICAL
   status: null
   FailStatusInfo: ""
