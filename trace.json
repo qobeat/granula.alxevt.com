@@ -69,6 +69,16 @@
    "result": "lang ru; menu items rule 4, palette 5, preset 6 all applied; amount buttons 1,4,16,32,64,128; 2 taps: drops 0->2, XP 235->278; localStorage key granula_gamification_v1 restored after reload; localStorage throwing: page renders; no WebGL2: Russian notice; horizontal overflow false at both viewports; 0 page errors; only file:// requests. Blitz 30 s end not observed.",
    "status": "PASS",
    "fail-state-info": "GRN-C04 Blitz duration not run; recorded as NOT-RUN."
+  },
+  {
+   "id": "grn_cf_setup_1_4",
+   "start": "2026-12-01T01:24:00Z",
+   "type": "CHANGE",
+   "actor": "DEV-LEAD",
+   "action": "DEPLOY RUNBOOK steps 1-4: placeholder Worker granula; script tag; repo connection for repo 1478624282; Workers Builds trigger 'Production Deploy' on main",
+   "result": "config_autofill default_worker_name granula; script_tag d256455c4b4649a2b6501d6616052287; repo_connection_uuid 13a63965-0a8d-4738-bded-94ec524b15ce; trigger_uuid 5fee2a70-a4c7-49d3-881f-be2a653514cb",
+   "status": "PASS",
+   "fail-state-info": "Steps 5-7 (first build, custom domain, HTTP check) wait for the merge of PR #1 into main."
   }
  ]
 }
