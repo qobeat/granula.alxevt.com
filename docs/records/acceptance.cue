@@ -216,28 +216,27 @@ criteria: "GRN-VAL-AC01": {
 let C = "docs/contracts/product-contract.txt 0.0.5"
 let REQ_O1 = ["01", "02", "03", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "26", "27", "28"]
 let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
-// Criteria re-run on candidate 76f470d (run-2) because its code or text changed; the others keep run-1 on fd26d7b.
-let RUN2 = ["02", "03", "10", "11", "12", "13", "14", "22", "26"]
+// Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5).
 
 acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 	"contract-ref":  C
 	"scope-ref":     "GRN-SCOPE-ACCEPTANCE"
 	"acceptance-refs": []
 	"activation-conditions": ["VALIDATION GRN-VAL-AC01 by the OWNER"]
-	"candidate-ref":         "qobeat/granula.alxevt.com@76f470d5ec6224a508a863cf6ddffe4c2b50fb70"
+	"candidate-ref":         "qobeat/granula.alxevt.com@fd27678a4819dffbc797590fc634db9ee6f57d3b"
 }
 acceptanceIndex: "GRN-ACC-01": {
 	"capability-ref": "simulation"
-	"check-refs": [for n in REQ_O1 for r in [if list.Contains(RUN2, n) {2}, if !list.Contains(RUN2, n) {1}] {"GRN-AC-\(n)/run-\(r)"}]
+	"check-refs": [for n in REQ_O1 {"GRN-AC-\(n)/run-3"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs in checks.cue; public/ of fd26d7b and 76f470d differs only in the run-2 paths; VALIDATION GRN-VAL-AC01 not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
 	"criteria-refs": list.Concat([[for n in REQ_O1 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-02": {
 	"capability-ref": "game-layer"
-	"check-refs": [for n in REQ_O2 for r in [if list.Contains(RUN2, n) {2}, if !list.Contains(RUN2, n) {1}] {"GRN-AC-\(n)/run-\(r)"}]
+	"check-refs": [for n in REQ_O2 {"GRN-AC-\(n)/run-3"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs in checks.cue; public/ of fd26d7b and 76f470d differs only in the run-2 paths; VALIDATION GRN-VAL-AC01 not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
 	"criteria-refs": list.Concat([[for n in REQ_O2 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-03": {

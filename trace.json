@@ -511,6 +511,20 @@
    "status": "PASS",
    "fail-state-info": "",
    "time-source": "GitHub merge response and check run completed_at"
+  },
+  {
+   "id": "grn_acceptance_run_fd27678",
+   "start": "2026-12-01T11:23:20Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "Ran the acceptance driver (/mnt/project-files/granula/acceptance-driver/run.js, outside the REPOSITORY) on a frozen copy of public/index.html at candidate fd27678 in headless Chromium with SwiftShader WebGL2; recorded the results as checks.cue run-3.",
+   "criterion": "docs/records/acceptance.cue expected-result of GRN-AC-01 to GRN-AC-06 and GRN-AC-09 to GRN-AC-28",
+   "inputs": "file URL of public/index.html at fd27678 (sha256 1b89f22f67b9f2f6...)",
+   "output": "26 of 26 PASS; 0 page errors; run ended 2026-12-01T11:51:40Z",
+   "result": "26 of 26 PASS",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "results.json at (end) minus the sum of check durations, 1700 s (start)"
   }
  ]
 }
