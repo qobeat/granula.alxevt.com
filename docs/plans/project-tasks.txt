@@ -63,7 +63,7 @@ Tag: GRN-T-04
   activity-id: ACT-01
   intent-id: GRN-IN-01
 Tag: GRN-T-05
-  endtime: 2026-12-01
+  endtime: 2026-12-01T01:24:30Z
   state: done
   directive: After main holds wrangler.toml, run the seven steps of the DEPLOY RUNBOOK for WORKER granula, repo id 1478624282 and HOSTNAME granula.alxevt.com.
   actual-outcome: PR #1 merged (main a3dafea); build success; custom domain attached (trace.json#grn_merge_pr1, #grn_prod_build, #grn_prod_domain).
@@ -71,7 +71,7 @@ Tag: GRN-T-05
   activity-id: ACT-03
   intent-id: GRN-IN-02
 Tag: GRN-T-06
-  endtime: 2026-12-01
+  endtime: 2026-12-01T01:35:00Z
   state: done
   directive: DEV-LEAD runs GRN-C06 and GRN-C07 on the HOSTNAME after GRN-T-05.
   actual-outcome: GRN-T-06/work-1 PASS (trace.json#grn_prod_build, #grn_live_check).
@@ -87,7 +87,7 @@ Tag: GRN-T-07
   activity-id: ACT-01
   intent-id: GRN-IN-01
 Tag: GRN-T-08
-  endtime: 2026-12-01
+  endtime: 2026-12-01T01:35:00Z
   state: done
   directive: Set up the staging WORKER granula-staging, trigger on BRANCH staging and HOSTNAME granula-stage.alxevt.com as for lich.alxevt.com.
   actual-outcome: PR #2 merged into main (40ac55f); granula-stage.alxevt.com serves the page (trace.json#grn_staging_setup, #grn_live_check).
@@ -98,8 +98,8 @@ Tag: GRN-T-09
   endtime: ""
   state: "in progress"
   directive: Product version 1.1.0: redesign the 5 PALETTES with non-white finals, measure AVALANCHES for the GAME LAYER, slow levelling,
-    add the English UI, fix camera re-centring and pause (product-contract.txt GRN-REQ-02 to GRN-REQ-06); deliver via staging and PR #3.
+    add the English UI, fix camera re-centring and pause (product-contract.txt GRN-REQ-02 to GRN-REQ-06; OWNER GRN-IN-08 to GRN-IN-13); deliver via staging and PR #3.
   actual-outcome: PR #3 open; candidate 7197b2f deployed to granula-stage.alxevt.com; GRN-T-09/work-1 PASS. Waits for the OWNER merge into main.
   FailStatusInfo: ""
   activity-id: ACT-04
-  intent-id: GRN-IN-08 to GRN-IN-13 (project-contract.txt OWNER INPUTS)
+  intent-id: GRN-IN-08

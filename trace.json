@@ -148,50 +148,55 @@
   },
   {
    "id": "grn_palette_redesign",
-   "start": "2026-12-01T01:45:00Z",
+   "start": "2026-12-01T02:20:32+00:00",
    "type": "CHANGE",
    "actor": "DEVELOPER (Claude, project thread)",
    "action": "Redesigned the 5 PALETTES as monotonic-lightness tier ramps with distinct topple colours; replaced the tone curve that lifted tier 0 to grey with a highlight-only shoulder (OWNER GRN-IN-08, GRN-IN-09).",
    "result": "public/index.html PALETTES, DISPLAY_FS; tier-3 finals: sandstone #f0cf94, rose quartz #f2b8c6, porcelain #f2efe9, neon cyan #5ee6f5, gold #f2c04c",
-   "status": "PASS"
+   "status": "PASS",
+   "time-source": "git author time of commit 7197b2f; the work ran between 2026-12-01T01:33:04Z (thread start) and this time; no finer observed time was recorded"
   },
   {
    "id": "grn_gameplay_rework",
-   "start": "2026-12-01T01:55:00Z",
+   "start": "2026-12-01T02:20:32+00:00",
    "type": "CHANGE",
    "actor": "DEVELOPER (Claude, project thread)",
    "action": "Added a GPU odometer (MRT) and a 16x16 reduction pass to measure each AVALANCHE as its exact topple count; XP from measured AVALANCHES on a log scale, level curve 200*1.4^(n-1); hold and drag give no XP; combo from AVALANCHES of 32+ topplings; Blitz: 1 grain per tap on a near-critical field (density ~2.08), score = size x combo, zoom 3.2x (OWNER GRN-IN-10).",
    "result": "public/index.html SIM_FS, REDUCE_FS, sampleAvalancheActivity, finishAvalanche; storage key granula_gamification_v2",
-   "status": "PASS"
+   "status": "PASS",
+   "time-source": "git author time of commit 7197b2f; the work ran between 2026-12-01T01:33:04Z (thread start) and this time; no finer observed time was recorded"
   },
   {
    "id": "grn_camera_play_fix",
-   "start": "2026-12-01T02:05:00Z",
+   "start": "2026-12-01T02:20:32+00:00",
    "type": "CHANGE",
    "actor": "DEVELOPER (Claude, project thread)",
    "action": "clampCamera centres the GRID on each axis where it fits; horizontal or Shift wheel pans; recentre button and key 0; clicked buttons lose focus so Space no longer double-toggles pause; visible paused badge (OWNER GRN-IN-12, GRN-IN-13).",
    "result": "public/index.html clampCamera, wheel handler, togglePlaying",
-   "status": "PASS"
+   "status": "PASS",
+   "time-source": "git author time of commit 7197b2f; the work ran between 2026-12-01T01:33:04Z (thread start) and this time; no finer observed time was recorded"
   },
   {
    "id": "grn_english_ui",
-   "start": "2026-12-01T02:10:00Z",
+   "start": "2026-12-01T02:20:32+00:00",
    "type": "CHANGE",
    "actor": "DEVELOPER (Claude, project thread)",
    "action": "Added English UI: L(ru, en) strings, browser-language default, RU/EN rail button, ?lang=ru|en, stored choice (OWNER GRN-IN-11).",
    "result": "public/index.html applyStaticLanguage; product-contract.txt GRN-REQ-06 bilingual-ui",
-   "status": "PASS"
+   "status": "PASS",
+   "time-source": "git author time of commit 7197b2f; the work ran between 2026-12-01T01:33:04Z (thread start) and this time; no finer observed time was recorded"
   },
   {
    "id": "grn_v11_browser_checks",
-   "start": "2026-12-01T02:20:00Z",
+   "start": "2026-12-01T02:20:32+00:00",
    "type": "CHECK",
    "actor": "DEV-LEAD",
    "action": "Playwright headless Chromium (SwiftShader WebGL2) on public/index.html: 1280x800 ?lang=ru and 390x844 touch ?lang=en; all rules, palettes and presets applied; tap on empty field; Play/Space; wheel zoom and pan; Blitz taps; localStorage throwing; no WebGL2.",
    "criterion": "GRN-C01 to GRN-C05 (product-acceptance.txt as changed in this PR)",
    "result": "0 page errors; no horizontal overflow; html lang ru/en; 0 Cyrillic words visible in EN; tap of 128 grains: avalanche 342 topplings measured and popup shown; Blitz taps scored (1, 235, 1018, 10 topplings); zoom out to 0.6x re-centres; paused badge toggles; localStorage throwing renders; no-WebGL2 notice in English for en-US.",
    "status": "PASS",
-   "fail-state-info": "Blitz 30 s end and live HOSTNAME checks not run here; SwiftShader runs at ~2 fps."
+   "fail-state-info": "Blitz 30 s end and live HOSTNAME checks not run here; SwiftShader runs at ~2 fps.",
+   "time-source": "git author time of commit 7197b2f; the work ran between 2026-12-01T01:33:04Z (thread start) and this time; no finer observed time was recorded"
   },
   {
    "id": "grn_staging_push_v11",
@@ -224,12 +229,24 @@
   },
   {
    "id": "grn_governance_audit",
-   "start": "2026-12-01T02:45:00Z",
+   "start": "2026-12-01T02:43:16+00:00",
    "type": "OBSERVATION",
    "actor": "DEV-LEAD",
    "action": "Audited plans, records and trace against PR #1 to #3; registered GRN-T-08 and GRN-T-09, closed GRN-T-05 and GRN-T-06, added works, regenerated current-tasks.txt, bumped changed NORMATIVE FILE versions to 0.0.2.",
    "result": "@gm/ not resolvable from this session: qobeat/gm is not attached (GitHub 403) and raw.githubusercontent.com returns 404; cue vet not needed (no *.cue change).",
-   "status": "PASS"
+   "status": "PASS",
+   "time-source": "git author time of commit 33d689e"
+  },
+  {
+   "id": "grn_gm_verification",
+   "start": "2026-12-01T07:59:14Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "Cloned qobeat/gm (main = 890cb30, the GEMS MODEL REFERENCE); resolved every @gm/ and qobeat/gm link in the REPOSITORY; cue v0.14.2: vet -c gm schemas + docs/records/*.cue; parsed project-tasks.txt, project-works.txt and current-tasks.txt into JSON and vetted them as #TASK, #ACTIVITY, #WORK, #CURRENT_TASKS and #CURRENT_TASK_ASSIGNMENT.",
+   "criterion": "@gm/ references resolve; records and PLAN FILE records satisfy the pinned gm schemas",
+   "result": "25 @gm/ references and 3 qobeat/gm links resolve; records exit 0; plan records exit 0 after fixes (endtime with offset, single intent-id); appended GRN-LR-02 (APPROVED 0.0.1, PR #1 merge) and GRN-LR-03 (PROPOSED 0.0.2); trace times of PR #3 work replaced by commit times.",
+   "status": "PASS",
+   "fail-state-info": "cue v0.11.1 to v0.13.2 fail on gm references/schemas/directive-common.cue #REVIEW_ROUND (reviewer-ref != author-ref) even without GRN files; v0.14.1+ pass. Semantic rules of the schemas were checked by reading, not by tooling."
   }
  ]
 }
