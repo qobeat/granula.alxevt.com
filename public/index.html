@@ -2199,6 +2199,21 @@
 
       const simProg = createProgram(QUAD_VS, SIM_FS);
       const dispProg = createProgram(QUAD_VS, DISPLAY_FS);
+      // ?diag shows what this browser's WebGL2 does, for a device the checks cannot reach (OWNER GRN-IN-80, GRN-IN-81)
+      const DIAG = new URLSearchParams(location.search).has('diag');
+      const diagLines = [];
+      function diag(line) {
+        if (!DIAG) return;
+        diagLines.push(line);
+        let el = document.getElementById('diag-panel');
+        if (!el) {
+          el = document.createElement('pre');
+          el.id = 'diag-panel';
+          el.style.cssText = 'position:fixed;left:8px;top:64px;z-index:99;max-width:calc(100vw - 16px);margin:0;padding:8px;font:11px/1.35 ui-monospace,monospace;color:#e8f0ea;background:rgba(0,0,0,0.78);border-radius:8px;white-space:pre-wrap;pointer-events:none';
+          document.body.appendChild(el);
+        }
+        el.textContent = diagLines.join('\n');
+      }
 
       // Fullscreen quad VAO
       const vao = gl.createVertexArray();
@@ -2206,7 +2221,7 @@
       const vbo = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-      const posLoc = gl.getAttribLocation(simProg, 'a_pos');
+      const posLoc = simProg ? gl.getAttribLocation(simProg, 'a_pos') : 0;
       gl.enableVertexAttribArray(posLoc);
       gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
 
@@ -2249,6 +2264,7 @@
       let odoBaselineValid = false;
 
       function clearOdometer() {
+        if (cpu) { cpu.topples = 0; cpu.skipMeasure = true; }
         const zeros = new Uint32Array(GRID_SIZE * GRID_SIZE);
         odoTextures.forEach((t) => {
           gl.bindTexture(gl.TEXTURE_2D, t);
@@ -2259,6 +2275,12 @@
 
       // Returns { topples, active } since the previous call over the whole grid
       function measureActivity() {
+        if (cpu) {
+          const topples = cpu.skipMeasure ? 0 : cpu.topples;
+          cpu.topples = 0;
+          cpu.skipMeasure = false;
+          return { topples, active: cpu.live ? cpu.unstable : 0 };
+        }
         gl.useProgram(reduceProg);
         gl.bindVertexArray(vao);
         gl.bindFramebuffer(gl.FRAMEBUFFER, reduceFbo);
@@ -2290,22 +2312,168 @@
       let curIdx = 0;
 
       // ------------------------------------------------------------
+      // CPU engine: the same four rules on a JS GRID, used when the GPU self-test fails or with ?cpu (OWNER GRN-IN-80, GRN-IN-83).
+      // On iPad WebKit the GPU ping-pong left one GRID texture stale: the field flickered or froze, a tap and a rule change did nothing.
+      // Only the box of unstable CELLS (plus one CELL) is stepped, so a settled field costs nothing.
+      // ------------------------------------------------------------
+      const FORCE_CPU = new URLSearchParams(location.search).has('cpu');
+      let cpu = null;
+
+      function ruleThreshold(r) { return r === 1 ? 6 : (r >= 2 ? 2 : 4); }
+
+      function hashU(x, y, s) {
+        let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 1442695041)) >>> 0;
+        h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+        return (h ^ (h >>> 16)) >>> 0;
+      }
+
+      // Manna: does the CELL at (x, y) send a GRAIN in direction dir (0 N, 1 S, 2 E, 3 W) at seed s
+      function mannaSends(x, y, s, dir) {
+        const h = hashU(x, y, s);
+        const d1 = h & 3;
+        const d2 = (d1 + 1 + ((h >>> 2) % 3)) & 3;
+        return d1 === dir || d2 === dir;
+      }
+
+      function createCpuEngine() {
+        const n = GRID_SIZE * GRID_SIZE;
+        return { g: new Uint32Array(n), nx: new Uint32Array(n), rule: -1, live: false, x0: 0, y0: 0, x1: -1, y1: -1,
+          unstable: 0, topples: 0, skipMeasure: true, dirty: null };
+      }
+
+      function cpuMarkDirty(x0, y0, x1, y1) {
+        const d = cpu.dirty;
+        cpu.dirty = d ? [Math.min(d[0], x0), Math.min(d[1], y0), Math.max(d[2], x1), Math.max(d[3], y1)] : [x0, y0, x1, y1];
+      }
+
+      // Full scan for unstable CELLS: after an upload or a rule change
+      function cpuRescan() {
+        const N = GRID_SIZE, g = cpu.g, th = ruleThreshold(state.ruleId);
+        let x0 = N, y0 = N, x1 = -1, y1 = -1, count = 0;
+        for (let y = 0; y < N; y++) {
+          for (let x = 0; x < N; x++) {
+            if (g[y * N + x] >= th) {
+              count++;
+              if (x < x0) x0 = x;
+              if (x > x1) x1 = x;
+              if (y < y0) y0 = y;
+              if (y > y1) y1 = y;
+            }
+          }
+        }
+        cpu.rule = state.ruleId;
+        cpu.unstable = count;
+        cpu.live = x1 >= 0;
+        if (cpu.live) { cpu.x0 = x0; cpu.y0 = y0; cpu.x1 = x1; cpu.y1 = y1; }
+      }
+
+      function cpuStep(seed) {
+        if (cpu.rule !== state.ruleId) cpuRescan();
+        if (!cpu.live) return;
+        const N = GRID_SIZE, g = cpu.g, nx = cpu.nx, rule = state.ruleId, th = ruleThreshold(rule);
+        const x0 = Math.max(0, cpu.x0 - 1), y0 = Math.max(0, cpu.y0 - 1);
+        const x1 = Math.min(N - 1, cpu.x1 + 1), y1 = Math.min(N - 1, cpu.y1 + 1);
+        const at = (x, y) => (x < 0 || y < 0 || x >= N || y >= N) ? 0 : g[y * N + x];
+        let topples = 0, count = 0, bx0 = N, by0 = N, bx1 = -1, by1 = -1;
+        for (let y = y0; y <= y1; y++) {
+          for (let x = x0; x <= x1; x++) {
+            const self = g[y * N + x];
+            let next;
+            if (rule === 0) {
+              next = (self & 3) + (at(x, y + 1) >>> 2) + (at(x, y - 1) >>> 2) + (at(x + 1, y) >>> 2) + (at(x - 1, y) >>> 2);
+              topples += self >>> 2;
+            } else if (rule === 1) {
+              const dx = (y & 1) === 1 ? 1 : -1;
+              next = (self % 6) + Math.floor(at(x - 1, y) / 6) + Math.floor(at(x + 1, y) / 6) + Math.floor(at(x, y - 1) / 6)
+                + Math.floor(at(x, y + 1) / 6) + Math.floor(at(x + dx, y - 1) / 6) + Math.floor(at(x + dx, y + 1) / 6);
+              topples += Math.floor(self / 6);
+            } else if (rule === 2) {
+              next = self >= 2 ? self - 2 : self;
+              if (at(x, y + 1) >= 2 && mannaSends(x, y + 1, seed, 1)) next++;
+              if (at(x, y - 1) >= 2 && mannaSends(x, y - 1, seed, 0)) next++;
+              if (at(x + 1, y) >= 2 && mannaSends(x + 1, y, seed, 3)) next++;
+              if (at(x - 1, y) >= 2 && mannaSends(x - 1, y, seed, 2)) next++;
+              if (self >= 2) topples++;
+            } else {
+              next = (self & 1) + (at(x, y + 1) >>> 1) + (at(x - 1, y) >>> 1);
+              topples += self >>> 1;
+            }
+            nx[y * N + x] = next;
+            if (next >= th) {
+              count++;
+              if (x < bx0) bx0 = x;
+              if (x > bx1) bx1 = x;
+              if (y < by0) by0 = y;
+              if (y > by1) by1 = y;
+            }
+          }
+        }
+        for (let y = y0; y <= y1; y++) g.set(nx.subarray(y * N + x0, y * N + x1 + 1), y * N + x0);
+        cpuMarkDirty(x0, y0, x1, y1);
+        cpu.topples += topples;
+        cpu.unstable = count;
+        cpu.live = bx1 >= 0;
+        if (cpu.live) { cpu.x0 = bx0; cpu.y0 = by0; cpu.x1 = bx1; cpu.y1 = by1; }
+      }
+
+      // Copies the changed rectangle of the JS GRID into the texture the display reads
+      function cpuFlush() {
+        if (!cpu || !cpu.dirty) return;
+        const [x0, y0, x1, y1] = cpu.dirty;
+        cpu.dirty = null;
+        const w = x1 - x0 + 1, h = y1 - y0 + 1, N = GRID_SIZE;
+        const rect = new Uint32Array(w * h);
+        for (let y = 0; y < h; y++) rect.set(cpu.g.subarray((y0 + y) * N + x0, (y0 + y) * N + x0 + w), y * w);
+        gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, x0, y0, w, h, gl.RED_INTEGER, gl.UNSIGNED_INT, rect);
+      }
+
+      // ------------------------------------------------------------
       // Grid Operations & Presets
       // ------------------------------------------------------------
       function uploadGrid(arr) {
+        if (cpu) {
+          cpu.g.set(arr);
+          cpuRescan();
+          cpu.dirty = null;
+        }
         gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
         gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, GRID_SIZE, GRID_SIZE, gl.RED_INTEGER, gl.UNSIGNED_INT, arr);
       }
 
-      function readGrid() {
-        const buf = new Uint32Array(GRID_SIZE * GRID_SIZE);
+      // GRAIN counts of a GRID rectangle. WebGL2 guarantees only RGBA_INTEGER/UNSIGNED_INT for reading an unsigned integer
+      // buffer; RED_INTEGER works in Chrome but not in every WebKit (iPad Safari, DuckDuckGo), where the read returned nothing
+      // and a drop overwrote the CELL (OWNER GRN-IN-80, GRN-IN-81).
+      function readCells(x, y, w, h) {
+        if (cpu) {
+          const out = new Uint32Array(w * h);
+          for (let r = 0; r < h; r++) out.set(cpu.g.subarray((y + r) * GRID_SIZE + x, (y + r) * GRID_SIZE + x + w), r * w);
+          return out;
+        }
+        const rgba = new Uint32Array(w * h * 4);
         gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
-        gl.readPixels(0, 0, GRID_SIZE, GRID_SIZE, gl.RED_INTEGER, gl.UNSIGNED_INT, buf);
+        gl.readPixels(x, y, w, h, gl.RGBA_INTEGER, gl.UNSIGNED_INT, rgba);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-        return buf;
+        const out = new Uint32Array(w * h);
+        for (let i = 0; i < out.length; i++) out[i] = rgba[i * 4];
+        return out;
       }
 
-      function runSimSteps(count) {
+      function readGrid() {
+        return readCells(0, 0, GRID_SIZE, GRID_SIZE);
+      }
+
+      // budgetMs bounds the CPU engine's time per frame; the GPU runs every step
+      function runSimSteps(count, budgetMs) {
+        if (cpu) {
+          const t0 = performance.now();
+          for (let i = 0; i < count && cpu.live; i++) {
+            cpuStep((state.frameCount * 97 + i * 31) >>> 0);
+            if (budgetMs && performance.now() - t0 > budgetMs) break;
+          }
+          if (cpu.rule !== state.ruleId) cpuRescan();
+          return;
+        }
         gl.useProgram(simProg);
         gl.bindVertexArray(vao);
         gl.viewport(0, 0, GRID_SIZE, GRID_SIZE);
@@ -2335,13 +2503,19 @@
       function dropGrainsAt(cx, cy, amount, triggerRipple, touchKind) {
         if (amount <= 0) return;
         if (cx < 0 || cy < 0 || cx >= GRID_SIZE || cy >= GRID_SIZE) return;
-        const single = new Uint32Array(1);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
-        gl.readPixels(cx, cy, 1, 1, gl.RED_INTEGER, gl.UNSIGNED_INT, single);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-        single[0] += amount;
-        gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
-        gl.texSubImage2D(gl.TEXTURE_2D, 0, cx, cy, 1, 1, gl.RED_INTEGER, gl.UNSIGNED_INT, single);
+        if (cpu) {
+          cpu.g[cy * GRID_SIZE + cx] += amount;
+          cpuMarkDirty(cx, cy, cx, cy);
+          if (cpu.g[cy * GRID_SIZE + cx] >= ruleThreshold(state.ruleId)) {
+            if (!cpu.live) { cpu.live = true; cpu.x0 = cpu.x1 = cx; cpu.y0 = cpu.y1 = cy; cpu.unstable = 1; }
+            else { cpu.x0 = Math.min(cpu.x0, cx); cpu.x1 = Math.max(cpu.x1, cx); cpu.y0 = Math.min(cpu.y0, cy); cpu.y1 = Math.max(cpu.y1, cy); }
+          }
+        } else {
+          const single = readCells(cx, cy, 1, 1);
+          single[0] += amount;
+          gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+          gl.texSubImage2D(gl.TEXTURE_2D, 0, cx, cy, 1, 1, gl.RED_INTEGER, gl.UNSIGNED_INT, single);
+        }
         state.totalGrains += amount;
         if (touchKind && state.dropStats[touchKind] !== undefined) {
           state.dropStats[touchKind] += 1;
@@ -2562,12 +2736,7 @@
           inspector.classList.remove('visible');
           return;
         }
-        const single = new Uint32Array(1);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
-        gl.readPixels(cx, cy, 1, 1, gl.RED_INTEGER, gl.UNSIGNED_INT, single);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-
-        const g = single[0];
+        const g = readCells(cx, cy, 1, 1)[0];
         const pal = PALETTES[state.paletteId];
         const tier = g >= 4 ? 4 : g;
         const swatch = document.getElementById('inspector-swatch');
@@ -3749,7 +3918,8 @@
         }
 
         // The simulation always runs: no pause control (OWNER GRN-IN-28, GRN-IN-29)
-        runSimSteps(state.stepsPerFrame);
+        runSimSteps(state.stepsPerFrame, 12);
+        cpuFlush();
         if (state.frameCount % 3 === 0) {
           sampleAvalancheActivity();
         }
@@ -3793,6 +3963,75 @@
 
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         requestAnimationFrame(render);
+      }
+
+      // GPU self-test: two known steps of each rule through both ping-pong textures, read back and compared with the CPU engine.
+      // Any difference, GL error or missing program switches the field to the CPU engine (OWNER GRN-IN-80, GRN-IN-83).
+      function gpuSelfTest() {
+        if (!simProg || !dispProg || !reduceProg) return 'program link failed';
+        const N = GRID_SIZE, savedRule = state.ruleId, R = 24, c = 12;
+        const pattern = new Uint32Array(N * N);
+        pattern[c * N + c] = 23;
+        pattern[c * N + c + 1] = 7;
+        pattern[(c + 1) * N + c] = 5;
+        pattern[(c - 2) * N + c - 1] = 3;
+        let fail = '';
+        cpu = createCpuEngine();
+        const ref = cpu;
+        try {
+          for (let r = 0; r < 4 && !fail; r++) {
+            state.ruleId = r;
+            cpu = null;
+            uploadGrid(pattern);
+            clearOdometer();
+            measureActivity();
+            cpu = ref;
+            uploadGrid(pattern);
+            cpu.topples = 0;
+            for (let step = 1; step <= 2 && !fail; step++) {
+              cpu = null;
+              runSimSteps(1);
+              const gpuCells = readCells(0, 0, R, R);
+              cpu = ref;
+              runSimSteps(1);
+              const cpuCells = readCells(0, 0, R, R);
+              for (let i = 0; i < gpuCells.length; i++) {
+                if (gpuCells[i] !== cpuCells[i]) { fail = `rule ${r} step ${step} texture ${step % 2}: cell ${i % R},${Math.floor(i / R)} GPU ${gpuCells[i]} CPU ${cpuCells[i]}`; break; }
+              }
+            }
+            if (!fail) {
+              cpu = null;
+              const { topples } = measureActivity();
+              if (topples !== ref.topples) fail = `rule ${r} odometer GPU ${topples} CPU ${ref.topples}`;
+            }
+          }
+          const err = gl.getError();
+          if (!fail && err !== gl.NO_ERROR) fail = `GL error 0x${err.toString(16)}`;
+        } catch (e) {
+          fail = 'exception ' + (e && e.message ? e.message : e);
+        }
+        cpu = null;
+        state.ruleId = savedRule;
+        curIdx = 0;
+        uploadGrid(new Uint32Array(N * N));
+        clearOdometer();
+        return fail;
+      }
+
+      const selfTestFail = gpuSelfTest();
+      if (selfTestFail || FORCE_CPU) cpu = createCpuEngine();
+      if (DIAG) {
+        const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+        diag('renderer: ' + (dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)));
+        diag('programs: sim ' + (simProg ? 'ok' : 'FAILED') + ', display ' + (dispProg ? 'ok' : 'FAILED') + ', reduce ' + (reduceProg ? 'ok' : 'FAILED'));
+        fbos.forEach((f, i) => {
+          gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+          const st = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+          diag(`framebuffer ${i}: ${st === gl.FRAMEBUFFER_COMPLETE ? 'complete' : '0x' + st.toString(16)}, read format 0x${(gl.getParameter(gl.IMPLEMENTATION_COLOR_READ_FORMAT) || 0).toString(16)} type 0x${(gl.getParameter(gl.IMPLEMENTATION_COLOR_READ_TYPE) || 0).toString(16)}`);
+        });
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        diag('GPU self-test: ' + (selfTestFail ? 'FAILED ' + selfTestFail : 'passed'));
+        diag('engine: ' + (cpu ? 'CPU' + (FORCE_CPU ? ' (?cpu)' : '') : 'GPU'));
       }
 
       // Initialize with 65,536 grains in center & pre-run steps so it opens rich
@@ -3911,11 +4150,7 @@
       if (new URLSearchParams(location.search).has('test')) {
         window.__granulaTest = {
           cell(x, y) {
-            const one = new Uint32Array(1);
-            gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
-            gl.readPixels(x, y, 1, 1, gl.RED_INTEGER, gl.UNSIGNED_INT, one);
-            gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-            return one[0];
+            return readCells(x, y, 1, 1)[0];
           },
           gridSum() {
             const g = readGrid();
