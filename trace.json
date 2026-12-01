@@ -595,6 +595,18 @@
    "status": "PASS",
    "fail-state-info": "",
    "time-source": "driver results.json at"
+  },
+  {
+   "id": "grn_task_records_62",
+   "start": "2026-12-01T15:40:00Z",
+   "type": "CHANGE",
+   "actor": "PM (TH-2)",
+   "action": "Recorded GRN-IN-83 to GRN-IN-86 and GRN-T-58 to GRN-T-62 with state and THREAD; threads ledger docs/plans/threads.txt 0.0.2 owns THREADS and GOALS; project-plan, current-tasks, project-works regenerated; docs-only PULL REQUEST (OWNER GRN-IN-86 \"record all tasks and update github\").",
+   "criterion": "every OWNER INPUT of 2026-12-01 is the intent-id of a TASK; cue vet of docs/records passes; plan lines at most 230 characters",
+   "result": "cue vet OK; no line over 230 characters",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "container clock"
   }
  ]
 }

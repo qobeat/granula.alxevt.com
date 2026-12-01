@@ -63,6 +63,7 @@ The table shows id, slug, parent-id and root-type read-only. Criteria: product-a
 | GRN-REQ-26 | cell-inspector | GRN-O1 | PRODUCT |
 | GRN-REQ-27 | control-hints | GRN-O1 | PRODUCT |
 | GRN-REQ-28 | control-layout | GRN-O1 | PRODUCT |
+| GRN-REQ-29 | engine-fallback | GRN-O1 | PRODUCT |
 
 SECTION 06: PRODUCT-CAPABILITIES
 requirements.cue capabilities (gm #PRODUCT_CAPABILITY): simulation (GRN-O1), game-layer (GRN-O2), delivery (GRN-O3).

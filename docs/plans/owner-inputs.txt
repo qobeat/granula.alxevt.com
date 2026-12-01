@@ -160,3 +160,13 @@ GRN-IN-80 2026-12-01T15:13:32Z, with an iPad screen video of the staging Colonie
 GRN-IN-81 2026-12-01T15:13:47Z "the problem with ddg on ipad was in prev version too".
 GRN-IN-82 2026-12-01T15:15:43Z "i reported three different issues, the first line shows very frequent blinking of the screen which is noisy behavior
   not clear what it represents".
+GRN-IN-83 2026-12-01T15:23:22Z, with an iPad screen video of the staging sandbox, "another bug showing nothing happens when i click the board in
+  ddg on ipad".
+GRN-IN-84 2026-12-01T15:25:11Z "change the controls , move the configuration controls  to one bottom line and controls showing board stats to the top
+  control".
+GRN-IN-85 2026-12-01T15:31:34Z, with a staging screenshot of the Colonies LAB, "explain how to read  this screenshot after sickors  lab  has worked
+  for some time.
+  does it make sense to add the lab experiments  name to the top line
+  check all controls and find possible bugs".
+GRN-IN-86 2026-12-01T15:33:34Z "ok, thanks, waiting for new version
+  record all tasks and update github".

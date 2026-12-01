@@ -6,7 +6,7 @@ FailStatusInfo is nonempty only for FAIL. Writer: the DEV-LEAD (agent-core.txt R
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-WORKS
   file-id: GRN-PROJECT-WORKS
-  file-version: 0.0.8
+  file-version: 0.0.9
   project-id: GRN
   file-purpose: Own the GRN WORK records, their directives, criteria and status.
   file-type: PROJECT_WORKS
@@ -245,6 +245,14 @@ Tag: GRN-T-52/work-1
   criteria: each open TASK in exactly one GOAL
   status: null
   FailStatusInfo: ""
+Tag: GRN-T-62/work-1
+  work-id: GRN-T-62/work-1
+  task-id: GRN-T-62
+  execution-directive: docs/plans/project-tasks.txt GRN-T-62 directive
+  verification-directive: every OWNER INPUT of 2026-12-01 in owner-inputs.txt is the intent-id of a TASK, and the plans are on main
+  criteria: no OWNER request without a TASK; docs-only PULL REQUEST merged
+  status: null
+  FailStatusInfo: ""
 
 SECTION 03: WORK AGENTS
 Rows are docs/records/governance.cue #WORK_AGENTS records: SUBAGENTS dispatched for a WORK; a THREAD's own session is not counted.
@@ -275,3 +283,4 @@ Rows are docs/records/governance.cue #WORK_AGENTS records: SUBAGENTS dispatched 
 | GRN-T-50/work-1 | Opus-High - TH-2 - patch-1-3-1, gm-governance | 0 | - |
 | GRN-T-51/work-1 | Opus-High - TH-2 - patch-1-3-1, gm-governance | 0 | - |
 | GRN-T-52/work-1 | Opus-High - TH-2 - patch-1-3-1, gm-governance | 0 | - |
+| GRN-T-62/work-1 | Opus-High - TH-2 - patch-1-3-1, gm-governance | 0 | - |

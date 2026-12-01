@@ -7,7 +7,7 @@ Terminal tasks stay registered. current-tasks.txt is the derived view of the TAS
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-TASKS
   file-id: GRN-PROJECT-TASKS
-  file-version: 0.0.10
+  file-version: 0.0.11
   project-id: GRN
   file-purpose: Own all GRN activities and tasks, open and terminal.
   file-type: PROJECT_TASKS
@@ -106,7 +106,7 @@ Tag: GRN-T-09
   actual-outcome: PR #3 merged into main as ad8ae5f under OWNER GRN-IN-17; production build success (trace.json#grn_merge_pr3).
   FailStatusInfo: ""
   activity-id: ACT-04
-  intent-id: GRN-IN-08
+  intent-id: GRN-IN-08, GRN-IN-14 "i see white color as final in all schemas"
 Tag: GRN-T-10
   endtime: 2026-12-01T10:13:01Z
   state: done
@@ -412,8 +412,8 @@ Tag: GRN-T-48
 Tag: GRN-T-49
   endtime: ""
   state: in progress
-  directive: Release patch 1.3.1 on top of production: GRN-T-44 to GRN-T-46, GRN-T-48, GRN-T-50, GRN-T-51 and GRN-T-54, verified on the changed
-    criteria, through staging (THREAD TH-2).
+  directive: Release patch 1.3.1 on top of production: GRN-T-44 to GRN-T-46, GRN-T-48, GRN-T-50, GRN-T-51, GRN-T-54, GRN-T-58 and GRN-T-59,
+    verified on the changed criteria, through staging (THREAD TH-2).
   actual-outcome: ""
   FailStatusInfo: ""
   activity-id: ACT-01
@@ -475,10 +475,56 @@ Tag: GRN-T-57
   FailStatusInfo: ""
   activity-id: ACT-05
   intent-id: GRN-IN-80
+Tag: GRN-T-58
+  endtime: ""
+  state: in progress
+  directive: Make the sandbox work on iPad WebKit (DuckDuckGo, Safari): a tap drops GRAINS that topple, a rule change acts on the field, the
+    GRAIN total follows; fall back to a CPU engine when the GPU self-test fails (THREAD TH-2).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-80, GRN-IN-81, GRN-IN-83
+Tag: GRN-T-59
+  endtime: ""
+  state: in progress
+  directive: Put every configuration control (Rule, Presets, drop amount, Palette) in one bottom line and every board stat (GRAINS, zoom,
+    CELL inspector, drop counter, level) in the one top bar; release 1.3.1 first, the combined release adopts it (THREAD TH-2).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-05
+  intent-id: GRN-IN-84
+Tag: GRN-T-60
+  endtime: ""
+  state: in progress
+  directive: While a LAB runs, the top bar names the LAB and its experiment and shows the LAB stats, the dock reflects the LAB, and the strains
+    have a legend (colour, strain, what it beats); leaving the LAB restores the sandbox stats (THREAD TH-1).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-85
+Tag: GRN-T-61
+  endtime: ""
+  state: in progress
+  directive: Check every control of the release candidate (sandbox and each LAB, desktop and touch), fix the bugs found, report the list
+    (THREAD TH-1).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-01
+  intent-id: GRN-IN-85
+Tag: GRN-T-62
+  endtime: ""
+  state: in progress
+  directive: Record every OWNER request of 2026-12-01 as a normalized TASK with its state and THREAD, and put the plans on main in a
+    docs-only PULL REQUEST (THREAD TH-2).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-86
 Tag: GRN-T-53
   endtime: ""
   state: null
-  directive: Release 1.4.0 + 1.5.0 on top of patch 1.3.1: GRN-T-24, GRN-T-26 to GRN-T-30, GRN-T-42 and GRN-T-43, through staging (THREAD TH-1).
+  directive: Release 1.4.0 + 1.5.0 on top of patch 1.3.1: GRN-T-24, GRN-T-26 to GRN-T-30, GRN-T-42, GRN-T-43, GRN-T-55 to GRN-T-57, GRN-T-60
+    and GRN-T-61, through staging (THREAD TH-1).
   actual-outcome: ""
   FailStatusInfo: ""
   activity-id: ACT-01

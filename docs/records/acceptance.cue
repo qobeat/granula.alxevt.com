@@ -121,7 +121,7 @@ criteria: "GRN-AC-14": {
 	"expected-result": "PASS when hold drops are at least 1, gridSum equals 1 + 32 x hold drops and Off adds none. FAIL otherwise."
 }
 criteria: "GRN-AC-15": {
-	"owner-ref": "GRN-REQ-15", "source-refs": ["GRN-REQ-15", "GRN-IN-50", "GRN-IN-77"]
+	"owner-ref": "GRN-REQ-15", "source-refs": ["GRN-REQ-15", "GRN-IN-50", "GRN-IN-77", "GRN-IN-84"]
 	inputs: ["HUD reset button", "3 clicks on the GRID", "HUD counter", "drop button", "menu Reset"]
 	action:            "Reset; click the GRID 3 times; read the HUD; reset from the HUD; click once; click the counter and read the menu state; click the drop button; click the menu Reset."
 	"expected-result": "PASS when the HUD reads Drops: 3 with Tap 3, the HUD reset gives Drops: 0 with no menu open, the counter click opens no menu, the drop button opens the drop menu and the menu Reset gives tap 0. FAIL otherwise."
@@ -199,10 +199,16 @@ criteria: "GRN-AC-27": {
 	"expected-result": "PASS when each control has a hint of at least 15 characters, no native title, and a code list of GRN-AC-NN ids; the balloon shows and ends with Test: GRN-AC-11, and hides after the mouse leaves. FAIL otherwise."
 }
 criteria: "GRN-AC-28": {
-	"owner-ref": "GRN-REQ-28", "source-refs": ["GRN-REQ-28", "GRN-IN-27", "GRN-IN-50", "GRN-IN-76", "GRN-IN-77"]
+	"owner-ref": "GRN-REQ-28", "source-refs": ["GRN-REQ-28", "GRN-IN-27", "GRN-IN-50", "GRN-IN-76", "GRN-IN-77", "GRN-IN-84"]
 	inputs: ["viewports 640x480, 390x844 and 1280x800"]
-	action:            "At each viewport read the children of .hud-top, the bounds of its bar, the content of .quick-bar and the order of the dock buttons."
-	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #cell-inspector and #game-hud-pill, centred within 2 px and inside the viewport; .quick-bar holds #btn-drop and #drops-hud-pill; the dock holds #btn-rule, #btn-preset and #btn-material in that order; and no .quick-chip or #btn-schema-toggle is on the page. FAIL otherwise."
+	action:            "At each viewport read the children of .hud-top, the bounds of its bar, the dock buttons with their order and tops, and whether .quick-bar exists."
+	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #zoom-readout, #cell-inspector, #drops-hud-pill and #game-hud-pill, centred within 2 px and inside the viewport; the dock holds #btn-rule, #btn-preset, #btn-drop and #btn-material in that order on one line; and no .quick-bar, .quick-chip or #btn-schema-toggle is on the page. FAIL otherwise."
+}
+criteria: "GRN-AC-29": {
+	"owner-ref": "GRN-REQ-29", "source-refs": ["GRN-REQ-29", "GRN-IN-80", "GRN-IN-81", "GRN-IN-83"]
+	inputs: ["?test&diag with nothing, ?gpufault=init0, init1, run0, run1 (the simulation's writes into texture 0 or 1 are lost from the start or after the self-test) and ?cpu", "Presets > Empty field", "drop menu chip 64", "a tap at the centre, then a tap 40 px right"]
+	action:            "For each query: empty the field, set 64, tap the centre and let it settle; read gridSum; tap 40 px right; wait until no CELL is unstable and the total equals gridSum; read gridSum, the total and the ?diag panel."
+	"expected-result": "PASS when the second tap adds exactly 64 to gridSum and the total equals gridSum, the panel names the renderer and the self-test result, the engine is GPU without a query and CPU with each fault and with ?cpu, and no page error occurs. FAIL otherwise."
 }
 criteria: "GRN-VAL-AC01": {
 	"owner-ref": "GRN-NEED-01", "source-refs": ["GRN-NEED-01"], method: "DEMONSTRATION"
@@ -214,7 +220,7 @@ criteria: "GRN-VAL-AC01": {
 }
 
 let C = "docs/contracts/product-contract.txt 0.0.6"
-let REQ_O1 = ["01", "02", "03", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "26", "27", "28"]
+let REQ_O1 = ["01", "02", "03", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "26", "27", "28", "29"]
 let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
 // Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5). Run-4: the criteria of RUN4 on patch 1.3.1 candidate 5f3376b
 // (checks.cue run-4); the other criteria keep their run-3 checks, since 1.3.1 changes none of the code they exercise.
