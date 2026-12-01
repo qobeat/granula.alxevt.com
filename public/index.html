@@ -1485,6 +1485,14 @@
         { arrow: '↗', sx: 1, sy: 1, name: L('вверх и вправо', 'up and right') }
       ];
       const MANNA_SPREADS = [2, 3];
+      // RULE_SETTINGS: the settings each rule offers in the rule menu, keyed by rule id. Each setting names its state
+      // field, title and options; runSimSteps passes the fields to the shaders. A model with parameters adds an entry here.
+      const RULE_SETTINGS = {
+        2: [{ key: 'mannaSpread', id: 'rule-spread', title: L('Разброс: соседей на обрушение', 'Spread: neighbours per toppling'),
+          options: MANNA_SPREADS.map((v) => ({ value: v, label: String(v), name: L(`${v} соседа`, `${v} neighbours`) })) }],
+        3: [{ key: 'directedDir', id: 'rule-dir', title: L('Направление каскада', 'Cascade direction'),
+          options: DIRECTED_DIRS.map((d, i) => ({ value: i, label: d.arrow, name: d.name })) }]
+      };
       function ruleThreshold(id) {
         return id === 1 ? 6 : (id === 2 ? state.mannaSpread : (id === 3 ? 2 : 4));
       }
@@ -2892,15 +2900,10 @@
 
       // Settings of the current rule, shown under the rule list; BTW 4 and Hex have none (GRN-REQ-29, GRN-REQ-30)
       function renderRuleSettingsHTML() {
-        if (state.ruleId === 3) {
-          const chips = DIRECTED_DIRS.map((d, i) => `<button id="rule-dir-${i}" class="mini-chip rule-set-chip ${i === state.directedDir ? 'selected' : ''}" data-setting="dir" data-val="${i}" title="${d.name}" aria-label="${d.name}">${d.arrow}</button>`).join('');
-          return `<div class="pop-title">${L('Направление каскада', 'Cascade direction')}</div><div class="mini-chips rule-settings">${chips}</div>`;
-        }
-        if (state.ruleId === 2) {
-          const chips = MANNA_SPREADS.map((v) => `<button id="rule-spread-${v}" class="mini-chip rule-set-chip ${v === state.mannaSpread ? 'selected' : ''}" data-setting="spread" data-val="${v}">${v}</button>`).join('');
-          return `<div class="pop-title">${L('Разброс: соседей на обрушение', 'Spread: neighbours per toppling')}</div><div class="mini-chips rule-settings">${chips}</div>`;
-        }
-        return '';
+        return (RULE_SETTINGS[state.ruleId] || []).map((set) => {
+          const chips = set.options.map((o) => `<button id="${set.id}-${o.value}" class="mini-chip rule-set-chip ${o.value === state[set.key] ? 'selected' : ''}" data-setting="${set.key}" data-val="${o.value}" title="${o.name}" aria-label="${o.name}">${o.label}</button>`).join('');
+          return `<div class="pop-title">${set.title}</div><div class="rule-settings">${chips}</div>`;
+        }).join('');
       }
 
       function resetDropStats() {
@@ -2921,8 +2924,8 @@
         const ruleChip = e.target.closest('.rule-set-chip');
         if (ruleChip) {
           const val = parseInt(ruleChip.dataset.val, 10);
-          if (ruleChip.dataset.setting === 'dir' && DIRECTED_DIRS[val]) state.directedDir = val;
-          if (ruleChip.dataset.setting === 'spread' && MANNA_SPREADS.includes(val)) state.mannaSpread = val;
+          const set = (RULE_SETTINGS[state.ruleId] || []).find((x) => x.key === ruleChip.dataset.setting);
+          if (set && set.options.some((o) => o.value === val)) state[set.key] = val;
           popover.querySelectorAll(`.rule-set-chip[data-setting="${ruleChip.dataset.setting}"]`).forEach((c) => {
             c.classList.toggle('selected', parseInt(c.dataset.val, 10) === val);
           });
@@ -2967,7 +2970,7 @@
           state.ruleId = parseInt(id, 10);
           updateRuleLabel();
           if (typeof onRuleChanged === 'function') onRuleChanged(state.ruleId);
-          if (state.ruleId === 2 || state.ruleId === 3) {
+          if (RULE_SETTINGS[state.ruleId]) {
             // A rule with settings keeps the menu open, so its settings show at once
             state.openMenu = null;
             openMenu('rule');
