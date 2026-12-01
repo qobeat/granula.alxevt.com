@@ -1319,6 +1319,14 @@
       color: #1a1209;
       font-weight: 600;
     }
+    .bio-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
     .lab-menu-head {
       display: flex;
       flex-direction: column;
@@ -3308,6 +3316,8 @@
           openScenario(id);
         } else if (action === 'lab-sandbox') {
           openLabSandbox();
+        } else if (action === 'bio-model') {
+          openBioModel(id);
         }
         closeMenu();
       });
@@ -4164,6 +4174,7 @@
         uniform float u_time;
         uniform vec3 u_col[6];
         uniform vec3 u_bg;
+        uniform int u_plain;
         in vec2 v_uv;
         out vec4 fragColor;
         void main() {
@@ -4186,9 +4197,9 @@
           }
           vec3 col = u_col[int(s)];
           vec2 d = abs(l - 0.5);
-          if (s == 1u) col *= 0.82 + 0.3 * (0.5 + 0.5 * sin(u_time * 6.0 + float(c.x + c.y) * 0.7));
-          if (s == 4u) col *= 0.72 + 0.4 * step(0.5, fract((l.x + l.y) * 2.0));
-          if (s == 3u && cellPx > 10.0) {
+          if (u_plain == 0 && s == 1u) col *= 0.82 + 0.3 * (0.5 + 0.5 * sin(u_time * 6.0 + float(c.x + c.y) * 0.7));
+          if (u_plain == 0 && s == 4u) col *= 0.72 + 0.4 * step(0.5, fract((l.x + l.y) * 2.0));
+          if (u_plain == 0 && s == 3u && cellPx > 10.0) {
             bool plus = (d.x < 0.07 && d.y < 0.27) || (d.y < 0.07 && d.x < 0.27);
             col = mix(col, vec3(1.0), plus ? 0.65 : 0.0);
           }
@@ -4288,6 +4299,7 @@
       const OUTBREAK_SANDBOX = { id: 'sandbox', w: 128, h: 128, seed: 9, beta: 0.2, days: 5, mode: 'sandbox', rate: 10, sparks: [[64, 64]] };
       const LAB_LIST = [
         { id: 'outbreak', ready: true, name: T('Эпидемия', 'Outbreak'), desc: T('Контроль эпидемии: прививки, карантин, дистанцирование', 'Epidemic control: vaccines, quarantine, distancing') },
+        { id: 'colonies', ready: true, name: T('Колонии', 'Colonies'), desc: T('Бактерии: штаммы-соперники и рост колоний', 'Bacteria: rival strains and colony growth') },
         { id: 'blackout', ready: false, name: T('Блэкаут', 'Blackout'), desc: T('Каскадные отказы в сети — скоро', 'Cascading failures in a network: coming next') },
         { id: 'swarm', ready: false, name: T('Рой', 'Swarm'), desc: T('Управление роем без лидера — скоро', 'Steering a swarm with no leader: coming') },
         { id: 'wildfire', ready: false, name: T('Пожар', 'Wildfire'), desc: T('Профилактика против тушения — скоро', 'Prevention against suppression: coming') }
@@ -4527,6 +4539,7 @@
 
       // Brief, bet, result and debrief cards (GRN-REQ-41)
       function renderLabCard() {
+        if (labRuntime.labId === 'colonies') { renderBioCard(); return; }
         const sc = labRuntime.sc;
         const ph = labRuntime.phase;
         const show = labRuntime.open && sc && sc.mode !== 'sandbox' && ['brief', 'bet', 'result', 'debrief'].includes(ph);
@@ -4595,6 +4608,7 @@
       // The LAB dock replaces the SANDBOX dock while a LAB is open (GRN-REQ-40, GRN-REQ-43)
       function renderLabDock() {
         if (!labRuntime.open) { labDock.innerHTML = ''; return; }
+        if (labRuntime.labId === 'colonies') { renderBioDock(); return; }
         const sc = labRuntime.sc;
         const ph = labRuntime.phase;
         let html = '';
@@ -4633,6 +4647,7 @@
       // The LAB bar takes the place of the top bar (GRN-REQ-28, GRN-REQ-46)
       function updateLabTop() {
         if (!labRuntime.open) return;
+        if (labRuntime.labId === 'colonies') { updateBioTop(); return; }
         const sc = labRuntime.sc;
         const c = labRuntime.counts;
         const hh = Math.max(1, labRuntime.households);
@@ -4694,6 +4709,8 @@
         state.zoom = s.zoom;
         gameRuntime.pendingDrop = null;
         gameRuntime.aval = null;
+        bio.model = null;
+        bio.dla = null;
         Object.assign(labRuntime, { open: false, sc: null, scenarioId: null, labId: null, phase: null, running: false, snapshot: null, region: null, history: [] });
         document.body.classList.remove('lab-mode');
         closeMenu();
@@ -4769,6 +4786,7 @@
 
       // A tap or drag on the field applies the selected tool to one HOUSEHOLD (GRN-REQ-43, GRN-REQ-45)
       function labPointer(clientX, clientY, kind) {
+        if (labRuntime.labId === 'colonies') { bioPointer(clientX, clientY, kind); return; }
         const sc = labRuntime.sc;
         const ph = labRuntime.phase;
         if (!sc || (ph !== 'play' && ph !== 'sandbox')) return;
@@ -4808,6 +4826,7 @@
 
       // Continuous modes advance at the SCENARIO rate in days per second
       function labFrame(now) {
+        if (labRuntime.labId === 'colonies') { bioFrame(now); return; }
         const sc = labRuntime.sc;
         if (!sc || !labRuntime.running || sc.mode === 'turn') { labRuntime.lastTs = now; return; }
         const dt = labRuntime.lastTs ? Math.min(0.25, (now - labRuntime.lastTs) / 1000) : 0;
@@ -4864,7 +4883,9 @@
         gl.uniform2f(gl.getUniformLocation(epiDispProg, 'u_cam'), state.camX, state.camY);
         gl.uniform1f(gl.getUniformLocation(epiDispProg, 'u_zoom'), state.zoom);
         gl.uniform1f(gl.getUniformLocation(epiDispProg, 'u_time'), timeSec);
-        gl.uniform3fv(gl.getUniformLocation(epiDispProg, 'u_col'), epiColRgb);
+        const bioOn = labRuntime.labId === 'colonies' && bio.model;
+        gl.uniform3fv(gl.getUniformLocation(epiDispProg, 'u_col'), bioOn ? bioColRgb[bio.model.kind === 'rps' ? 'rps' : 'grow'] : epiColRgb);
+        gl.uniform1i(gl.getUniformLocation(epiDispProg, 'u_plain'), bioOn ? 1 : 0);
         const bg = PALETTES[state.paletteId].tierRgb;
         gl.uniform3f(gl.getUniformLocation(epiDispProg, 'u_bg'), bg[0] * 0.7, bg[1] * 0.7, bg[2] * 0.7);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -4873,6 +4894,14 @@
       function renderLabsMenuHTML() {
         let html = popTitle('labs', L('реальные задачи', 'real-life problems'));
         LAB_LIST.forEach((lab) => {
+          if (lab.id === 'colonies') {
+            html += `<div class="lab-menu-head"><span class="pop-item-name">${esc(lab.name)}</span><span class="pop-item-desc">${esc(lab.desc)}</span></div>`;
+            BIO_MODELS.forEach((m) => {
+              html += `<button class="pop-item lab-scenario-item" data-action="bio-model" data-id="${m.id}" type="button">
+                <div class="pop-item-main"><span class="pop-item-name">${esc(m.name)}</span><span class="pop-item-desc">${esc(m.short)}</span></div></button>`;
+            });
+            return;
+          }
           if (!lab.ready) {
             html += `<div class="pop-item lab-soon" aria-disabled="true"><div class="pop-item-main"><span class="pop-item-name">${esc(lab.name)}</span><span class="pop-item-desc">${esc(lab.desc)}</span></div></div>`;
             return;
@@ -4916,6 +4945,7 @@
         const sc = labRuntime.sc;
         if (b.id === 'lab-exit') { exitLab(); return; }
         if (b.id === 'lab-menu') { openMenu('labs'); return; }
+        if (labRuntime.labId === 'colonies') { bioDockClick(b); return; }
         if (b.id === 'lab-skip-day') { if (!labRuntime.advancing) labAdvanceTurn(); return; }
         if (b.id === 'lab-run') { labRun(); return; }
         if (b.id === 'lab-scatter') { labScatter(); return; }
@@ -4944,6 +4974,7 @@
         const b = e.target.closest('button');
         if (!b) return;
         const sc = labRuntime.sc;
+        if (b.id === 'bio-start') { labSetPhase('bio'); return; }
         if (b.id === 'lab-start') labSetPhase('bet');
         else if (b.classList.contains('lab-bet-option')) { labRuntime.bet = parseInt(b.dataset.i, 10); labStartPlay(); }
         else if (b.id === 'lab-debrief') labSetPhase('debrief');
@@ -4955,6 +4986,394 @@
       });
 
       btnLabs.addEventListener('click', () => openMenu('labs'));
+
+      // ------------------------------------------------------------
+      // COLONIES LAB: biology rules on the LAB engine (OWNER GRN-IN-52; GRN-REQ-50 to GRN-REQ-53; system.cue GRN-ADR-10)
+      // Rock-paper-scissors strains and Eden growth run in BIO_SIM_FS on the GRID textures; DLA walkers run on the CPU.
+      // ------------------------------------------------------------
+      const BIO = { E: 0, C: 1, S: 2, R: 3, X: 5 };
+      // Kerr et al. 2002 death rates per step; colicin adds tox times the share of killer neighbours to S (trace.json grn_bio_tuning)
+      const BIO_RPS = { dC: 1 / 3, dS: 0.25, dR: 0.30, tox: 1.5 };
+      const BIO_SIM_FS = `#version 300 es
+        precision highp float;
+        precision highp int;
+        precision highp usampler2D;
+        uniform usampler2D u_state;
+        uniform usampler2D u_odo;
+        uniform int u_gridSize;
+        uniform uint u_seed;
+        uniform int u_kind;
+        uniform int u_mixed;
+        uniform ivec4 u_region;
+        uniform vec4 u_death;
+        uniform float u_grow;
+        layout(location = 0) out uvec4 outColor;
+        layout(location = 1) out uvec4 outOdo;
+        uint getV(ivec2 p) {
+          if (p.x < 0 || p.y < 0 || p.x >= u_gridSize || p.y >= u_gridSize) return 5u;
+          return texelFetch(u_state, p, 0).r & 15u;
+        }
+        uint hash(ivec2 p, uint s) {
+          uint h = uint(p.x) * 374761393u + uint(p.y) * 668265263u + s * 1442695041u;
+          h = (h ^ (h >> 13u)) * 1274126177u;
+          return h ^ (h >> 16u);
+        }
+        float rnd(ivec2 p, uint s) { return float(hash(p, s) >> 8u) / 16777216.0; }
+        const ivec2 N8[8] = ivec2[8](ivec2(-1, -1), ivec2(0, -1), ivec2(1, -1), ivec2(-1, 0), ivec2(1, 0), ivec2(-1, 1), ivec2(0, 1), ivec2(1, 1));
+        void main() {
+          ivec2 p = ivec2(gl_FragCoord.xy);
+          uint v = getV(p);
+          uint nv = v;
+          if (v == 5u) {
+            nv = 5u;
+          } else if (u_kind == 0) {
+            if (v == 0u) {
+              // An empty spot takes the strain of one random neighbour (plate) or of one random spot of the whole dish (flask)
+              ivec2 q = p + N8[hash(p, u_seed + 11u) % 8u];
+              if (u_mixed == 1) q = u_region.xy + ivec2(int(hash(p, u_seed + 13u) % uint(u_region.z)), int(hash(p, u_seed + 17u) % uint(u_region.w)));
+              uint n = getV(q);
+              if (n >= 1u && n <= 3u) nv = n;
+            } else {
+              float d = v == 1u ? u_death.x : (v == 3u ? u_death.z : u_death.y);
+              if (v == 2u) {
+                float c = 0.0;
+                for (int i = 0; i < 8; i++) c += getV(p + N8[i]) == 1u ? 1.0 : 0.0;
+                d += u_death.w * c / 8.0;
+              }
+              if (rnd(p, u_seed) < d) nv = 0u;
+            }
+          } else {
+            // Eden growth: an empty spot next to the colony joins it with probability u_grow; 1 is the rim, 2 the inside
+            bool near = false;
+            bool open = false;
+            for (int i = 0; i < 8; i++) {
+              uint n = getV(p + N8[i]);
+              if (n == 1u || n == 2u) near = true;
+              if (n == 0u && (i == 1 || i == 3 || i == 4 || i == 6)) open = true;
+            }
+            if (v == 0u) { if (near && rnd(p, u_seed) < u_grow) nv = 1u; }
+            else if (v == 1u && !open) nv = 2u;
+          }
+          outColor = uvec4(nv, 0u, 0u, 1u);
+          outOdo = uvec4(texelFetch(u_odo, p, 0).r, 0u, 0u, 1u);
+        }
+      `;
+      const bioSimProg = createProgram(QUAD_VS, BIO_SIM_FS);
+      // Empty spot, killer C, sensitive S, resistant R (or colony rim and inside), unused, outside the dish
+      const BIO_COLORS = {
+        rps: ['#161b22', '#ff5b4f', '#4aa3ff', '#f2b441', '#161b22', '#0d1117'],
+        grow: ['#161b22', '#c9f27b', '#5fae5b', '#5fae5b', '#161b22', '#0d1117']
+      };
+      const bioColRgb = {
+        rps: new Float32Array([].concat(...BIO_COLORS.rps.map(hexToRgb01))),
+        grow: new Float32Array([].concat(...BIO_COLORS.grow.map(hexToRgb01)))
+      };
+      const BIO_SOURCES = {
+        kerr: { title: 'Kerr, Riley, Feldman, Bohannan. Local dispersal promotes biodiversity in a real-life game of rock-paper-scissors. Nature 418, 171-174 (2002)', url: 'https://doi.org/10.1038/nature00823' },
+        eden: { title: 'Eden growth model. Wikipedia', url: 'https://en.wikipedia.org/wiki/Eden_growth_model' },
+        dla: { title: 'Witten, Sander. Diffusion-limited aggregation, a kinetic critical phenomenon. Phys. Rev. Lett. 47, 1400 (1981)', url: 'https://doi.org/10.1103/PhysRevLett.47.1400' },
+        bacillus: { title: 'Fujikawa, Matsushita. Fractal growth of Bacillus subtilis on agar plates. J. Phys. Soc. Jpn. 58, 3875 (1989)', url: 'https://doi.org/10.1143/JPSJ.58.3875' }
+      };
+      // The MODELS of the Colonies LAB; w and h are the dish in CELLS, rate the steps a second
+      const BIO_MODELS = [
+        { id: 'rps-plate', kind: 'rps', mixed: false, w: 256, h: 256, seed: 21, rate: 20, src: 'kerr',
+          name: T('Камень-ножницы-бумага: чашка', 'Rock-paper-scissors: plate'),
+          short: T('Три штамма E. coli соседствуют на агаре', 'Three E. coli strains side by side on agar'),
+          brief: T('Три штамма кишечной палочки играют в камень-ножницы-бумагу. Красный выделяет яд колицин и убивает синего. Синий растёт быстрее жёлтого. Жёлтый устойчив к яду и обгоняет красного. На чашке каждый растёт только рядом с собой.',
+            'Three E. coli strains play rock-paper-scissors. Red makes the toxin colicin and kills blue. Blue grows faster than yellow. Yellow resists the toxin and outgrows red. On a plate each strain grows only next to itself.'),
+          howto: T('Смотрите, как пятна гоняются друг за другом. Нажмите на чашку, чтобы посеять выбранный штамм. Затем откройте «Колбу» и сравните.',
+            'Watch the patches chase each other. Tap the dish to seed the chosen strain. Then open Flask and compare.'),
+          lesson: T('На чашке все три штамма живут долго: каждый прячется от врага в своих пятнах. Так и в опыте Керра 2002 года.',
+            'On a plate all three strains last: each hides from its enemy in its own patches. So it was in the 2002 experiment of Kerr and colleagues.') },
+        { id: 'rps-flask', kind: 'rps', mixed: true, w: 256, h: 256, seed: 21, rate: 20, src: 'kerr',
+          name: T('Камень-ножницы-бумага: колба', 'Rock-paper-scissors: flask'),
+          short: T('Те же штаммы в перемешанной колбе', 'The same strains in a shaken flask'),
+          brief: T('Те же три штамма, но колбу всё время встряхивают: потомок попадает в любое место. Убежать от врага негде.',
+            'The same three strains, but the flask is shaken all the time: offspring land anywhere. There is nowhere to hide from an enemy.'),
+          howto: T('Следите за долями в верхней строке. Через несколько сотен шагов останется один цвет.',
+            'Watch the shares in the top bar. After a few hundred steps one colour is left.'),
+          lesson: T('В колбе разнообразие гибнет: красный убивает синих, затем жёлтый вытесняет красного. Перемешивание губит то, что сохраняет соседство.',
+            'In the flask diversity dies: red kills blue, then yellow pushes red out. Mixing destroys what local neighbourhoods keep.') },
+        { id: 'eden', kind: 'eden', w: 256, h: 256, seed: 5, rate: 30, grow: 0.25, src: 'eden',
+          name: T('Колония Идена', 'Eden colony'),
+          short: T('Клетки делятся на краю колонии', 'Cells divide at the colony edge'),
+          brief: T('Колония растёт делением на краю: свободное место рядом с колонией занимает новая клетка. Еды вдоволь.',
+            'The colony grows by division at its edge: a free spot next to the colony gets a new cell. Food is plentiful.'),
+          howto: T('Светлая кайма — край, где идёт рост. Нажмите на чашку, чтобы посадить ещё одну клетку.',
+            'The light rim is the edge where growth happens. Tap the dish to plant one more cell.'),
+          lesson: T('Колония почти круглая и сплошная, но край у неё шероховатый. Так растут бактерии на богатом агаре.',
+            'The colony is nearly round and solid, but its edge is rough. Bacteria grow this way on rich agar.') },
+        { id: 'dla', kind: 'dla', w: 192, h: 192, seed: 9, rate: 60000, src: 'dla',
+          name: T('Ветвистая колония (DLA)', 'Branching colony (DLA)'),
+          short: T('Еда приходит издалека и прилипает к кончикам', 'Food diffuses in and sticks to the tips'),
+          brief: T('На бедном агаре еда приходит медленно, случайными блужданиями. Частица прилипает к колонии там, где первой её коснётся.',
+            'On poor agar food arrives slowly, by random walks. A particle sticks to the colony where it first touches it.'),
+          howto: T('Смотрите, как растут ветви. Нажмите на чашку, чтобы посадить второе зерно колонии.',
+            'Watch the branches grow. Tap the dish to plant a second seed of the colony.'),
+          lesson: T('Кончики ветвей ловят еду раньше впадин, поэтому колония ветвится. Так растёт Bacillus subtilis на бедном агаре.',
+            'Branch tips catch food before the gaps do, so the colony branches. Bacillus subtilis grows this way on poor agar.') }
+      ];
+      localize(BIO_MODELS);
+      const BIO_TIP = {
+        seed: [T('Посеять: нажмите на чашку.', 'Seed: tap the dish.'), 'GRN-AC-51'],
+        reset: [T('Начать заново с начального посева.', 'Start again from the first seeding.'), 'GRN-AC-50'],
+        pause: [T('Остановить или продолжить рост.', 'Stop or continue the growth.'), 'GRN-AC-50'],
+        menu: [T('Выбрать другую модель или лабораторию.', 'Choose another model or Lab.'), 'GRN-AC-50']
+      };
+      localize(BIO_TIP);
+      const bio = { model: null, step: 0, acc: 0, lastTs: 0, paused: false, strain: BIO.C, counts: [0, 0, 0, 0], dla: null, briefed: false };
+
+      function bioRegionArray(m) {
+        const G = GRID_SIZE;
+        const w = Math.min(m.w, G), h = Math.min(m.h, G);
+        const x0 = (G - w) >> 1, y0 = (G - h) >> 1;
+        return { G, x0, y0, w, h, arr: new Uint32Array(G * G).fill(BIO.X) };
+      }
+      // A small seeded generator for the first seeding, so a MODEL starts the same way every time
+      function bioRng(seed) {
+        let s = seed >>> 0;
+        return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+      }
+      function bioBuildWorld(m) {
+        const { G, x0, y0, w, h, arr } = bioRegionArray(m);
+        const rand = bioRng(m.seed);
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) arr[(y0 + y) * G + x0 + x] = m.kind === 'rps' ? Math.floor(rand() * 4) : BIO.E;
+        }
+        const cx = x0 + (w >> 1), cy = y0 + (h >> 1);
+        if (m.kind !== 'rps') arr[cy * G + cx] = 2;
+        labRuntime.region = { x0, y0, w, h };
+        uploadGrid(arr);
+        clearOdometer();
+        bio.dla = m.kind === 'dla' ? { grid: new Uint8Array(w * h), w, h, x0, y0, rMax: 1, cx: w >> 1, cy: h >> 1, n: 1, walker: null, rand: bioRng(m.seed + 1), recent: [] } : null;
+        if (bio.dla) bio.dla.grid[bio.dla.cy * w + bio.dla.cx] = 1;
+        bio.step = 0;
+        bio.acc = 0;
+        bio.lastTs = 0;
+        bioMeasure();
+      }
+
+      function bioStep() {
+        const m = bio.model;
+        const r = labRuntime.region;
+        gl.useProgram(bioSimProg);
+        gl.bindVertexArray(vao);
+        gl.viewport(0, 0, GRID_SIZE, GRID_SIZE);
+        gl.uniform1i(gl.getUniformLocation(bioSimProg, 'u_gridSize'), GRID_SIZE);
+        gl.uniform1i(gl.getUniformLocation(bioSimProg, 'u_kind'), m.kind === 'rps' ? 0 : 1);
+        gl.uniform1i(gl.getUniformLocation(bioSimProg, 'u_mixed'), m.mixed ? 1 : 0);
+        gl.uniform4i(gl.getUniformLocation(bioSimProg, 'u_region'), r.x0, r.y0, r.w, r.h);
+        gl.uniform4f(gl.getUniformLocation(bioSimProg, 'u_death'), BIO_RPS.dC, BIO_RPS.dS, BIO_RPS.dR, BIO_RPS.tox);
+        gl.uniform1f(gl.getUniformLocation(bioSimProg, 'u_grow'), m.grow || 0.25);
+        gl.uniform1ui(gl.getUniformLocation(bioSimProg, 'u_seed'), (Math.imul(m.seed, 2654435761) + Math.imul(bio.step, 40503)) >>> 0);
+        const nextIdx = 1 - curIdx;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[nextIdx]);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, odoTextures[curIdx]);
+        gl.uniform1i(gl.getUniformLocation(bioSimProg, 'u_odo'), 1);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+        gl.uniform1i(gl.getUniformLocation(bioSimProg, 'u_state'), 0);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        curIdx = nextIdx;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        bio.step++;
+      }
+
+      // DLA (Witten and Sander 1981): one walker at a time starts on a circle around the colony, walks at random and sticks on first touch
+      function bioDlaWalk(budget) {
+        const d = bio.dla;
+        const W = d.w, H = d.h;
+        const R0 = Math.min(W, H) / 2 - 3;
+        if (d.rMax + 6 >= R0) return 0;
+        let stuck = 0;
+        while (budget > 0) {
+          if (!d.walker) {
+            const a = d.rand() * Math.PI * 2;
+            const r = d.rMax + 5;
+            d.walker = { x: Math.round(d.cx + r * Math.cos(a)), y: Math.round(d.cy + r * Math.sin(a)) };
+          }
+          const w = d.walker;
+          const dx = w.x - d.cx, dy = w.y - d.cy;
+          const dist2 = dx * dx + dy * dy;
+          const kill = d.rMax * 2 + 20;
+          if (dist2 > kill * kill || w.x < 1 || w.y < 1 || w.x >= W - 1 || w.y >= H - 1) { d.walker = null; continue; }
+          // Far from the colony a walker takes long strides, which keeps the walk fair and fast
+          const far = Math.sqrt(dist2) - d.rMax - 3;
+          const stride = far > 4 ? Math.floor(far / 2) : 1;
+          const dir = Math.floor(d.rand() * 4);
+          w.x += dir === 0 ? stride : dir === 1 ? -stride : 0;
+          w.y += dir === 2 ? stride : dir === 3 ? -stride : 0;
+          budget--;
+          if (stride > 1 || w.x < 1 || w.y < 1 || w.x >= W - 1 || w.y >= H - 1) continue;
+          const g = d.grid;
+          const i = w.y * W + w.x;
+          if (g[i - 1] || g[i + 1] || g[i - W] || g[i + W] || g[i - W - 1] || g[i - W + 1] || g[i + W - 1] || g[i + W + 1]) {
+            g[i] = 1;
+            d.n++;
+            stuck++;
+            labCellWrite(d.x0 + w.x, d.y0 + w.y, 1);
+            d.recent.push(i);
+            if (d.recent.length > 120) {
+              const old = d.recent.shift();
+              labCellWrite(d.x0 + (old % W), d.y0 + Math.floor(old / W), 2);
+            }
+            const r = Math.sqrt((w.x - d.cx) * (w.x - d.cx) + (w.y - d.cy) * (w.y - d.cy));
+            if (r > d.rMax) d.rMax = r;
+            d.walker = null;
+            if (d.rMax + 6 >= R0) break;
+          }
+        }
+        return stuck;
+      }
+
+      function bioMeasure() {
+        const r = labRuntime.region;
+        if (!r) return;
+        const buf = new Uint32Array(r.w * r.h);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
+        gl.readPixels(r.x0, r.y0, r.w, r.h, gl.RED_INTEGER, gl.UNSIGNED_INT, buf);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        const c = [0, 0, 0, 0];
+        for (let i = 0; i < buf.length; i++) { const s = buf[i] & 15; if (s < 4) c[s]++; }
+        bio.counts = c;
+      }
+
+      function bioFrame(now) {
+        const m = bio.model;
+        if (!m || bio.paused || labRuntime.phase !== 'bio') { bio.lastTs = now; return; }
+        const dt = bio.lastTs ? Math.min(0.25, (now - bio.lastTs) / 1000) : 0;
+        bio.lastTs = now;
+        if (m.kind === 'dla') {
+          bioDlaWalk(Math.floor(m.rate * dt));
+          bio.step++;
+        } else {
+          bio.acc += dt * m.rate;
+          let n = Math.min(8, Math.floor(bio.acc));
+          bio.acc -= n;
+          if (n <= 0) return;
+          while (n-- > 0) bioStep();
+        }
+        if (bio.step % 4 === 0) { bioMeasure(); updateBioTop(); }
+      }
+
+      // Test hook helper: advance a MODEL without waiting for frames
+      function bioRun(steps) {
+        const m = bio.model;
+        if (!m) return -1;
+        for (let i = 0; i < steps; i++) {
+          if (m.kind === 'dla') { bioDlaWalk(60000); bio.step++; } else bioStep();
+        }
+        bioMeasure();
+        updateBioTop();
+        return bio.step;
+      }
+
+      function bioPointer(clientX, clientY, kind) {
+        const m = bio.model;
+        if (!m || labRuntime.phase !== 'bio' || kind === 'move') return;
+        const { cx, cy } = screenToGrid(clientX, clientY);
+        if (!labInRegion(cx, cy)) return;
+        const r = labRuntime.region;
+        if (m.kind === 'rps') {
+          // Seed a 5 by 5 patch of the chosen strain
+          for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) if (labInRegion(cx + x, cy + y)) labCellWrite(cx + x, cy + y, bio.strain);
+        } else if (m.kind === 'eden') {
+          labCellWrite(cx, cy, 1);
+        } else {
+          const d = bio.dla;
+          const lx = cx - r.x0, ly = cy - r.y0;
+          d.grid[ly * d.w + lx] = 1;
+          d.n++;
+          labCellWrite(cx, cy, 1);
+          const rr = Math.sqrt((lx - d.cx) * (lx - d.cx) + (ly - d.cy) * (ly - d.cy));
+          if (rr > d.rMax) d.rMax = rr;
+        }
+        bioMeasure();
+        updateBioTop();
+      }
+
+      function openBioModel(id) {
+        const m = BIO_MODELS.find((x) => x.id === id);
+        if (!m) return;
+        enterLab();
+        Object.assign(labRuntime, { labId: 'colonies', sc: m, scenarioId: m.id, running: true, history: [] });
+        bio.model = m;
+        bio.paused = false;
+        bioBuildWorld(m);
+        labFitCamera();
+        labSetPhase('bio-brief');
+      }
+
+      function bioPct(n) {
+        const r = labRuntime.region;
+        return pct(n / Math.max(1, r.w * r.h));
+      }
+
+      function updateBioTop() {
+        const m = bio.model;
+        if (!m) return;
+        const c = bio.counts;
+        document.getElementById('lab-title').textContent = `${L('Колонии', 'Colonies')} · ${m.name}`;
+        document.getElementById('lab-day').textContent = `${L('Шаг', 'Step')} ${bio.step}`;
+        document.getElementById('lab-stat').textContent = m.kind === 'rps'
+          ? `${L('Красный', 'Red')} ${bioPct(c[1])} · ${L('Синий', 'Blue')} ${bioPct(c[2])} · ${L('Жёлтый', 'Yellow')} ${bioPct(c[3])}`
+          : `${L('Клеток', 'Cells')} ${(c[1] + c[2]).toLocaleString(uiLocale())}`;
+        const ctx = labChart.getContext('2d');
+        ctx.clearRect(0, 0, labChart.width, labChart.height);
+      }
+
+      function renderBioCard() {
+        const m = bio.model;
+        const show = labRuntime.open && m && labRuntime.phase === 'bio-brief';
+        labCard.classList.toggle('open', !!show);
+        labCard.setAttribute('aria-hidden', show ? 'false' : 'true');
+        if (!show) return;
+        const s = BIO_SOURCES[m.src];
+        const extra = m.kind === 'dla' ? BIO_SOURCES.bacillus : null;
+        const link = (x) => `<a class="lab-source" href="${x.url}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`;
+        const body = `<p>${esc(m.brief)}</p><p class="lab-howto">${esc(m.howto)}</p>` +
+          `<p><b>${L('Что вы увидите', 'What you will see')}.</b> ${esc(m.lesson)}</p>` +
+          `<p>${link(s)}${extra ? '<br>' + link(extra) : ''}</p>`;
+        labCard.innerHTML = `<div class="lab-card-kicker">${L('Колонии', 'Colonies')}</div><div class="lab-card-title">${esc(m.name)}</div>` +
+          `<div class="lab-card-body">${body}</div><div class="lab-card-actions"><button id="bio-start" class="lab-btn primary" type="button">${L('Смотреть', 'Watch')}</button></div>`;
+      }
+
+      function renderBioDock() {
+        const m = bio.model;
+        let html = '';
+        if (labRuntime.phase === 'bio') {
+          if (m.kind === 'rps') {
+            [[BIO.C, L('Красный', 'Red')], [BIO.S, L('Синий', 'Blue')], [BIO.R, L('Жёлтый', 'Yellow')]].forEach(([s, label]) => {
+              html += labBtn(`bio-strain-${s}`, `lab-tool${bio.strain === s ? ' selected' : ''}`,
+                `<span class="bio-dot" style="background:${BIO_COLORS.rps[s]}"></span><span class="btn-label-hide-xs">${label}</span>`, BIO_TIP.seed, ` data-strain="${s}"`);
+            });
+          }
+          html += labBtn('bio-pause', bio.paused ? 'active' : '', bio.paused ? L('Дальше', 'Resume') : L('Стоп', 'Stop'), BIO_TIP.pause);
+          html += labBtn('bio-reset', '', L('Заново', 'Reset'), BIO_TIP.reset);
+        }
+        html += labBtn('lab-menu', '', `${ICON.menu}<span class="btn-label-hide-xs">${L('Модели', 'Models')}</span>`, BIO_TIP.menu, ' data-menu="labs"');
+        html += labBtn('lab-exit', 'lab-exit', `${ICON.exit}<span class="btn-label-hide-xs">${L('Выйти', 'Exit')}</span>`, LAB_TIP.exit);
+        labDock.innerHTML = html;
+      }
+
+      // Dock buttons of the Colonies LAB; true when the press was one of them
+      function bioDockClick(b) {
+        if (b.dataset.strain) {
+          if (state.openMenu) closeMenu();
+          bio.strain = parseInt(b.dataset.strain, 10);
+          renderBioDock();
+          return true;
+        }
+        if (b.id === 'bio-pause') { bio.paused = !bio.paused; bio.lastTs = 0; renderBioDock(); return true; }
+        if (b.id === 'bio-reset') { closeMenu(); bioBuildWorld(bio.model); updateBioTop(); return true; }
+        return false;
+      }
+
+      function bioStateForTest() {
+        return { model: bio.model ? bio.model.id : null, step: bio.step, paused: bio.paused, strain: bio.strain, counts: bio.counts.slice(),
+          region: labRuntime.region, phase: labRuntime.phase, dla: bio.dla ? { n: bio.dla.n, rMax: bio.dla.rMax } : null };
+      }
 
       function labStateForTest() {
         const r = labRuntime;
@@ -5260,6 +5679,8 @@
           labRun(maxDays) {
             return labRunDays(maxDays || 2000);
           },
+          bio() { return bioStateForTest(); },
+          bioRun(steps) { return bioRun(steps || 1); },
           labProgress() {
             return JSON.parse(JSON.stringify(labProgress));
           }
