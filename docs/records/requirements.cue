@@ -198,10 +198,10 @@ requirements: "GRN-REQ-14": {
 }
 requirements: "GRN-REQ-15": {
 	slug: "drop-counter", "parent-id": "GRN-O1", criticality: "LOW"
-	statement:                "Type: Function. Gist: drop counter. Must: The drop counter, in the top bar beside the cell inspector, counts tap, drag and hold drops; its reset button zeroes the counts; clicking the counter opens no menu, the drop button of the dock opens the drop menu; the drop menu holds no second counter (OWNER GRN-IN-27, GRN-IN-41, GRN-IN-50, GRN-IN-77, GRN-IN-84)."
+	statement:                "Type: Function. Gist: drop counter. Must: The drop counter, in the top bar beside the cell inspector, counts tap, drag and hold drops; its reset button (on screens wider than 560 px) and the drop menu Reset zero the counts without opening a menu; clicking the counter opens no menu, the drop button of the dock opens the drop menu; the drop menu holds no second counter (OWNER GRN-IN-27, GRN-IN-41, GRN-IN-50, GRN-IN-77, GRN-IN-84)."
 	"goal-rationale":         "The counter shows how the pile was built."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
-	revision: "0.0.8", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-24"
+	revision: "0.0.9", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-27"
 }
 requirements: "GRN-REQ-16": {
 	slug: "zoom-controls", "parent-id": "GRN-O1", criticality: "MEDIUM"
@@ -217,9 +217,10 @@ requirements: "GRN-REQ-17": {
 }
 requirements: "GRN-REQ-18": {
 	slug: "recentre", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: recentre. Must: The recentre button, the Overview button (shown once the view moved) and the keys 0 and Home restore zoom 1.05 with the GRID centred (OWNER GRN-IN-12)."
+	statement:                "Type: Function. Gist: recentre. Must: The recentre button, the Overview button (shown once the view moved, on screens wider than 560 px) and the keys 0 and Home restore zoom 1.05 with the GRID centred (OWNER GRN-IN-12, GRN-IN-84)."
 	"goal-rationale":         "A visitor lost in a zoomed view gets back in one action."
 	"iso-rationale":          "ISO/IEC 25010 user error protection."
+	revision: "0.0.9", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-27"
 }
 requirements: "GRN-REQ-19": {
 	slug: "palette-switch", "parent-id": "GRN-O1", criticality: "LOW"
@@ -248,8 +249,8 @@ requirements: "GRN-REQ-27": {
 	"iso-rationale":          "ISO/IEC 25010 appropriateness recognizability and learnability."
 }
 requirements: "GRN-REQ-28": {
-	slug: "control-layout", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.10", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-24"
-	statement:                "Type: Function. Gist: control layout. Must: Outside a LAB (GRN-REQ-40) every board stat is in one control at the top of the page, centred: GRAIN total and occupied share, zoom, the cell inspector, the drop counter and the game segment; every configuration control is in the dock, one bottom line: Rule, Presets, the drop button, the palette button, Labs and Clear (GRN-REQ-54) in that order; no bar between them; no control appears twice (OWNER GRN-IN-27, GRN-IN-40, GRN-IN-50, GRN-IN-51, GRN-IN-76, GRN-IN-77, GRN-IN-80, GRN-IN-84)."
+	slug: "control-layout", "parent-id": "GRN-O1", criticality: "LOW", revision: "0.0.11", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-27"
+	statement:                "Type: Function. Gist: control layout. Must: Outside a LAB (GRN-REQ-40) every board stat is in one control at the top of the page, centred: GRAIN total and occupied share, zoom, the cell inspector, the drop counter and the game segment; every configuration control is in the dock, one bottom line: Rule, Presets, the drop button, the palette button, Labs and Clear (GRN-REQ-54) in that order; no bar between them; no control appears twice; the top control fits on one line from 375 px: narrower screens leave out, in this order, the drop breakdown (below 1100 px), the word Drops and the XP track (below 860 px), the idle cell inspector (below 760 px), Overview and the counter reset (below 560 px) (OWNER GRN-IN-27, GRN-IN-40, GRN-IN-50, GRN-IN-51, GRN-IN-76, GRN-IN-77, GRN-IN-80, GRN-IN-84)."
 	"goal-rationale":         "One top control mirrors the centred dock and leaves the field free."
 	"iso-rationale":          "ISO/IEC 25010 user interface aesthetics."
 }

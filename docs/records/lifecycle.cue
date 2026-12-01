@@ -276,7 +276,7 @@ lifecycle: "GRN-LR-23": {
 }
 
 lifecycle: "GRN-LR-17": {
-	"subject-ref": "requirements.cue GRN-REQ-02, GRN-REQ-06, GRN-REQ-09, GRN-REQ-15, GRN-REQ-19, GRN-REQ-27, GRN-REQ-28 revision 0.0.6 and new GRN-REQ-31; acceptance.cue GRN-AC-02, GRN-AC-04, GRN-AC-06, GRN-AC-09, GRN-AC-15, GRN-AC-19, GRN-AC-22, GRN-AC-27, GRN-AC-28 and new GRN-AC-31; product-contract.txt 0.0.6, product-acceptance.txt 0.0.6."
+	"subject-ref": "requirements.cue GRN-REQ-02, GRN-REQ-06, GRN-REQ-09, GRN-REQ-15, GRN-REQ-18, GRN-REQ-19, GRN-REQ-27, GRN-REQ-28 revision 0.0.6 and new GRN-REQ-31; acceptance.cue GRN-AC-02, GRN-AC-04, GRN-AC-06, GRN-AC-09, GRN-AC-15, GRN-AC-19, GRN-AC-22, GRN-AC-27, GRN-AC-28 and new GRN-AC-31; product-contract.txt 0.0.6, product-acceptance.txt 0.0.6."
 	"subject-revision": "the revision named per subject in subject-ref"
 	"previous-record-ref": "GRN-LR-10"
 	"previous-state": "PROPOSED"
@@ -326,4 +326,17 @@ lifecycle: "GRN-LR-26": {
 	"evidence-refs": ["trace.json#grn_release15_lab_guard"]
 	"recorded-at": "2026-12-01T18:00:00Z"
 	"reason": "The OWNER saw empty spots of the Colonies plate jump between 2 places on an iPad. Frames of the video show every second state equal to the one 2 steps before while the other changes: WebKit left one ping-pong texture stale in the LAB pass, which the start self-test of the SANDBOX does not cover. A LAB guard finds the repeat and goes on from the good texture on the CPU engine. The Outbreak video is the expected epidemic wave; there the page had already moved to the CPU engine after the GPU lost dropped GRAINS (GRN-REQ-31)."
+}
+lifecycle: "GRN-LR-27": {
+	"subject-ref": "merge of patch 1.3.1 final candidate e7924a7 (base b74ff4a) into release 1.4.0+1.5.0: requirements.cue GRN-REQ-15 and GRN-REQ-18 0.0.9, GRN-REQ-28 0.0.11; acceptance.cue GRN-AC-28 expected-result."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-26"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-84", "GRN-IN-89"]
+	"evidence-refs": ["trace.json#grn_release15_lab_guard"]
+	"recorded-at": "2026-12-01T18:00:00Z"
+	"reason": "The release carries the final patch top bar: it fits on one line from 375 px by leaving out, as the screen narrows, the drop breakdown, the word Drops and the XP track, the idle cell inspector, Overview and the counter reset; the release keeps the occupied share, Labs and Clear (GRN-REQ-28)."
 }

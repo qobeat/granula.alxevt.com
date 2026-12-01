@@ -202,7 +202,7 @@ criteria: "GRN-AC-28": {
 	"owner-ref": "GRN-REQ-28", "source-refs": ["GRN-REQ-28", "GRN-IN-27", "GRN-IN-40", "GRN-IN-50", "GRN-IN-51", "GRN-IN-76", "GRN-IN-77", "GRN-IN-80", "GRN-IN-84"]
 	inputs: ["viewports 640x480, 390x844 and 1280x800"]
 	action:            "At each viewport read the children of .hud-top, the bounds of its bar, the dock buttons with their order and tops, and whether .quick-bar exists."
-	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #zoom-readout, #cell-inspector, #drops-hud-pill and #game-hud-pill, centred within 2 px and inside the viewport; the dock holds #btn-rule, #btn-preset, #btn-drop, #btn-material, #btn-labs and #btn-clear in that order on one line (GRN-REQ-28 0.0.10); and no .quick-bar, .quick-chip or #btn-schema-toggle is on the page. FAIL otherwise."
+	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #zoom-readout, #cell-inspector, #drops-hud-pill and #game-hud-pill, centred within 2 px, inside the viewport and with no content wider than the bar; the dock holds #btn-rule, #btn-preset, #btn-drop, #btn-material, #btn-labs and #btn-clear in that order on one line (GRN-REQ-28 0.0.10); and no .quick-bar, .quick-chip or #btn-schema-toggle is on the page. FAIL otherwise."
 }
 criteria: "GRN-AC-29": {
 	"owner-ref": "GRN-REQ-29", "source-refs": ["GRN-REQ-29", "GRN-IN-32"]
@@ -309,7 +309,7 @@ criteria: "GRN-AC-54": {
 criteria: "GRN-AC-55": {
 	"owner-ref": "GRN-REQ-55", "source-refs": ["GRN-REQ-55", "GRN-IN-91"], condition: "Fresh context per query; page ?test&diag&lang=en loaded; window.__granulaTest present."
 	inputs: ["queries: none, gpufault=lab0, gpufault=lab1", "MODEL rock-paper-scissors: plate", "Outbreak LAB sandbox, 30 days"]
-	action:            "Per query: open the plate, Watch, Stop; run bioRun(12); read 32 by 32 CELLS (every second of the 64 by 64 from 96,96) 4 times with bioRun(1) between; read state().engine and #diag-panel. On a fresh page open the Outbreak LAB sandbox, run labRun(30) and read lab() and state().engine."
+	action:            "Per query on 1 page: open the plate, Watch, Stop; run bioRun(12); read 32 by 32 CELLS (every second of the 64 by 64 from 96,96) 4 times with bioRun(1) between and read state().engine; exit; open the Outbreak LAB sandbox, run labRun(30) and read lab() and state().engine; exit; read #diag-panel. With gpufault=lab1 Outbreak runs first, so each LAB's guard meets a fault."
 	"expected-result": "PASS when the engine is GPU without a query and CPU with each fault on both LABS, no 2 readings 2 steps apart are 90 % or more equal, #diag-panel names a GPU texture that stayed stale with a fault, Outbreak advanced 30 days with I plus R above 1, and no page error occurs. FAIL otherwise."
 }
 criteria: "GRN-VAL-AC01": {
