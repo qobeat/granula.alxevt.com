@@ -97,34 +97,34 @@ criteria: "GRN-AC-10": {
 	"expected-result": "PASS when neither element exists, state() has no playing flag, the click adds 64 GRAINS, and the stack topples to below 4 with gridSum still 64. FAIL otherwise."
 }
 criteria: "GRN-AC-11": {
-	"owner-ref": "GRN-REQ-11"
-	inputs: ["drop menu chips 1, 4, 16, 32, 64, 128", "Presets > Empty field before each chip", "G key pressed 6 times"]
-	action:            "Count .quick-chip elements. For each chip: clear, open the drop menu, click it, read dropAmount, selected chips and dock label, close the menu, click the centre and read gridSum. Then press G 6 times reading dropAmount."
-	"expected-result": "PASS when no chip exists outside the menu, each chip gives dropAmount N, only that chip selected, label +N and gridSum N, and G yields 1, 4, 16, 32, 64, 128. FAIL otherwise."
+	"owner-ref": "GRN-REQ-11", "source-refs": ["GRN-REQ-11", "GRN-IN-43", "GRN-IN-45"]
+	inputs: ["Tap row chips 1, 4, 16, 32, 64, 128", "Presets > Empty field before each chip", "G key pressed 6 times"]
+	action:            "Count .quick-chip elements and the drop menu rows. For each chip: clear, open the drop menu, click it, read dropAmount, the selected Tap chips and the dock label, close the menu, click the centre and read gridSum. Then press G 6 times reading dropAmount."
+	"expected-result": "PASS when no chip exists outside the menu, the menu has the rows #drop-row-tap, #drop-row-drag and #drop-row-hold, each chip gives dropAmount N with only itself selected, label N with no + and gridSum N, and G yields 1, 4, 16, 32, 64, 128. FAIL otherwise."
 }
 criteria: "GRN-AC-12": {
-	"owner-ref": "GRN-REQ-12"
-	inputs: ["menu chips 256, 1000, 10000, 65536", "exact input 777, 5000000, 0", "slider value 500", "Presets > Empty field"]
-	action:            "Open the drop menu; click each chip; clear the field, type each input value and leave the field; set the slider; clear and click the centre."
-	"expected-result": "PASS when dropAmount follows each chip, 777 shows +777, 5000000 clamps to 1000000, 0 clamps to 1, slider 500 gives 1000 and the tap adds 1000 GRAINS. FAIL otherwise."
+	"owner-ref": "GRN-REQ-12", "source-refs": ["GRN-REQ-11", "GRN-REQ-12", "GRN-IN-41", "GRN-IN-44", "GRN-IN-46"]
+	inputs: ["Tap row chips 256, 512, 1K, 4K, 10K, 65K", "Tap chip 16 clicked twice", "Drag chip 4 and Hold chip 4, each clicked twice", "Presets > Empty field"]
+	action:            "Open the drop menu; read the bounds of the 12 Tap chips; click each second-row chip reading dropAmount and the dock label; click Tap 16 twice, close the menu, clear, click the centre and read gridSum and the drop counts; click Drag 4 and Hold 4 twice each."
+	"expected-result": "PASS when the 12 Tap chips have one size in 2 rows of 6 starting at one left edge; the chips give 256, 512, 1000, 4000, 10000, 65536 with labels 256, 512, 1K, 4K, 10K, 65K; the second Tap 16 click gives dropAmount 0, no Tap chip selected and label 0; that tap adds 0 GRAINS and 0 drops; the second Drag and Hold clicks give 0 with no chip selected; no Off chip, + sign, #seed-custom-input or slider exists. FAIL otherwise."
 }
 criteria: "GRN-AC-13": {
 	"owner-ref": "GRN-REQ-13"
-	inputs: ["drag amount 16 then Off", "mouse drag of 60 px through the centre in 12 steps"]
-	action:            "Set drag 16; drag; read dropStats.drag. Set drag Off; drag again; read dropStats.drag. Set drag 16."
-	"expected-result": "PASS when the first drag adds at least 5 drag drops and the Off drag adds 0. FAIL otherwise."
+	inputs: ["Drag chip 16, then Drag chip 16 again (0)", "mouse drag of 60 px through the centre in 12 steps"]
+	action:            "Set Drag 16; drag; read dropStats.drag. Click Drag 16 again; drag again; read dropStats.drag. Set Drag 16."
+	"expected-result": "PASS when the first drag adds at least 5 drag drops and the drag at 0 adds 0. FAIL otherwise."
 }
 criteria: "GRN-AC-14": {
 	"owner-ref": "GRN-REQ-14"
-	inputs: ["Presets > Empty field", "drop menu chip 1", "hold amount 32 then Off", "mouse held 4 s, then 3 s"]
-	action:            "Set hold 32; hold the centre 4 s; read dropStats.hold and gridSum. Set Off; hold 3 s; read dropStats.hold. Set hold 32."
-	"expected-result": "PASS when hold drops are at least 1, gridSum equals 1 + 32 x hold drops and Off adds none. FAIL otherwise."
+	inputs: ["Presets > Empty field", "Tap chip 1", "Hold chip 32, then Hold chip 32 again (0)", "mouse held 4 s, then 3 s"]
+	action:            "Set Hold 32; hold the centre 4 s; read dropStats.hold and gridSum. Click Hold 32 again; hold 3 s; read dropStats.hold. Set Hold 32."
+	"expected-result": "PASS when hold drops are at least 1, gridSum equals 1 + 32 x hold drops and the hold at 0 adds none. FAIL otherwise."
 }
 criteria: "GRN-AC-15": {
-	"owner-ref": "GRN-REQ-15"
-	inputs: ["HUD reset button", "3 clicks on the GRID", "HUD counter", "menu Reset"]
-	action:            "Reset; click the GRID 3 times; read the HUD; reset from the HUD; click once; click the counter; click the menu Reset."
-	"expected-result": "PASS when the HUD reads Drops: 3 with Tap 3, the HUD reset gives Drops: 0 with no menu open, the counter opens the drop menu and the menu Reset gives tap 0. FAIL otherwise."
+	"owner-ref": "GRN-REQ-15", "source-refs": ["GRN-REQ-15", "GRN-IN-41"]
+	inputs: ["HUD reset button", "3 clicks on the GRID", "HUD counter"]
+	action:            "Reset; click the GRID 3 times; read the HUD; reset from the HUD; click once; click the counter; read the drop menu."
+	"expected-result": "PASS when the HUD reads Drops: 3 with Tap 3, the HUD reset gives Drops: 0 with no menu open, the counter opens the drop menu, and the menu holds no Reset button or drop counter. FAIL otherwise."
 }
 criteria: "GRN-AC-16": {
 	"owner-ref": "GRN-REQ-16", "source-refs": ["GRN-REQ-16", "GRN-IN-12"]
@@ -204,17 +204,29 @@ criteria: "GRN-AC-28": {
 	action:            "At each viewport read the children of .hud-top, the bounds of its bar and the content of .quick-bar."
 	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #cell-inspector and #game-hud-pill, centred within 2 px and inside the viewport, and .quick-bar holds #drops-hud-pill with no .quick-chip on the page. FAIL otherwise."
 }
+criteria: "GRN-AC-29": {
+	"owner-ref": "GRN-REQ-29", "source-refs": ["GRN-REQ-29", "GRN-IN-32"]
+	inputs: ["Rule menu item 3 (Directed)", "chips #rule-dir-0 to #rule-dir-3", "Presets > Empty field and Tap chip 1 before each chip", "2 clicks on CELL (256,256)"]
+	action:            "Choose Directed; count .rule-set-chip; for each chip: click it, clear, click the centre twice, settle 400 steps, read the CELLS (257,256), (255,256), (256,257), (256,255), gridSum and the dock label."
+	"expected-result": "PASS when 4 chips show and the centre is 0 with gridSum 2, the GRAINS lying on (257,256) and (256,255) for ↘, (255,256) and (256,255) for ↙, (255,256) and (256,257) for ↖, (257,256) and (256,257) for ↗, and the label ends with that arrow. FAIL otherwise."
+}
+criteria: "GRN-AC-30": {
+	"owner-ref": "GRN-REQ-30", "source-refs": ["GRN-REQ-30", "GRN-IN-32"]
+	inputs: ["Rule menu item 2 (Manna)", "chips #rule-spread-3 and #rule-spread-2", "Presets > Empty field", "Tap chip 1 with 3 clicks on CELL (256,256)", "Tap chip 256 with 1 click"]
+	action:            "Choose Manna; for spread 3 then 2: click the chip; clear; click the centre 3 times; settle 400 steps; read the centre, its 4 neighbours, gridSum and the label; clear; tap 256 GRAINS; settle 3000 steps; read gridSum and the unstable count."
+	"expected-result": "PASS when spread 3 leaves the centre 0 and exactly 3 neighbours at 1 with label Manna 3, spread 2 leaves gridSum 3 with label Manna, and each 256-GRAIN pile settles with gridSum 256 and 0 unstable CELLS. FAIL otherwise."
+}
 criteria: "GRN-VAL-AC01": {
 	"owner-ref": "GRN-NEED-01", "source-refs": ["GRN-NEED-01"], method: "DEMONSTRATION"
 	condition:           "The OWNER on one phone and one desktop at https://HOSTNAME (project.cue configurationValues)."
-	inputs: ["every control of GRN-REQ-02 and GRN-REQ-09 to GRN-REQ-26"]
+	inputs: ["every control of GRN-REQ-02, GRN-REQ-09 to GRN-REQ-26, GRN-REQ-29 and GRN-REQ-30"]
 	action:              "The OWNER drops GRAINS and uses every control."
 	"expected-result":   "PASS when the OWNER reports PASS; FAIL with the failing step otherwise."
 	"evidence-required": "The OWNER's report recorded as a #CHECK_RESULT in docs/records/validations.cue."
 }
 
 let C = "docs/contracts/product-contract.txt 0.0.5"
-let REQ_O1 = ["01", "02", "03", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "26", "27", "28"]
+let REQ_O1 = ["01", "02", "03", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "26", "27", "28", "29", "30"]
 let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
 // Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5).
 

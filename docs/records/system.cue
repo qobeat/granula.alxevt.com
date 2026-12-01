@@ -5,7 +5,7 @@ package gmdefinitions
 
 scopes: "GRN-SCOPE-SYSTEM": #SCOPE_DESCRIPTION & {
 	"scope-id": "GRN-SCOPE-SYSTEM"
-	purpose:    "Realize GRN-REQ-01 to GRN-REQ-28 as one static SITE behind one Cloudflare WORKER per environment."
+	purpose:    "Realize GRN-REQ-01 to GRN-REQ-30 as one static SITE behind one Cloudflare WORKER per environment."
 	"in-scope": ["public/", "wrangler.toml", "the WORKERS, Workers Builds triggers and custom domains of project-contract.txt DEPLOYMENT"]
 	"out-of-scope": ["server-side code", "accounts", "analytics", "third-party RESOURCES"]
 	actors: ["ARCHITECT (owning ROLE)", "DEV-LEAD", "REVIEWER"]
@@ -49,7 +49,7 @@ standards: "STD-25010": {
 	"applicable-content": "Functional suitability, interaction capability, compatibility, reliability, security and maintainability characteristics."
 	"local-rule-refs": ["docs/records/requirements.cue iso-rationale"]
 	rationale:          "Each GRN REQUIREMENT names the quality characteristic it serves."
-	"assessment-scope": "GRN-REQ-01 to GRN-REQ-28."
+	"assessment-scope": "GRN-REQ-01 to GRN-REQ-30."
 	limits:             "No threshold beyond the GRN criteria; no conformity claim."
 }
 
@@ -75,7 +75,7 @@ patterns: "AZ-DESPAT:gatekeeper": {
 
 design: "GRN-DESIGN-01": #SYSTEM_DESIGN & {
 	id: "GRN-DESIGN-01", revision: "0.0.3", "scope-ref": SYS
-	purpose:          "Realize GRN-REQ-01 to GRN-REQ-28 as one static SITE behind one Cloudflare WORKER."
+	purpose:          "Realize GRN-REQ-01 to GRN-REQ-30 as one static SITE behind one Cloudflare WORKER."
 	"design-summary": "public/index.html is one page FILE holding its CSS, HTML and an IIFE script. The GRID lives in two R32UI textures ping-ponged by an integer fragment shader that also counts TOPPLES in an odometer texture; a reduce pass reads AVALANCHE activity back every 3 frames; a display shader draws tiers and toppling colours of the PALETTE. The GAME LAYER, i18n and the Web Audio synth run in the same script; GAME STATE persists in localStorage. The WORKER serves public/ without a script."
 	"model-refs": ["docs/contracts/product-model.txt"]
 	"archetype-ref": "GRN-ARCH-01"
@@ -83,7 +83,7 @@ design: "GRN-DESIGN-01": #SYSTEM_DESIGN & {
 	"interface-refs": ["GRN-IF-01", "GRN-IF-02", "GRN-IF-03"]
 	"data-contract-refs": ["GRN-DC-01", "GRN-DC-02"]
 	"allocation-refs": [for k, _ in allocations {k}]
-	"adr-refs": ["GRN-ADR-01", "GRN-ADR-02", "GRN-ADR-03", "GRN-ADR-04"]
+	"adr-refs": ["GRN-ADR-01", "GRN-ADR-02", "GRN-ADR-03", "GRN-ADR-04", "GRN-ADR-05"]
 	"implementation-refs": ["public/index.html", "public/_headers", "wrangler.toml"]
 	"source-refs": ["docs/contracts/product-contract.txt", "OWNER GRN-IN-01"]
 }
@@ -98,7 +98,7 @@ archetypes: "GRN-ARCH-01": #ARCHETYPE_BINDING & {
 	"source-refs": ["https://learn.microsoft.com/en-us/azure/architecture/patterns/static-content-hosting"]
 }
 
-let PAGE = ["01", "02", "03", "04", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28"]
+let PAGE = ["01", "02", "03", "04", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30"]
 allocations: [ID=string]: #DESIGN_ALLOCATION & {id: ID, revision: "0.0.3", rationale: *"The page implements every visitor-facing behaviour (GRN-ADR-01)." | string}
 allocations: {
 	for n in PAGE {
@@ -126,7 +126,7 @@ allocations: {
 	}
 }
 
-adrs: [ID=string]: #ADR & {id: ID, revision: "0.0.2", "scope-ref": SYS, "lifecycle-state": "PROPOSED", "neutral-consequences": [...]}
+adrs: [ID=string]: #ADR & {id: ID, revision: *"0.0.2" | string, "scope-ref": SYS, "lifecycle-state": "PROPOSED", "neutral-consequences": [...]}
 adrs: "GRN-ADR-01": {
 	title: "Static assets only", context: "The OWNER's site pack is one HTML page FILE holding its CSS and script."
 	decision:  "Serve the SITE as Workers static assets with no Worker script; keep the page one FILE with zero dependencies."
@@ -166,6 +166,15 @@ adrs: "GRN-ADR-04": {
 	"requirement-refs": ["GRN-REQ-08"], "component-refs": ["GRN-COMP-03"]
 	"decided-at": "2026-12-01T02:09:24Z", "decided-by": "OWNER", "decision-evidence-ref": "OWNER GRN-IN-07; PR #2 merge 40ac55f"
 	"source-refs": ["OWNER GRN-IN-07", "qobeat/lichess.alxevt.com wrangler.jsonc env.staging", "MF-PRACTICE:bliki/DeploymentPipeline"], "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-08"
+}
+adrs: "GRN-ADR-05": {
+	revision: "0.0.1", title: "Per-rule settings registry", context: "The OWNER asked for a direction control of the Directed rule and for other TOPPLE RULES to get their own controls."
+	decision:  "Keep one RULE_SETTINGS table keyed by TOPPLE RULE id; each entry names a state key, its chip values and labels. The Rule menu renders the chips of the chosen rule, the shaders read the values as uniforms (u_dir, u_spread, u_threshold), and the language carry keeps them."
+	rationale: "A further rule control is one table entry, with no new menu code. RATIONALE-BASIS: FEASIBLE, NECESSARY (OWNER GRN-IN-32 \"other modes may also have own controls - architect/design this and implement properly\"); SWEBOK:software-design; ISO/IEC 25010:2023 maintainability: modifiability; no AZ-DESPAT or EIP-DESPAT fits a table inside one page FILE."
+	alternatives: ["A hand-written control per rule in the menu code.", "A separate settings panel outside the Rule menu."]
+	"positive-consequences": ["Settings sit next to the rule they change.", "One code path validates and applies every setting."], "negative-consequences": ["A setting with no chip form (a free number) needs a new control kind."]
+	"requirement-refs": ["GRN-REQ-29", "GRN-REQ-30"], "component-refs": ["GRN-COMP-01"]
+	"source-refs": ["OWNER GRN-IN-32"], "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-12"
 }
 
 components: [ID=string]: #COMPONENT & {id: ID, revision: "0.0.3", "design-ref": "GRN-DESIGN-01"}
@@ -214,7 +223,7 @@ interfaces: "GRN-IF-01": {
 	name: "Visitor controls", "owner-component-ref": "GRN-COMP-01", direction: "INBOUND"
 	purpose:   "Let a visitor drive the simulation."
 	operation: "Pointer, touch, wheel and keyboard events on the canvas, dock, quick bar, rail, HUD and game panel; URL query lang."
-	"input-contract-refs": ["docs/records/requirements.cue GRN-REQ-02, GRN-REQ-09 to GRN-REQ-28"], "output-contract-refs": ["rendered canvas and DOM"], "error-contract-refs": ["GRN-REQ-05 no-WebGL2 notice"]
+	"input-contract-refs": ["docs/records/requirements.cue GRN-REQ-02, GRN-REQ-09 to GRN-REQ-30"], "output-contract-refs": ["rendered canvas and DOM"], "error-contract-refs": ["GRN-REQ-05 no-WebGL2 notice"]
 	"source-refs": ["GRN-DESIGN-01"]
 }
 interfaces: "GRN-IF-02": {

@@ -4,13 +4,13 @@ Each section indexes its records (gm RECORD_INDEX_ENTRY); a record is defined on
 
 SECTION 01: FILE METADATA
   file-id: GRN-PRODUCT-CONTRACT
-  file-version: 0.0.5
+  file-version: 0.0.6
   project-id: GRN
   file-purpose: Index the GRN NEED, OBJECTIVES, REQUIREMENTS hierarchy and PRODUCT-CAPABILITIES of requirements.cue.
   file-type: PRODUCT_CONTRACT
-  normative-sources: OWNER GRN-IN-01 to GRN-IN-23; project-contract.txt
+  normative-sources: OWNER GRN-IN-01 to GRN-IN-32, GRN-IN-41 to GRN-IN-46; project-contract.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-10
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-12
 
 SECTION 02: PROJECT
   project-id: GRN
@@ -45,7 +45,7 @@ The table shows id, slug, parent-id and root-type read-only. Criteria: product-a
 | GRN-REQ-09 | rule-menu | GRN-O1 | PRODUCT |
 | GRN-REQ-10 | always-running | GRN-O1 | PRODUCT |
 | GRN-REQ-11 | menu-amounts | GRN-O1 | PRODUCT |
-| GRN-REQ-12 | drop-menu-amount | GRN-O1 | PRODUCT |
+| GRN-REQ-12 | touch-off | GRN-O1 | PRODUCT |
 | GRN-REQ-13 | drag-pour | GRN-O1 | PRODUCT |
 | GRN-REQ-14 | hold-pour | GRN-O1 | PRODUCT |
 | GRN-REQ-15 | drop-counter | GRN-O1 | PRODUCT |
@@ -62,6 +62,8 @@ The table shows id, slug, parent-id and root-type read-only. Criteria: product-a
 | GRN-REQ-26 | cell-inspector | GRN-O1 | PRODUCT |
 | GRN-REQ-27 | control-hints | GRN-O1 | PRODUCT |
 | GRN-REQ-28 | control-layout | GRN-O1 | PRODUCT |
+| GRN-REQ-29 | directed-direction | GRN-O1 | PRODUCT |
+| GRN-REQ-30 | manna-spread | GRN-O1 | PRODUCT |
 
 SECTION 06: PRODUCT-CAPABILITIES
 requirements.cue capabilities (gm #PRODUCT_CAPABILITY): simulation (GRN-O1), game-layer (GRN-O2), delivery (GRN-O3).

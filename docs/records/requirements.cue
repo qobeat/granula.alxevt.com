@@ -67,7 +67,7 @@ objectives: [ID=string]: #OBJECTIVE & {
 objectives: "GRN-O1": {
 	criticality:              "HIGH"
 	statement:                "Type: Function. Gist: interactive sandpile. Must: Simulate and render the sandpile with DROP, TOPPLE RULE, PALETTE and PRESET controls."
-	"verification-directive": "Criteria of GRN-REQ-01 to GRN-REQ-03, GRN-REQ-05, GRN-REQ-06, GRN-REQ-09 to GRN-REQ-20 and GRN-REQ-26 to GRN-REQ-28."
+	"verification-directive": "Criteria of GRN-REQ-01 to GRN-REQ-03, GRN-REQ-05, GRN-REQ-06, GRN-REQ-09 to GRN-REQ-20 and GRN-REQ-26 to GRN-REQ-30."
 	"goal-rationale":         "The simulator is the PRODUCT (GRN-NEED-01)."
 	"component-name":         "simulator-page"
 }
@@ -161,37 +161,38 @@ requirements: "GRN-REQ-10": {
 }
 requirements: "GRN-REQ-11": {
 	slug: "menu-amounts", "parent-id": "GRN-O1", criticality: "HIGH"
-	statement:                "Type: Function. Gist: menu amounts. Must: The drop menu offers chips 1, 4, 16, 32, 64 and 128 first; each sets the DROP AMOUNT, marks only itself selected and shows +N on the drop button; no chip row exists outside the menu; the G key cycles the 6 amounts in order (OWNER GRN-IN-24)."
-	"goal-rationale":         "The pack README names quick toggles of the 6 amounts."
-	"iso-rationale":          "ISO/IEC 25010 functional correctness."
-	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
+	statement:                "Type: Function. Gist: tap amounts. Must: The drop menu holds the rows Tap, Drag and Hold, each with its name and a one-line hint; the Tap row has 2 rows of 6 chips of equal size, 1, 4, 16, 32, 64, 128 and 256, 512, 1K, 4K, 10K, 65K (1000, 4000, 10000, 65536), aligned left; a Tap chip sets the DROP AMOUNT, marks only itself selected and shows N, without a + sign, on the drop button; no chip row exists outside the menu; the G key cycles 1, 4, 16, 32, 64, 128 (OWNER GRN-IN-24, GRN-IN-41, GRN-IN-43, GRN-IN-45, GRN-IN-46)."
+	"goal-rationale":         "The pack README names quick toggles of the 6 amounts; large single drops grow the classic fractal in one tap."
+	"iso-rationale":          "ISO/IEC 25010 functional correctness and appropriateness recognizability."
+	revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-12"
 }
 requirements: "GRN-REQ-12": {
-	slug: "drop-menu-amount", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: chosen amount. Must: The drop menu sets the DROP AMOUNT by 10 chips (1 to 65536), a number input (\"Exact amount\") clamped to 1 to 1 000 000, and a logarithmic slider (position 500 of 1000 gives 1000)."
-	"goal-rationale":         "Large single drops grow the classic fractal in one tap."
-	"iso-rationale":          "ISO/IEC 25010 functional correctness and user error protection."
+	slug: "touch-off", "parent-id": "GRN-O1", criticality: "MEDIUM"
+	statement:                "Type: Function. Gist: turn a touch off. Must: Clicking the selected chip of the Tap, Drag or Hold row sets that amount to 0 and selects no chip in that row; a tap with Tap at 0 adds no GRAINS and counts no drop; the menu has no Off chip and no exact-amount input or slider (OWNER GRN-IN-41, GRN-IN-44)."
+	"goal-rationale":         "The OWNER asked for Off as a click on the active chip and found the exact-amount controls unclear."
+	"iso-rationale":          "ISO/IEC 25010 operability and user error protection."
+	revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-12"
 }
 requirements: "GRN-REQ-13": {
 	slug: "drag-pour", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: drag pours. Must: Dragging across the GRID adds the drag amount (Off, 1, 4, 16, 32, 64 or 128) once per newly entered CELL; Off adds nothing."
+	statement:                "Type: Function. Gist: drag pours. Must: Dragging across the GRID adds the Drag amount (1, 4, 16, 32, 64 or 128) once per newly entered CELL; Drag at 0 adds nothing (GRN-REQ-12)."
 	"goal-rationale":         "Drawing lines of GRAINS shapes AVALANCHES."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
-	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
+	revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-12"
 }
 requirements: "GRN-REQ-14": {
 	slug: "hold-pour", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: hold pours. Must: Holding a touch longer than 240 ms adds the hold amount (Off, 1, 4, 16, 32, 64 or 128) repeatedly at the held CELL until release; Off adds nothing."
+	statement:                "Type: Function. Gist: hold pours. Must: Holding a touch longer than 240 ms adds the Hold amount (1, 4, 16, 32, 64 or 128) repeatedly at the held CELL until release; Hold at 0 adds nothing (GRN-REQ-12)."
 	"goal-rationale":         "A steady pour feeds a growing pile."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
-	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
+	revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-12"
 }
 requirements: "GRN-REQ-15": {
 	slug: "drop-counter", "parent-id": "GRN-O1", criticality: "LOW"
-	statement:                "Type: Function. Gist: drop counter. Must: The drop counter, in the bar above the dock, counts tap, drag and hold drops; clicking it opens the drop menu; its reset button and the menu Reset zero the counts without opening a menu (OWNER GRN-IN-27)."
+	statement:                "Type: Function. Gist: drop counter. Must: The drop counter, in the bar above the dock, counts tap, drag and hold drops; clicking it opens the drop menu; its reset button zeroes the counts without opening a menu; the drop menu holds no second counter (OWNER GRN-IN-27, GRN-IN-41)."
 	"goal-rationale":         "The counter shows how the pile was built."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
-	revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-10"
+	revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-12"
 }
 requirements: "GRN-REQ-16": {
 	slug: "zoom-controls", "parent-id": "GRN-O1", criticality: "MEDIUM"
@@ -241,6 +242,18 @@ requirements: "GRN-REQ-28": {
 	statement:                "Type: Function. Gist: control layout. Must: The top of the page holds one control, centred: GRAIN total and zoom, the cell inspector and the game segment; the bar above the dock holds the drop counter and the palette switch (OWNER GRN-IN-27)."
 	"goal-rationale":         "One top control mirrors the centred dock and leaves the field free."
 	"iso-rationale":          "ISO/IEC 25010 user interface aesthetics."
+}
+requirements: "GRN-REQ-29": {
+	slug: "directed-direction", "parent-id": "GRN-O1", criticality: "MEDIUM", revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-12"
+	statement:                "Type: Function. Gist: cascade direction. Must: With Directed chosen, the Rule menu shows 4 chips ↘, ↙, ↖, ↗; under the chosen one a toppling CELL sends 1 GRAIN to its horizontal and 1 to its vertical neighbour on that side, and the dock label shows the rule name with the arrow (OWNER GRN-IN-32)."
+	"goal-rationale":         "The OWNER asked for a control of the cascade direction; each direction grows a mirrored pattern."
+	"iso-rationale":          "ISO/IEC 25010 functional completeness."
+}
+requirements: "GRN-REQ-30": {
+	slug: "manna-spread", "parent-id": "GRN-O1", criticality: "MEDIUM", revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-12"
+	statement:                "Type: Function. Gist: Manna spread. Must: With Manna chosen, the Rule menu shows the chips 2 and 3; under spread S a CELL with at least S GRAINS topples by sending 1 GRAIN to each of S random neighbours, GRAINS are conserved, and the dock label adds the spread when it is 3 (OWNER GRN-IN-32)."
+	"goal-rationale":         "The OWNER asked that other TOPPLE RULES get their own controls; the spread changes the stochastic pattern."
+	"iso-rationale":          "ISO/IEC 25010 functional completeness."
 }
 
 // Game layer (GRN-O2)
@@ -311,7 +324,7 @@ capabilities: "simulation": {
 	"objective-id": "GRN-O1", "target-actors": ["visitor"], surface: "https://HOSTNAME"
 	"intended-outcome": "A visitor drops GRAINS and explores TOPPLE RULES, PALETTES, PRESETS and the view."
 	conditions:         "A browser with WebGL2."
-	"requirement-refs": ["GRN-REQ-01", "GRN-REQ-02", "GRN-REQ-03", "GRN-REQ-05", "GRN-REQ-06", "GRN-REQ-09", "GRN-REQ-10", "GRN-REQ-11", "GRN-REQ-12", "GRN-REQ-13", "GRN-REQ-14", "GRN-REQ-15", "GRN-REQ-16", "GRN-REQ-17", "GRN-REQ-18", "GRN-REQ-19", "GRN-REQ-20", "GRN-REQ-26", "GRN-REQ-27", "GRN-REQ-28"]
+	"requirement-refs": ["GRN-REQ-01", "GRN-REQ-02", "GRN-REQ-03", "GRN-REQ-05", "GRN-REQ-06", "GRN-REQ-09", "GRN-REQ-10", "GRN-REQ-11", "GRN-REQ-12", "GRN-REQ-13", "GRN-REQ-14", "GRN-REQ-15", "GRN-REQ-16", "GRN-REQ-17", "GRN-REQ-18", "GRN-REQ-19", "GRN-REQ-20", "GRN-REQ-26", "GRN-REQ-27", "GRN-REQ-28", "GRN-REQ-29", "GRN-REQ-30"]
 	"realization-refs": ["GRN-COMP-01"]
 }
 capabilities: "game-layer": {

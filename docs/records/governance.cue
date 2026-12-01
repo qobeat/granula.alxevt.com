@@ -63,7 +63,7 @@ package gmdefinitions
 #WORK_AGENTS: close({
 	// [M] work-id of the gm #WORK in SECTION 02 of the same file that this record extends.
 	"work-id": #ID
-	// [M] Title of the project THREAD that runs the WORK, at its first dispatch.
+	// [M] Title of the project THREAD that runs the WORK, as the THREAD list names it when the record is written.
 	"thread": #Text
 	// [M] Number of SUBAGENTS dispatched for the WORK; the THREAD's own session is not counted.
 	"subagents": int & >=0

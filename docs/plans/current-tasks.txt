@@ -6,7 +6,7 @@ Writer: the PM. A derived view: change project-tasks.txt first, then regenerate 
 SECTION 01: FILE METADATA
 Tag: GRN-CURRENT-TASKS
   file-id: GRN-CURRENT-TASKS
-  file-version: 0.0.4
+  file-version: 0.0.5
   project-id: GRN
   file-purpose: Show the GRN TASKS not yet done or failed, with their holder, blocker and wait time.
   file-type: CURRENT_TASKS
@@ -16,18 +16,28 @@ SECTION 02: VIEW
 Tag: GRN-CURRENT-VIEW
   view-kind: CURRENT-TASKS
   scope: every project-tasks.txt TASK whose state is null or "in progress"
-  build-ref: product version 1.2.0 on main cd3f10f; plans of branch claude/project-thread-c5vxpg
-  generated-at: 2026-12-01T11:00:16Z
+  build-ref: product version 1.2.0 on main a3248ac; plans of branch claude/project-thread-c5vxpg
+  generated-at: 2026-12-01T12:03:10Z
 
 SECTION 03: SOURCE REVISIONS
 Tag: GRN-CURRENT-SRC-01
   path: docs/plans/project-tasks.txt
-  revision: file-version 0.0.4
+  revision: file-version 0.0.6
 
 SECTION 04: ROWS
 Common: FailStatusInfo "".
 Tag: GRN-T-07
   state: null
+Tag: GRN-T-21
+  state: in progress
+Tag: GRN-T-22
+  state: in progress
+Tag: GRN-T-24
+  state: in progress
+Tag: GRN-T-25
+  state: in progress
+Tag: GRN-T-26
+  state: in progress
 
 SECTION 05: ASSIGNMENTS
 Tag: GRN-T-07
@@ -36,4 +46,34 @@ Tag: GRN-T-07
   who-work: "OWNER: not handed off"
   wait-time: UNKNOWN
   blocked-by: OWNER
-  question: Has the OWNER run GRN-VAL-AC01 on granula.alxevt.com?
+  question: Has the OWNER run GRN-VAL-AC01 on granula.alxevt.com for main a61b33c?
+Tag: GRN-T-21
+  pr: "-"
+  type: DESIGN
+  who-work: "ARCHITECT: GRN-T-21/work-1"
+  thread: Opus-High: New Gameplay
+  wait-time: UNKNOWN
+Tag: GRN-T-22
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "DEVELOPER: GRN-T-22/work-1"
+  thread: Opus-High: New Gameplay
+  wait-time: UNKNOWN
+Tag: GRN-T-24
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "DEV-LEAD: GRN-T-24/work-1"
+  thread: Opus-High: Release, Governance, Controls
+  wait-time: UNKNOWN
+Tag: GRN-T-25
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "PM: GRN-T-25/work-1"
+  thread: Opus-High: Release, Governance, Controls
+  wait-time: UNKNOWN
+Tag: GRN-T-26
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "DEV-LEAD: GRN-T-26/work-1"
+  thread: Opus-High: Release, Governance, Controls
+  wait-time: UNKNOWN

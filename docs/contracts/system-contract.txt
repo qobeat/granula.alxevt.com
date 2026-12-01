@@ -4,13 +4,13 @@ Each section indexes its records by id, record type and revision; system.cue own
 
 SECTION 01: FILE METADATA
   file-id: GRN-SYSTEM-CONTRACT
-  file-version: 0.0.4
+  file-version: 0.0.5
   project-id: GRN
   file-purpose: Own the GRN design, requirement allocation, architecture decisions and archetype.
   file-type: SYSTEM_CONTRACT
-  normative-sources: product-contract.txt; project-contract.txt
+  normative-sources: product-contract.txt; project-contract.txt; OWNER GRN-IN-32
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-10
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-12
 
 SECTION 02: SCOPE
 GRN-SCOPE-SYSTEM (system.cue scopes, gm #SCOPE_DESCRIPTION): boundary, actors and environment of the GRN design.
@@ -22,12 +22,13 @@ GRN-DESIGN-01 (system.cue design, gm #SYSTEM_DESIGN, revision 0.0.2): how the pa
 
 SECTION 04: REQUIREMENT ALLOCATION
 system.cue allocations (gm #DESIGN_ALLOCATION, revision 0.0.3), one edge per REQUIREMENT and target, so GRN-REQ-07 has two:
-GRN-ALLOC-NN for NN in 01 to 06 and 09 to 28 to GRN-COMP-01; GRN-ALLOC-07 to GRN-COMP-02; GRN-ALLOC-07B and GRN-ALLOC-08 to GRN-COMP-03.
+GRN-ALLOC-NN for NN in 01 to 06 and 09 to 30 to GRN-COMP-01; GRN-ALLOC-07 to GRN-COMP-02; GRN-ALLOC-07B and GRN-ALLOC-08 to GRN-COMP-03.
 
 SECTION 05: ARCHITECTURAL DECISIONS
 system.cue adrs (gm #ADR, revision 0.0.1):
 GRN-ADR-01 Static assets only. GRN-ADR-02 Cloudflare Workers Builds instead of GitHub Pages.
 GRN-ADR-03 Governance model of GCM without MESSAGES. GRN-ADR-04 STAGING environment.
+GRN-ADR-05 Per-rule settings registry.
 
 SECTION 06: ARCHETYPE
 GRN-ARCH-01 (system.cue archetypes, gm #ARCHETYPE_BINDING, revision 0.0.1): the top-level DESIGN-PATTERN of GRN-DESIGN-01.

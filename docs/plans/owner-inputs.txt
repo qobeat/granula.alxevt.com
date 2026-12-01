@@ -96,3 +96,15 @@ GRN-IN-38 2026-12-01T11:21:52Z "Finish other unfinished tasks in Fable thread
   List all tasks in each thread and show the number of subagents working on each tasks
   Create report template for this and use it to report project activity".
 GRN-IN-39 2026-12-01T11:23:11Z "do not send same task to both threadss".
+GRN-IN-41 2026-12-01T11:30:47Z, with a screenshot of the drop menu, "this is what i see .
+  Remame Drag to Drop (explain what does it mean drag if i am wrong)
+  Remove Off . Off should be implemented as click to active button.
+  Move grains selectors closer to the left
+  Exact amount - add margin between number and arrows
+  What the very top selector means? Lets remove it if it dups selector below".
+GRN-IN-42 2026-12-01T11:31:38Z "Ok
+  Then Hold is Drop?".
+GRN-IN-43 2026-12-01T11:32:02Z "ok then we need Separate Tap control/.".
+GRN-IN-44 2026-12-01T11:32:53Z "What exact amount controls ? we need to remove it".
+GRN-IN-45 2026-12-01T11:34:33Z "we need to remove + in drop/tap/hold buttons".
+GRN-IN-46 2026-12-01T11:35:43Z "i agree that tap may have more values, add second row for it with buttons of same size and bigger amount of drops".

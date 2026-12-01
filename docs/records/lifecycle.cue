@@ -181,3 +181,17 @@ lifecycle: "GRN-LR-11": {
 	"decided-at": "2026-12-01T11:55:29Z"
 	"reason": "GRN-LR-10 named the merge of its PULL REQUEST as the PO approval; the OWNER approved all merges in GRN-IN-17 and asked for production in GRN-IN-31."
 }
+
+lifecycle: "GRN-LR-12": {
+	"subject-ref": "requirements.cue GRN-REQ-11 to GRN-REQ-15 revision 0.0.6 and new GRN-REQ-29, GRN-REQ-30 0.0.6; acceptance.cue GRN-AC-11 to GRN-AC-15, GRN-VAL-AC01 inputs and new GRN-AC-29, GRN-AC-30; system.cue GRN-ADR-05 0.0.1 and allocations GRN-ALLOC-29, GRN-ALLOC-30; product-contract.txt 0.0.6, product-acceptance.txt 0.0.6, system-contract.txt 0.0.5."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-11"
+	"previous-state": "APPROVED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-32", "GRN-IN-41", "GRN-IN-42", "GRN-IN-43", "GRN-IN-44", "GRN-IN-45", "GRN-IN-46"]
+	"evidence-refs": ["trace.json#grn_rules_drop_records", "trace.json#grn_rules_drop_checks"]
+	"recorded-at": "2026-12-01T12:02:04Z"
+	"reason": "Rule settings for Directed and Manna, and a drop menu of Tap, Drag and Hold rows with off by a second click, no + sign and no exact amount. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+}
