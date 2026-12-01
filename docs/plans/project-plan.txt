@@ -105,7 +105,7 @@ Tag: GRN-PH-9
   purpose: Deliver the bounded fixes, the in-place language switch and the one-control layout on top of production 1.3.0, and the governance
     records of the 2026-12-01 requests, the iPad WebKit fix and the two-line layout, through staging (THREAD TH-2; OWNER GRN-IN-75 to
     GRN-IN-78, GRN-IN-83, GRN-IN-84, GRN-IN-86), then patches 1.3.2: a two-finger drag moves the field on a phone (GRN-IN-93),
-    and 1.3.3: the page opens on an empty GRID (GRN-IN-98).
+    and 1.3.3: the page opens on an empty GRID and the 262 144 preset runs on the iPad (GRN-IN-98, GRN-IN-100).
   entry-criteria-refs: GRN-M-5
   exit-criteria-refs: GRN-M-8
   task-refs: GRN-T-25; GRN-T-31; GRN-T-40; GRN-T-41; GRN-T-44; GRN-T-45; GRN-T-46; GRN-T-48; GRN-T-49; GRN-T-50; GRN-T-51; GRN-T-52; GRN-T-54;

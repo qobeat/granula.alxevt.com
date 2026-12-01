@@ -541,11 +541,12 @@ Tag: GRN-T-64
 Tag: GRN-T-65
   endtime: ""
   state: in progress
-  directive: Patch 1.3.3: the main screen opens on an empty GRID with nothing playing; the PRESETS stay in the Presets menu (THREAD TH-2).
+  directive: Patch 1.3.3: the main screen opens on an empty GRID with nothing playing; the PRESETS stay in the Presets menu; the 262 144
+    preset no longer freezes on the iPad GPU, which a run-time GPU step check moves to the CPU engine (THREAD TH-2).
   actual-outcome: ""
   FailStatusInfo: ""
   activity-id: ACT-01
-  intent-id: GRN-IN-98
+  intent-id: GRN-IN-98, GRN-IN-100
 Tag: GRN-T-53
   endtime: ""
   state: null

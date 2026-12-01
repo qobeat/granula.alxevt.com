@@ -2295,8 +2295,10 @@
       // ------------------------------------------------------------
       const FORCE_CPU = new URLSearchParams(location.search).has('cpu');
       // ?gpufault=<init|run><0|1> drops the simulation's writes into texture 0 or 1, as the iPad did: init from the start (the self-test
-      // must catch it), run after the self-test (the run-time guard must catch it). For the acceptance checks only.
+      // must catch it), run after the self-test (the run-time guard must catch it); state<0|1> after the self-test drops only the GRID
+      // writes into that texture while the odometer still counts, as the 262 144 preset showed on the iPad (GRN-IN-100). For the acceptance checks only.
       const GPU_FAULT = new URLSearchParams(location.search).get('gpufault');
+      const GPU_FAULT_STATE = !!GPU_FAULT && GPU_FAULT.startsWith('state');
       const GPU_FAULT_IDX = GPU_FAULT && GPU_FAULT.endsWith('1') ? 1 : 0;
       let gpuFaultOn = !!GPU_FAULT && GPU_FAULT.startsWith('init');
       let cpu = null;
@@ -2427,7 +2429,33 @@
         if (gpuWatch.stall >= 4) {
           gpuWatch.stall = 0;
           switchToCpu(`${active} unstable CELLS did not topple in 4 samples`);
+          return;
         }
+        if (!cpu && active > 0) verifyGpuStep();
+      }
+      // While an AVALANCHE runs, one GPU step on the real GRID is compared with the CPU engine's step of the same GRID: every 2 s for the
+      // first 3 checks after a new GRID or drop, then every 15 s, so a healthy GPU pays a few reads per AVALANCHE.
+      // On the OWNER's iPad the 262 144 preset froze after its first step while the odometer still counted, so neither guard above
+      // fired (GRN-IN-100); a mismatch moves the field to the CPU engine, which continues from the correct step.
+      let lastStepCheck = 0, stepChecks = 0;
+      function verifyGpuStep() {
+        const now = performance.now();
+        if (now - lastStepCheck < (stepChecks < 3 ? 2000 : 15000)) return;
+        lastStepCheck = now;
+        stepChecks++;
+        const before = readGrid();
+        runSimSteps(1);
+        const after = readGrid();
+        const ref = createCpuEngine();
+        ref.g.set(before);
+        cpu = ref;
+        cpuRescan();
+        cpuStep((state.frameCount * 97) >>> 0);
+        let bad = -1;
+        for (let i = 0; i < after.length; i++) if (after[i] !== ref.g[i]) { bad = i; break; }
+        if (bad < 0) { cpu = null; return; }
+        uploadGrid(ref.g);
+        diag(`engine: CPU, switched at run time: GPU step differs at CELL ${bad % GRID_SIZE},${Math.floor(bad / GRID_SIZE)} (GPU ${after[bad]}, CPU ${ref.g[bad]})`);
       }
 
       // Copies the changed rectangle of the JS GRID into the texture the display reads
@@ -2446,6 +2474,7 @@
       // Grid Operations & Presets
       // ------------------------------------------------------------
       function uploadGrid(arr) {
+        stepChecks = 0;
         if (cpu) {
           cpu.g.set(arr);
           cpuRescan();
@@ -2511,7 +2540,12 @@
           gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
           gl.uniform1i(stateLoc, 0);
           gl.uniform1ui(seedLoc, (state.frameCount * 97 + i * 31) >>> 0);
-          if (!(gpuFaultOn && nextIdx === GPU_FAULT_IDX)) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          const faulty = gpuFaultOn && nextIdx === GPU_FAULT_IDX;
+          if (faulty && GPU_FAULT_STATE) {
+            gl.drawBuffers([gl.NONE, gl.COLOR_ATTACHMENT1]);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
+          } else if (!faulty) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
           curIdx = nextIdx;
         }
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -2535,6 +2569,7 @@
         }
         state.totalGrains += amount;
         gpuWatch.pending += amount;
+        stepChecks = 0;
         if (!cpu && gpuWatch.drops.length < 256) gpuWatch.drops.push([cx, cy, amount]);
         if (touchKind && state.dropStats[touchKind] !== undefined) {
           state.dropStats[touchKind] += 1;
@@ -4004,6 +4039,8 @@
         pattern[c * N + c + 1] = 7;
         pattern[(c + 1) * N + c] = 5;
         pattern[(c - 2) * N + c - 1] = 3;
+        // A large pile, as in the 262 144 preset: its neighbours get 65 536 GRAINS after one step (GRN-IN-100)
+        pattern[(c + 6) * N + c + 6] = 262144;
         let fail = '';
         cpu = createCpuEngine();
         const ref = cpu;

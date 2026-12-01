@@ -188,3 +188,5 @@ GRN-IN-97 2026-12-01T18:49:12Z "this strange game play, should we add a message 
   vacinate fater?".
 GRN-IN-98 2026-12-01T20:04:45Z "one more bounded fix : do not start main screen with playing preset".
 GRN-IN-99 2026-12-01T20:04:58Z "two fingers work on ipad".
+GRN-IN-100 2026-12-01T20:06:38Z "preset 262144 grains in the center drops only 4 grains , at least on ipad in prod"; 20:13:39Z an iPad screenshot
+  shows 262,208 grains in the HUD and a frozen cross of 5 CELLS in the centre.

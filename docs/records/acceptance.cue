@@ -184,9 +184,9 @@ criteria: "GRN-AC-24": {
 }
 criteria: "GRN-AC-25": {
 	"owner-ref": "GRN-REQ-25"
-	inputs: ["1 click on the GRID and the schema switch", "page reload", "init script making Storage getItem and setItem throw"]
+	inputs: ["1 click on the GRID and palette 2 from the palette control of the dock", "page reload", "init script making Storage getItem and setItem throw"]
 	action:            "Earn progress, read game(), reload, read game(). In a new context with throwing storage click the GRID and wait 1.5 s."
-	"expected-result": "PASS when XP, totalDrops and visitedPalettes match after reload, and with throwing storage there are 0 page errors and totalGrains is 65600. FAIL otherwise."
+	"expected-result": "PASS when XP, totalDrops and visitedPalettes match after reload, and with throwing storage there are 0 page errors and totalGrains is 64 (one tap on the empty opening GRID, GRN-IN-98). FAIL otherwise."
 }
 criteria: "GRN-AC-26": {
 	"owner-ref": "GRN-REQ-26"
@@ -207,10 +207,10 @@ criteria: "GRN-AC-28": {
 	"expected-result": "PASS when .hud-top has 1 child holding #grain-count, #zoom-readout, #cell-inspector, #drops-hud-pill and #game-hud-pill, centred within 2 px, inside the viewport and with no content wider than the bar; the dock holds #btn-rule, #btn-preset, #btn-drop and #btn-material in that order on one line; and no .quick-bar, .quick-chip or #btn-schema-toggle is on the page. FAIL otherwise."
 }
 criteria: "GRN-AC-31": {
-	"owner-ref": "GRN-REQ-31", "source-refs": ["GRN-REQ-31", "GRN-IN-80", "GRN-IN-81", "GRN-IN-83"]
-	inputs: ["?test&diag with nothing, ?gpufault=init0, init1, run0, run1 (the simulation's writes into texture 0 or 1 are lost from the start or after the self-test) and ?cpu", "Presets > Empty field", "drop menu chip 64", "a tap at the centre, then a tap 40 px right"]
-	action:            "For each query: empty the field, set 64, tap the centre and let it settle; read gridSum; tap 40 px right; wait until no CELL is unstable and the total equals gridSum; read gridSum, the total and the ?diag panel."
-	"expected-result": "PASS when the second tap adds exactly 64 to gridSum and the total equals gridSum, the panel names the renderer and the self-test result, the engine is GPU without a query and CPU with each fault and with ?cpu, and no page error occurs. FAIL otherwise."
+	"owner-ref": "GRN-REQ-31", "source-refs": ["GRN-REQ-31", "GRN-IN-80", "GRN-IN-81", "GRN-IN-83", "GRN-IN-100"]
+	inputs: ["?test&diag with nothing, ?gpufault=init0, init1, run0, run1 (the simulation's writes into texture 0 or 1 are lost from the start or after the self-test) and ?cpu", "Presets > Empty field", "drop menu chip 64", "a tap at the centre, then a tap 40 px right", "?test&diag with nothing under BTW 4 and Manna, and ?gpufault=state0, state1 (only the GRID writes into texture 0 or 1 are lost after the self-test, the odometer still counts)", "Presets > 262 144 GRAINS in the centre"]
+	action:            "For each of the first queries: empty the field, set 64, tap the centre and let it settle; read gridSum; tap 40 px right; wait until no CELL is unstable and the total equals gridSum; read gridSum, the total and the ?diag panel. For each of the last queries: apply the 262 144 preset, wait 12 s, read the unstable CELLS, wait 4 s, read them again with gridSum, the total and the panel."
+	"expected-result": "PASS when the second tap adds exactly 64 to gridSum and the total equals gridSum, the panel names the renderer and the self-test result, the engine is GPU without a query and CPU with each fault and with ?cpu; the 262 144 preset keeps gridSum and the total at 262 144 and its unstable count changes between the reads, on the GPU without a query and on the CPU with state0 and state1; and no page error occurs. FAIL otherwise."
 }
 criteria: "GRN-VAL-AC01": {
 	"owner-ref": "GRN-NEED-01", "source-refs": ["GRN-NEED-01"], method: "DEMONSTRATION"
