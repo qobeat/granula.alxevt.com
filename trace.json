@@ -585,6 +585,18 @@
    "status": "PASS",
    "fail-state-info": "",
    "time-source": "container clock"
+  },
+  {
+   "id": "grn_labs_checks",
+   "start": "2026-12-01T13:05:00Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "Ran GRN-AC-40 to GRN-AC-47 on candidate 3ba52de in headless Chromium with SwiftShader at 640x480 (acceptance driver plus LAB tests in /mnt/project-files/granula/acceptance-driver/), and GRN-AC-06, 09, 11, 12, 13, 14, 15, 19, 20, 27, 28 as regression checks of the shared dock and popover; read the Workers Builds check run of staging e3786ed.",
+   "criterion": "acceptance.cue GRN-AC-40 to GRN-AC-47; change-contract.txt GRN-CC-04",
+   "result": "GRN-AC-40 to GRN-AC-47 PASS (checks.cue GRN-AC-40/run-1 to GRN-AC-47/run-1); the 11 regression criteria PASS; Workers Builds: granula-staging success at 12:57:14Z for e3786ed, tree equal to 3ba52de. The staging page itself is NOT-RUN from the container (proxy 403 on *.alxevt.com).",
+   "status": "PASS",
+   "fail-state-info": "First runs on fe5e29a: the Labs menu did not fit at 640x480 and the SCENARIO card covered the Scenarios menu; fixed in 3ba52de.",
+   "time-source": "container clock"
   }
  ]
 }

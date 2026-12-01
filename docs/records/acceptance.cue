@@ -297,9 +297,9 @@ acceptanceIndex: "GRN-ACC-03": {
 }
 acceptanceIndex: "GRN-ACC-04": {
 	"capability-ref": "labs"
-	"candidate-ref":  "the head of BRANCH claude/project-thread-a7wl21 staged on the STAGING HOSTNAME"
-	"check-refs": []
+	"candidate-ref":  "qobeat/granula.alxevt.com@3ba52dec5bea615dc390f7c1b45645f3fa2bb4f5"
+	"check-refs": [for n in REQ_O4 {"GRN-AC-\(n)/run-1"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "No #CHECK_RESULT of GRN-AC-40 to GRN-AC-47 recorded yet; VALIDATION GRN-VAL-AC01 of the LABS not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on 3ba52de; VALIDATION GRN-VAL-AC01 of the LABS by the OWNER on the STAGING HOSTNAME not recorded."
 	"criteria-refs": list.Concat([[for n in REQ_O4 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
