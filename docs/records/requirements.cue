@@ -67,7 +67,7 @@ objectives: [ID=string]: #OBJECTIVE & {
 objectives: "GRN-O1": {
 	criticality:              "HIGH"
 	statement:                "Type: Function. Gist: interactive sandpile. Must: Simulate and render the sandpile with DROP, TOPPLE RULE, PALETTE and PRESET controls."
-	"verification-directive": "Criteria of GRN-REQ-01 to GRN-REQ-03, GRN-REQ-05, GRN-REQ-06, GRN-REQ-09 to GRN-REQ-20 and GRN-REQ-26 to GRN-REQ-29."
+	"verification-directive": "Criteria of GRN-REQ-01 to GRN-REQ-03, GRN-REQ-05, GRN-REQ-06, GRN-REQ-09 to GRN-REQ-20, GRN-REQ-26 to GRN-REQ-28 and GRN-REQ-31."
 	"goal-rationale":         "The simulator is the PRODUCT (GRN-NEED-01)."
 	"component-name":         "simulator-page"
 }
@@ -244,7 +244,7 @@ requirements: "GRN-REQ-28": {
 	"goal-rationale":         "One top control mirrors the centred dock and leaves the field free."
 	"iso-rationale":          "ISO/IEC 25010 user interface aesthetics."
 }
-requirements: "GRN-REQ-29": {
+requirements: "GRN-REQ-31": {
 	slug: "engine-fallback", "parent-id": "GRN-O1", criticality: "HIGH", revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-17"
 	statement:                "Type: Function. Gist: works on every WebGL2 browser. Must: The field drops, topples and follows rule changes on a browser whose GPU loses the simulation's writes (iPad WebKit): at start a self-test steps known GRIDS of the 4 rules through both textures and compares them with a CPU engine of the same rules; a difference, a GL error or a missing program, and at run time a drop that leaves the GRID sum unchanged or unstable CELLS that do not topple in 4 samples, move the field to the CPU engine with its GRID and the lost drops; GRID reads use RGBA_INTEGER; ?cpu forces the CPU engine and ?diag shows renderer, programs, framebuffers, self-test and engine (OWNER GRN-IN-80, GRN-IN-81, GRN-IN-83)."
 	"goal-rationale":         "On the OWNER's iPad a tap and a rule change did nothing and the Colonies flask flickered: one ping-pong texture stayed stale."
@@ -319,7 +319,7 @@ capabilities: "simulation": {
 	"objective-id": "GRN-O1", "target-actors": ["visitor"], surface: "https://HOSTNAME"
 	"intended-outcome": "A visitor drops GRAINS and explores TOPPLE RULES, PALETTES, PRESETS and the view."
 	conditions:         "A browser with WebGL2."
-	"requirement-refs": ["GRN-REQ-01", "GRN-REQ-02", "GRN-REQ-03", "GRN-REQ-05", "GRN-REQ-06", "GRN-REQ-09", "GRN-REQ-10", "GRN-REQ-11", "GRN-REQ-12", "GRN-REQ-13", "GRN-REQ-14", "GRN-REQ-15", "GRN-REQ-16", "GRN-REQ-17", "GRN-REQ-18", "GRN-REQ-19", "GRN-REQ-20", "GRN-REQ-26", "GRN-REQ-27", "GRN-REQ-28", "GRN-REQ-29"]
+	"requirement-refs": ["GRN-REQ-01", "GRN-REQ-02", "GRN-REQ-03", "GRN-REQ-05", "GRN-REQ-06", "GRN-REQ-09", "GRN-REQ-10", "GRN-REQ-11", "GRN-REQ-12", "GRN-REQ-13", "GRN-REQ-14", "GRN-REQ-15", "GRN-REQ-16", "GRN-REQ-17", "GRN-REQ-18", "GRN-REQ-19", "GRN-REQ-20", "GRN-REQ-26", "GRN-REQ-27", "GRN-REQ-28", "GRN-REQ-31"]
 	"realization-refs": ["GRN-COMP-01"]
 }
 capabilities: "game-layer": {
