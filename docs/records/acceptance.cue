@@ -229,27 +229,29 @@ let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
 let RUN5 = ["01", "02", "04", "05", "06", "09", "10", "11", "13", "14", "15", "18", "19", "21", "22", "26", "27", "28", "31"]
 // Run-9: the criteria of RUN9 on patch 1.3.2 (checks.cue run-9) replace their earlier checks.
 let RUN9 = ["16", "17", "18", "26"]
-let RUN = {for n in list.Concat([REQ_O1, REQ_O2]) {"\(n)": [if list.Contains(RUN9, n) {"run-9"}, if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
+// Run-11: the criteria of RUN11 on patch 1.3.3 (checks.cue run-11) replace their earlier checks.
+let RUN11 = ["02", "04", "10", "20", "22", "25", "31"]
+let RUN = {for n in list.Concat([REQ_O1, REQ_O2]) {"\(n)": [if list.Contains(RUN11, n) {"run-11"}, if list.Contains(RUN9, n) {"run-9"}, if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
 
 acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 	"contract-ref":  C
 	"scope-ref":     "GRN-SCOPE-ACCEPTANCE"
 	"acceptance-refs": []
 	"activation-conditions": ["VALIDATION GRN-VAL-AC01 by the OWNER"]
-	"candidate-ref":         "qobeat/granula.alxevt.com@bb4fb006ca0d1fc21c5204b6bff52b4f9355fde0"
+	"candidate-ref":         "qobeat/granula.alxevt.com@d5094647b8feb39ba83bcd3d7e1f0f13b5e21815"
 }
 acceptanceIndex: "GRN-ACC-01": {
 	"capability-ref": "simulation"
 	"check-refs": [for n in REQ_O1 {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-9 on bb4fb00, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on 1.3.2."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-11 on d509464 and 450dcdc, run-9 on bb4fb00, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on 1.3.3."
 	"criteria-refs": list.Concat([[for n in REQ_O1 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-02": {
 	"capability-ref": "game-layer"
 	"check-refs": [for n in REQ_O2 {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-9 on bb4fb00, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on 1.3.2."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-11 on d509464 and 450dcdc, run-9 on bb4fb00, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on 1.3.3."
 	"criteria-refs": list.Concat([[for n in REQ_O2 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-03": {

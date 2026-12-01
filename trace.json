@@ -655,6 +655,18 @@
    "status": "PASS",
    "fail-state-info": "",
    "time-source": "driver results.json at"
+  },
+  {
+   "id": "grn_patch133",
+   "start": "2026-12-01T20:05:00Z",
+   "type": "CHANGE",
+   "actor": "DEV-LEAD (TH-2)",
+   "action": "Patch 1.3.3 (GRN-T-65, GRN-LR-19). GRN-IN-98: the page opens on an empty GRID instead of 65 536 GRAINS toppling. GRN-IN-100: on the OWNER's iPad the 262 144 preset froze after one step while the odometer counted (screenshot: HUD 262,208, a 5-CELL cross); the self-test adds a 262 144 pile, and during an AVALANCHE a GPU step of the real GRID is compared with the CPU engine's step (?gpufault=state0|1 simulates it). The empty start exposed lost drops under ?gpufault=run0|1 that the sum guard missed: drops are now found when only some are missing or when they topple nothing. Recorded GRN-IN-95 to GRN-IN-102, GRN-T-66 for TH-1; GRN-T-64 done (GRN-IN-99). Driver: chip() waits for the menu to close; GRN-AC-25 uses the palette control.",
+   "criterion": "docs/records/acceptance.cue GRN-AC-02, 04, 10, 20, 22, 25 and 31 on the candidate",
+   "result": "7 of 7 PASS (checks.cue run-11); GRN-AC-31 failed twice on intermediate candidates (lost drops under run0, run1) before the guard fix",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "driver results.json at"
   }
  ]
 }
