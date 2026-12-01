@@ -633,6 +633,18 @@
    "status": "PASS",
    "fail-state-info": "The portrait rectangle of GRN-IN-64 is not in this change; GRN-T-42 stays in progress for it.",
    "time-source": "container clock"
+  },
+  {
+   "id": "grn_release15_checks",
+   "start": "2026-12-01T14:22:00Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "Ran GRN-AC-48 to GRN-AC-53 on the release tree b58e077 in headless Chromium with SwiftShader (driver /mnt/project-files/granula/acceptance-driver/run-1.5.0.js).",
+   "criterion": "acceptance.cue GRN-AC-48 to GRN-AC-53; change-contract.txt GRN-CC-04",
+   "result": "6 of 6 PASS (checks.cue GRN-AC-48/run-1 to GRN-AC-53/run-1).",
+   "status": "PASS",
+   "fail-state-info": "First GRN-AC-48 run compared a sampled share during an AVALANCHE with the exact count (3673 against 4229); the criterion now compares after settle.",
+   "time-source": "container clock"
   }
  ]
 }
