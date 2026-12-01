@@ -5,13 +5,13 @@ Criteria are FIXTURE INSTRUCTIONS (project-contract.txt SECTION 04 GM ADAPTATION
 
 SECTION 01: FILE METADATA
   file-id: GRN-PRODUCT-ACCEPTANCE
-  file-version: 0.0.5
+  file-version: 0.0.6
   project-id: GRN
   file-purpose: Index, per GRN capability and candidate, the criteria, checks, evidence and ACCEPTANCE decisions.
   file-type: PRODUCT_ACCEPTANCE
   normative-sources: product-contract.txt; system-components.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-10
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-17
 
 SECTION 02: PURPOSE AND BOUNDARY
 GRN-SCOPE-ACCEPTANCE (acceptance.cue scopes, gm #SCOPE_DESCRIPTION) owns the purpose, actors, VERIFICATION and VALIDATION environments
