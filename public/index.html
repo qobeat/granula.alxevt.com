@@ -4507,8 +4507,13 @@
         uniform vec3 u_col[6];
         uniform vec3 u_bg;
         uniform int u_plain;
+        uniform int u_front;
         in vec2 v_uv;
         out vec4 fragColor;
+        uint epiAt(ivec2 p) {
+          if (p.x < 0 || p.y < 0 || p.x >= u_gridSize || p.y >= u_gridSize) return 5u;
+          return texelFetch(u_state, p, 0).r & 15u;
+        }
         void main() {
           vec2 aspect = vec2(u_resolution.x / min(u_resolution.x, u_resolution.y),
                              u_resolution.y / min(u_resolution.x, u_resolution.y));
@@ -4534,6 +4539,11 @@
           if (u_plain == 0 && s == 3u && cellPx > 10.0) {
             bool plus = (d.x < 0.07 && d.y < 0.27) || (d.y < 0.07 && d.x < 0.27);
             col = mix(col, vec3(1.0), plus ? 0.65 : 0.0);
+          }
+          // One spark: a healthy HOUSEHOLD beside an infected one is outlined, since the infection reaches it tomorrow (GRN-REQ-43)
+          if (u_front == 1 && s == 0u && (epiAt(c + ivec2(1, 0)) == 1u || epiAt(c - ivec2(1, 0)) == 1u || epiAt(c + ivec2(0, 1)) == 1u || epiAt(c - ivec2(0, 1)) == 1u)) {
+            float ring = cellPx > 8.0 ? step(0.30, max(d.x, d.y)) : 1.0;
+            col = mix(col, vec3(1.0, 0.82, 0.3), ring * (0.75 + 0.25 * sin(u_time * 5.0)));
           }
           // A gap of about one pixel between HOUSEHOLDS once a cell is 9 px wide; none below that, so no moire
           float gap = cellPx >= 9.0 ? min(0.1, 0.6 / cellPx) : 0.0;
@@ -4570,13 +4580,13 @@
       // Numbers were tuned on a replica of EPI_SIM_FS (trace.json grn_labs_tuning).
       const OUTBREAK_SCENARIOS = [
         {
-          id: 'ob1', w: 41, h: 41, seed: 1, beta: 1, days: 1, mode: 'turn', dosesPerDay: 2, dayMs: 4000, sparks: [[20, 20]],
+          id: 'ob1', w: 41, h: 41, seed: 1, beta: 1, days: 1, mode: 'turn', dosesPerDay: 2, dayMs: 6000, sparks: [[20, 20]],
           name: T('Одна искра', 'One spark'),
           short: T('2 дозы в день против одной искры', '2 doses a day against one spark'),
-          brief: T('Вы — санитарный врач посёлка из 1 681 дома. В центре заболел один дом. Каждый день (4 секунды) вы прививаете 2 дома, затем болезнь переходит на всех незащищённых соседей больных домов, а больные выздоравливают. Остановите вспышку, пока она не дошла до края посёлка.',
-            'You are the health officer of a town of 1,681 households. One household in the centre is infected. Each day (4 seconds) you vaccinate 2 households; then the infection passes to every unprotected neighbour of an infected household, and the infected recover. Stop the outbreak before it reaches the edge of the town.'),
-          howto: T('Прививайте зелёные дома рядом с больным, 2 в день. День идёт 4 секунды или до второй дозы; неиспользованные дозы сгорают.',
-            'Vaccinate green households next to the infected one, 2 a day. A day lasts 4 seconds or until the second dose; unused doses are lost.'),
+          brief: T('Вы — санитарный врач посёлка из 1 681 дома. В центре заболел один дом. Каждый день (6 секунд) вы прививаете 2 дома, затем болезнь переходит на всех незащищённых соседей больных домов, а больные выздоравливают. Остановите вспышку, пока она не дошла до края посёлка.',
+            'You are the health officer of a town of 1,681 households. One household in the centre is infected. Each day (6 seconds) you vaccinate 2 households; then the infection passes to every unprotected neighbour of an infected household, and the infected recover. Stop the outbreak before it reaches the edge of the town.'),
+          howto: T('Жёлтая рамка — дома, которые заболеют завтра. Прививайте 2 из них в день, сначала с одной стороны. Часы пойдут после первой дозы: 6 секунд на день.',
+            'A yellow frame marks the households infected tomorrow. Vaccinate 2 of them a day, one side first. The clock starts with your first dose: 6 seconds a day.'),
           bet: { q: T('Хватит ли 2 доз в день, чтобы остановить одну искру?', 'Are 2 doses a day enough to stop one spark?'), options: [T('Да', 'Yes'), T('Нет', 'No')], answer: 0 },
           why: T('За день вспышка продвигается только на один дом. Две дозы в день позволяют строить стену быстрее, чем растёт фронт; одной дозы в день не хватает.',
             'Each day the outbreak moves only one household further. Two doses a day build a wall faster than the front grows; one dose a day does not.'),
@@ -4866,6 +4876,7 @@
         if (labBorderInfected()) labRuntime.escaped = true;
         labRuntime.dosesToday = labRuntime.sc.dosesPerDay;
         labRuntime.dayClock = 0;
+        labRuntime.clockStarted = true;
         if (labRuntime.counts.I === 0 || labRuntime.escaped || labRuntime.day >= 80) labFinish();
         else renderLabDock();
         updateLabTop();
@@ -5115,7 +5126,7 @@
         Object.assign(labRuntime, {
           labId: 'outbreak', sc, scenarioId: sc.id, running: false, step: 0, day: 0, acc: 0, lastTs: 0, result: null,
           dosesToday: sc.dosesPerDay || 0, dosesLeft: sc.doses || 0, level: 0, distOn: false, distLeft: sc.budget || 0,
-          distUsed: 0, distStart: -1, escaped: false, history: [], lastCell: -1, advancing: false, dayClock: 0,
+          distUsed: 0, distStart: -1, escaped: false, history: [], lastCell: -1, advancing: false, dayClock: 0, clockStarted: false,
           tool: sc.mode === 'sandbox' ? (labRuntime.tool || 'spark') : 'vaccinate'
         });
         labBuildWorld(sc);
@@ -5194,6 +5205,7 @@
           if (!labRuntime.running || labRuntime.dosesToday <= 0 || labRuntime.advancing) return;
           labCellWrite(cx, cy, EPI.V);
           labRuntime.dosesToday--;
+          labRuntime.clockStarted = true;
           if (labRuntime.dosesToday === 0) {
             labRuntime.advancing = true;
             setTimeout(() => { labRuntime.advancing = false; labAdvanceTurn(); }, 220);
@@ -5216,13 +5228,13 @@
       }
 
       // One spark: a day lasts dayMs, so the outbreak does not wait for the visitor (OWNER question of 2026-12-01T18:49:12Z).
-      // ?test stops the clock until the test hook labClock(true) starts it
+      // The clock starts with the first DOSE, so the brief can be read; ?test stops it until the test hook labClock(true) starts it
       let labClockOn = !new URLSearchParams(location.search).has('test');
       function labTurnClock(now) {
         const sc = labRuntime.sc;
         const dt = labRuntime.lastTs ? Math.min(0.25, (now - labRuntime.lastTs) / 1000) : 0;
         labRuntime.lastTs = now;
-        if (!sc.dayMs || !labClockOn || !labRuntime.running || labRuntime.advancing || labRuntime.phase !== 'play') return;
+        if (!sc.dayMs || !labClockOn || !labRuntime.clockStarted || !labRuntime.running || labRuntime.advancing || labRuntime.phase !== 'play') return;
         labRuntime.dayClock += dt * 1000;
         if (labRuntime.dayClock >= sc.dayMs) { labAdvanceTurn(); return; }
         const el = document.getElementById('lab-clock');
@@ -5277,6 +5289,9 @@
         return labRuntime.day;
       }
 
+      function labFrontOn() {
+        return labRuntime.labId === 'outbreak' && !!labRuntime.sc && labRuntime.sc.mode === 'turn' && labRuntime.phase === 'play';
+      }
       function drawLab(timeSec) {
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.viewport(0, 0, canvas.width, canvas.height);
@@ -5293,6 +5308,7 @@
         const bioOn = labRuntime.labId === 'colonies' && bio.model;
         gl.uniform3fv(gl.getUniformLocation(epiDispProg, 'u_col'), bioOn ? bioColRgb[bio.model.kind === 'rps' ? 'rps' : 'grow'] : epiColRgb);
         gl.uniform1i(gl.getUniformLocation(epiDispProg, 'u_plain'), bioOn ? 1 : 0);
+        gl.uniform1i(gl.getUniformLocation(epiDispProg, 'u_front'), labFrontOn() ? 1 : 0);
         const bg = PALETTES[state.paletteId].tierRgb;
         gl.uniform3f(gl.getUniformLocation(epiDispProg, 'u_bg'), bg[0] * 0.7, bg[1] * 0.7, bg[2] * 0.7);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -5934,7 +5950,7 @@
         const r = labRuntime;
         return {
           open: r.open, labId: r.labId, scenarioId: r.scenarioId, phase: r.phase, running: r.running, day: r.day,
-          region: r.region, tool: r.tool, dayClock: r.dayClock || 0, labCpu: labCpu(), dosesToday: r.dosesToday, dosesLeft: r.dosesLeft, level: r.level,
+          region: r.region, tool: r.tool, dayClock: r.dayClock || 0, clockStarted: !!r.clockStarted, front: labFrontOn(), labCpu: labCpu(), dosesToday: r.dosesToday, dosesLeft: r.dosesLeft, level: r.level,
           distOn: r.distOn, distLeft: r.distLeft, distUsed: r.distUsed, distStart: r.distStart, counts: r.counts,
           households: r.households, infections: r.infections, escaped: r.escaped, bet: r.bet, result: r.result,
           historyLength: r.history.length, params: r.params, beta: r.sc ? labBeta() : null
