@@ -612,3 +612,9 @@ checks: "GRN-AC-31/run-5": {
 	"observed-result": "a 64-GRAIN tap adds 64 to the GRID and the total: plain GPU, gpufault=init0 CPU, gpufault=init1 CPU, gpufault=run0 CPU, gpufault=run1 CPU, cpu CPU", status: "PASS", "FailStatusInfo": ""
 	"observed-at": "2026-12-01T17:03:20Z", "recorded-at": "2026-12-01T17:54:00Z", "evidence-refs": ["trace.json#grn_patch131_run5"]
 }
+checks: "GRN-AC-08/run-5": {
+	"check-ref": "GRN-AC-08", "criterion-ref": "GRN-AC-08", "target-ref": "Workers Builds: granula", "target-revision": "692690cd6ff2dd1f3501824fb48689231def9502"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-08 action", "input-refs": ["GitHub check runs of main HEAD 692690c"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-08 expected-result"
+	"observed-result": "Workers Builds: granula completed with conclusion success at 2026-12-01T17:55:42Z for main 692690c (PR #13, patch 1.3.1).", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T17:55:42Z", "recorded-at": "2026-12-01T18:05:00Z", "evidence-refs": ["trace.json#grn_prod_check_pr13"]
+}
