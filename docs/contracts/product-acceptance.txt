@@ -5,24 +5,26 @@ Criteria are FIXTURE INSTRUCTIONS (project-contract.txt SECTION 04 GM ADAPTATION
 
 SECTION 01: FILE METADATA
   file-id: GRN-PRODUCT-ACCEPTANCE
-  file-version: 0.0.6
+  file-version: 0.0.11
   project-id: GRN
   file-purpose: Index, per GRN capability and candidate, the criteria, checks, evidence and ACCEPTANCE decisions.
   file-type: PRODUCT_ACCEPTANCE
   normative-sources: product-contract.txt; system-components.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-17
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-24
 
 SECTION 02: PURPOSE AND BOUNDARY
 GRN-SCOPE-ACCEPTANCE (acceptance.cue scopes, gm #SCOPE_DESCRIPTION) owns the purpose, actors, VERIFICATION and VALIDATION environments
 and the activation condition. Test hook ?test (window.__granulaTest), shown read-only from system.cue GRN-IF-03:
-cell, gridSum, unstable, state, game, palettes and cellToClient only read; settle runs the simulation; setBlitzEnd moves the BLITZ end.
+cell, gridSum, occupied, unstable, state, game, palettes, cellToClient, lab, labCell, labCellToClient, bio and labProgress only read;
+settle runs the simulation; setBlitzEnd moves the BLITZ end; labRun runs LAB days and bioRun Colonies steps without frames.
 
 SECTION 03: CAPABILITY ACCEPTANCE INDEX
 acceptance.cue acceptanceIndex (gm #ACCEPTANCE_INDEX), one row per capability; its criteria-refs, shown read-only:
-GRN-ACC-01 simulation: GRN-AC-01 to 03, 05, 06, 09 to 20, 26 to 28 (VERIFICATION); GRN-VAL-AC01 (VERIFICATION-AND-VALIDATION).
+GRN-ACC-01 simulation: GRN-AC-01 to 03, 05, 06, 09 to 20, 26 to 30, 48, 49, 54 (VERIFICATION); GRN-VAL-AC01 (VERIFICATION-AND-VALIDATION).
 GRN-ACC-02 game-layer: GRN-AC-04, 21 to 25 (VERIFICATION); GRN-VAL-AC01 (VERIFICATION-AND-VALIDATION).
 GRN-ACC-03 delivery: GRN-AC-07, GRN-AC-08 (VERIFICATION).
+GRN-ACC-04 labs: GRN-AC-40 to 47, 50 to 53 (VERIFICATION); GRN-VAL-AC01 (VERIFICATION-AND-VALIDATION).
 Criterion GRN-AC-NN has owner-ref GRN-REQ-NN; GRN-VAL-AC01 has owner-ref GRN-NEED-01.
 Candidate, check-refs, readiness, its basis and activation conditions: each row.
 
