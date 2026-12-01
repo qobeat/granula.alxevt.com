@@ -84,6 +84,7 @@ package gmdefinitions
 #REPORT_THREAD_SUMMARY_ROW: close({
 	"thread-name": #Text
 	"state": "working" | "blocked" | "review_ready" | "done" | "failed" | "stopped"
+	"goals": =~"^[0-9]+/[0-9]+$"
 	"tasks": int & >=0
 	"agents": =~"^([0-9]+/[0-9]+|-)$"
 	"blockers": [...#Text]

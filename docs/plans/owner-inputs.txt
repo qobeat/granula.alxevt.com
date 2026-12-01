@@ -124,3 +124,6 @@ GRN-IN-52 2026-12-01T12:26:53Z "I am curios are there evolution presets + rules 
 GRN-IN-53 2026-12-01T12:28:41Z, with a screenshot of the top bar, "what Бездна means?  Add balloon to this area".
 GRN-IN-54 2026-12-01T12:29:58Z "what are your research findings on presets and what are plans
   do you maintan project-plans.txt ? if not why?".
+GRN-IN-60 2026-12-01T13:00:53Z "give each thread id like TH-1 TH-2 and place it in the thread title after thread model <THREAD-MODEL> - <TH-ID> - THREAD SHORT TITLE
+  Define for each thread slngular GOALS per TERMINOLOGY and maintain STATE:OPEN|CLOSE for this GOALS".
+GRN-IN-61 2026-12-01T13:02:01Z "Thread title should contain list of thread goal slugs".

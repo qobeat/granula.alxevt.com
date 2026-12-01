@@ -292,7 +292,7 @@ Tag: GRN-T-31
   endtime: 2026-12-01T12:40:00Z
   state: done
   directive: Bring project-plan.txt up to date with every release, the Labs and the biology rules; keep it current with each scope change.
-  actual-outcome: project-plan.txt 0.0.5: phases GRN-PH-8, GRN-PH-9, milestones GRN-M-7, GRN-M-8, dependency GRN-PD-04.
+  actual-outcome: project-plan.txt 0.0.5: release 1.4.0 widened to the UI batch, phase GRN-PH-8 and milestone GRN-M-7 (1.5.0 biology), dependency GRN-PD-04.
   FailStatusInfo: ""
   activity-id: ACT-06
   intent-id: GRN-IN-54 "do you maintan project-plans.txt ? if not why?"

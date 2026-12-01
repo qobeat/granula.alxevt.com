@@ -9,7 +9,7 @@ Tag: GRN-PROJECT-PLAN
   file-id: GRN-PROJECT-PLAN
   file-version: 0.0.5
   project-id: GRN
-  file-purpose: Plan the GRN work through phases, allocations, dependencies and milestones.
+  file-purpose: Plan the GRN work through phases, allocations, dependencies, milestones and THREAD GOALS.
   file-type: PROJECT_PLAN
   normative-sources: project-tasks.txt; product-contract.txt
 
@@ -17,11 +17,11 @@ SECTION 02: PLAN
 Tag: GRN-PLAN-01
   plan-id: GRN-PLAN-01
   project-id: GRN
-  scope: Deliver GRN-O1 to GRN-O3 as product versions 1.0.0 to 1.6.0, and the gameplay Labs on staging (THREAD New Gameplay).
+  scope: Deliver GRN-O1 to GRN-O3 as product versions 1.0.0 to 1.5.0, and the gameplay Labs on staging (THREAD New Gameplay).
   baseline-ref: granula-site-pack.zip (project-contract.txt INITIAL IMPLEMENTATION SOURCE)
   target-ref: product-contract.txt SECTION 02 PROJECT target
-  phase-refs: GRN-PH-1 to GRN-PH-9
-  milestone-refs: GRN-M-1 to GRN-M-8
+  phase-refs: GRN-PH-1 to GRN-PH-8
+  milestone-refs: GRN-M-1 to GRN-M-7
   allocation-refs: GRN-PA-01 to GRN-PA-31
   dependency-refs: GRN-PD-01 to GRN-PD-04
   source-refs: OWNER GRN-IN-01 to GRN-IN-03, GRN-IN-07, GRN-IN-08, GRN-IN-19, GRN-IN-20, GRN-IN-22, GRN-IN-23, GRN-IN-33 to GRN-IN-36,
@@ -74,10 +74,11 @@ Tag: GRN-PH-5
 Tag: GRN-PH-6
   name: Release 1.4.0
   sequence: 6
-  purpose: Deliver rule settings, the Tap, Drag and Hold drop menu and the per-thread task report through staging.
+  purpose: Deliver rule settings, the Tap, Drag and Hold drop menu, the per-thread task report, balanced palettes, the in-place language
+    switch, area codes in balloons, one drop and one palette control, top-bar balloons and rule-linked presets, through staging.
   entry-criteria-refs: GRN-M-5
   exit-criteria-refs: GRN-M-6
-  task-refs: GRN-T-24; GRN-T-25; GRN-T-26
+  task-refs: GRN-T-24; GRN-T-25; GRN-T-26; GRN-T-27; GRN-T-28; GRN-T-31
   milestone-refs: GRN-M-6
 Tag: GRN-PH-7
   name: Labs
@@ -90,20 +91,11 @@ Tag: GRN-PH-7
 Tag: GRN-PH-8
   name: Release 1.5.0
   sequence: 8
-  purpose: Deliver balanced palettes, the in-place language switch, area codes in balloons, one drop and one palette control,
-    top-bar balloons, and presets that each set their rule, through staging.
-  entry-criteria-refs: GRN-M-6
-  exit-criteria-refs: GRN-M-7
-  task-refs: GRN-T-27; GRN-T-28; GRN-T-31
-  milestone-refs: GRN-M-7
-Tag: GRN-PH-9
-  name: Release 1.6.0
-  sequence: 9
   purpose: Deliver the biology rules with their presets: rock-paper-scissors strains and colony growth (Eden, DLA), through staging.
-  entry-criteria-refs: GRN-M-7; GRN-PD-04
-  exit-criteria-refs: GRN-M-8
+  entry-criteria-refs: GRN-M-6; GRN-PD-04
+  exit-criteria-refs: GRN-M-7
   task-refs: GRN-T-29; GRN-T-30
-  milestone-refs: GRN-M-8
+  milestone-refs: GRN-M-7
 
 SECTION 04: ALLOCATIONS
 Common: plan-ref GRN-PLAN-01; resource-refs []; source-ref: the intent-id of the TASK in project-tasks.txt. Times are not planned.
@@ -135,11 +127,11 @@ Common: plan-ref GRN-PLAN-01; resource-refs []; source-ref: the intent-id of the
 | GRN-PA-24 | GRN-T-24 | GRN-PH-6 | DEVELOPER |
 | GRN-PA-25 | GRN-T-25 | GRN-PH-6 | PM |
 | GRN-PA-26 | GRN-T-26 | GRN-PH-6 | DEVELOPER |
-| GRN-PA-27 | GRN-T-27 | GRN-PH-8 | DEVELOPER |
-| GRN-PA-28 | GRN-T-28 | GRN-PH-8 | ARCHITECT |
-| GRN-PA-29 | GRN-T-29 | GRN-PH-9 | DEVELOPER |
-| GRN-PA-30 | GRN-T-30 | GRN-PH-9 | DEVELOPER |
-| GRN-PA-31 | GRN-T-31 | GRN-PH-8 | PM |
+| GRN-PA-27 | GRN-T-27 | GRN-PH-6 | DEVELOPER |
+| GRN-PA-28 | GRN-T-28 | GRN-PH-6 | ARCHITECT |
+| GRN-PA-29 | GRN-T-29 | GRN-PH-8 | DEVELOPER |
+| GRN-PA-30 | GRN-T-30 | GRN-PH-8 | DEVELOPER |
+| GRN-PA-31 | GRN-T-31 | GRN-PH-6 | PM |
 
 SECTION 05: DEPENDENCIES
 Common: plan-ref GRN-PLAN-01.
@@ -204,20 +196,26 @@ Tag: GRN-M-6
   phase-ref: GRN-PH-6
   name: Release 1.4.0
   expected-outcome: Product 1.4.0 served from main after review on granula-stage.alxevt.com.
-  criteria-refs: acceptance.cue criteria changed by GRN-LR-12 PASS on the candidate; GRN-AC-08 PASS
-  task-refs: GRN-T-24; GRN-T-25; GRN-T-26
+  criteria-refs: every driver criterion of acceptance.cue PASS on the candidate (GRN-LR-12, GRN-LR-15 changes); GRN-AC-08 PASS
+  task-refs: GRN-T-24; GRN-T-25; GRN-T-26; GRN-T-27; GRN-T-28; GRN-T-31
   decision-ref: the merge of its PULL REQUEST (GRN-IN-17)
 Tag: GRN-M-7
   phase-ref: GRN-PH-8
   name: Release 1.5.0
-  expected-outcome: Product 1.5.0 served from main after review on granula-stage.alxevt.com.
-  criteria-refs: acceptance.cue criteria changed for GRN-IN-47 to GRN-IN-53 PASS on the candidate; GRN-AC-08 PASS
-  task-refs: GRN-T-27; GRN-T-28; GRN-T-31
-  decision-ref: the merge of its PULL REQUEST (GRN-IN-17)
-Tag: GRN-M-8
-  phase-ref: GRN-PH-9
-  name: Release 1.6.0
-  expected-outcome: Product 1.6.0 with the biology rules served from main after review on granula-stage.alxevt.com.
+  expected-outcome: Product 1.5.0 with the biology rules served from main after review on granula-stage.alxevt.com.
   criteria-refs: acceptance.cue criteria of the biology rules PASS on the candidate; GRN-AC-08 PASS
   task-refs: GRN-T-29; GRN-T-30
   decision-ref: the merge of its PULL REQUEST (GRN-IN-17)
+
+SECTION 07: THREADS
+Deviation: the gm project-plan TEMPLATE has no THREAD record. The OWNER asked for THREAD ids and SINGULAR GOALS with a state (GRN-IN-60).
+GOAL is per @gm/references/terminology/system-and-contracts.txt: a qualitative directional CONDITION guiding a UNIT; here the UNIT is a THREAD.
+A THREAD title reads <THREAD-MODEL> - <TH-ID> - <goal slugs, comma-separated> (GRN-IN-61). state is OPEN or CLOSE; the PM of the THREAD keeps it current.
+Common: plan-ref GRN-PLAN-01.
+| goal-id | slug | thread | goal | state | task-refs |
+|---|---|---|---|---|---|
+| TH-1-G1 | gameplay-research | TH-1 New Gameplay | Gameplay modes are researched that teach real-life control problems | OPEN | GRN-T-21 |
+| TH-1-G2 | gameplay-labs | TH-1 New Gameplay | The gameplay Labs run on staging and reach production after the OWNER's OK | OPEN | GRN-T-22 |
+| TH-2-G1 | owner-releases | TH-2 Release, Governance, Controls | Each OWNER change outside gameplay reaches production through staging | OPEN | GRN-T-07; GRN-T-24 to GRN-T-28 |
+| TH-2-G2 | gm-governance | TH-2 Release, Governance, Controls | The governance FILES follow gm and match the current scope | OPEN | GRN-T-25; GRN-T-31 |
+| TH-2-G3 | biology-rules | TH-2 Release, Governance, Controls | The sandbox offers biology rules with meaningful presets | OPEN | GRN-T-29; GRN-T-30 |
