@@ -226,9 +226,9 @@ let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
 // Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5). Run-5: the criteria of RUN5 on patch 1.3.1 candidate e7924a7
 // (checks.cue run-5; run-4 on 5f3376b predates the WebKit fix); the other criteria keep their run-3 checks, since 1.3.1 changes none of the code they exercise.
 let RUN5 = ["01", "02", "04", "05", "06", "09", "10", "11", "13", "14", "15", "18", "19", "21", "22", "26", "27", "28", "31"]
-// Run-8: the criteria of RUN8 on patch 1.3.2 (checks.cue run-8) replace their earlier checks.
-let RUN8 = ["16", "17", "18", "26"]
-let RUN = {for n in list.Concat([REQ_O1, REQ_O2]) {"\(n)": [if list.Contains(RUN8, n) {"run-8"}, if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
+// Run-9: the criteria of RUN9 on patch 1.3.2 (checks.cue run-9) replace their earlier checks.
+let RUN9 = ["16", "17", "18", "26"]
+let RUN = {for n in list.Concat([REQ_O1, REQ_O2]) {"\(n)": [if list.Contains(RUN9, n) {"run-9"}, if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
 
 acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 	"contract-ref":  C
@@ -241,14 +241,14 @@ acceptanceIndex: "GRN-ACC-01": {
 	"capability-ref": "simulation"
 	"check-refs": [for n in REQ_O1 {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-8 on bb4fb00, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on 1.3.2."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-9 on bb4fb00, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on 1.3.2."
 	"criteria-refs": list.Concat([[for n in REQ_O1 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-02": {
 	"capability-ref": "game-layer"
 	"check-refs": [for n in REQ_O2 {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-8 on bb4fb00, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on 1.3.2."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-9 on bb4fb00, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on 1.3.2."
 	"criteria-refs": list.Concat([[for n in REQ_O2 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-03": {
