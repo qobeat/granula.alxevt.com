@@ -1405,6 +1405,7 @@
     <div class="hud-pill hud-bar">
       <span id="status-dot" class="hud-dot"></span>
       <span id="grain-count" class="hud-stat">65 536 зёрен</span>
+      <span id="occupied-pct" class="hud-sub">0 %</span>
       <span class="hud-sep"></span>
       <span id="zoom-readout" class="hud-sub">1.0×</span>
       <button id="reset-view-btn" class="hud-reset-view" title="Вернуть камеру к центру">Обзор</button>
@@ -1869,6 +1870,7 @@
         panMode: false,
         stepsPerFrame: 48,
         totalGrains: 65536,
+        occupied: 0,
         dropAmount: 64,
         dragDropAmount: 16,
         holdDropAmount: 32,
@@ -2073,7 +2075,7 @@
       `;
 
       // Reduction: each output texel summarises a 32x32 block of the grid
-      // r = sum of odometer (wrapping uint), g = cells currently unstable
+      // r = sum of odometer (wrapping uint), g = cells currently unstable, b = occupied cells (at least 1 grain)
       const RED_BLOCK = 32;
       const RED_SIZE = 16;
       const REDUCE_FS = `#version 300 es
@@ -2088,14 +2090,17 @@
           ivec2 b = ivec2(gl_FragCoord.xy) * ${RED_BLOCK};
           uint odo = 0u;
           uint unstable = 0u;
+          uint occ = 0u;
           for (int y = 0; y < ${RED_BLOCK}; y++) {
             for (int x = 0; x < ${RED_BLOCK}; x++) {
               ivec2 q = b + ivec2(x, y);
               odo += texelFetch(u_odo, q, 0).r;
-              unstable += texelFetch(u_state, q, 0).r >= u_threshold ? 1u : 0u;
+              uint v = texelFetch(u_state, q, 0).r;
+              unstable += v >= u_threshold ? 1u : 0u;
+              occ += v > 0u ? 1u : 0u;
             }
           }
-          outColor = uvec4(odo, unstable, 0u, 1u);
+          outColor = uvec4(odo, unstable, occ, 1u);
         }
       `;
 
@@ -2539,13 +2544,16 @@
         gl.activeTexture(gl.TEXTURE0);
         let topples = 0;
         let active = 0;
+        let occupied = 0;
         for (let i = 0; i < RED_SIZE * RED_SIZE; i++) {
           const o = reduceBuf[i * 4];
           if (odoBaselineValid) topples += (o - prevOdo[i]) >>> 0;
           prevOdo[i] = o;
           active += reduceBuf[i * 4 + 1];
+          occupied += reduceBuf[i * 4 + 2];
         }
         odoBaselineValid = true;
+        setOccupied(occupied);
         return { topples, active };
       }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -3273,6 +3281,7 @@
       function updateHUD() {
         document.getElementById('grain-count').textContent =
           state.totalGrains.toLocaleString(uiLocale()) + ' ' + grainsWord(state.totalGrains);
+        document.getElementById('occupied-pct').textContent = occupiedText();
         document.getElementById('zoom-readout').textContent =
           state.zoom >= 10 ? `${Math.round(state.zoom)}×` : `${state.zoom.toFixed(1)}×`;
 
@@ -3679,9 +3688,24 @@
       function syncGrainTotal() {
         const buf = readGrid();
         let sum = 0;
-        for (let i = 0; i < buf.length; i++) sum += buf[i];
+        let occupied = 0;
+        for (let i = 0; i < buf.length; i++) { sum += buf[i]; if (buf[i]) occupied++; }
         state.totalGrains = sum;
+        state.occupied = occupied;
         updateHUD();
+      }
+
+      // Share of CELLS with at least 1 GRAIN (OWNER GRN-IN-63), shown beside the GRAIN total
+      function occupiedText() {
+        const p = 100 * state.occupied / (GRID_SIZE * GRID_SIZE);
+        if (p > 0 && p < 0.1) return '<0.1 %'.replace('.', (0.5).toLocaleString(uiLocale()).charAt(1));
+        const v = p < 10 ? Math.round(p * 10) / 10 : Math.round(p);
+        return v.toLocaleString(uiLocale(), { maximumFractionDigits: 1 }) + ' %';
+      }
+      function setOccupied(n) {
+        if (n === state.occupied) return;
+        state.occupied = n;
+        document.getElementById('occupied-pct').textContent = occupiedText();
       }
 
       // Called every few frames: exact topple count from the odometer reduction
@@ -4968,6 +4992,7 @@
       // ------------------------------------------------------------
       const TIPS = {
         '#grain-count': [T('Сколько зёрен сейчас на всём поле. Точка мигает, пока идёт лавина.', 'Grains now on the whole field. The dot pulses while an avalanche runs.'), 'GRN-AC-16'],
+        '#occupied-pct': [T('Доля клеток поля, где есть хотя бы одно зерно.', 'Share of the field cells that hold at least one grain.'), 'GRN-AC-48'],
         '#zoom-readout': [T('Текущий масштаб: 1× — всё поле на экране.', 'Current zoom: 1× shows the whole field.'), 'GRN-AC-16'],
         '#cell-inspector': [T('Клетка под указателем: сколько в ней зёрен и название её цвета в текущей палитре (например, Бездна — пустая клетка Неона). Чем больше зёрен, тем светлее цвет.', 'The cell under the pointer: its grains and the name of its colour in the current palette (for example, Void is an empty Neon cell). More grains, lighter colour.'), 'GRN-AC-26'],
         '#reset-view-btn': [T('Обзор: показать всё поле по центру.', 'Overview: show the whole field, centred.'), 'GRN-AC-18'],
@@ -4991,7 +5016,7 @@
       };
       localize(TIPS);
       const TIP_AREAS = {
-        '#grain-count': 'view', '#zoom-readout': 'view', '#cell-inspector': 'view', '#reset-view-btn': 'view', '#zoom-in-btn': 'view', '#zoom-out-btn': 'view',
+        '#grain-count': 'view', '#occupied-pct': 'view', '#zoom-readout': 'view', '#cell-inspector': 'view', '#reset-view-btn': 'view', '#zoom-in-btn': 'view', '#zoom-out-btn': 'view',
         '#mode-toggle-btn': 'view', '#recenter-btn': 'view', '#game-hud-pill': 'game', '#btn-rule': 'rule',
         '#btn-material': 'palette', '#drops-hud-pill': 'grains', '#reset-drops-btn': 'grains',
         '#btn-drop': 'grains', '#drop-row-tap': 'grains', '#drop-row-drag': 'grains', '#drop-row-hold': 'grains',
@@ -5105,6 +5130,12 @@
             for (let i = 0; i < g.length; i++) sum += g[i];
             return sum;
           },
+          occupied() {
+            const g = readGrid();
+            let n = 0;
+            for (let i = 0; i < g.length; i++) if (g[i]) n++;
+            return n;
+          },
           unstable() {
             const g = readGrid();
             const th = ruleThreshold(state.ruleId);
@@ -5127,7 +5158,7 @@
             return JSON.parse(JSON.stringify({
               ruleId: state.ruleId, directedDir: state.directedDir, mannaSpread: state.mannaSpread, paletteId: state.paletteId, panMode: state.panMode,
               dropAmount: state.dropAmount, dragDropAmount: state.dragDropAmount, holdDropAmount: state.holdDropAmount,
-              zoom: state.zoom, camX: state.camX, camY: state.camY, totalGrains: state.totalGrains, dropStats: state.dropStats,
+              zoom: state.zoom, camX: state.camX, camY: state.camY, totalGrains: state.totalGrains, dropStats: state.dropStats, occupied: state.occupied, occupiedText: document.getElementById('occupied-pct').textContent,
               lang, soundEnabled
             }));
           },
