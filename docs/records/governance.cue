@@ -63,7 +63,7 @@ package gmdefinitions
 #WORK_AGENTS: close({
 	// [M] work-id of the gm #WORK in SECTION 02 of the same file that this record extends.
 	"work-id": #ID
-	// [M] Title of the project THREAD that runs the WORK, at its first dispatch.
+	// [M] Title of the project THREAD that runs the WORK, as the THREAD list names it when the record is written.
 	"thread": #Text
 	// [M] Number of SUBAGENTS dispatched for the WORK; the THREAD's own session is not counted.
 	"subagents": int & >=0
@@ -84,8 +84,9 @@ package gmdefinitions
 #REPORT_THREAD_SUMMARY_ROW: close({
 	"thread-name": #Text
 	"state": "working" | "blocked" | "review_ready" | "done" | "failed" | "stopped"
+	"goals": =~"^[0-9]+/[0-9]+$"
 	"tasks": int & >=0
-	"agents": =~"^[0-9]+/[0-9]+$"
+	"agents": =~"^([0-9]+/[0-9]+|-)$"
 	"blockers": [...#Text]
 })
 #REPORT_THREAD_TASK_ROW: close({
@@ -94,7 +95,7 @@ package gmdefinitions
 	"semver": #ReportSemver
 	"brief": #ReportBrief
 	"status": #ReportStatus
-	"agents": =~"^[0-9]+/[0-9]+$"
+	"agents": =~"^([0-9]+/[0-9]+|-)$"
 	"pr": =~"^(#[1-9][0-9]*|-)$"
 })
 #THREAD_TASK_REPORT: close({

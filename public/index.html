@@ -91,7 +91,7 @@
       padding: 0 4px 0 8px;
       font-size: 12px;
       white-space: nowrap;
-      cursor: pointer;
+      cursor: default;
     }
 
     .quick-divider {
@@ -199,7 +199,8 @@
 
     /* Cell inspector badge (shows when zoomed in or hovering) */
     .cell-inspector {
-      pointer-events: none;
+      pointer-events: auto;
+      cursor: help;
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -364,7 +365,9 @@
       gap: 4px;
       min-width: 268px;
       max-width: min(352px, calc(100vw - 24px));
-      max-height: calc(100vh - 150px - var(--safe-top) - var(--safe-bottom));
+      /* A long menu (presets) scrolls inside the window instead of leaving it */
+      max-height: calc(100vh - 200px);
+      max-height: calc(100dvh - 200px);
       overflow-y: auto;
       overscroll-behavior: contain;
       padding: 9px;
@@ -445,20 +448,21 @@
     .palette-dots span {
       width: 11px;
       height: 11px;
-      border-radius: 50%;
+      border-radius: 2px;
       border: 1px solid rgba(255, 255, 255, 0.24);
     }
 
-    /* Seed drop selector inside popover */
+    /* Drop menu: Tap, Drag and Hold rows of equal chips, aligned left; clicking the selected chip turns that touch off */
     .seed-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 6px;
-      padding: 2px 4px 6px;
     }
 
     .seed-chip {
+      min-width: 0;
       height: 36px;
+      padding: 0;
       border-radius: 11px;
       border: 1px solid rgba(255, 255, 255, 0.1);
       background: rgba(255, 255, 255, 0.05);
@@ -485,88 +489,46 @@
       box-shadow: 0 0 12px rgba(223, 142, 88, 0.2);
     }
 
-    .seed-custom-box {
-      padding: 8px 8px 6px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    .touch-modes-box {
+      padding: 2px 4px 4px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-    }
-
-    .seed-custom-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .seed-custom-label {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    .seed-num-input {
-      width: 108px;
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-primary);
-      font-size: 13px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      text-align: right;
-      outline: none;
-      user-select: text;
-      -webkit-user-select: text;
-    }
-
-    .seed-num-input:focus {
-      border-color: var(--accent);
-      background: rgba(223, 142, 88, 0.1);
-    }
-
-    .seed-slider {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-      height: 4px;
-    }
-
-    .seed-hint {
-      font-size: 11px;
-      color: var(--text-secondary);
-      line-height: 1.35;
-      padding: 0 2px;
-    }
-
-    .touch-modes-box {
-      padding: 8px 8px 4px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
     }
 
     .touch-mode-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .touch-mode-row + .touch-mode-row {
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .touch-mode-head {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding: 0 2px;
     }
 
     .touch-mode-label {
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
     }
 
-    .touch-mode-chips {
-      display: inline-flex;
-      gap: 4px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+    .touch-mode-hint,
+    .touch-mode-note {
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--text-secondary);
+    }
+
+    .touch-mode-note {
+      padding: 0 2px;
     }
 
     .mini-chip {
@@ -593,16 +555,22 @@
       color: #ffd7b5;
     }
 
-    .touch-stats-bar {
+    .grid-size-row {
+      padding: 4px 6px 2px;
+      border-bottom: 1px solid var(--glass-border);
+      margin-bottom: 4px;
+    }
+
+    .rule-settings {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 8px 2px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 11px;
-      color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
+      gap: 6px;
+      padding: 2px 4px 6px;
+    }
+
+    .rule-settings .mini-chip {
+      min-width: 44px;
+      height: 32px;
+      font-size: 15px;
     }
 
     .touch-stats-reset {
@@ -620,7 +588,7 @@
     }
 
 
-    /* Bar above the dock: drop counter and colour scheme switch; the grain amounts 1..128 live in the drops menu (OWNER GRN-IN-24, GRN-IN-27) */
+    /* Bar above the dock: the drop amount control and the drop counter; the palette control lives in the dock (OWNER GRN-IN-50) */
     .quick-bar {
       pointer-events: auto;
       display: inline-flex;
@@ -664,6 +632,14 @@
       border-color: var(--accent);
     }
 
+    .schema-switch svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .seed-switch {
+      background: rgba(223, 142, 88, 0.14);
+      border-color: rgba(223, 142, 88, 0.28);
+      color: #f8cca8;
+      font-variant-numeric: tabular-nums;
+    }
+    .seed-switch.open { background: rgba(223, 142, 88, 0.26); }
     .schema-switch:active {
       transform: scale(0.96);
     }
@@ -677,7 +653,7 @@
     .schema-dots span {
       width: 8px;
       height: 8px;
-      border-radius: 50%;
+      border-radius: 2px;
       border: 1px solid rgba(255, 255, 255, 0.28);
     }
 
@@ -1170,6 +1146,7 @@
       transition: opacity 0.12s ease;
     }
     .tip-balloon.visible { opacity: 1; }
+    .tip-area, .area-code { font-weight: 800; color: var(--text-primary); }
     .tip-code {
       display: block;
       margin-top: 4px;
@@ -1342,6 +1319,14 @@
       color: #1a1209;
       font-weight: 600;
     }
+    .bio-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
     .lab-menu-head {
       display: flex;
       flex-direction: column;
@@ -1434,13 +1419,14 @@
     <div class="hud-pill hud-bar">
       <span id="status-dot" class="hud-dot"></span>
       <span id="grain-count" class="hud-stat">65 536 зёрен</span>
+      <span id="occupied-pct" class="hud-sub">0 %</span>
       <span class="hud-sep"></span>
       <span id="zoom-readout" class="hud-sub">1.0×</span>
       <button id="reset-view-btn" class="hud-reset-view" title="Вернуть камеру к центру">Обзор</button>
       <span class="hud-sep hud-sep-inspector"></span>
       <div id="cell-inspector" class="cell-inspector">
         <span id="inspector-swatch" class="swatch-mini"></span>
-        <span id="inspector-text">0 зёрен · Лагуна</span>
+        <span id="inspector-text">0 зёрен · цвет Лагуна</span>
       </div>
       <span class="hud-sep"></span>
       <button id="game-hud-pill" class="hud-game-pill" type="button" title="Испытания, Блиц 30с и награды">
@@ -1469,7 +1455,7 @@
   <aside id="game-panel" class="game-panel" aria-hidden="true">
     <div class="game-panel-head">
       <div class="game-panel-title-wrap">
-        <span class="game-panel-title" id="game-rank-title">Granula · Ученик</span>
+        <span class="game-panel-title" id="game-rank-title"><b class="area-code">Игра</b> · Ученик</span>
         <span class="game-panel-sub" id="game-panel-sub">Уровень 1 · 0 / 120 XP · Рекорд блица: 0</span>
       </div>
       <button id="game-close-btn" class="game-close-btn" type="button" aria-label="Закрыть панель">×</button>
@@ -1515,25 +1501,20 @@
   <div class="dock-wrap">
     <div id="popover" class="popover" role="dialog" aria-hidden="true"></div>
 
-    <div class="quick-bar" role="group" aria-label="Счётчик бросков и цветовая схема">
-      <div id="drops-hud-pill" class="hud-drops-pill" title="Счётчик сбросов по типам касаний (нажмите для настройки)">
+    <div class="quick-bar" role="group" aria-label="Зёрна за касание и счётчик бросков">
+      <button id="btn-drop" class="schema-switch seed-switch" type="button" data-menu="drop" title="Количество зёрен за касание">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+        </svg>
+        <span id="label-drop">64</span>
+      </button>
+      <span class="quick-divider"></span>
+      <div id="drops-hud-pill" class="hud-drops-pill" title="Счётчик сбросов по типам касаний">
         <span id="drops-total-stat" class="hud-stat">Сбросов: 0</span>
         <span class="hud-sep"></span>
         <span id="drops-breakdown" class="hud-drops-breakdown">Тап 0 · Вед. 0 · Удерж. 0</span>
         <button id="reset-drops-btn" class="hud-drops-reset" title="Сбросить счётчик касаний" aria-label="Сбросить счётчик касаний">↺</button>
       </div>
-      <span class="quick-divider"></span>
-      <button id="btn-schema-toggle" class="schema-switch" type="button" title="Переключить цветовую схему (5 палитр, клавиша C)">
-        <span id="schema-switch-dots" class="schema-dots">
-          <span style="background:#1d5c58"></span>
-          <span style="background:#2c8266"></span>
-          <span style="background:#efe5cf"></span>
-        </span>
-        <span id="schema-switch-name" class="schema-switch-name">Глина и бирюза</span>
-        <span id="schema-switch-pips" class="schema-pips">
-          <i class="on"></i><i></i><i></i><i></i><i></i>
-        </span>
-      </button>
     </div>
 
     <div class="dock" role="toolbar" aria-label="Управление симуляцией">
@@ -1547,27 +1528,22 @@
         <span id="label-rule">BTW 4</span>
       </button>
 
-      <button id="btn-material" class="dock-btn" data-menu="material" title="Фактурная палитра">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9"/>
-          <path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor" opacity="0.35"/>
-        </svg>
-        <span id="label-material" class="btn-label-hide-xs">Глина и бирюза</span>
-      </button>
-
-      <button id="btn-drop" class="dock-btn seed-btn" data-menu="drop" title="Количество зёрен за касание">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-        </svg>
-        <span id="label-drop">+64</span>
-      </button>
-
       <button id="btn-preset" class="dock-btn" data-menu="preset" title="Пресеты и сброс">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
           <path d="M3 3v5h5"/>
         </svg>
         <span class="btn-label-hide-xs">Пресеты</span>
+      </button>
+
+      <button id="btn-material" class="dock-btn" data-menu="material" title="Фактурная палитра">
+        <span id="schema-switch-dots" class="schema-dots">
+          <span style="background:#203e3c"></span>
+          <span style="background:#26635f"></span>
+          <span style="background:#cf6d4a"></span>
+          <span style="background:#dfbf84"></span>
+        </span>
+        <span id="label-material" class="btn-label-hide-xs">Глина и бирюза</span>
       </button>
 
       <button id="btn-labs" class="dock-btn lab-entry" data-menu="labs" title="Лаборатории: реальные задачи">
@@ -1589,10 +1565,11 @@
       'use strict';
 
       // ------------------------------------------------------------
-      // Language: Russian (default for ru browsers) or English; switching reloads the page
+      // Language: Russian (default for ru browsers) or English. A switch swaps the strings in place (OWNER GRN-IN-47):
+      // L() reads the language when called; T() marks a string of a static table, and localize() turns it into a getter.
       // ------------------------------------------------------------
       const LANG_KEY = 'granula_lang';
-      const lang = (() => {
+      let lang = (() => {
         try {
           const q = new URLSearchParams(location.search).get('lang');
           if (q === 'ru' || q === 'en') return q;
@@ -1602,6 +1579,26 @@
         return (navigator.language || 'ru').toLowerCase().startsWith('ru') ? 'ru' : 'en';
       })();
       function L(ru, en) { return lang === 'en' ? en : ru; }
+      function T(ru, en) { return { i18n: true, ru, en }; }
+      function localize(...tables) {
+        const walk = (o) => {
+          if (!o || typeof o !== 'object') return;
+          Object.keys(o).forEach((k) => {
+            const v = o[k];
+            if (v && v.i18n === true) Object.defineProperty(o, k, { get: () => L(v.ru, v.en), enumerable: true, configurable: true });
+            else walk(v);
+          });
+        };
+        tables.forEach(walk);
+      }
+      // Short area codes (OWNER GRN-IN-47, GRN-IN-48): a balloon starts with its area in bold, and the menu or panel the control opens
+      // has the same word in its title, so a code names a visible title.
+      const AREAS = {
+        game: T('Игра', 'Game'), rule: T('Правило', 'Rule'), palette: T('Палитра', 'Palette'), grains: T('Зёрна', 'Grains'),
+        presets: T('Пресеты', 'Presets'), view: T('Вид', 'View'), settings: T('Настройки', 'Settings'),
+        labs: T('Лаборатория', 'Lab')
+      };
+      localize(AREAS);
       function uiLocale() { return lang === 'en' ? 'en-US' : 'ru-RU'; }
       function ruPlural(n, one, few, many) {
         const m10 = n % 10, m100 = n % 100;
@@ -1620,7 +1617,8 @@
         return 'зёрен';
       }
 
-      const GRID_SIZE = 512;
+      // GRID side in CELLS; setGridSize() changes it (OWNER GRN-IN-62, GRN-IN-64)
+      let GRID_SIZE = 512;
       const canvas = document.getElementById('gl-canvas');
       const gl = canvas.getContext('webgl2', {
         antialias: false,
@@ -1635,130 +1633,213 @@
         return;
       }
 
+      // GRID sizes the device can run: within MAX_TEXTURE_SIZE, and phones stop at 1024 to keep the frame rate (GRN-REQ-49)
+      const GRID_SIZES = [256, 512, 1024, 2048];
+      const GRID_STORAGE_KEY = 'granula_grid_v1';
+      const GRID_SIZE_CAP = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE) || 2048,
+        window.matchMedia && window.matchMedia('(pointer: coarse)').matches ? 1024 : 2048);
+      const gridSizesAllowed = GRID_SIZES.filter((n) => n <= GRID_SIZE_CAP);
+      try {
+        const saved = parseInt(localStorage.getItem(GRID_STORAGE_KEY), 10);
+        if (gridSizesAllowed.includes(saved)) GRID_SIZE = saved;
+      } catch (_) {}
+
+      // English texts of the static markup; the Russian ones are read from the markup on the first call
+      const STATIC_EN = [
+        ['#reset-view-btn', 'Overview', { title: 'Return the camera to the centre' }],
+        ['#drops-hud-pill', null, { title: 'Drops by touch type' }],
+        ['#reset-drops-btn', null, { title: 'Reset touch counter', 'aria-label': 'Reset touch counter' }],
+        ['#game-hud-pill', null, { title: 'Missions, 30 s Blitz and badges' }],
+        ['#game-close-btn', null, { 'aria-label': 'Close panel' }],
+        ['.game-tab[data-gtab="missions"]', 'Missions'],
+        ['.game-tab[data-gtab="blitz"]', 'Blitz 30 s'],
+        ['.game-tab[data-gtab="badges"]', 'Badges'],
+        ['.zoom-rail', null, { 'aria-label': 'Zoom and mode' }],
+        ['#zoom-in-btn', null, { title: 'Zoom in (+)' }],
+        ['#zoom-out-btn', null, { title: 'Zoom out (−)' }],
+        ['#mode-toggle-btn', null, { title: 'Toggle: pour grains / move camera' }],
+        ['#recenter-btn', null, { title: 'Centre the tablet (0)', 'aria-label': 'Centre the tablet' }],
+        ['#sound-toggle-btn', null, { title: 'Grain and avalanche sound (on/off)', 'aria-label': 'Toggle sound' }],
+        ['#hint-toast', 'Tap — drop grains · Pinch or wheel — zoom · Hover or long-press a button — hint'],
+        ['.quick-bar', null, { 'aria-label': 'Grains per touch and drop counter' }],
+        ['.dock', null, { 'aria-label': 'Simulation controls' }],
+        ['#btn-rule', null, { title: 'Automaton rule' }],
+        ['#btn-material', null, { title: 'Textured palette' }],
+        ['#btn-drop', null, { title: 'Grains per touch' }],
+        ['#btn-preset', null, { title: 'Presets and reset' }],
+        ['#btn-preset .btn-label-hide-xs', 'Presets'],
+        ['#inspector-text', '0 grains · colour Lagoon'],
+      ];
+      const staticRu = new Map();
       function applyStaticLanguage() {
         document.documentElement.lang = lang;
+        document.title = L('Granula — Фактурная абелева модель', 'Granula — Textured Abelian Sandpile');
         const langBtn = document.getElementById('lang-toggle-btn');
         langBtn.textContent = lang === 'en' ? 'RU' : 'EN';
-        langBtn.title = lang === 'en' ? 'Русский интерфейс' : 'English interface';
-        if (lang !== 'en') return;
-        document.title = 'Granula — Textured Abelian Sandpile';
-        const set = (sel, text, attrs) => {
+        langBtn.setAttribute('aria-label', lang === 'en' ? 'Русский интерфейс' : 'English interface');
+        if (!langBtn.dataset.tip) langBtn.title = langBtn.getAttribute('aria-label');
+        STATIC_EN.forEach(([sel, text, attrs]) => {
           document.querySelectorAll(sel).forEach((el) => {
-            if (text !== null) el.textContent = text;
-            Object.entries(attrs || {}).forEach(([k, v]) => el.setAttribute(k, v));
+            if (!staticRu.has(el)) {
+              staticRu.set(el, { text: el.textContent, attrs: Object.fromEntries(Object.keys(attrs || {}).map((k) => [k, el.getAttribute(k)])) });
+            }
+            const ru = staticRu.get(el);
+            if (text !== null) el.textContent = lang === 'en' ? text : ru.text;
+            Object.entries(attrs || {}).forEach(([k, v]) => {
+              if (k === 'title' && el.dataset.tip) return; // a control with a hint balloon keeps no native title
+              const val = lang === 'en' ? v : ru.attrs[k];
+              if (val === null || val === undefined) el.removeAttribute(k); else el.setAttribute(k, val);
+            });
           });
-        };
-        set('#reset-view-btn', 'Overview', { title: 'Return the camera to the centre' });
-        set('#drops-hud-pill', null, { title: 'Drops by touch type (click to configure)' });
-        set('#reset-drops-btn', null, { title: 'Reset touch counter', 'aria-label': 'Reset touch counter' });
-        set('#game-hud-pill', null, { title: 'Missions, 30 s Blitz and badges' });
-        set('#game-close-btn', null, { 'aria-label': 'Close panel' });
-        set('.game-tab[data-gtab="missions"]', 'Missions');
-        set('.game-tab[data-gtab="blitz"]', 'Blitz 30 s');
-        set('.game-tab[data-gtab="badges"]', 'Badges');
-        set('.zoom-rail', null, { 'aria-label': 'Zoom and mode' });
-        set('#zoom-in-btn', null, { title: 'Zoom in (+)' });
-        set('#zoom-out-btn', null, { title: 'Zoom out (−)' });
-        set('#mode-toggle-btn', null, { title: 'Toggle: pour grains / move camera' });
-        set('#recenter-btn', null, { title: 'Centre the tablet (0)', 'aria-label': 'Centre the tablet' });
-        set('#sound-toggle-btn', null, { title: 'Grain and avalanche sound (on/off)', 'aria-label': 'Toggle sound' });
-        set('#hint-toast', 'Tap — drop grains · Pinch or wheel — zoom · Hover or long-press a button — hint');
-        set('.quick-bar', null, { 'aria-label': 'Drop counter and colour scheme' });
-        set('#btn-schema-toggle', null, { title: 'Next colour scheme (5 palettes, key C)' });
-        set('.dock', null, { 'aria-label': 'Simulation controls' });
-        set('#btn-rule', null, { title: 'Automaton rule' });
-        set('#btn-material', null, { title: 'Textured palette' });
-        set('#btn-drop', null, { title: 'Grains per touch' });
-        set('#btn-preset', null, { title: 'Presets and reset' });
-        set('#btn-preset .btn-label-hide-xs', 'Presets');
-        set('#inspector-text', '0 grains');
+        });
       }
       applyStaticLanguage();
-      document.getElementById('lang-toggle-btn').addEventListener('click', () => {
-        try { localStorage.setItem(LANG_KEY, lang === 'en' ? 'ru' : 'en'); } catch (_) {}
-        // The reload carries the field and the controls, so a language switch does not restart the sandpile (OWNER GRN-IN-30)
-        saveLangCarry();
-        const url = new URL(location.href);
-        url.searchParams.set('lang', lang === 'en' ? 'ru' : 'en');
-        location.replace(url.toString());
-      });
+      // A language switch swaps the strings in place: no reload, so the field, the controls and the canvas stay (OWNER GRN-IN-47)
+      function setLanguage(next) {
+        if (next === lang || (next !== 'ru' && next !== 'en')) return;
+        lang = next;
+        try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
+        try {
+          const url = new URL(location.href);
+          url.searchParams.set('lang', lang);
+          history.replaceState(history.state, '', url.toString());
+        } catch (_) {}
+        applyStaticLanguage();
+        applyTips(document);
+        labRelabel();
+        updateRuleLabel();
+        applyPalette(state.paletteId);
+        updateHUD();
+        updateSoundButton();
+        updateGameHUD();
+        if (gameRuntime.panelOpen) renderGamePanel();
+        if (state.openMenu) {
+          const type = state.openMenu;
+          state.openMenu = null;
+          openMenu(type);
+        }
+      }
+      document.getElementById('lang-toggle-btn').addEventListener('click', () => setLanguage(lang === 'en' ? 'ru' : 'en'));
 
       // ------------------------------------------------------------
       // App State
       // ------------------------------------------------------------
       const RULES = [
-        { id: 0, short: 'BTW 4', name: L('Абелева куча (BTW 4)', 'Abelian sandpile (BTW 4)'), desc: L('Порог 4 · классика из видео', 'Threshold 4 · the classic') },
-        { id: 1, short: L('BTW Гекс', 'BTW Hex'), name: L('Гексагональная (6)', 'Hexagonal (6)'), desc: L('Порог 6 · шестиугольные соты', 'Threshold 6 · honeycomb') },
-        { id: 2, short: L('Манна', 'Manna'), name: L('Стохастическая (Манна)', 'Stochastic (Manna)'), desc: L('Порог 2 · случайный сброс', 'Threshold 2 · random toppling') },
-        { id: 3, short: L('Лавина', 'Directed'), name: L('Направленная лавина', 'Directed avalanche'), desc: L('Порог 2 · каскад вниз и вправо', 'Threshold 2 · cascades down and right') }
+        { id: 0, short: 'BTW 4', name: T('Абелева куча (BTW 4)', 'Abelian sandpile (BTW 4)'), desc: T('Вместимость клетки: 3 зерна · классика из видео', 'Cell capacity: 3 grains · the classic') },
+        { id: 1, short: T('BTW Гекс', 'BTW Hex'), name: T('Гексагональная (6)', 'Hexagonal (6)'), desc: T('Вместимость клетки: 5 зёрен · шестиугольные соты', 'Cell capacity: 5 grains · honeycomb') },
+        { id: 2, short: T('Манна', 'Manna'), name: T('Стохастическая (Манна)', 'Stochastic (Manna)'), desc: T('Вместимость клетки: 1 зерно (разброс 2) или 2 (разброс 3) · случайные соседи', 'Cell capacity: 1 grain (spread 2) or 2 (spread 3) · random neighbours') },
+        { id: 3, short: T('Каскад', 'Directed'), name: T('Направленный каскад', 'Directed cascade'), desc: T('Вместимость клетки: 1 зерно · каскад в выбранную сторону', 'Cell capacity: 1 grain · cascades the chosen way') }
       ];
 
-      // Tier 0 (empty CELLS) is a deep tone of the palette, not black (OWNER GRN-IN-25).
+      // Per-rule settings (OWNER GRN-IN-32, GRN-ADR-05). Grid y grows upwards on screen, so sy -1 is screen-down.
+      // Directed: a toppling CELL sends 1 GRAIN to (x + sx, y) and 1 to (x, y + sy). Manna: threshold = spread,
+      // and a toppling CELL sends 1 GRAIN to each of `spread` distinct random neighbours of 4.
+      const DIRECTED_DIRS = [
+        { arrow: '↘', sx: 1, sy: -1, name: T('вниз и вправо', 'down and right') },
+        { arrow: '↙', sx: -1, sy: -1, name: T('вниз и влево', 'down and left') },
+        { arrow: '↖', sx: -1, sy: 1, name: T('вверх и влево', 'up and left') },
+        { arrow: '↗', sx: 1, sy: 1, name: T('вверх и вправо', 'up and right') }
+      ];
+      const MANNA_SPREADS = [2, 3];
+      // RULE_SETTINGS: the settings each rule offers in the rule menu, keyed by rule id. Each setting names its state
+      // field, title and options; runSimSteps passes the fields to the shaders. A model with parameters adds an entry here.
+      const RULE_SETTINGS = {
+        2: [{ key: 'mannaSpread', id: 'rule-spread', title: T('Разброс: соседей на обрушение', 'Spread: neighbours per toppling'),
+          options: MANNA_SPREADS.map((v) => ({ value: v, label: String(v), name: T(`${v} соседа`, `${v} neighbours`) })) }],
+        3: [{ key: 'directedDir', id: 'rule-dir', title: T('Направление каскада', 'Cascade direction'),
+          options: DIRECTED_DIRS.map((d, i) => ({ value: i, label: d.arrow, name: d.name })) }]
+      };
+      localize(RULES, DIRECTED_DIRS, RULE_SETTINGS);
+      // The Rule menu lists rules by cell capacity (GRAINS a CELL holds without toppling), smallest first (OWNER GRN-IN-72, GRN-IN-73)
+      const RULE_MENU_ORDER = [2, 3, 0, 1];
+      function ruleThreshold(id) {
+        return id === 1 ? 6 : (id === 2 ? state.mannaSpread : (id === 3 ? 2 : 4));
+      }
+      function ruleLabel(id) {
+        const r = RULES[id];
+        if (id === 3) return `${r.short} ${DIRECTED_DIRS[state.directedDir].arrow}`;
+        if (id === 2 && state.mannaSpread !== 2) return `${r.short} ${state.mannaSpread}`;
+        return r.short;
+      }
+      // The rule label a preset switches to, with its setting (for the preset menu)
+      function ruleLabelFor(pr) {
+        const r = RULES[pr.rule];
+        if (pr.rule === 3) return `${r.short} ${DIRECTED_DIRS[pr.directedDir || 0].arrow}`;
+        if (pr.rule === 2 && pr.mannaSpread === 3) return `${r.short} 3`;
+        return r.short;
+      }
+      function updateRuleLabel() {
+        document.getElementById('label-rule').textContent = ruleLabel(state.ruleId);
+      }
+
+      // Tier 0 (empty CELLS) is a deep tone of the palette, not black (OWNER GRN-IN-25). Darks are lifted to OKLab L 0.34
+      // and tier 3 lowered by 0.045 to 0.05, by 0.02 to 0.025 for Minerals and Monochrome, so palettes look balanced (OWNER GRN-IN-47).
       // Each palette: tiers 0..3 rise monotonically in lightness so the fractal reads at any zoom
       // and tier 3 (one grain from toppling) is always the most salient colour. Finals vary by palette.
       // hot: toppling glow (low, mid, peak); topple colours stay distinct from every tier colour.
       const PALETTES = [
         {
           id: 0,
-          short: L('Глина и бирюза', 'Clay & Teal'),
-          name: L('Глина, бирюза и песчаник', 'Clay, teal and sandstone'),
-          desc: L('Лагуна · глубокая бирюза · обожжённая глина · тёплый песчаник', 'Lagoon · deep teal · fired clay · warm sandstone'),
-          dots: ['#12302e', '#1d5c58', '#cf6d4a', '#f0cf94'],
+          short: T('Глина и бирюза', 'Clay & Teal'),
+          name: T('Глина, бирюза и песчаник', 'Clay, teal and sandstone'),
+          desc: T('Лагуна · глубокая бирюза · обожжённая глина · тёплый песчаник', 'Lagoon · deep teal · fired clay · warm sandstone'),
+          dots: ['#203e3c', '#26635f', '#cf6d4a', '#dfbf84'],
           hot: ['#6fe8ff', '#c4f8ff', '#ffffff'],
-          names: L(['Лагуна', 'Бирюза', 'Глина', 'Песчаник', 'Расплав'], ['Lagoon', 'Teal', 'Clay', 'Sandstone', 'Molten']),
+          names: T(['Лагуна', 'Бирюза', 'Глина', 'Песчаник', 'Расплав'], ['Lagoon', 'Teal', 'Clay', 'Sandstone', 'Molten']),
           accent: '#e0875f',
           accentSoft: 'rgba(224, 135, 95, 0.20)',
           accentGlow: 'rgba(224, 135, 95, 0.36)'
         },
         {
           id: 1,
-          short: L('Минералы', 'Minerals'),
-          name: L('Лазурит, нефрит и розовый кварц', 'Lapis, jade and rose quartz'),
-          desc: L('Индиго · лазурит · нефрит · розовый кварц', 'Indigo · lapis lazuli · jade · rose quartz'),
-          dots: ['#161d3d', '#2a4c9c', '#3a9c78', '#f2b8c6'],
+          short: T('Минералы', 'Minerals'),
+          name: T('Лазурит, нефрит и розовый кварц', 'Lapis, jade and rose quartz'),
+          desc: T('Индиго · лазурит · нефрит · розовый кварц', 'Indigo · lapis lazuli · jade · rose quartz'),
+          dots: ['#2d3658', '#3053a3', '#3a9c78', '#eab0be'],
           hot: ['#ffd24a', '#fff0a0', '#fffbe8'],
-          names: L(['Индиго', 'Лазурит', 'Нефрит', 'Розовый кварц', 'Искра'], ['Indigo', 'Lapis', 'Jade', 'Rose quartz', 'Spark']),
+          names: T(['Индиго', 'Лазурит', 'Нефрит', 'Розовый кварц', 'Искра'], ['Indigo', 'Lapis', 'Jade', 'Rose quartz', 'Spark']),
           accent: '#ec9bb0',
           accentSoft: 'rgba(236, 155, 176, 0.20)',
           accentGlow: 'rgba(236, 155, 176, 0.36)'
         },
         {
           id: 2,
-          short: L('Монохром', 'Monochrome'),
-          name: L('Графит, олово и фарфор', 'Graphite, pewter and porcelain'),
-          desc: L('Графит · матовое олово · серебро · тёплый фарфор', 'Graphite · matte pewter · silver · warm porcelain'),
-          dots: ['#22262d', '#4b5058', '#9097a1', '#f2efe9'],
+          short: T('Монохром', 'Monochrome'),
+          name: T('Графит, олово и фарфор', 'Graphite, pewter and porcelain'),
+          desc: T('Графит · матовое олово · серебро · тёплый фарфор', 'Graphite · matte pewter · silver · warm porcelain'),
+          dots: ['#343840', '#535860', '#9097a1', '#ebe8e2'],
           hot: ['#4d8dff', '#86b3ff', '#b8d3ff'],
-          names: L(['Графит', 'Олово', 'Серебро', 'Фарфор', 'Платина'], ['Graphite', 'Pewter', 'Silver', 'Porcelain', 'Platinum']),
+          names: T(['Графит', 'Олово', 'Серебро', 'Фарфор', 'Платина'], ['Graphite', 'Pewter', 'Silver', 'Porcelain', 'Platinum']),
           accent: '#a9b7c8',
           accentSoft: 'rgba(169, 183, 200, 0.20)',
           accentGlow: 'rgba(169, 183, 200, 0.34)'
         },
         {
           id: 3,
-          short: L('Неон', 'Neon'),
-          name: L('Ультрафиолет, плазма и неон', 'Ultraviolet, plasma and neon'),
-          desc: L('Бездна · ультрафиолет · плазма · неоновый циан', 'Void · ultraviolet · plasma · neon cyan'),
-          dots: ['#1a1040', '#4a25b8', '#e23d82', '#5ee6f5'],
+          short: T('Неон', 'Neon'),
+          name: T('Ультрафиолет, плазма и неон', 'Ultraviolet, plasma and neon'),
+          desc: T('Бездна · ультрафиолет · плазма · неоновый циан', 'Void · ultraviolet · plasma · neon cyan'),
+          dots: ['#362f62', '#5334c5', '#e23d82', '#4ad5e4'],
           hot: ['#ffd84a', '#fff1a0', '#ffffff'],
-          names: L(['Бездна', 'Ультрафиолет', 'Плазма', 'Неон', 'Разряд'], ['Void', 'Ultraviolet', 'Plasma', 'Neon', 'Discharge']),
+          names: T(['Бездна', 'Ультрафиолет', 'Плазма', 'Неон', 'Разряд'], ['Void', 'Ultraviolet', 'Plasma', 'Neon', 'Discharge']),
           accent: '#4fe6f5',
           accentSoft: 'rgba(79, 230, 245, 0.18)',
           accentGlow: 'rgba(79, 230, 245, 0.36)'
         },
         {
           id: 4,
-          short: L('Кинцуги', 'Kintsugi'),
-          name: L('Кинцуги: лак, киноварь и золото', 'Kintsugi: lacquer, cinnabar and gold'),
-          desc: L('Уруси-лак · бычья кровь · киноварь · сусальное золото', 'Urushi lacquer · oxblood · cinnabar · gold leaf'),
-          dots: ['#2e1512', '#7a1d16', '#d64a2b', '#f2c04c'],
+          short: T('Кинцуги', 'Kintsugi'),
+          name: T('Кинцуги: лак, киноварь и золото', 'Kintsugi: lacquer, cinnabar and gold'),
+          desc: T('Уруси-лак · бычья кровь · киноварь · сусальное золото', 'Urushi lacquer · oxblood · cinnabar · gold leaf'),
+          dots: ['#4b302c', '#92352b', '#d64a2b', '#e3b13b'],
           hot: ['#8fe3ff', '#d4f6ff', '#ffffff'],
-          names: L(['Уруси-лак', 'Бычья кровь', 'Киноварь', 'Золото', 'Лава'], ['Urushi', 'Oxblood', 'Cinnabar', 'Gold', 'Lava']),
+          names: T(['Уруси-лак', 'Бычья кровь', 'Киноварь', 'Золото', 'Лава'], ['Urushi', 'Oxblood', 'Cinnabar', 'Gold', 'Lava']),
           accent: '#ebb948',
           accentSoft: 'rgba(235, 185, 72, 0.22)',
           accentGlow: 'rgba(235, 185, 72, 0.40)'
         }
       ];
+      localize(PALETTES);
 
       function hexToRgb01(hex) {
         const v = parseInt(hex.slice(1), 16);
@@ -1771,34 +1852,52 @@
 
       const QUICK_DROP_PRESETS = [1, 4, 16, 32, 64, 128];
 
+      // Drop menu chips: Drag, Hold and the first Tap row share DROP_PRESETS; the second Tap row adds TAP_MORE_PRESETS.
+      // An amount of 0 means that touch kind is off: clicking the selected chip turns it off.
       const DROP_PRESETS = [
         { value: 1, label: '1' },
         { value: 4, label: '4' },
         { value: 16, label: '16' },
         { value: 32, label: '32' },
         { value: 64, label: '64' },
-        { value: 128, label: '128' },
+        { value: 128, label: '128' }
+      ];
+      const TAP_MORE_PRESETS = [
         { value: 256, label: '256' },
+        { value: 512, label: '512' },
         { value: 1000, label: '1K' },
+        { value: 4000, label: '4K' },
         { value: 10000, label: '10K' },
         { value: 65536, label: '65K' }
       ];
+      const TAP_PRESETS = DROP_PRESETS.concat(TAP_MORE_PRESETS);
 
+      // Presets (OWNER GRN-IN-51): each shows a known pattern or a real-life case and sets its rule (rule null keeps the rule).
       const PRESETS = [
-        { id: 'center65k', name: L('65 536 зёрен в центр', '65,536 grains in the centre'), desc: L('Классический фрактальный узор', 'Classic fractal pattern') },
-        { id: 'center262k', name: L('262 144 зерна в центр', '262,144 grains in the centre'), desc: L('Крупный узор с тонкими швами', 'Large pattern with fine seams') },
-        { id: 'center1m', name: L('1 048 576 зёрен в центр', '1,048,576 grains in the centre'), desc: L('Плотные вложенные треугольники', 'Dense nested triangles') },
-        { id: 'identity', name: L('Единичный элемент группы', 'Group identity element'), desc: L('Фрактал S(6 − S(6)) на всей сетке', 'Fractal S(6 − S(6)) on the grid') },
-        { id: 'clear', name: L('Пустое поле (0 зёрен)', 'Empty field (0 grains)'), desc: L('Начните сыпать вручную в любую точку', 'Start pouring anywhere by hand') },
-        { id: 'random3', name: L('Критическое поле', 'Critical field'), desc: L('Случайная насыщенность 2–3 зерна', 'Random 2–3 grains per cell') }
+        { id: 'center65k', rule: 0, name: T('Фрактал: 65 536 зёрен в центр', 'Fractal: 65,536 grains in the centre'), desc: T('Классическая абелева куча: одна стопка рассыпается в самоподобный узор', 'The classic Abelian sandpile: one stack spreads into a self-similar pattern') },
+        { id: 'center262k', rule: 0, name: T('Фрактал: 262 144 зерна', 'Fractal: 262,144 grains'), desc: T('Тот же узор крупнее: видны тонкие швы и вложенные треугольники', 'The same pattern, larger: fine seams and nested triangles') },
+        { id: 'center1m', rule: 0, name: T('Фрактал: 1 048 576 зёрен', 'Fractal: 1,048,576 grains'), desc: T('Миллион зёрен: узор заполняет почти всё поле', 'A million grains: the pattern fills most of the field') },
+        { id: 'twoPiles', rule: 0, name: T('Две кучи по 32 768', 'Two piles of 32,768'), desc: T('Два узора растут навстречу и сливаются по прямому шву, как встречные дюны', 'Two patterns grow towards each other and merge along a straight seam, like meeting dunes') },
+        { id: 'identity', rule: 0, name: T('Единичный элемент группы', 'Group identity element'), desc: T('Фрактал S(6 − S(6)): «ноль» группы песочных куч, его сложение ничего не меняет', 'Fractal S(6 − S(6)): the zero of the sandpile group, adding it changes nothing') },
+        { id: 'random3', rule: 0, name: T('Критическое поле', 'Critical field'), desc: T('Случайно 2–3 зерна: лавины всех размеров, как землетрясения по закону Гутенберга — Рихтера', 'Random 2 to 3 grains: avalanches of all sizes, like earthquakes under the Gutenberg-Richter law') },
+        { id: 'maxStable', rule: 0, name: T('Поле на пределе: везде по 3', 'Field on the edge: 3 everywhere'), desc: T('Каждая клетка на грани: одно зерно сносит всё поле, как снег на перегруженном склоне', 'Every cell is on the edge: one grain sweeps the whole field, like snow on an overloaded slope') },
+        { id: 'hex65k', rule: 1, name: T('Снежинка: 65 536 зёрен', 'Snowflake: 65,536 grains'), desc: T('Шестиугольная решётка растит шестилучевой узор, как кристалл льда', 'The hexagonal lattice grows a six-fold pattern, like an ice crystal') },
+        { id: 'mannaRice', rule: 2, mannaSpread: 2, name: T('Рисовая куча', 'Rice pile'), desc: T('Случайные обрушения по 1 зерну: та же критичность, что в опыте с рисом (Frette, 1996)', 'Random single-grain topplings: the criticality of the rice-pile experiment (Frette, 1996)') },
+        { id: 'directedSlope', rule: 3, directedDir: 0, name: T('Снег на склоне', 'Snow on a slope'), desc: T('Зёрна сходят только вниз: тап даёт лавину-треугольник, как оползень', 'Grains only move downhill: a tap starts a triangular avalanche, like a landslide') },
+        { id: 'clear', rule: null, name: T('Пустое поле (0 зёрен)', 'Empty field (0 grains)'), desc: T('Начните сыпать вручную; правило не меняется', 'Start pouring by hand; the rule stays') }
       ];
+      localize(PRESETS);
 
       const state = {
         ruleId: 0,
+        directedDir: 0,
+        mannaSpread: 2,
         paletteId: 0,
         panMode: false,
         stepsPerFrame: 48,
         totalGrains: 65536,
+        occupied: 0,
+        presetId: 'center65k',
         dropAmount: 64,
         dragDropAmount: 16,
         holdDropAmount: 32,
@@ -1831,37 +1930,55 @@
       // LAB runtime (GRN-REQ-40): filled by the LABS section below; declared here because the pointer and menu code reads it
       const labRuntime = { open: false };
 
+      // Chip label of an amount, with no "+" (64, 1K, 65K); 0 (tap off) shows 0
       function formatDropShort(n) {
-        if (n >= 1000000) return '+' + (n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1) + 'M';
-        if (n >= 10000) return '+' + Math.round(n / 1000) + 'K';
-        if (n >= 1000) return '+' + (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + 'K';
-        return '+' + n;
+        const preset = TAP_PRESETS.find((p) => p.value === n);
+        if (preset) return preset.label;
+        if (n >= 1000000) return (n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1) + 'M';
+        if (n >= 10000) return Math.round(n / 1000) + 'K';
+        if (n >= 1000) return (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + 'K';
+        return String(n);
       }
 
-      function describeDropAmount(n) {
-        const head = `${n.toLocaleString(uiLocale())} ${grainsWord(n)} ${L('за касание', 'per touch')}`;
-        if (n === 1) return `${head} — ${L('точечный запуск лавины', 'pinpoint avalanche trigger')}`;
-        if (n <= 4) return `${head} — ${L('мгновенный локальный обвал', 'instant local collapse')}`;
-        if (n <= 64) return `${head} — ${L('плавное рисование при удержании', 'smooth drawing while held')}`;
-        if (n < 1000) return `${head} — ${L('локальная волна', 'local wave')}`;
-        return `${head} — ${L('крупный фрактал одним тапом', 'a large fractal in one tap')}`;
+      // True when v is 0 (off) or a chip value of that touch kind ('tap', 'drag' or 'hold')
+      function isTouchAmount(kind, v) {
+        return v === 0 || (kind === 'tap' ? TAP_PRESETS : DROP_PRESETS).some((p) => p.value === v);
       }
 
       // The amount the visitor chose: during a Blitz it waits in blitzPrevDrop while every tap drops 1 grain
       function chosenDropAmount() {
-        return gameRuntime.blitzActive && gameRuntime.blitzPrevDrop ? gameRuntime.blitzPrevDrop : state.dropAmount;
+        return gameRuntime.blitzActive && gameRuntime.blitzPrevDrop != null ? gameRuntime.blitzPrevDrop : state.dropAmount;
       }
 
+      // Grains per tap; 0 turns tap off (a tap then drops nothing)
       function setDropAmount(val, force) {
-        const clamped = Math.max(1, Math.min(1000000, Math.round(Number(val) || 1)));
+        const amount = Math.max(0, Math.min(1000000, Math.round(Number(val) || 0)));
         // Blitz taps drop exactly 1 grain: a chosen amount waits until the Blitz ends instead of showing a label the tap ignores
         if (!force && gameRuntime.blitzActive) {
-          gameRuntime.blitzPrevDrop = clamped;
-          showGameToast(L('В Блице каждый тап — 1 зерно; ', 'In Blitz every tap is 1 grain; ') + formatDropShort(clamped) + L(' включится после Блица', ' applies after the Blitz'));
+          gameRuntime.blitzPrevDrop = amount;
+          showGameToast(L('В Блице каждый тап — 1 зерно; ', 'In Blitz every tap is 1 grain; ') +
+            (amount ? formatDropShort(amount) + L(' включится после Блица', ' applies after the Blitz') : L('тап выключится после Блица', 'tap turns off after the Blitz')));
+          syncDropChips('tap');
           return;
         }
-        state.dropAmount = clamped;
-        document.getElementById('label-drop').textContent = formatDropShort(clamped);
+        state.dropAmount = amount;
+        document.getElementById('label-drop').textContent = formatDropShort(amount);
+        syncDropChips('tap');
+      }
+
+      // Amount of a touch kind as the drop menu shows it
+      function touchAmount(kind) {
+        if (kind === 'drag') return state.dragDropAmount;
+        if (kind === 'hold') return state.holdDropAmount;
+        return chosenDropAmount();
+      }
+
+      // Mark the selected chip of one row of the open drop menu (none when that touch is off)
+      function syncDropChips(kind) {
+        const cur = touchAmount(kind);
+        document.querySelectorAll(`#popover .seed-chip[data-touch-kind="${kind}"]`).forEach((c) => {
+          c.classList.toggle('selected', parseInt(c.dataset.val, 10) === cur);
+        });
       }
 
       function applyPalette(id) {
@@ -1869,13 +1986,10 @@
         state.paletteId = idx;
         const pal = PALETTES[idx];
         document.getElementById('label-material').textContent = pal.short;
-        document.getElementById('schema-switch-name').textContent = pal.short;
         const dotsEl = document.getElementById('schema-switch-dots');
         if (dotsEl) {
-          dotsEl.innerHTML = pal.dots.slice(1).map((c) => `<span style="background:${c}"></span>`).join('');
+          dotsEl.innerHTML = pal.dots.map((c) => `<span style="background:${c}"></span>`).join('');
         }
-        const pips = document.querySelectorAll('#schema-switch-pips i');
-        pips.forEach((p, i) => p.classList.toggle('on', i === idx));
         const root = document.documentElement.style;
         root.setProperty('--accent', pal.accent);
         root.setProperty('--accent-soft', pal.accentSoft);
@@ -1906,6 +2020,8 @@
         uniform int u_gridSize;
         uniform int u_rule;
         uniform uint u_seed;
+        uniform ivec2 u_dir;
+        uniform uint u_spread;
 
         in vec2 v_uv;
         layout(location = 0) out uvec4 outColor;
@@ -1925,11 +2041,14 @@
           return h ^ (h >> 16u);
         }
 
-        // Returns 2 distinct directions in 0..3 for Manna stochastic toppling
-        void mannaDirs(ivec2 p, uint s, out uint d1, out uint d2) {
-          uint h = hash(p, s);
-          d1 = h & 3u;
-          d2 = (d1 + 1u + ((h >> 2u) % 3u)) & 3u;
+        // Directions 0 N (0,1), 1 S (0,-1), 2 E (1,0), 3 W (-1,0). Manna: does the toppling CELL q send a GRAIN in dir?
+        // Spread 2: 2 distinct random directions; spread 3: every direction but 1 random one.
+        bool mannaSends(ivec2 q, uint dir) {
+          uint h = hash(q, u_seed);
+          uint d1 = h & 3u;
+          if (u_spread == 3u) return dir != d1;
+          uint d2 = (d1 + 1u + ((h >> 2u) % 3u)) & 3u;
+          return dir == d1 || dir == d2;
         }
 
         void main() {
@@ -1957,41 +2076,25 @@
             sumN += getCell(p + ivec2(dx, 1)) / 6u;
             next = (self % 6u) + sumN;
           } else if (u_rule == 2) {
-            // Manna Stochastic (threshold 2, 2 random neighbors of 4)
-            uint rem = self >= 2u ? (self - 2u) : self;
+            // Manna (threshold = spread; 1 GRAIN to each of spread distinct random neighbours)
+            uint rem = self >= u_spread ? (self - u_spread) : self;
             uint gain = 0u;
-            uint d1, d2;
-            // Neighbor N (0,1) sends South (dir 1)
-            if (getCell(p + ivec2(0, 1)) >= 2u) {
-              mannaDirs(p + ivec2(0, 1), u_seed, d1, d2);
-              if (d1 == 1u || d2 == 1u) gain += 1u;
-            }
-            // Neighbor S (0,-1) sends North (dir 0)
-            if (getCell(p + ivec2(0, -1)) >= 2u) {
-              mannaDirs(p + ivec2(0, -1), u_seed, d1, d2);
-              if (d1 == 0u || d2 == 0u) gain += 1u;
-            }
-            // Neighbor E (1,0) sends West (dir 3)
-            if (getCell(p + ivec2(1, 0)) >= 2u) {
-              mannaDirs(p + ivec2(1, 0), u_seed, d1, d2);
-              if (d1 == 3u || d2 == 3u) gain += 1u;
-            }
-            // Neighbor W (-1,0) sends East (dir 2)
-            if (getCell(p + ivec2(-1, 0)) >= 2u) {
-              mannaDirs(p + ivec2(-1, 0), u_seed, d1, d2);
-              if (d1 == 2u || d2 == 2u) gain += 1u;
-            }
+            // The neighbour at (0,1) sends South (dir 1) to reach p; and so on for the other 3
+            if (getCell(p + ivec2(0, 1)) >= u_spread && mannaSends(p + ivec2(0, 1), 1u)) gain += 1u;
+            if (getCell(p + ivec2(0, -1)) >= u_spread && mannaSends(p + ivec2(0, -1), 0u)) gain += 1u;
+            if (getCell(p + ivec2(1, 0)) >= u_spread && mannaSends(p + ivec2(1, 0), 3u)) gain += 1u;
+            if (getCell(p + ivec2(-1, 0)) >= u_spread && mannaSends(p + ivec2(-1, 0), 2u)) gain += 1u;
             next = rem + gain;
           } else {
-            // Directed Avalanche (threshold 2 -> sends South & East)
-            uint nN = getCell(p + ivec2(0, 1)) / 2u;
-            uint nW = getCell(p + ivec2(-1, 0)) / 2u;
-            next = (self % 2u) + nN + nW;
+            // Directed cascade (threshold 2): sends to (x + sx, y) and (x, y + sy), so p receives from (-sx, 0) and (0, -sy)
+            uint nA = getCell(p - ivec2(u_dir.x, 0)) / 2u;
+            uint nB = getCell(p - ivec2(0, u_dir.y)) / 2u;
+            next = (self % 2u) + nA + nB;
           }
 
           uint topples = (u_rule == 0) ? self / 4u
                        : (u_rule == 1) ? self / 6u
-                       : (u_rule == 2) ? (self >= 2u ? 1u : 0u)
+                       : (u_rule == 2) ? (self >= u_spread ? 1u : 0u)
                        : self / 2u;
           outColor = uvec4(next, 0u, 0u, 1u);
           outOdo = uvec4(texelFetch(u_odo, p, 0).r + topples, 0u, 0u, 1u);
@@ -1999,9 +2102,9 @@
       `;
 
       // Reduction: each output texel summarises a 32x32 block of the grid
-      // r = sum of odometer (wrapping uint), g = cells currently unstable
+      // r = sum of odometer (wrapping uint), g = cells currently unstable, b = occupied cells (at least 1 grain)
       const RED_BLOCK = 32;
-      const RED_SIZE = 16;
+      let RED_SIZE = GRID_SIZE / RED_BLOCK;
       const REDUCE_FS = `#version 300 es
         precision highp float;
         precision highp int;
@@ -2014,14 +2117,17 @@
           ivec2 b = ivec2(gl_FragCoord.xy) * ${RED_BLOCK};
           uint odo = 0u;
           uint unstable = 0u;
+          uint occ = 0u;
           for (int y = 0; y < ${RED_BLOCK}; y++) {
             for (int x = 0; x < ${RED_BLOCK}; x++) {
               ivec2 q = b + ivec2(x, y);
               odo += texelFetch(u_odo, q, 0).r;
-              unstable += texelFetch(u_state, q, 0).r >= u_threshold ? 1u : 0u;
+              uint v = texelFetch(u_state, q, 0).r;
+              unstable += v >= u_threshold ? 1u : 0u;
+              occ += v > 0u ? 1u : 0u;
             }
           }
-          outColor = uvec4(odo, unstable, 0u, 1u);
+          outColor = uvec4(odo, unstable, occ, 1u);
         }
       `;
 
@@ -2035,6 +2141,7 @@
         uniform int u_gridSize;
         uniform int u_rule;
         uniform int u_palette;
+        uniform uint u_threshold;
         uniform vec2 u_resolution;
         uniform vec2 u_cam;
         uniform float u_zoom;
@@ -2082,8 +2189,9 @@
         }
 
         uint mapTier(uint g) {
-          if (u_rule == 1 && g > 0u) return min(3u, (g + 1u) / 2u);
-          if (u_rule >= 2 && g == 1u) return 2u;
+          if (u_threshold == 6u && g > 0u) return min(3u, (g + 1u) / 2u);
+          if (u_threshold == 2u && g == 1u) return 2u;
+          if (u_threshold == 3u && g > 0u) return min(3u, g + 1u);
           return min(3u, g);
         }
 
@@ -2105,7 +2213,7 @@
           vec2 microUV = localUV * 5.0 + cellPos * 1.13;
           float cellRand = hash21(cellPos);
 
-          uint threshold = (u_rule == 1) ? 6u : ((u_rule >= 2) ? 2u : 4u);
+          uint threshold = u_threshold;
 
           // Neighbor heights for 3D stepped-terrace relief & micro-AO (works even at 1x overview!)
           uint gN = fetchSafe(cellIdx + ivec2(0, 1));
@@ -2409,31 +2517,44 @@
         return tex;
       }
 
-      const textures = [makeStateTexture(), makeStateTexture()];
-      const odoTextures = [makeStateTexture(), makeStateTexture()];
-      const fbos = textures.map((tex, i) => {
-        const fbo = gl.createFramebuffer();
-        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, odoTextures[i], 0);
-        gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
-        gl.readBuffer(gl.COLOR_ATTACHMENT0);
-        return fbo;
-      });
-
+      // GRID textures, framebuffers and the reduction target; allocGridResources() rebuilds them for a new GRID_SIZE
+      const textures = [null, null];
+      const odoTextures = [null, null];
+      const fbos = [null, null];
       const reduceProg = createProgram(QUAD_VS, REDUCE_FS);
-      const reduceTex = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, reduceTex);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32UI, RED_SIZE, RED_SIZE, 0, gl.RGBA_INTEGER, gl.UNSIGNED_INT, null);
+      let reduceTex = null;
       const reduceFbo = gl.createFramebuffer();
-      gl.bindFramebuffer(gl.FRAMEBUFFER, reduceFbo);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, reduceTex, 0);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      const reduceBuf = new Uint32Array(RED_SIZE * RED_SIZE * 4);
-      const prevOdo = new Uint32Array(RED_SIZE * RED_SIZE);
+      let reduceBuf = null;
+      let prevOdo = null;
       let odoBaselineValid = false;
+      function allocGridResources() {
+        [...textures, ...odoTextures, reduceTex].forEach((t) => { if (t) gl.deleteTexture(t); });
+        fbos.forEach((f) => { if (f) gl.deleteFramebuffer(f); });
+        RED_SIZE = GRID_SIZE / RED_BLOCK;
+        for (let i = 0; i < 2; i++) {
+          textures[i] = makeStateTexture();
+          odoTextures[i] = makeStateTexture();
+          const fbo = gl.createFramebuffer();
+          gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, textures[i], 0);
+          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, odoTextures[i], 0);
+          gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
+          gl.readBuffer(gl.COLOR_ATTACHMENT0);
+          fbos[i] = fbo;
+        }
+        reduceTex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, reduceTex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32UI, RED_SIZE, RED_SIZE, 0, gl.RGBA_INTEGER, gl.UNSIGNED_INT, null);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, reduceFbo);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, reduceTex, 0);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        reduceBuf = new Uint32Array(RED_SIZE * RED_SIZE * 4);
+        prevOdo = new Uint32Array(RED_SIZE * RED_SIZE);
+        odoBaselineValid = false;
+      }
+      allocGridResources();
 
       function clearOdometer() {
         const zeros = new Uint32Array(GRID_SIZE * GRID_SIZE);
@@ -2456,20 +2577,23 @@
         gl.bindTexture(gl.TEXTURE_2D, odoTextures[curIdx]);
         gl.uniform1i(gl.getUniformLocation(reduceProg, 'u_state'), 0);
         gl.uniform1i(gl.getUniformLocation(reduceProg, 'u_odo'), 1);
-        gl.uniform1ui(gl.getUniformLocation(reduceProg, 'u_threshold'), state.ruleId === 1 ? 6 : (state.ruleId >= 2 ? 2 : 4));
+        gl.uniform1ui(gl.getUniformLocation(reduceProg, 'u_threshold'), ruleThreshold(state.ruleId));
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         gl.readPixels(0, 0, RED_SIZE, RED_SIZE, gl.RGBA_INTEGER, gl.UNSIGNED_INT, reduceBuf);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.activeTexture(gl.TEXTURE0);
         let topples = 0;
         let active = 0;
+        let occupied = 0;
         for (let i = 0; i < RED_SIZE * RED_SIZE; i++) {
           const o = reduceBuf[i * 4];
           if (odoBaselineValid) topples += (o - prevOdo[i]) >>> 0;
           prevOdo[i] = o;
           active += reduceBuf[i * 4 + 1];
+          occupied += reduceBuf[i * 4 + 2];
         }
         odoBaselineValid = true;
+        setOccupied(occupied);
         return { topples, active };
       }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -2498,6 +2622,9 @@
         gl.viewport(0, 0, GRID_SIZE, GRID_SIZE);
         gl.uniform1i(gl.getUniformLocation(simProg, 'u_gridSize'), GRID_SIZE);
         gl.uniform1i(gl.getUniformLocation(simProg, 'u_rule'), state.ruleId);
+        const dir = DIRECTED_DIRS[state.directedDir];
+        gl.uniform2i(gl.getUniformLocation(simProg, 'u_dir'), dir.sx, dir.sy);
+        gl.uniform1ui(gl.getUniformLocation(simProg, 'u_spread'), state.mannaSpread);
 
         const stateLoc = gl.getUniformLocation(simProg, 'u_state');
         const odoLoc = gl.getUniformLocation(simProg, 'u_odo');
@@ -2553,6 +2680,21 @@
       function applyPreset(presetId) {
         const arr = new Uint32Array(GRID_SIZE * GRID_SIZE);
         const center = (GRID_SIZE >> 1) * GRID_SIZE + (GRID_SIZE >> 1);
+        const preset = PRESETS.find((p) => p.id === presetId);
+        if (preset && preset.rule !== null) {
+          state.ruleId = preset.rule;
+          if (preset.mannaSpread) state.mannaSpread = preset.mannaSpread;
+          if (preset.directedDir !== undefined) state.directedDir = preset.directedDir;
+          updateRuleLabel();
+          if (typeof onRuleChanged === 'function') onRuleChanged(state.ruleId);
+        }
+        // Fill every CELL with v(i) and upload; returns the GRAIN sum
+        const fill = (v) => {
+          let sum = 0;
+          for (let i = 0; i < arr.length; i++) { arr[i] = v(i); sum += arr[i]; }
+          state.totalGrains = sum;
+          uploadGrid(arr);
+        };
 
         if (presetId === 'center65k') {
           arr[center] = 65536;
@@ -2566,6 +2708,22 @@
           arr[center] = 1048576;
           state.totalGrains = 1048576;
           uploadGrid(arr);
+        } else if (presetId === 'hex65k') {
+          arr[center] = 65536;
+          state.totalGrains = 65536;
+          uploadGrid(arr);
+        } else if (presetId === 'twoPiles') {
+          arr[center - 60] = 32768;
+          arr[center + 60] = 32768;
+          state.totalGrains = 65536;
+          uploadGrid(arr);
+        } else if (presetId === 'maxStable') {
+          fill(() => 3);
+        } else if (presetId === 'mannaRice') {
+          // Just below the Manna critical density of about 0.68 GRAINS per CELL at threshold 2
+          fill(() => (Math.random() < 0.66 ? 1 : 0));
+        } else if (presetId === 'directedSlope') {
+          fill(() => (Math.random() < 0.75 ? 1 : 0));
         } else if (presetId === 'clear') {
           state.totalGrains = 0;
           uploadGrid(arr);
@@ -2593,7 +2751,7 @@
         } else if (presetId === 'identity') {
           // Compute identity element S(6 - S(6)) on 192x192 center patch for fast crisp result
           state.ruleId = 0;
-          document.getElementById('label-rule').textContent = RULES[0].short;
+          updateRuleLabel();
           const R = 96;
           const mid = GRID_SIZE >> 1;
           for (let y = mid - R; y < mid + R; y++) {
@@ -2626,6 +2784,20 @@
         clearOdometer();
         if (typeof onPresetApplied === 'function') onPresetApplied();
         updateHUD();
+      }
+
+      // Change the GRID side: rebuild the textures, refill with the current preset and frame the camera (OWNER GRN-IN-62, GRN-IN-64)
+      function setGridSize(n) {
+        if (n === GRID_SIZE || !gridSizesAllowed.includes(n) || labRuntime.open) return;
+        GRID_SIZE = n;
+        try { localStorage.setItem(GRID_STORAGE_KEY, String(n)); } catch (_) {}
+        curIdx = 0;
+        allocGridResources();
+        gameRuntime.aval = null;
+        gameRuntime.pendingDrop = null;
+        applyPreset(state.presetId);
+        syncGrainTotal();
+        resetCamera();
       }
 
       // ------------------------------------------------------------
@@ -2737,6 +2909,9 @@
         state.pourStartTime = nowMs;
         state.lastPourTime = nowMs;
         const { cx, cy } = screenToGrid(clientX, clientY);
+        // Drag pours only into the cells the pointer moves into, also when tap is off (tap amount 0 drops nothing)
+        state.lastDropCellX = cx;
+        state.lastDropCellY = cy;
         dropGrainsAt(cx, cy, tapAmount(), true, 'tap');
       }
 
@@ -2768,13 +2943,17 @@
         const tier = g >= 4 ? 4 : g;
         const swatch = document.getElementById('inspector-swatch');
         swatch.style.background = pal.dots[Math.min(3, tier)];
-        document.getElementById('inspector-text').textContent = `${g} ${grainsWord(g)} · ${pal.names[tier]}`;
+        document.getElementById('inspector-text').textContent = `${g} ${grainsWord(g)} · ${L('цвет', 'colour')} ${pal.names[tier]}`;
         inspector.classList.add('visible');
       }
 
       canvas.addEventListener('pointerdown', (e) => {
         dismissHint();
-        closeMenu();
+        // A press on the field while a menu or panel is open only closes it and drops nothing (OWNER GRN-IN-71)
+        if (closeFieldOverlays()) {
+          e.preventDefault();
+          return;
+        }
         try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
         activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
@@ -2945,6 +3124,19 @@
       const btnLabs = document.getElementById('btn-labs');
       const modeToggleBtn = document.getElementById('mode-toggle-btn');
 
+      // Menus and panels that a press on the field closes. A Lab panel registers itself with registerFieldOverlay.
+      const fieldOverlays = [
+        { isOpen: () => !!state.openMenu, close: () => closeMenu() },
+        { isOpen: () => typeof gameRuntime !== 'undefined' && gameRuntime.panelOpen, close: () => setGamePanelOpen(false) }
+      ];
+      function registerFieldOverlay(overlay) { fieldOverlays.push(overlay); }
+      // Close every open overlay; true when one was open, so the press drops no GRAINS
+      function closeFieldOverlays() {
+        let closed = false;
+        fieldOverlays.forEach((o) => { if (o.isOpen()) { o.close(); closed = true; } });
+        return closed;
+      }
+
       function closeMenu() {
         state.openMenu = null;
         popover.classList.remove('open');
@@ -2952,106 +3144,40 @@
         [btnRule, btnMaterial, btnDrop, btnPreset, btnLabs].forEach((b) => b.classList.remove('open'));
       }
 
-      const SUB_TOUCH_OPTIONS = [
-        { value: 0, label: L('Выкл', 'Off') },
-        { value: 1, label: '+1' },
-        { value: 4, label: '+4' },
-        { value: 16, label: '+16' },
-        { value: 32, label: '+32' },
-        { value: 64, label: '+64' },
-        { value: 128, label: '+128' }
-      ];
-
-      function popStatsText() {
-        const d = state.dropStats;
-        const total = d.tap + d.drag + d.hold;
-        return `${L('Сбросов', 'Drops')}: ${total} (${L('тап', 'tap')} ${d.tap} · ${L('вед.', 'drag')} ${d.drag} · ${L('удерж.', 'hold')} ${d.hold})`;
+      // One row of the drop menu: label, short hint and chip rows; TIPS gives the row its balloon and criteria codes
+      function touchRowHTML(kind, name, hint, chipRows) {
+        const cur = touchAmount(kind);
+        const rows = chipRows.map((presets) => `<div class="seed-grid">${presets.map((p) =>
+          `<button class="seed-chip ${p.value === cur ? 'selected' : ''}" type="button" data-touch-kind="${kind}" data-val="${p.value}">${p.label}</button>`).join('')}</div>`).join('');
+        return `<div class="touch-mode-row" id="drop-row-${kind}">
+            <div class="touch-mode-head"><span class="touch-mode-label">${name}</span><span class="touch-mode-hint">${hint}</span></div>
+            ${rows}
+          </div>`;
       }
 
       function renderDropMenuHTML() {
-        const logPos = Math.round((Math.log10(Math.max(1, chosenDropAmount())) / 6) * 1000);
-        const chips = DROP_PRESETS.map((p) => {
-          const sel = p.value === chosenDropAmount() ? 'selected' : '';
-          return `<button class="seed-chip ${sel}" data-action="drop" data-val="${p.value}">${p.label}</button>`;
-        }).join('');
-
-        const dragChips = SUB_TOUCH_OPTIONS.map((o) => {
-          const sel = o.value === state.dragDropAmount ? 'selected' : '';
-          return `<button class="mini-chip ${sel}" data-touch-kind="drag" data-val="${o.value}">${o.label}</button>`;
-        }).join('');
-
-        const holdChips = SUB_TOUCH_OPTIONS.map((o) => {
-          const sel = o.value === state.holdDropAmount ? 'selected' : '';
-          return `<button class="mini-chip ${sel}" data-touch-kind="hold" data-val="${o.value}">${o.label}</button>`;
-        }).join('');
-
-        const totalDrops = state.dropStats.tap + state.dropStats.drag + state.dropStats.hold;
-
         return `
-          <div class="pop-title">${L('Зёрен за тап', 'Grains per tap')}</div>
-          <div class="seed-grid">${chips}</div>
-          <div class="seed-custom-box">
-            <div class="seed-custom-row">
-              <span class="seed-custom-label">${L('Точное число', 'Exact amount')}</span>
-              <input id="seed-custom-input" class="seed-num-input" type="number" min="1" max="1000000" step="1" value="${chosenDropAmount()}" aria-label="${L('Точное число зёрен', 'Exact grain amount')}" />
-            </div>
-            <input id="seed-custom-slider" class="seed-slider" type="range" min="0" max="1000" value="${logPos}" aria-label="${L('Шкала количества зёрен', 'Grain amount scale')}" />
-            <div id="seed-hint-text" class="seed-hint">${describeDropAmount(chosenDropAmount())}</div>
-          </div>
+          ${popTitle('grains', L('за касание', 'per touch'))}
           <div class="touch-modes-box">
-            <div class="touch-mode-row">
-              <span class="touch-mode-label">${L('Ведение', 'Drag')}</span>
-              <div class="touch-mode-chips">${dragChips}</div>
-            </div>
-            <div class="touch-mode-row">
-              <span class="touch-mode-label">${L('Удержание', 'Hold')}</span>
-              <div class="touch-mode-chips">${holdChips}</div>
-            </div>
-          </div>
-          <div class="touch-stats-bar">
-            <span id="pop-touch-stats">${popStatsText()}</span>
-            <button id="pop-reset-stats-btn" class="touch-stats-reset" type="button">${L('Сбросить', 'Reset')}</button>
+            ${touchRowHTML('tap', L('Тап', 'Tap'), L('Один клик или тап бросает N зёрен в одну клетку.', 'One click or tap drops N grains on one cell.'), [DROP_PRESETS, TAP_MORE_PRESETS])}
+            ${touchRowHTML('drag', L('Ведение', 'Drag'), L('Сыплет N зёрен в каждую клетку, пока вы ведёте указатель по полю.', 'Pours N grains into each cell while you drag the pointer across the grid.'), [DROP_PRESETS])}
+            ${touchRowHTML('hold', L('Удержание', 'Hold'), L('Сыплет N зёрен снова и снова, пока вы держите нажатие.', 'Pours N grains repeatedly while you press and hold.'), [DROP_PRESETS])}
+            <div class="touch-mode-note">${L('Нажмите выбранное число ещё раз, чтобы выключить это касание.', 'Click the selected amount again to turn that touch off.')}</div>
           </div>
         `;
       }
 
+      // Give the rows of the drop menu their hint balloons from TIPS (the menu is rebuilt on each opening)
       function bindDropControls() {
-        const numInput = document.getElementById('seed-custom-input');
-        const slider = document.getElementById('seed-custom-slider');
-        const hintEl = document.getElementById('seed-hint-text');
-        if (!numInput || !slider || !hintEl) return;
-
-        function syncChipsAndHint() {
-          hintEl.textContent = describeDropAmount(chosenDropAmount());
-          popover.querySelectorAll('.seed-chip').forEach((chip) => {
-            chip.classList.toggle('selected', parseInt(chip.dataset.val, 10) === chosenDropAmount());
-          });
-        }
-
-        slider.addEventListener('input', () => {
-          const frac = parseInt(slider.value, 10) / 1000;
-          const raw = Math.round(Math.pow(10, frac * 6));
-          setDropAmount(raw);
-          numInput.value = chosenDropAmount();
-          syncChipsAndHint();
-        });
-
-        numInput.addEventListener('input', () => {
-          if (numInput.value === '') return;
-          setDropAmount(numInput.value);
-          slider.value = Math.round((Math.log10(Math.max(1, chosenDropAmount())) / 6) * 1000);
-          syncChipsAndHint();
-        });
-
-        numInput.addEventListener('change', () => {
-          setDropAmount(numInput.value);
-          numInput.value = chosenDropAmount();
-          slider.value = Math.round((Math.log10(Math.max(1, chosenDropAmount())) / 6) * 1000);
-          syncChipsAndHint();
-        });
+        applyTips(popover);
       }
 
       function openMenu(type) {
+        if (type === 'lab-settings') {
+          state.openMenu = null;
+          openLabSettings();
+          return;
+        }
         if (state.openMenu === type) {
           closeMenu();
           return;
@@ -3061,8 +3187,8 @@
 
         let html = '';
         if (type === 'rule') {
-          html = `<div class="pop-title">${L('Правило автомата', 'Automaton rule')}</div>`;
-          RULES.forEach((r) => {
+          html = popTitle('rule', L('как обрушается клетка', 'how a cell topples'));
+          RULE_MENU_ORDER.map((i) => RULES[i]).forEach((r) => {
             const sel = r.id === state.ruleId ? 'selected' : '';
             html += `<button class="pop-item ${sel}" data-action="rule" data-id="${r.id}">
               <div class="pop-item-main">
@@ -3071,8 +3197,9 @@
               </div>
             </button>`;
           });
+          html += renderRuleSettingsHTML();
         } else if (type === 'material') {
-          html = `<div class="pop-title">${L('Фактурная палитра', 'Textured palette')}</div>`;
+          html = popTitle('palette', L('5 цветовых схем', '5 colour schemes'));
           PALETTES.forEach((p) => {
             const sel = p.id === state.paletteId ? 'selected' : '';
             const dots = p.dots.map((c) => `<span style="background:${c}"></span>`).join('');
@@ -3089,12 +3216,13 @@
         } else if (type === 'labs') {
           html = renderLabsMenuHTML();
         } else if (type === 'preset') {
-          html = `<div class="pop-title">${L('Пресеты и сброс', 'Presets and reset')}</div>`;
+          html = popTitle('presets', L('узоры и сброс', 'patterns and reset'));
+          html += renderGridSizeHTML();
           PRESETS.forEach((pr) => {
             html += `<button class="pop-item" data-action="preset" data-id="${pr.id}">
               <div class="pop-item-main">
                 <span class="pop-item-name">${pr.name}</span>
-                <span class="pop-item-desc">${pr.desc}</span>
+                <span class="pop-item-desc">${pr.desc}${pr.rule === null ? '' : ` · <b>${ruleLabelFor(pr)}</b>`}</span>
               </div>
             </button>`;
           });
@@ -3103,9 +3231,23 @@
         popover.innerHTML = html;
         popover.classList.add('open');
         popover.setAttribute('aria-hidden', 'false');
-        if (type === 'drop') {
+        if (type === 'drop' || type === 'preset') {
           bindDropControls();
         }
+      }
+
+      // Field size row of the Presets menu: one chip per allowed size; a change refills the field with the current preset (GRN-REQ-49)
+      function renderGridSizeHTML() {
+        const chips = gridSizesAllowed.map((n) => `<button id="grid-size-${n}" class="mini-chip grid-size-chip ${n === GRID_SIZE ? 'selected' : ''}" data-action="grid-size" data-val="${n}">${n}</button>`).join('');
+        return `<div class="grid-size-row" id="grid-size-row"><span class="pop-item-desc">${L('Размер поля, клеток', 'Field size, cells')}</span><div class="rule-settings">${chips}</div></div>`;
+      }
+
+      // Settings of the current rule, shown under the rule list; BTW 4 and Hex have none (GRN-REQ-29, GRN-REQ-30)
+      function renderRuleSettingsHTML() {
+        return (RULE_SETTINGS[state.ruleId] || []).map((set) => {
+          const chips = set.options.map((o) => `<button id="${set.id}-${o.value}" class="mini-chip rule-set-chip ${o.value === state[set.key] ? 'selected' : ''}" data-setting="${set.key}" data-val="${o.value}" title="${o.name}" aria-label="${o.name}">${o.label}</button>`).join('');
+          return `<div class="pop-title">${set.title}</div><div class="rule-settings">${chips}</div>`;
+        }).join('');
       }
 
       function resetDropStats() {
@@ -3117,37 +3259,36 @@
       }
 
       popover.addEventListener('click', (e) => {
-        const resetBtn = e.target.closest('#pop-reset-stats-btn');
-        if (resetBtn) {
-          resetDropStats();
-          return;
-        }
-
-        const miniChip = e.target.closest('.mini-chip');
-        if (miniChip) {
-          const kind = miniChip.dataset.touchKind;
-          const val = parseInt(miniChip.dataset.val, 10);
-          if (kind === 'drag') state.dragDropAmount = val;
-          if (kind === 'hold') state.holdDropAmount = val;
-          popover.querySelectorAll(`.mini-chip[data-touch-kind="${kind}"]`).forEach((c) => {
+        const ruleChip = e.target.closest('.rule-set-chip');
+        if (ruleChip) {
+          const val = parseInt(ruleChip.dataset.val, 10);
+          const set = (RULE_SETTINGS[state.ruleId] || []).find((x) => x.key === ruleChip.dataset.setting);
+          if (set && set.options.some((o) => o.value === val)) state[set.key] = val;
+          popover.querySelectorAll(`.rule-set-chip[data-setting="${ruleChip.dataset.setting}"]`).forEach((c) => {
             c.classList.toggle('selected', parseInt(c.dataset.val, 10) === val);
           });
+          updateRuleLabel();
           return;
         }
 
+        const sizeChip = e.target.closest('.grid-size-chip');
+        if (sizeChip) {
+          setGridSize(parseInt(sizeChip.dataset.val, 10));
+          popover.querySelectorAll('.grid-size-chip').forEach((c) => c.classList.toggle('selected', parseInt(c.dataset.val, 10) === GRID_SIZE));
+          return;
+        }
+
+        // A chip selects its amount; the selected chip turns its touch kind off (amount 0)
         const chip = e.target.closest('.seed-chip');
         if (chip) {
-          setDropAmount(parseInt(chip.dataset.val, 10));
-          const numInput = document.getElementById('seed-custom-input');
-          const slider = document.getElementById('seed-custom-slider');
-          const hintEl = document.getElementById('seed-hint-text');
-          const chosen = chosenDropAmount();
-          if (numInput) numInput.value = chosen;
-          if (slider) slider.value = Math.round((Math.log10(Math.max(1, chosen)) / 6) * 1000);
-          if (hintEl) hintEl.textContent = describeDropAmount(chosen);
-          popover.querySelectorAll('.seed-chip').forEach((c) => {
-            c.classList.toggle('selected', parseInt(c.dataset.val, 10) === chosen);
-          });
+          const kind = chip.dataset.touchKind;
+          const val = parseInt(chip.dataset.val, 10);
+          if (!isTouchAmount(kind, val)) return;
+          const next = touchAmount(kind) === val ? 0 : val;
+          if (kind === 'tap') setDropAmount(next);
+          if (kind === 'drag') state.dragDropAmount = next;
+          if (kind === 'hold') state.holdDropAmount = next;
+          syncDropChips(kind);
           return;
         }
 
@@ -3158,16 +3299,25 @@
 
         if (action === 'rule') {
           state.ruleId = parseInt(id, 10);
-          document.getElementById('label-rule').textContent = RULES[state.ruleId].short;
+          updateRuleLabel();
           if (typeof onRuleChanged === 'function') onRuleChanged(state.ruleId);
+          if (RULE_SETTINGS[state.ruleId]) {
+            // A rule with settings keeps the menu open, so its settings show at once
+            state.openMenu = null;
+            openMenu('rule');
+            return;
+          }
         } else if (action === 'palette') {
           applyPalette(parseInt(id, 10));
         } else if (action === 'preset') {
+          state.presetId = id;
           applyPreset(id);
         } else if (action === 'lab-scenario') {
           openScenario(id);
         } else if (action === 'lab-sandbox') {
           openLabSandbox();
+        } else if (action === 'bio-model') {
+          openBioModel(id);
         }
         closeMenu();
       });
@@ -3198,13 +3348,11 @@
         e.stopPropagation();
         resetDropStats();
       });
-      document.getElementById('drops-hud-pill').addEventListener('click', () => {
-        openMenu('drop');
-      });
 
       function updateHUD() {
         document.getElementById('grain-count').textContent =
           state.totalGrains.toLocaleString(uiLocale()) + ' ' + grainsWord(state.totalGrains);
+        document.getElementById('occupied-pct').textContent = occupiedText();
         document.getElementById('zoom-readout').textContent =
           state.zoom >= 10 ? `${Math.round(state.zoom)}×` : `${state.zoom.toFixed(1)}×`;
 
@@ -3212,10 +3360,6 @@
         document.getElementById('drops-total-stat').textContent = `${L('Сбросов', 'Drops')}: ${totalDrops}`;
         document.getElementById('drops-breakdown').textContent =
           `${L('Тап', 'Tap')} ${state.dropStats.tap} · ${L('Вед.', 'Drag')} ${state.dropStats.drag} · ${L('Удерж.', 'Hold')} ${state.dropStats.hold}`;
-        const popStats = document.getElementById('pop-touch-stats');
-        if (popStats) {
-          popStats.textContent = popStatsText();
-        }
 
         const moved = Math.abs(state.zoom - 1.05) > 0.15 ||
                       Math.abs(state.camX - 0.5) > 0.04 ||
@@ -3300,75 +3444,78 @@
       // v2: XP comes from measured avalanches, not from raw drop count (v1 progress is not carried over)
       const GAME_STORAGE_KEY = 'granula_gamification_v2';
       const RANKS = [
-        { minLv: 1, title: L('Ученик', 'Apprentice') },
-        { minLv: 3, title: L('Ремесленник', 'Artisan') },
-        { minLv: 5, title: L('Алхимик', 'Alchemist') },
-        { minLv: 8, title: L('Геометр', 'Geometer') },
-        { minLv: 12, title: L('Мастер лавин', 'Avalanche master') },
-        { minLv: 16, title: L('Архитектор фракталов', 'Fractal architect') }
+        { minLv: 1, title: T('Ученик', 'Apprentice') },
+        { minLv: 3, title: T('Ремесленник', 'Artisan') },
+        { minLv: 5, title: T('Алхимик', 'Alchemist') },
+        { minLv: 8, title: T('Геометр', 'Geometer') },
+        { minLv: 12, title: T('Мастер лавин', 'Avalanche master') },
+        { minLv: 16, title: T('Архитектор фракталов', 'Fractal architect') }
       ];
+      localize(RANKS);
 
       const MISSIONS = [
         {
           id: 'm_spark',
-          name: L('Первая искра', 'First spark'),
-          desc: L('Бросьте зёрна на поле 3 раза: тапом, ведением или удержанием, в любую точку', 'Drop grains on the field 3 times: tap, drag or hold, anywhere'),
+          name: T('Первая искра', 'First spark'),
+          desc: T('Бросьте зёрна на поле 3 раза: тапом, ведением или удержанием, в любую точку', 'Drop grains on the field 3 times: tap, drag or hold, anywhere'),
           xp: 50,
           target: 3,
           progress: (g) => g.totalDrops
         },
         {
           id: 'm_precision',
-          name: L('Точность хирурга', 'Surgical precision'),
-          desc: L('Приблизьте поле до 3× или больше (кнопка + или колесо), выберите 1–4 зерна в меню капли и коснитесь клетки', 'Zoom in to 3× or more (+ button or wheel), choose 1 to 4 grains in the drop menu and tap a cell'),
+          name: T('Точность хирурга', 'Surgical precision'),
+          desc: T('Приблизьте поле до 3× или больше (кнопка + или колесо), выберите 1–4 зерна в меню капли и коснитесь клетки', 'Zoom in to 3× or more (+ button or wheel), choose 1 to 4 grains in the drop menu and tap a cell'),
           xp: 80,
           target: 1,
           progress: (g) => g.precisionDrops
         },
         {
           id: 'm_128',
-          name: L('Резонанс 128', 'Resonance 128'),
-          desc: L('Выберите 128 в меню капли и коснитесь поля 5 раз', 'Choose 128 in the drop menu and tap the field 5 times'),
+          name: T('Резонанс 128', 'Resonance 128'),
+          desc: T('Выберите 128 в меню капли и коснитесь поля 5 раз', 'Choose 128 in the drop menu and tap the field 5 times'),
           xp: 110,
           target: 5,
           progress: (g) => g.drops128
         },
         {
           id: 'm_hex',
-          name: L('Гекса-архитектор', 'Hex architect'),
-          desc: L('Выберите правило BTW Гекс в меню правил и бросьте всего 500 зёрен (например, 4 тапа по 128)', 'Choose the BTW Hex rule in the rule menu and drop 500 grains in total (for example 4 taps of 128)'),
+          name: T('Гекса-архитектор', 'Hex architect'),
+          desc: T('Выберите правило BTW Гекс в меню правил и бросьте всего 500 зёрен (например, 4 тапа по 128)', 'Choose the BTW Hex rule in the rule menu and drop 500 grains in total (for example 4 taps of 128)'),
           xp: 120,
           target: 500,
           progress: (g) => g.hexGrains
         },
         {
           id: 'm_palettes',
-          name: L('Палитра алхимика', 'Alchemist palette'),
-          desc: L('Включите каждую из 5 цветовых схем: переключатель над панелью, меню палитры или клавиша C', 'Turn on each of the 5 colour schemes: the switch above the dock, the palette menu or the C key'),
+          name: T('Палитра алхимика', 'Alchemist palette'),
+          desc: T('Включите каждую из 5 цветовых схем: меню палитры или клавиша C', 'Turn on each of the 5 colour schemes: the palette menu or the C key'),
           xp: 140,
           target: 5,
           progress: (g) => g.visitedPalettes.length
         },
         {
           id: 'm_mega',
-          name: L('Гранд-лавина', 'Grand avalanche'),
-          desc: L('Одним тапом вызовите лавину из 10 000 обрушений: выберите 10K или 65K в меню капли', 'Cause an avalanche of 10,000 topplings with one tap: choose 10K or 65K in the drop menu'),
+          name: T('Гранд-лавина', 'Grand avalanche'),
+          desc: T('Одним тапом вызовите лавину из 10 000 обрушений: выберите 10K или 65K в меню капли', 'Cause an avalanche of 10,000 topplings with one tap: choose 10K or 65K in the drop menu'),
           xp: 200,
           target: 10000,
           progress: (g) => g.bestAvalanche
         }
       ];
+      localize(MISSIONS);
 
       const BADGES = [
-        { id: 'b_spark', icon: '✦', name: L('Первая искра', 'First spark'), desc: L('Первый сброс на планшет', 'First drop on the tablet'), check: (g) => g.totalDrops >= 1 },
-        { id: 'b_precision', icon: '◎', name: L('Микроскоп', 'Microscope'), desc: L('Точечный сброс при зуме ≥ 3×', 'Pinpoint drop at zoom ≥ 3×'), check: (g) => g.precisionDrops >= 1 },
-        { id: 'b_128', icon: '⚡', name: L('Шторм 128', 'Storm 128'), desc: L('5 сбросов пресетом 128', '5 drops of 128 grains'), check: (g) => g.drops128 >= 5 },
-        { id: 'b_hex', icon: '⬡', name: L('Повелитель сот', 'Lord of the hive'), desc: L('500+ зёрен в гекс-режиме', '500+ grains in hex mode'), check: (g) => g.hexGrains >= 500 },
-        { id: 'b_palettes', icon: '◈', name: L('Алхимик палитр', 'Palette alchemist'), desc: L('Открыты все 5 цветовых схем', 'All 5 colour schemes opened'), check: (g) => g.visitedPalettes.length >= 5 },
-        { id: 'b_combo', icon: '🔥', name: L('Мастер комбо', 'Combo master'), desc: L('Достигнуто комбо ×4', 'Reached combo ×4'), check: (g) => g.maxCombo >= 4 },
-        { id: 'b_sound', icon: '♪', name: L('Звук песка', 'Sound of sand'), desc: L('Включён процедурный синтезатор', 'Procedural synth switched on'), check: (g) => g.usedSound },
-        { id: 'b_blitz', icon: '★', name: L('Чемпион блица', 'Blitz champion'), desc: L('Набрано 5 000+ очков в Блице 30с', 'Scored 5,000+ in the 30 s Blitz'), check: (g) => g.bestBlitz >= 5000 }
+        { id: 'b_spark', icon: '✦', name: T('Первая искра', 'First spark'), desc: T('Первый сброс на планшет', 'First drop on the tablet'), check: (g) => g.totalDrops >= 1 },
+        { id: 'b_precision', icon: '◎', name: T('Микроскоп', 'Microscope'), desc: T('Точечный сброс при зуме ≥ 3×', 'Pinpoint drop at zoom ≥ 3×'), check: (g) => g.precisionDrops >= 1 },
+        { id: 'b_128', icon: '⚡', name: T('Шторм 128', 'Storm 128'), desc: T('5 сбросов пресетом 128', '5 drops of 128 grains'), check: (g) => g.drops128 >= 5 },
+        { id: 'b_hex', icon: '⬡', name: T('Повелитель сот', 'Lord of the hive'), desc: T('500+ зёрен в гекс-режиме', '500+ grains in hex mode'), check: (g) => g.hexGrains >= 500 },
+        { id: 'b_palettes', icon: '◈', name: T('Алхимик палитр', 'Palette alchemist'), desc: T('Открыты все 5 цветовых схем', 'All 5 colour schemes opened'), check: (g) => g.visitedPalettes.length >= 5 },
+        { id: 'b_combo', icon: '🔥', name: T('Мастер комбо', 'Combo master'), desc: T('Достигнуто комбо ×4', 'Reached combo ×4'), check: (g) => g.maxCombo >= 4 },
+        { id: 'b_sound', icon: '♪', name: T('Звук песка', 'Sound of sand'), desc: T('Включён процедурный синтезатор', 'Procedural synth switched on'), check: (g) => g.usedSound },
+        { id: 'b_blitz', icon: '★', name: T('Чемпион блица', 'Blitz champion'), desc: T('Набрано 5 000+ очков в Блице 30с', 'Scored 5,000+ in the 30 s Blitz'), check: (g) => g.bestBlitz >= 5000 }
       ];
+      localize(BADGES);
 
       function defaultGameState() {
         return {
@@ -3608,6 +3755,30 @@
         if (gameRuntime.panelOpen) renderGamePanel();
       }
 
+      // The GRAIN counter is the sum of the GRID: GRAINS that fall off the open edge leave the total, so it is re-read when an avalanche ends (OWNER GRN-IN-64, GRN-IN-65)
+      function syncGrainTotal() {
+        const buf = readGrid();
+        let sum = 0;
+        let occupied = 0;
+        for (let i = 0; i < buf.length; i++) { sum += buf[i]; if (buf[i]) occupied++; }
+        state.totalGrains = sum;
+        state.occupied = occupied;
+        updateHUD();
+      }
+
+      // Share of CELLS with at least 1 GRAIN (OWNER GRN-IN-63), shown beside the GRAIN total
+      function occupiedText() {
+        const p = 100 * state.occupied / (GRID_SIZE * GRID_SIZE);
+        if (p > 0 && p < 0.1) return '<0.1 %'.replace('.', (0.5).toLocaleString(uiLocale()).charAt(1));
+        const v = p < 10 ? Math.round(p * 10) / 10 : Math.round(p);
+        return v.toLocaleString(uiLocale(), { maximumFractionDigits: 1 }) + ' %';
+      }
+      function setOccupied(n) {
+        if (n === state.occupied) return;
+        state.occupied = n;
+        document.getElementById('occupied-pct').textContent = occupiedText();
+      }
+
       // Called every few frames: exact topple count from the odometer reduction
       function sampleAvalancheActivity() {
         const { topples, active } = measureActivity();
@@ -3638,10 +3809,12 @@
           if (active === 0) {
             // Whole avalanche resolved between two samples
             gameRuntime.aval = null;
+            syncGrainTotal();
             finishAvalanche(a);
           }
         } else if (a) {
           gameRuntime.aval = null;
+          syncGrainTotal();
           finishAvalanche(a);
         } else if (pd && pd.kind === 'tap') {
           // The drop toppled nothing: a dud breaks the combo
@@ -3656,7 +3829,7 @@
       function startBlitz() {
         if (state.ruleId !== 0) {
           state.ruleId = 0;
-          document.getElementById('label-rule').textContent = RULES[0].short;
+          updateRuleLabel();
         }
         applyPreset('blitz');
         // Zoom in so single cells can be aimed at; every tap is 1 grain
@@ -3684,7 +3857,7 @@
       function stopBlitz(completed) {
         if (!gameRuntime.blitzActive) return;
         gameRuntime.blitzActive = false;
-        if (gameRuntime.blitzPrevDrop) setDropAmount(gameRuntime.blitzPrevDrop, true);
+        if (gameRuntime.blitzPrevDrop != null) setDropAmount(gameRuntime.blitzPrevDrop, true);
         const score = gameRuntime.blitzScore;
         const isRecord = completed && score > game.bestBlitz;
         if (isRecord) {
@@ -3731,7 +3904,7 @@
 
         const rankTitle = document.getElementById('game-rank-title');
         const panelSub = document.getElementById('game-panel-sub');
-        if (rankTitle) rankTitle.textContent = `Granula · ${info.rank}`;
+        if (rankTitle) rankTitle.innerHTML = `<b class="area-code">${AREAS.game}</b> · ${info.rank}`;
         if (panelSub) {
           panelSub.textContent = `${L('Уровень', 'Level')} ${info.level} · ${info.into} / ${info.need} XP · ${L('Рекорд блица', 'Blitz record')}: ${game.bestBlitz.toLocaleString(uiLocale())}`;
         }
@@ -3841,10 +4014,7 @@
         }
       }
 
-      // Bind Color Schema Switch, Sound & Game Panel
-      document.getElementById('btn-schema-toggle').addEventListener('click', () => {
-        applyPalette(state.paletteId + 1);
-      });
+      // Bind Sound & Game Panel
 
       document.getElementById('sound-toggle-btn').addEventListener('click', () => {
         soundEnabled = !soundEnabled;
@@ -4004,6 +4174,7 @@
         uniform float u_time;
         uniform vec3 u_col[6];
         uniform vec3 u_bg;
+        uniform int u_plain;
         in vec2 v_uv;
         out vec4 fragColor;
         void main() {
@@ -4026,9 +4197,9 @@
           }
           vec3 col = u_col[int(s)];
           vec2 d = abs(l - 0.5);
-          if (s == 1u) col *= 0.82 + 0.3 * (0.5 + 0.5 * sin(u_time * 6.0 + float(c.x + c.y) * 0.7));
-          if (s == 4u) col *= 0.72 + 0.4 * step(0.5, fract((l.x + l.y) * 2.0));
-          if (s == 3u && cellPx > 10.0) {
+          if (u_plain == 0 && s == 1u) col *= 0.82 + 0.3 * (0.5 + 0.5 * sin(u_time * 6.0 + float(c.x + c.y) * 0.7));
+          if (u_plain == 0 && s == 4u) col *= 0.72 + 0.4 * step(0.5, fract((l.x + l.y) * 2.0));
+          if (u_plain == 0 && s == 3u && cellPx > 10.0) {
             bool plus = (d.x < 0.07 && d.y < 0.27) || (d.y < 0.07 && d.x < 0.27);
             col = mix(col, vec3(1.0), plus ? 0.65 : 0.0);
           }
@@ -4044,7 +4215,7 @@
       // Healthy, infected, recovered, vaccinated, quarantined, no household
       const EPI_COLORS = ['#3d8b6e', '#ff5b4f', '#5d6472', '#4aa3ff', '#f2b441', '#0d1117'];
       const epiColRgb = new Float32Array([].concat(...EPI_COLORS.map(hexToRgb01)));
-      const epiReduceBuf = new Uint32Array(RED_SIZE * RED_SIZE * 4);
+      let epiReduceBuf = new Uint32Array(RED_SIZE * RED_SIZE * 4);
 
       const LAB_STORAGE_KEY = 'granula_labs_v1';
       let labProgress = { v: 1, stars: {}, best: {} };
@@ -4068,70 +4239,73 @@
       const OUTBREAK_SCENARIOS = [
         {
           id: 'ob1', w: 41, h: 41, seed: 1, beta: 1, days: 1, mode: 'turn', dosesPerDay: 2, sparks: [[20, 20]],
-          name: L('Одна искра', 'One spark'),
-          short: L('2 дозы в день против одной искры', '2 doses a day against one spark'),
-          brief: L('Вы — санитарный врач посёлка из 1 681 дома. В центре заболел один дом. Каждый день вы прививаете 2 дома, затем болезнь переходит на всех незащищённых соседей больных домов, а больные выздоравливают. Остановите вспышку, пока она не дошла до края посёлка.',
+          name: T('Одна искра', 'One spark'),
+          short: T('2 дозы в день против одной искры', '2 doses a day against one spark'),
+          brief: T('Вы — санитарный врач посёлка из 1 681 дома. В центре заболел один дом. Каждый день вы прививаете 2 дома, затем болезнь переходит на всех незащищённых соседей больных домов, а больные выздоравливают. Остановите вспышку, пока она не дошла до края посёлка.',
             'You are the health officer of a town of 1,681 households. One household in the centre is infected. Each day you vaccinate 2 households; then the infection passes to every unprotected neighbour of an infected household, and the infected recover. Stop the outbreak before it reaches the edge of the town.'),
-          howto: L('Нажимайте на зелёные дома, чтобы привить их. После второй дозы наступает следующий день.', 'Tap green households to vaccinate them. After the second dose the next day starts.'),
-          bet: { q: L('Хватит ли 2 доз в день, чтобы остановить одну искру?', 'Are 2 doses a day enough to stop one spark?'), options: [L('Да', 'Yes'), L('Нет', 'No')], answer: 0 },
-          why: L('За день вспышка продвигается только на один дом. Две дозы в день позволяют строить стену быстрее, чем растёт фронт; одной дозы в день не хватает.',
+          howto: T('Нажимайте на зелёные дома, чтобы привить их. После второй дозы наступает следующий день.', 'Tap green households to vaccinate them. After the second dose the next day starts.'),
+          bet: { q: T('Хватит ли 2 доз в день, чтобы остановить одну искру?', 'Are 2 doses a day enough to stop one spark?'), options: [T('Да', 'Yes'), T('Нет', 'No')], answer: 0 },
+          why: T('За день вспышка продвигается только на один дом. Две дозы в день позволяют строить стену быстрее, чем растёт фронт; одной дозы в день не хватает.',
             'Each day the outbreak moves only one household further. Two doses a day build a wall faster than the front grows; one dose a day does not.'),
-          real: L('Это задача о пожарных из теории графов, её применяют и к вакцинации: на бесконечной квадратной сетке 2 защиты за ход сдерживают один очаг, а 1 — нет.',
+          real: T('Это задача о пожарных из теории графов, её применяют и к вакцинации: на бесконечной квадратной сетке 2 защиты за ход сдерживают один очаг, а 1 — нет.',
             'This is the firefighter problem of graph theory, also used for vaccination: on an endless square grid 2 protections a turn can contain a single source and 1 cannot.'),
-          limits: L('В жизни заражение при контакте не гарантировано, а люди встречают не только 4 соседей.', 'Real infection is not certain on every contact, and people meet more than their 4 neighbours.'),
+          limits: T('В жизни заражение при контакте не гарантировано, а люди встречают не только 4 соседей.', 'Real infection is not certain on every contact, and people meet more than their 4 neighbours.'),
           source: 'firefighter'
         },
         {
           id: 'ob2', w: 96, h: 96, seed: 7, beta: 0.2, days: 5, mode: 'level', rate: 16, sparks: [[44, 50], [52, 45], [47, 40], [55, 53], [40, 47]],
-          name: L('Порог', 'Threshold'),
-          short: L('Сколько дистанцирования достаточно', 'How much distancing is enough'),
-          brief: L('В городе из 9 216 домов пять заражённых домов. Больной дом заражает каждого здорового соседа с шансом 20 % в день и болеет 5 дней. До начала вспышки выберите уровень дистанцирования: он снижает этот шанс. Каждые 10 % дистанцирования стоят 4 очка.',
+          name: T('Порог', 'Threshold'),
+          short: T('Сколько дистанцирования достаточно', 'How much distancing is enough'),
+          brief: T('В городе из 9 216 домов пять заражённых домов. Больной дом заражает каждого здорового соседа с шансом 20 % в день и болеет 5 дней. До начала вспышки выберите уровень дистанцирования: он снижает этот шанс. Каждые 10 % дистанцирования стоят 4 очка.',
             'A town of 9,216 households has five infected households. An infected household infects each healthy neighbour with a 20 % chance a day and stays infected for 5 days. Before the outbreak runs, choose a level of distancing, which lowers that chance. Each 10 % of distancing costs 4 points.'),
-          howto: L('Выберите уровень внизу и нажмите «Запуск».', 'Choose a level below and press Run.'),
-          bet: { q: L('Какой наименьший уровень дистанцирования спасёт большинство домов?', 'What is the least distancing that saves most households?'), options: ['20 %', '50 %', '80 %'], answer: 1 },
-          why: L('Каждый больной дом передаёт болезнь с некоторым шансом. Ниже критического значения цепочки затухают сами, выше — соединяются и пересекают город. Около порога малое изменение решает всё, а сверх порога дистанцирование почти ничего не добавляет.',
+          howto: T('Выберите уровень внизу и нажмите «Запуск».', 'Choose a level below and press Run.'),
+          bet: { q: T('Какой наименьший уровень дистанцирования спасёт большинство домов?', 'What is the least distancing that saves most households?'), options: ['20 %', '50 %', '80 %'], answer: 1 },
+          why: T('Каждый больной дом передаёт болезнь с некоторым шансом. Ниже критического значения цепочки затухают сами, выше — соединяются и пересекают город. Около порога малое изменение решает всё, а сверх порога дистанцирование почти ничего не добавляет.',
             'Each infected household passes the infection on with some chance. Below a critical value the chains die out on their own; above it they join up and cross the town. Near the threshold a small change decides everything, and distancing beyond it adds almost nothing.'),
-          real: L('Модели эпидемий на решётке показывают этот порог; это тот же переход, что и перколяция.', 'Epidemic models on lattices show this threshold; it is the same transition as percolation.'),
-          limits: L('Здесь у дома 4 контакта; у реальных людей есть дальние связи, и болезнь распространяется легче.', 'Here a household has 4 contacts; real people also have long-range contacts, which make spread easier.'),
+          real: T('Модели эпидемий на решётке показывают этот порог; это тот же переход, что и перколяция.', 'Epidemic models on lattices show this threshold; it is the same transition as percolation.'),
+          limits: T('Здесь у дома 4 контакта; у реальных людей есть дальние связи, и болезнь распространяется легче.', 'Here a household has 4 contacts; real people also have long-range contacts, which make spread easier.'),
           source: 'lattice'
         },
         {
           id: 'ob3', w: 96, h: 64, seed: 5, beta: 0.2, days: 5, mode: 'place', rate: 10, doses: 8, sparks: [], runSparks: [[12, 20], [30, 52], [22, 34]],
           river: { x0: 46, x1: 50, bridges: [[14, 17], [46, 49]] },
-          name: L('Мало доз', 'Too few doses'),
-          short: L('8 доз до вспышки', '8 doses before the outbreak'),
-          brief: L('Город разделён рекой на два района, их соединяют два моста. Скоро болезнь придёт в западный район, неизвестно куда. У вас 8 доз; привейте 8 домов до начала вспышки.',
+          name: T('Мало доз', 'Too few doses'),
+          short: T('8 доз до вспышки', '8 doses before the outbreak'),
+          brief: T('Город разделён рекой на два района, их соединяют два моста. Скоро болезнь придёт в западный район, неизвестно куда. У вас 8 доз; привейте 8 домов до начала вспышки.',
             'A river splits the town into two districts joined by two bridges. Soon the infection will arrive somewhere in the western district. You have 8 doses; vaccinate 8 households before the outbreak starts.'),
-          howto: L('Нажмите на дома, чтобы привить их, затем «Запуск». «Наугад» раздаст оставшиеся дозы случайно.', 'Tap households to vaccinate them, then press Run. Scatter gives the remaining doses at random.'),
-          bet: { q: L('Где 8 доз защитят больше домов?', 'Where do 8 doses protect more households?'), options: [L('Разбросать по городу', 'Spread across the town'), L('Там, где районы соединяются', 'Where the districts meet')], answer: 1 },
-          why: L('Районы соприкасаются только на мостах. Привитые дома на обоих мостах перекрывают все пути, и болезнь не переходит реку; дозы, разбросанные по городу, оставляют пути открытыми. Стена с одной дырой — не стена.',
+          howto: T('Нажмите на дома, чтобы привить их, затем «Запуск». «Наугад» раздаст оставшиеся дозы случайно.', 'Tap households to vaccinate them, then press Run. Scatter gives the remaining doses at random.'),
+          bet: { q: T('Где 8 доз защитят больше домов?', 'Where do 8 doses protect more households?'), options: [T('Разбросать по городу', 'Spread across the town'), T('Там, где районы соединяются', 'Where the districts meet')], answer: 1 },
+          why: T('Районы соприкасаются только на мостах. Привитые дома на обоих мостах перекрывают все пути, и болезнь не переходит реку; дозы, разбросанные по городу, оставляют пути открытыми. Стена с одной дырой — не стена.',
             'The districts touch only at the bridges. Vaccinated households across both bridges cut every path, so the outbreak cannot cross; doses spread across the town leave the paths open. A wall with one gap is no wall.'),
-          real: L('Куда поставить защиту, чтобы остановить распространение, изучают как задачу вакцинации и пожарных на графах и сетках.', 'Where to place protection so that spread stops is studied as vaccination and firefighting on graphs and grids.'),
-          limits: L('Реальные города редко делятся так чисто, и люди перемещаются мимо любой преграды.', 'Real towns are rarely split this cleanly, and people travel past any single barrier.'),
+          real: T('Куда поставить защиту, чтобы остановить распространение, изучают как задачу вакцинации и пожарных на графах и сетках.', 'Where to place protection so that spread stops is studied as vaccination and firefighting on graphs and grids.'),
+          limits: T('Реальные города редко делятся так чисто, и люди перемещаются мимо любой преграды.', 'Real towns are rarely split this cleanly, and people travel past any single barrier.'),
           source: 'placement'
         },
         {
           id: 'ob4', w: 96, h: 96, seed: 3, beta: 0.2, days: 5, mode: 'timing', rate: 3, budget: 20, factor: 0.1, sparks: [[30, 35], [60, 28], [45, 62], [68, 66]],
-          name: L('Действуй рано', 'Act early'),
-          short: L('20 дней сильного дистанцирования', '20 days of strong distancing'),
-          brief: L('В городе четыре заражённых дома. У вас 20 дней сильного дистанцирования: оно снижает передачу в 10 раз, пока включено. Каждый день стоит пол-очка. Когда больных не останется, вспышка закончится.',
+          name: T('Действуй рано', 'Act early'),
+          short: T('20 дней сильного дистанцирования', '20 days of strong distancing'),
+          brief: T('В городе четыре заражённых дома. У вас 20 дней сильного дистанцирования: оно снижает передачу в 10 раз, пока включено. Каждый день стоит пол-очка. Когда больных не останется, вспышка закончится.',
             'A town has four infected households. You have 20 days of strong distancing, which cuts transmission tenfold while it is on. Each day used costs half a point. The outbreak ends when no infected household remains.'),
-          howto: L('Нажмите «Запуск». Кнопка «Дистанцирование» включает и выключает меры; бюджет расходуется, пока они включены.', 'Press Run. The Distancing button switches the measure on and off; the budget drains while it is on.'),
-          bet: { q: L('Когда лучше начать 20 дней дистанцирования?', 'When should the 20 days of distancing start?'), options: [L('Сразу', 'At once'), L('Когда рост станет заметен', 'When cases clearly rise'), L('На пике', 'At the peak')], answer: 0 },
-          why: L('Дистанцирование работает, обрывая цепочки заражений. Включённое рано, оно за несколько дней обрывает несколько цепочек; включённое поздно, должно оборвать многие, длится дольше, и часть цепочек уходит. Выключенное, пока остались больные, оно даёт вспышке вернуться.',
+          howto: T('Нажмите «Запуск». Кнопка «Дистанцирование» включает и выключает меры; бюджет расходуется, пока они включены.', 'Press Run. The Distancing button switches the measure on and off; the budget drains while it is on.'),
+          bet: { q: T('Когда лучше начать 20 дней дистанцирования?', 'When should the 20 days of distancing start?'), options: [T('Сразу', 'At once'), T('Когда рост станет заметен', 'When cases clearly rise'), T('На пике', 'At the peak')], answer: 0 },
+          why: T('Дистанцирование работает, обрывая цепочки заражений. Включённое рано, оно за несколько дней обрывает несколько цепочек; включённое поздно, должно оборвать многие, длится дольше, и часть цепочек уходит. Выключенное, пока остались больные, оно даёт вспышке вернуться.',
             'Distancing works by breaking chains of infection. Started early it breaks a few chains in a few days; started late it must break many, takes longer, and some escape. Switched off while infected households remain, it lets the outbreak return.'),
-          real: L('Интерактивное объяснение «What Happens Next?» показывает те же механизмы на стандартной модели эпидемии.', 'The playable explanation What Happens Next? shows the same mechanisms with a standard epidemic model.'),
-          limits: L('Здесь дистанцирование идеально и стоит одинаково каждый день; реальные меры протекают, а их цена растёт.', 'Here distancing is perfect and costs the same every day; real measures leak and their costs grow.'),
+          real: T('Интерактивное объяснение «What Happens Next?» показывает те же механизмы на стандартной модели эпидемии.', 'The playable explanation What Happens Next? shows the same mechanisms with a standard epidemic model.'),
+          limits: T('Здесь дистанцирование идеально и стоит одинаково каждый день; реальные меры протекают, а их цена растёт.', 'Here distancing is perfect and costs the same every day; real measures leak and their costs grow.'),
           source: 'whn'
         }
       ];
       const OUTBREAK_SANDBOX = { id: 'sandbox', w: 128, h: 128, seed: 9, beta: 0.2, days: 5, mode: 'sandbox', rate: 10, sparks: [[64, 64]] };
       const LAB_LIST = [
-        { id: 'outbreak', ready: true, name: L('Эпидемия', 'Outbreak'), desc: L('Контроль эпидемии: прививки, карантин, дистанцирование', 'Epidemic control: vaccines, quarantine, distancing') },
-        { id: 'blackout', ready: false, name: L('Блэкаут', 'Blackout'), desc: L('Каскадные отказы в сети — скоро', 'Cascading failures in a network: coming next') },
-        { id: 'swarm', ready: false, name: L('Рой', 'Swarm'), desc: L('Управление роем без лидера — скоро', 'Steering a swarm with no leader: coming') },
-        { id: 'wildfire', ready: false, name: L('Пожар', 'Wildfire'), desc: L('Профилактика против тушения — скоро', 'Prevention against suppression: coming') }
+        { id: 'outbreak', ready: true, name: T('Эпидемия', 'Outbreak'), desc: T('Контроль эпидемии: прививки, карантин, дистанцирование', 'Epidemic control: vaccines, quarantine, distancing') },
+        { id: 'colonies', ready: true, name: T('Колонии', 'Colonies'), desc: T('Бактерии: штаммы-соперники и рост колоний', 'Bacteria: rival strains and colony growth') },
+        { id: 'blackout', ready: false, name: T('Блэкаут', 'Blackout'), desc: T('Каскадные отказы в сети — скоро', 'Cascading failures in a network: coming next') },
+        { id: 'swarm', ready: false, name: T('Рой', 'Swarm'), desc: T('Управление роем без лидера — скоро', 'Steering a swarm with no leader: coming') },
+        { id: 'wildfire', ready: false, name: T('Пожар', 'Wildfire'), desc: T('Профилактика против тушения — скоро', 'Prevention against suppression: coming') }
       ];
+
+      localize(OUTBREAK_SCENARIOS, LAB_LIST);
 
       Object.assign(labRuntime, {
         open: false, labId: null, sc: null, scenarioId: null, phase: null, running: false, snapshot: null,
@@ -4146,9 +4320,17 @@
       const labDock = document.getElementById('lab-dock');
       const labCard = document.getElementById('lab-card');
       const labChart = document.getElementById('lab-chart');
-      btnLabs.querySelector('span').textContent = L('Лаборатории', 'Labs');
-      labDock.setAttribute('aria-label', L('Управление лабораторией', 'Lab controls'));
-      labCard.setAttribute('aria-label', L('Сценарий', 'Scenario'));
+      // A language switch relabels the Labs control and redraws an open LAB in place (setLanguage)
+      function labRelabel() {
+        btnLabs.querySelector('span').textContent = L('Лаборатории', 'Labs');
+        labDock.setAttribute('aria-label', L('Управление лабораторией', 'Lab controls'));
+        labCard.setAttribute('aria-label', L('Сценарий', 'Scenario'));
+        if (!labRuntime.open) return;
+        renderLabCard();
+        renderLabDock();
+        updateLabTop();
+      }
+      labRelabel();
 
       function labCellWrite(x, y, v) {
         const one = new Uint32Array([v >>> 0]);
@@ -4211,6 +4393,7 @@
         gl.uniform1i(gl.getUniformLocation(epiReduceProg, 'u_state'), 0);
         gl.uniform1i(gl.getUniformLocation(epiReduceProg, 'u_odo'), 1);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        if (epiReduceBuf.length !== RED_SIZE * RED_SIZE * 4) epiReduceBuf = new Uint32Array(RED_SIZE * RED_SIZE * 4);
         gl.readPixels(0, 0, RED_SIZE, RED_SIZE, gl.RGBA_INTEGER, gl.UNSIGNED_INT, epiReduceBuf);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.activeTexture(gl.TEXTURE0);
@@ -4352,10 +4535,11 @@
       }
 
       function esc(s) { return String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch])); }
-      function tipAttr(text, code) { return ` data-tip="${esc(text)}" data-tip-code="${code}"`; }
+      function tipAttr(text, code) { return ` data-tip="${esc(text)}" data-tip-code="${code}" data-tip-area="${esc(AREAS.labs)}"`; }
 
       // Brief, bet, result and debrief cards (GRN-REQ-41)
       function renderLabCard() {
+        if (labRuntime.labId === 'colonies') { renderBioCard(); return; }
         const sc = labRuntime.sc;
         const ph = labRuntime.phase;
         const show = labRuntime.open && sc && sc.mode !== 'sandbox' && ['brief', 'bet', 'result', 'debrief'].includes(ph);
@@ -4396,19 +4580,20 @@
       }
 
       const LAB_TIP = {
-        exit: [L('Закрыть лабораторию и вернуть песчаное поле как было.', 'Close the Lab and return the sandpile field as it was.'), 'GRN-AC-40'],
-        menu: [L('Выбрать другой сценарий или песочницу.', 'Choose another scenario or the sandbox.'), 'GRN-AC-40'],
-        vaccinate: [L('Привить дом: нажмите на зелёный дом. Привитый дом не заболеет.', 'Vaccinate: tap a green household. A vaccinated household cannot be infected.'), 'GRN-AC-43'],
-        spark: [L('Заразить дом: нажмите на зелёный дом.', 'Infect: tap a green household.'), 'GRN-AC-45'],
-        quarantine: [L('Карантин: проведите по домам; 14 дней они не заражаются и не заражают.', 'Quarantine: drag over households; for 14 days they cannot be infected or infect.'), 'GRN-AC-43'],
-        skip: [L('Пропустить день без прививок.', 'Pass a day without doses.'), 'GRN-AC-43'],
-        run: [L('Запустить вспышку.', 'Run the outbreak.'), 'GRN-AC-44'],
-        scatter: [L('Раздать оставшиеся дозы наугад.', 'Give the remaining doses at random.'), 'GRN-AC-44'],
-        level: [L('Уровень дистанцирования: на сколько процентов снижается передача.', 'Distancing level: how many percent transmission drops.'), 'GRN-AC-44'],
-        dist: [L('Дистанцирование: вкл или выкл. Бюджет расходуется, пока оно включено.', 'Distancing: on or off. The budget drains while it is on.'), 'GRN-AC-43'],
-        settings: [L('Параметры модели: передача, дни болезни, дистанцирование.', 'Model settings: transmission, days infected, distancing.'), 'GRN-AC-45'],
-        reset: [L('Начать заново: все дома здоровы, один больной в центре.', 'Start again: every household healthy, one infected in the centre.'), 'GRN-AC-45']
+        exit: [T('Закрыть лабораторию и вернуть песчаное поле как было.', 'Close the Lab and return the sandpile field as it was.'), 'GRN-AC-40'],
+        menu: [T('Выбрать другой сценарий или песочницу.', 'Choose another scenario or the sandbox.'), 'GRN-AC-40'],
+        vaccinate: [T('Привить дом: нажмите на зелёный дом. Привитый дом не заболеет.', 'Vaccinate: tap a green household. A vaccinated household cannot be infected.'), 'GRN-AC-43'],
+        spark: [T('Заразить дом: нажмите на зелёный дом.', 'Infect: tap a green household.'), 'GRN-AC-45'],
+        quarantine: [T('Карантин: проведите по домам; 14 дней они не заражаются и не заражают.', 'Quarantine: drag over households; for 14 days they cannot be infected or infect.'), 'GRN-AC-43'],
+        skip: [T('Пропустить день без прививок.', 'Pass a day without doses.'), 'GRN-AC-43'],
+        run: [T('Запустить вспышку.', 'Run the outbreak.'), 'GRN-AC-44'],
+        scatter: [T('Раздать оставшиеся дозы наугад.', 'Give the remaining doses at random.'), 'GRN-AC-44'],
+        level: [T('Уровень дистанцирования: на сколько процентов снижается передача.', 'Distancing level: how many percent transmission drops.'), 'GRN-AC-44'],
+        dist: [T('Дистанцирование: вкл или выкл. Бюджет расходуется, пока оно включено.', 'Distancing: on or off. The budget drains while it is on.'), 'GRN-AC-43'],
+        settings: [T('Параметры модели: передача, дни болезни, дистанцирование.', 'Model settings: transmission, days infected, distancing.'), 'GRN-AC-45'],
+        reset: [T('Начать заново: все дома здоровы, один больной в центре.', 'Start again: every household healthy, one infected in the centre.'), 'GRN-AC-45']
       };
+      localize(LAB_TIP);
       const ICON = {
         exit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
         menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
@@ -4423,6 +4608,7 @@
       // The LAB dock replaces the SANDBOX dock while a LAB is open (GRN-REQ-40, GRN-REQ-43)
       function renderLabDock() {
         if (!labRuntime.open) { labDock.innerHTML = ''; return; }
+        if (labRuntime.labId === 'colonies') { renderBioDock(); return; }
         const sc = labRuntime.sc;
         const ph = labRuntime.phase;
         let html = '';
@@ -4461,6 +4647,7 @@
       // The LAB bar takes the place of the top bar (GRN-REQ-28, GRN-REQ-46)
       function updateLabTop() {
         if (!labRuntime.open) return;
+        if (labRuntime.labId === 'colonies') { updateBioTop(); return; }
         const sc = labRuntime.sc;
         const c = labRuntime.counts;
         const hh = Math.max(1, labRuntime.households);
@@ -4522,6 +4709,8 @@
         state.zoom = s.zoom;
         gameRuntime.pendingDrop = null;
         gameRuntime.aval = null;
+        bio.model = null;
+        bio.dla = null;
         Object.assign(labRuntime, { open: false, sc: null, scenarioId: null, labId: null, phase: null, running: false, snapshot: null, region: null, history: [] });
         document.body.classList.remove('lab-mode');
         closeMenu();
@@ -4597,6 +4786,7 @@
 
       // A tap or drag on the field applies the selected tool to one HOUSEHOLD (GRN-REQ-43, GRN-REQ-45)
       function labPointer(clientX, clientY, kind) {
+        if (labRuntime.labId === 'colonies') { bioPointer(clientX, clientY, kind); return; }
         const sc = labRuntime.sc;
         const ph = labRuntime.phase;
         if (!sc || (ph !== 'play' && ph !== 'sandbox')) return;
@@ -4636,6 +4826,7 @@
 
       // Continuous modes advance at the SCENARIO rate in days per second
       function labFrame(now) {
+        if (labRuntime.labId === 'colonies') { bioFrame(now); return; }
         const sc = labRuntime.sc;
         if (!sc || !labRuntime.running || sc.mode === 'turn') { labRuntime.lastTs = now; return; }
         const dt = labRuntime.lastTs ? Math.min(0.25, (now - labRuntime.lastTs) / 1000) : 0;
@@ -4692,15 +4883,25 @@
         gl.uniform2f(gl.getUniformLocation(epiDispProg, 'u_cam'), state.camX, state.camY);
         gl.uniform1f(gl.getUniformLocation(epiDispProg, 'u_zoom'), state.zoom);
         gl.uniform1f(gl.getUniformLocation(epiDispProg, 'u_time'), timeSec);
-        gl.uniform3fv(gl.getUniformLocation(epiDispProg, 'u_col'), epiColRgb);
+        const bioOn = labRuntime.labId === 'colonies' && bio.model;
+        gl.uniform3fv(gl.getUniformLocation(epiDispProg, 'u_col'), bioOn ? bioColRgb[bio.model.kind === 'rps' ? 'rps' : 'grow'] : epiColRgb);
+        gl.uniform1i(gl.getUniformLocation(epiDispProg, 'u_plain'), bioOn ? 1 : 0);
         const bg = PALETTES[state.paletteId].tierRgb;
         gl.uniform3f(gl.getUniformLocation(epiDispProg, 'u_bg'), bg[0] * 0.7, bg[1] * 0.7, bg[2] * 0.7);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
 
       function renderLabsMenuHTML() {
-        let html = `<div class="pop-title">${L('Лаборатории: реальные задачи', 'Labs: real-life problems')}</div>`;
+        let html = popTitle('labs', L('реальные задачи', 'real-life problems'));
         LAB_LIST.forEach((lab) => {
+          if (lab.id === 'colonies') {
+            html += `<div class="lab-menu-head"><span class="pop-item-name">${esc(lab.name)}</span><span class="pop-item-desc">${esc(lab.desc)}</span></div>`;
+            BIO_MODELS.forEach((m) => {
+              html += `<button class="pop-item lab-scenario-item" data-action="bio-model" data-id="${m.id}" type="button">
+                <div class="pop-item-main"><span class="pop-item-name">${esc(m.name)}</span><span class="pop-item-desc">${esc(m.short)}</span></div></button>`;
+            });
+            return;
+          }
           if (!lab.ready) {
             html += `<div class="pop-item lab-soon" aria-disabled="true"><div class="pop-item-main"><span class="pop-item-name">${esc(lab.name)}</span><span class="pop-item-desc">${esc(lab.desc)}</span></div></div>`;
             return;
@@ -4721,7 +4922,7 @@
         if (state.openMenu === 'lab-settings') { closeMenu(); return; }
         state.openMenu = 'lab-settings';
         const p = labRuntime.params;
-        popover.innerHTML = `<div class="pop-title">${L('Параметры модели', 'Model settings')}</div>
+        popover.innerHTML = `${popTitle('labs', L('параметры модели', 'model settings'))}
           <label class="lab-param">${L('Передача за день', 'Transmission a day')} <b id="lab-beta-val">${Math.round(p.beta * 100)} %</b>
             <input id="lab-beta" type="range" min="5" max="60" step="1" value="${Math.round(p.beta * 100)}"></label>
           <label class="lab-param">${L('Дней болезни', 'Days infected')} <b id="lab-days-val">${p.days}</b>
@@ -4744,6 +4945,7 @@
         const sc = labRuntime.sc;
         if (b.id === 'lab-exit') { exitLab(); return; }
         if (b.id === 'lab-menu') { openMenu('labs'); return; }
+        if (labRuntime.labId === 'colonies') { bioDockClick(b); return; }
         if (b.id === 'lab-skip-day') { if (!labRuntime.advancing) labAdvanceTurn(); return; }
         if (b.id === 'lab-run') { labRun(); return; }
         if (b.id === 'lab-scatter') { labScatter(); return; }
@@ -4761,6 +4963,8 @@
           return;
         }
         if (b.dataset.tool) {
+          // Picking a tool is a deliberate action: it closes an open Lab menu, so the next field press acts (OWNER GRN-IN-71)
+          if (state.openMenu) closeMenu();
           labRuntime.tool = b.dataset.tool;
           renderLabDock();
         }
@@ -4770,6 +4974,7 @@
         const b = e.target.closest('button');
         if (!b) return;
         const sc = labRuntime.sc;
+        if (b.id === 'bio-start') { labSetPhase('bio'); return; }
         if (b.id === 'lab-start') labSetPhase('bet');
         else if (b.classList.contains('lab-bet-option')) { labRuntime.bet = parseInt(b.dataset.i, 10); labStartPlay(); }
         else if (b.id === 'lab-debrief') labSetPhase('debrief');
@@ -4781,6 +4986,399 @@
       });
 
       btnLabs.addEventListener('click', () => openMenu('labs'));
+
+      // ------------------------------------------------------------
+      // COLONIES LAB: biology rules on the LAB engine (OWNER GRN-IN-52; GRN-REQ-50 to GRN-REQ-53; system.cue GRN-ADR-10)
+      // Rock-paper-scissors strains and Eden growth run in BIO_SIM_FS on the GRID textures; DLA walkers run on the CPU.
+      // ------------------------------------------------------------
+      const BIO = { E: 0, C: 1, S: 2, R: 3, X: 5 };
+      // Kerr et al. 2002 death rates per step; colicin adds tox times the share of killer neighbours to S (trace.json grn_bio_tuning)
+      const BIO_RPS = { dC: 1 / 3, dS: 0.25, dR: 0.30, tox: 1.5 };
+      const BIO_SIM_FS = `#version 300 es
+        precision highp float;
+        precision highp int;
+        precision highp usampler2D;
+        uniform usampler2D u_state;
+        uniform usampler2D u_odo;
+        uniform int u_gridSize;
+        uniform uint u_seed;
+        uniform int u_kind;
+        uniform int u_mixed;
+        uniform ivec4 u_region;
+        uniform vec4 u_death;
+        uniform float u_grow;
+        layout(location = 0) out uvec4 outColor;
+        layout(location = 1) out uvec4 outOdo;
+        uint getV(ivec2 p) {
+          if (p.x < 0 || p.y < 0 || p.x >= u_gridSize || p.y >= u_gridSize) return 5u;
+          return texelFetch(u_state, p, 0).r & 15u;
+        }
+        uint hash(ivec2 p, uint s) {
+          uint h = uint(p.x) * 374761393u + uint(p.y) * 668265263u + s * 1442695041u;
+          h = (h ^ (h >> 13u)) * 1274126177u;
+          return h ^ (h >> 16u);
+        }
+        float rnd(ivec2 p, uint s) { return float(hash(p, s) >> 8u) / 16777216.0; }
+        const ivec2 N8[8] = ivec2[8](ivec2(-1, -1), ivec2(0, -1), ivec2(1, -1), ivec2(-1, 0), ivec2(1, 0), ivec2(-1, 1), ivec2(0, 1), ivec2(1, 1));
+        void main() {
+          ivec2 p = ivec2(gl_FragCoord.xy);
+          uint v = getV(p);
+          uint nv = v;
+          if (v == 5u) {
+            nv = 5u;
+          } else if (u_kind == 0) {
+            if (v == 0u) {
+              // An empty spot takes the strain of one random neighbour (plate) or of one random spot of the whole dish (flask)
+              ivec2 q = p + N8[hash(p, u_seed + 11u) % 8u];
+              if (u_mixed == 1) q = u_region.xy + ivec2(int(hash(p, u_seed + 13u) % uint(u_region.z)), int(hash(p, u_seed + 17u) % uint(u_region.w)));
+              uint n = getV(q);
+              if (n >= 1u && n <= 3u) nv = n;
+            } else {
+              float d = v == 1u ? u_death.x : (v == 3u ? u_death.z : u_death.y);
+              if (v == 2u) {
+                float c = 0.0;
+                for (int i = 0; i < 8; i++) c += getV(p + N8[i]) == 1u ? 1.0 : 0.0;
+                d += u_death.w * c / 8.0;
+              }
+              if (rnd(p, u_seed) < d) nv = 0u;
+            }
+          } else {
+            // Eden growth: an empty spot next to the colony joins it with probability u_grow; 1 is the rim, 2 the inside
+            bool near = false;
+            bool open = false;
+            for (int i = 0; i < 8; i++) {
+              uint n = getV(p + N8[i]);
+              if (n == 1u || n == 2u) near = true;
+              if (n == 0u && (i == 1 || i == 3 || i == 4 || i == 6)) open = true;
+            }
+            if (v == 0u) { if (near && rnd(p, u_seed) < u_grow) nv = 1u; }
+            else if (v == 1u && !open) nv = 2u;
+          }
+          outColor = uvec4(nv, 0u, 0u, 1u);
+          outOdo = uvec4(texelFetch(u_odo, p, 0).r, 0u, 0u, 1u);
+        }
+      `;
+      const bioSimProg = createProgram(QUAD_VS, BIO_SIM_FS);
+      // Empty spot, killer C, sensitive S, resistant R (or colony rim and inside), unused, outside the dish
+      const BIO_COLORS = {
+        rps: ['#161b22', '#ff5b4f', '#4aa3ff', '#f2b441', '#161b22', '#0d1117'],
+        grow: ['#161b22', '#c9f27b', '#5fae5b', '#5fae5b', '#161b22', '#0d1117']
+      };
+      const bioColRgb = {
+        rps: new Float32Array([].concat(...BIO_COLORS.rps.map(hexToRgb01))),
+        grow: new Float32Array([].concat(...BIO_COLORS.grow.map(hexToRgb01)))
+      };
+      const BIO_SOURCES = {
+        kerr: { title: 'Kerr, Riley, Feldman, Bohannan. Local dispersal promotes biodiversity in a real-life game of rock-paper-scissors. Nature 418, 171-174 (2002)', url: 'https://doi.org/10.1038/nature00823' },
+        eden: { title: 'Eden growth model. Wikipedia', url: 'https://en.wikipedia.org/wiki/Eden_growth_model' },
+        dla: { title: 'Witten, Sander. Diffusion-limited aggregation, a kinetic critical phenomenon. Phys. Rev. Lett. 47, 1400 (1981)', url: 'https://doi.org/10.1103/PhysRevLett.47.1400' },
+        bacillus: { title: 'Fujikawa, Matsushita. Fractal growth of Bacillus subtilis on agar plates. J. Phys. Soc. Jpn. 58, 3875 (1989)', url: 'https://doi.org/10.1143/JPSJ.58.3875' }
+      };
+      // The MODELS of the Colonies LAB; w and h are the dish in CELLS, rate the steps a second
+      const BIO_MODELS = [
+        { id: 'rps-plate', kind: 'rps', mixed: false, w: 256, h: 256, seed: 21, rate: 20, src: 'kerr',
+          name: T('Камень-ножницы-бумага: чашка', 'Rock-paper-scissors: plate'),
+          short: T('Три штамма E. coli соседствуют на агаре', 'Three E. coli strains side by side on agar'),
+          brief: T('Три штамма кишечной палочки играют в камень-ножницы-бумагу. Красный выделяет яд колицин и убивает синего. Синий растёт быстрее жёлтого. Жёлтый устойчив к яду и обгоняет красного. На чашке каждый растёт только рядом с собой.',
+            'Three E. coli strains play rock-paper-scissors. Red makes the toxin colicin and kills blue. Blue grows faster than yellow. Yellow resists the toxin and outgrows red. On a plate each strain grows only next to itself.'),
+          howto: T('Смотрите, как пятна гоняются друг за другом. Нажмите на чашку, чтобы посеять выбранный штамм. Затем откройте «Колбу» и сравните.',
+            'Watch the patches chase each other. Tap the dish to seed the chosen strain. Then open Flask and compare.'),
+          lesson: T('На чашке все три штамма живут долго: каждый прячется от врага в своих пятнах. Так и в опыте Керра 2002 года.',
+            'On a plate all three strains last: each hides from its enemy in its own patches. So it was in the 2002 experiment of Kerr and colleagues.') },
+        { id: 'rps-flask', kind: 'rps', mixed: true, w: 256, h: 256, seed: 21, rate: 20, src: 'kerr',
+          name: T('Камень-ножницы-бумага: колба', 'Rock-paper-scissors: flask'),
+          short: T('Те же штаммы в перемешанной колбе', 'The same strains in a shaken flask'),
+          brief: T('Те же три штамма, но колбу всё время встряхивают: потомок попадает в любое место. Убежать от врага негде.',
+            'The same three strains, but the flask is shaken all the time: offspring land anywhere. There is nowhere to hide from an enemy.'),
+          howto: T('Следите за долями в верхней строке. Через несколько сотен шагов останется один цвет.',
+            'Watch the shares in the top bar. After a few hundred steps one colour is left.'),
+          lesson: T('В колбе разнообразие гибнет: красный убивает синих, затем жёлтый вытесняет красного. Перемешивание губит то, что сохраняет соседство.',
+            'In the flask diversity dies: red kills blue, then yellow pushes red out. Mixing destroys what local neighbourhoods keep.') },
+        { id: 'eden', kind: 'eden', w: 256, h: 256, seed: 5, rate: 30, grow: 0.25, src: 'eden',
+          name: T('Колония Идена', 'Eden colony'),
+          short: T('Клетки делятся на краю колонии', 'Cells divide at the colony edge'),
+          brief: T('Колония растёт делением на краю: свободное место рядом с колонией занимает новая клетка. Еды вдоволь.',
+            'The colony grows by division at its edge: a free spot next to the colony gets a new cell. Food is plentiful.'),
+          howto: T('Светлая кайма — край, где идёт рост. Нажмите на чашку, чтобы посадить ещё одну клетку.',
+            'The light rim is the edge where growth happens. Tap the dish to plant one more cell.'),
+          lesson: T('Колония почти круглая и сплошная, но край у неё шероховатый. Так растут бактерии на богатом агаре.',
+            'The colony is nearly round and solid, but its edge is rough. Bacteria grow this way on rich agar.') },
+        { id: 'dla', kind: 'dla', w: 192, h: 192, seed: 9, rate: 60000, src: 'dla',
+          name: T('Ветвистая колония (DLA)', 'Branching colony (DLA)'),
+          short: T('Еда приходит издалека и прилипает к кончикам', 'Food diffuses in and sticks to the tips'),
+          brief: T('На бедном агаре еда приходит медленно, случайными блужданиями. Частица прилипает к колонии там, где первой её коснётся.',
+            'On poor agar food arrives slowly, by random walks. A particle sticks to the colony where it first touches it.'),
+          howto: T('Смотрите, как растут ветви. Нажмите на чашку, чтобы посадить второе зерно колонии.',
+            'Watch the branches grow. Tap the dish to plant a second seed of the colony.'),
+          lesson: T('Кончики ветвей ловят еду раньше впадин, поэтому колония ветвится. Так растёт Bacillus subtilis на бедном агаре.',
+            'Branch tips catch food before the gaps do, so the colony branches. Bacillus subtilis grows this way on poor agar.') }
+      ];
+      localize(BIO_MODELS);
+      const BIO_TIP = {
+        seed: [T('Посеять: нажмите на чашку.', 'Seed: tap the dish.'), 'GRN-AC-51'],
+        reset: [T('Начать заново с начального посева.', 'Start again from the first seeding.'), 'GRN-AC-50'],
+        pause: [T('Остановить или продолжить рост.', 'Stop or continue the growth.'), 'GRN-AC-50'],
+        menu: [T('Выбрать другую модель или лабораторию.', 'Choose another model or Lab.'), 'GRN-AC-50']
+      };
+      localize(BIO_TIP);
+      const bio = { model: null, step: 0, acc: 0, lastTs: 0, paused: false, strain: BIO.C, counts: [0, 0, 0, 0], dla: null, briefed: false };
+
+      function bioRegionArray(m) {
+        const G = GRID_SIZE;
+        const w = Math.min(m.w, G), h = Math.min(m.h, G);
+        const x0 = (G - w) >> 1, y0 = (G - h) >> 1;
+        return { G, x0, y0, w, h, arr: new Uint32Array(G * G).fill(BIO.X) };
+      }
+      // A small seeded generator for the first seeding, so a MODEL starts the same way every time
+      function bioRng(seed) {
+        let s = seed >>> 0;
+        return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+      }
+      function bioBuildWorld(m) {
+        const { G, x0, y0, w, h, arr } = bioRegionArray(m);
+        const rand = bioRng(m.seed);
+        // Strains start in 16 by 16 patches with half the spots empty, as streaks of a mixed culture on a dish
+        const bw = Math.ceil(w / 16);
+        const patch = Array.from({ length: bw * Math.ceil(h / 16) }, () => 1 + Math.floor(rand() * 3));
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            arr[(y0 + y) * G + x0 + x] = m.kind === 'rps' ? (rand() < 0.5 ? BIO.E : patch[(y >> 4) * bw + (x >> 4)]) : BIO.E;
+          }
+        }
+        const cx = x0 + (w >> 1), cy = y0 + (h >> 1);
+        if (m.kind !== 'rps') arr[cy * G + cx] = 2;
+        labRuntime.region = { x0, y0, w, h };
+        uploadGrid(arr);
+        clearOdometer();
+        bio.dla = m.kind === 'dla' ? { grid: new Uint8Array(w * h), w, h, x0, y0, rMax: 1, cx: w >> 1, cy: h >> 1, n: 1, walker: null, rand: bioRng(m.seed + 1), recent: [] } : null;
+        if (bio.dla) bio.dla.grid[bio.dla.cy * w + bio.dla.cx] = 1;
+        bio.step = 0;
+        bio.acc = 0;
+        bio.lastTs = 0;
+        bioMeasure();
+      }
+
+      function bioStep() {
+        const m = bio.model;
+        const r = labRuntime.region;
+        gl.useProgram(bioSimProg);
+        gl.bindVertexArray(vao);
+        gl.viewport(0, 0, GRID_SIZE, GRID_SIZE);
+        gl.uniform1i(gl.getUniformLocation(bioSimProg, 'u_gridSize'), GRID_SIZE);
+        gl.uniform1i(gl.getUniformLocation(bioSimProg, 'u_kind'), m.kind === 'rps' ? 0 : 1);
+        gl.uniform1i(gl.getUniformLocation(bioSimProg, 'u_mixed'), m.mixed ? 1 : 0);
+        gl.uniform4i(gl.getUniformLocation(bioSimProg, 'u_region'), r.x0, r.y0, r.w, r.h);
+        gl.uniform4f(gl.getUniformLocation(bioSimProg, 'u_death'), BIO_RPS.dC, BIO_RPS.dS, BIO_RPS.dR, BIO_RPS.tox);
+        gl.uniform1f(gl.getUniformLocation(bioSimProg, 'u_grow'), m.grow || 0.25);
+        gl.uniform1ui(gl.getUniformLocation(bioSimProg, 'u_seed'), (Math.imul(m.seed, 2654435761) + Math.imul(bio.step, 40503)) >>> 0);
+        const nextIdx = 1 - curIdx;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[nextIdx]);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, odoTextures[curIdx]);
+        gl.uniform1i(gl.getUniformLocation(bioSimProg, 'u_odo'), 1);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, textures[curIdx]);
+        gl.uniform1i(gl.getUniformLocation(bioSimProg, 'u_state'), 0);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        curIdx = nextIdx;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        bio.step++;
+      }
+
+      // DLA (Witten and Sander 1981): one walker at a time starts on a circle around the colony, walks at random and sticks on first touch
+      function bioDlaWalk(budget) {
+        const d = bio.dla;
+        const W = d.w, H = d.h;
+        const R0 = Math.min(W, H) / 2 - 3;
+        if (d.rMax + 6 >= R0) return 0;
+        let stuck = 0;
+        while (budget > 0) {
+          if (!d.walker) {
+            const a = d.rand() * Math.PI * 2;
+            const r = d.rMax + 5;
+            d.walker = { x: Math.round(d.cx + r * Math.cos(a)), y: Math.round(d.cy + r * Math.sin(a)) };
+          }
+          const w = d.walker;
+          const dx = w.x - d.cx, dy = w.y - d.cy;
+          const dist2 = dx * dx + dy * dy;
+          const kill = d.rMax * 2 + 20;
+          if (dist2 > kill * kill || w.x < 1 || w.y < 1 || w.x >= W - 1 || w.y >= H - 1) { d.walker = null; continue; }
+          // Far from the colony a walker takes long strides, which keeps the walk fair and fast
+          const far = Math.sqrt(dist2) - d.rMax - 3;
+          const stride = far > 4 ? Math.floor(far / 2) : 1;
+          const dir = Math.floor(d.rand() * 4);
+          w.x += dir === 0 ? stride : dir === 1 ? -stride : 0;
+          w.y += dir === 2 ? stride : dir === 3 ? -stride : 0;
+          budget--;
+          if (stride > 1 || w.x < 1 || w.y < 1 || w.x >= W - 1 || w.y >= H - 1) continue;
+          const g = d.grid;
+          const i = w.y * W + w.x;
+          if (g[i - 1] || g[i + 1] || g[i - W] || g[i + W] || g[i - W - 1] || g[i - W + 1] || g[i + W - 1] || g[i + W + 1]) {
+            g[i] = 1;
+            d.n++;
+            stuck++;
+            labCellWrite(d.x0 + w.x, d.y0 + w.y, 1);
+            d.recent.push(i);
+            if (d.recent.length > 120) {
+              const old = d.recent.shift();
+              labCellWrite(d.x0 + (old % W), d.y0 + Math.floor(old / W), 2);
+            }
+            const r = Math.sqrt((w.x - d.cx) * (w.x - d.cx) + (w.y - d.cy) * (w.y - d.cy));
+            if (r > d.rMax) d.rMax = r;
+            d.walker = null;
+            if (d.rMax + 6 >= R0) break;
+          }
+        }
+        return stuck;
+      }
+
+      function bioMeasure() {
+        const r = labRuntime.region;
+        if (!r) return;
+        const buf = new Uint32Array(r.w * r.h);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
+        gl.readPixels(r.x0, r.y0, r.w, r.h, gl.RED_INTEGER, gl.UNSIGNED_INT, buf);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        const c = [0, 0, 0, 0];
+        for (let i = 0; i < buf.length; i++) { const s = buf[i] & 15; if (s < 4) c[s]++; }
+        bio.counts = c;
+      }
+
+      function bioFrame(now) {
+        const m = bio.model;
+        if (!m || bio.paused || labRuntime.phase !== 'bio') { bio.lastTs = now; return; }
+        const dt = bio.lastTs ? Math.min(0.25, (now - bio.lastTs) / 1000) : 0;
+        bio.lastTs = now;
+        if (m.kind === 'dla') {
+          bioDlaWalk(Math.floor(m.rate * dt));
+          bio.step++;
+        } else {
+          bio.acc += dt * m.rate;
+          let n = Math.min(8, Math.floor(bio.acc));
+          bio.acc -= n;
+          if (n <= 0) return;
+          while (n-- > 0) bioStep();
+        }
+        if (bio.step % 4 === 0) { bioMeasure(); updateBioTop(); }
+      }
+
+      // Test hook helper: advance a MODEL without waiting for frames
+      function bioRun(steps) {
+        const m = bio.model;
+        if (!m) return -1;
+        for (let i = 0; i < steps; i++) {
+          if (m.kind === 'dla') { bioDlaWalk(60000); bio.step++; } else bioStep();
+        }
+        bioMeasure();
+        updateBioTop();
+        return bio.step;
+      }
+
+      function bioPointer(clientX, clientY, kind) {
+        const m = bio.model;
+        if (!m || labRuntime.phase !== 'bio' || kind === 'move') return;
+        const { cx, cy } = screenToGrid(clientX, clientY);
+        if (!labInRegion(cx, cy)) return;
+        const r = labRuntime.region;
+        if (m.kind === 'rps') {
+          // Seed a 5 by 5 patch of the chosen strain
+          for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) if (labInRegion(cx + x, cy + y)) labCellWrite(cx + x, cy + y, bio.strain);
+        } else if (m.kind === 'eden') {
+          labCellWrite(cx, cy, 1);
+        } else {
+          const d = bio.dla;
+          const lx = cx - r.x0, ly = cy - r.y0;
+          d.grid[ly * d.w + lx] = 1;
+          d.n++;
+          labCellWrite(cx, cy, 1);
+          const rr = Math.sqrt((lx - d.cx) * (lx - d.cx) + (ly - d.cy) * (ly - d.cy));
+          if (rr > d.rMax) d.rMax = rr;
+        }
+        bioMeasure();
+        updateBioTop();
+      }
+
+      function openBioModel(id) {
+        const m = BIO_MODELS.find((x) => x.id === id);
+        if (!m) return;
+        enterLab();
+        Object.assign(labRuntime, { labId: 'colonies', sc: m, scenarioId: m.id, running: true, history: [] });
+        bio.model = m;
+        bio.paused = false;
+        bioBuildWorld(m);
+        labFitCamera();
+        labSetPhase('bio-brief');
+      }
+
+      function bioPct(n) {
+        const r = labRuntime.region;
+        return pct(n / Math.max(1, r.w * r.h));
+      }
+
+      function updateBioTop() {
+        const m = bio.model;
+        if (!m) return;
+        const c = bio.counts;
+        document.getElementById('lab-title').textContent = `${L('Колонии', 'Colonies')} · ${m.name}`;
+        document.getElementById('lab-day').textContent = `${L('Шаг', 'Step')} ${bio.step}`;
+        document.getElementById('lab-stat').textContent = m.kind === 'rps'
+          ? `${L('Красный', 'Red')} ${bioPct(c[1])} · ${L('Синий', 'Blue')} ${bioPct(c[2])} · ${L('Жёлтый', 'Yellow')} ${bioPct(c[3])}`
+          : `${L('Клеток', 'Cells')} ${(c[1] + c[2]).toLocaleString(uiLocale())}`;
+        const ctx = labChart.getContext('2d');
+        ctx.clearRect(0, 0, labChart.width, labChart.height);
+      }
+
+      function renderBioCard() {
+        const m = bio.model;
+        const show = labRuntime.open && m && labRuntime.phase === 'bio-brief';
+        labCard.classList.toggle('open', !!show);
+        labCard.setAttribute('aria-hidden', show ? 'false' : 'true');
+        if (!show) return;
+        const s = BIO_SOURCES[m.src];
+        const extra = m.kind === 'dla' ? BIO_SOURCES.bacillus : null;
+        const link = (x) => `<a class="lab-source" href="${x.url}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`;
+        const body = `<p>${esc(m.brief)}</p><p class="lab-howto">${esc(m.howto)}</p>` +
+          `<p><b>${L('Что вы увидите', 'What you will see')}.</b> ${esc(m.lesson)}</p>` +
+          `<p>${link(s)}${extra ? '<br>' + link(extra) : ''}</p>`;
+        labCard.innerHTML = `<div class="lab-card-kicker">${L('Колонии', 'Colonies')}</div><div class="lab-card-title">${esc(m.name)}</div>` +
+          `<div class="lab-card-body">${body}</div><div class="lab-card-actions"><button id="bio-start" class="lab-btn primary" type="button">${L('Смотреть', 'Watch')}</button></div>`;
+      }
+
+      function renderBioDock() {
+        const m = bio.model;
+        let html = '';
+        if (labRuntime.phase === 'bio') {
+          if (m.kind === 'rps') {
+            [[BIO.C, L('Красный', 'Red')], [BIO.S, L('Синий', 'Blue')], [BIO.R, L('Жёлтый', 'Yellow')]].forEach(([s, label]) => {
+              html += labBtn(`bio-strain-${s}`, `lab-tool${bio.strain === s ? ' selected' : ''}`,
+                `<span class="bio-dot" style="background:${BIO_COLORS.rps[s]}"></span><span class="btn-label-hide-xs">${label}</span>`, BIO_TIP.seed, ` data-strain="${s}"`);
+            });
+          }
+          html += labBtn('bio-pause', bio.paused ? 'active' : '', bio.paused ? L('Дальше', 'Resume') : L('Стоп', 'Stop'), BIO_TIP.pause);
+          html += labBtn('bio-reset', '', L('Заново', 'Reset'), BIO_TIP.reset);
+        }
+        html += labBtn('lab-menu', '', `${ICON.menu}<span class="btn-label-hide-xs">${L('Модели', 'Models')}</span>`, BIO_TIP.menu, ' data-menu="labs"');
+        html += labBtn('lab-exit', 'lab-exit', `${ICON.exit}<span class="btn-label-hide-xs">${L('Выйти', 'Exit')}</span>`, LAB_TIP.exit);
+        labDock.innerHTML = html;
+      }
+
+      // Dock buttons of the Colonies LAB; true when the press was one of them
+      function bioDockClick(b) {
+        if (b.dataset.strain) {
+          if (state.openMenu) closeMenu();
+          bio.strain = parseInt(b.dataset.strain, 10);
+          renderBioDock();
+          return true;
+        }
+        if (b.id === 'bio-pause') { bio.paused = !bio.paused; bio.lastTs = 0; renderBioDock(); return true; }
+        if (b.id === 'bio-reset') { closeMenu(); bioBuildWorld(bio.model); updateBioTop(); return true; }
+        return false;
+      }
+
+      function bioStateForTest() {
+        return { model: bio.model ? bio.model.id : null, step: bio.step, paused: bio.paused, strain: bio.strain, counts: bio.counts.slice(),
+          region: labRuntime.region, phase: labRuntime.phase, dla: bio.dla ? { n: bio.dla.n, rMax: bio.dla.rMax } : null };
+      }
 
       function labStateForTest() {
         const r = labRuntime;
@@ -4821,7 +5419,8 @@
         }
 
         // The simulation always runs: no pause control (OWNER GRN-IN-28, GRN-IN-29)
-        runSimSteps(state.stepsPerFrame);
+        // Bigger GRIDS take fewer steps a frame, so one frame costs at most 4 times the 512 GRID (GRN-REQ-49)
+        runSimSteps(GRID_SIZE >= 2048 ? 12 : GRID_SIZE >= 1024 ? 24 : state.stepsPerFrame);
         if (state.frameCount % 3 === 0) {
           sampleAvalancheActivity();
         }
@@ -4853,6 +5452,7 @@
         gl.uniform1i(gl.getUniformLocation(dispProg, 'u_gridSize'), GRID_SIZE);
         gl.uniform1i(gl.getUniformLocation(dispProg, 'u_rule'), state.ruleId);
         gl.uniform1i(gl.getUniformLocation(dispProg, 'u_palette'), state.paletteId);
+        gl.uniform1ui(gl.getUniformLocation(dispProg, 'u_threshold'), ruleThreshold(state.ruleId));
         gl.uniform2f(gl.getUniformLocation(dispProg, 'u_resolution'), canvas.width, canvas.height);
         gl.uniform2f(gl.getUniformLocation(dispProg, 'u_cam'), state.camX, state.camY);
         gl.uniform1f(gl.getUniformLocation(dispProg, 'u_zoom'), state.zoom);
@@ -4867,124 +5467,80 @@
         requestAnimationFrame(render);
       }
 
-      // ------------------------------------------------------------
-      // Language switch carry: the page reloads in the other language with the same field, rule, palette, amounts and camera
-      // (OWNER GRN-IN-30). The GRID goes to sessionStorage as bytes (cells of 255+ GRAINS listed apart), base64-encoded.
-      // ------------------------------------------------------------
-      const CARRY_KEY = 'granula_lang_carry';
-      function saveLangCarry() {
-        try {
-          const snap = labRuntime.open ? labRuntime.snapshot : null;
-          const grid = snap ? snap.grid : readGrid();
-          const bytes = new Uint8Array(grid.length);
-          const big = [];
-          for (let i = 0; i < grid.length; i++) {
-            const v = grid[i];
-            if (v >= 255) { bytes[i] = 255; big.push(i, v); } else bytes[i] = v;
-          }
-          let bin = '';
-          for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-          sessionStorage.setItem(CARRY_KEY, JSON.stringify({
-            grid: btoa(bin), big, ruleId: state.ruleId, paletteId: state.paletteId,
-            dropAmount: chosenDropAmount(), dragDropAmount: state.dragDropAmount, holdDropAmount: state.holdDropAmount,
-            dropStats: state.dropStats, camX: snap ? snap.camX : state.camX, camY: snap ? snap.camY : state.camY,
-            zoom: snap ? snap.zoom : state.zoom,
-            lab: labRuntime.open && labRuntime.sc ? (labRuntime.sc.mode === 'sandbox' ? 'sandbox' : labRuntime.scenarioId) : null
-          }));
-        } catch (_) {}
-      }
-      function restoreLangCarry() {
-        let c = null;
-        try {
-          c = JSON.parse(sessionStorage.getItem(CARRY_KEY) || 'null');
-          sessionStorage.removeItem(CARRY_KEY);
-        } catch (_) { return false; }
-        if (!c || typeof c.grid !== 'string') return false;
-        try {
-          const bin = atob(c.grid);
-          if (bin.length !== GRID_SIZE * GRID_SIZE) return false;
-          const grid = new Uint32Array(GRID_SIZE * GRID_SIZE);
-          let sum = 0;
-          for (let i = 0; i < bin.length; i++) grid[i] = bin.charCodeAt(i);
-          for (let k = 0; k + 1 < (c.big || []).length; k += 2) grid[c.big[k]] = c.big[k + 1];
-          for (let i = 0; i < grid.length; i++) sum += grid[i];
-          state.ruleId = RULES[c.ruleId] ? c.ruleId : 0;
-          document.getElementById('label-rule').textContent = RULES[state.ruleId].short;
-          applyPalette(PALETTES[c.paletteId] ? c.paletteId : 0);
-          setDropAmount(c.dropAmount);
-          if (SUB_TOUCH_OPTIONS.some((o) => o.value === c.dragDropAmount)) state.dragDropAmount = c.dragDropAmount;
-          if (SUB_TOUCH_OPTIONS.some((o) => o.value === c.holdDropAmount)) state.holdDropAmount = c.holdDropAmount;
-          if (c.dropStats) Object.assign(state.dropStats, c.dropStats);
-          state.camX = +c.camX || 0.5;
-          state.camY = +c.camY || 0.5;
-          state.zoom = +c.zoom || 1.05;
-          clampCamera();
-          uploadGrid(grid);
-          clearOdometer();
-          state.totalGrains = sum;
-          if (typeof onPresetApplied === 'function') onPresetApplied();
-          updateHUD();
-          labRuntime.carry = typeof c.lab === 'string' ? c.lab : null;
-          return true;
-        } catch (_) {
-          return false;
-        }
-      }
-
-      // Initialize with 65,536 grains in center & pre-run steps so it opens rich, unless a language switch carried a field
+      // Initialize with 65,536 grains in center & pre-run steps so it opens rich
       applyPalette(state.paletteId);
       setDropAmount(state.dropAmount);
       updateSoundButton();
       updateGameHUD();
-      if (!restoreLangCarry()) {
-        applyPreset('center65k');
-        runSimSteps(180);
-      }
-      if (labRuntime.carry) {
-        const carried = labRuntime.carry;
-        labRuntime.carry = null;
-        if (carried === 'sandbox') openLabSandbox(); else openScenario(carried);
-      }
+      applyPreset('center65k');
+      runSimSteps(180);
       requestAnimationFrame(render);
 
       // ------------------------------------------------------------
       // Hint balloons: one text per control replaces the native title and names its acceptance criteria (OWNER GRN-IN-24, GRN-IN-26)
       // ------------------------------------------------------------
       const TIPS = {
-        '#grain-count': [L('Сколько зёрен сейчас на поле и текущий масштаб.', 'Grains now on the field and the current zoom.'), 'GRN-AC-16'],
-        '#reset-view-btn': [L('Обзор: показать всё поле по центру.', 'Overview: show the whole field, centred.'), 'GRN-AC-18'],
-        '#drops-hud-pill': [L('Сколько раз вы бросали зёрна: тапом, ведением и удержанием. Нажмите, чтобы открыть настройки капли.', 'How many times you dropped grains: by tap, drag and hold. Click to open the drop settings.'), 'GRN-AC-15'],
-        '#reset-drops-btn': [L('Обнулить счётчик бросков.', 'Reset the drop counter to zero.'), 'GRN-AC-15'],
-        '#game-hud-pill': [L('Уровень и XP. Открывает миссии, Блиц 30 с и награды. ×N — текущее комбо.', 'Level and XP. Opens missions, the 30 s Blitz and badges. ×N is the current combo.'), 'GRN-AC-21'],
-        '#zoom-in-btn': [L('Приблизить (клавиша +, колесо или щипок).', 'Zoom in (+ key, wheel or pinch).'), 'GRN-AC-16'],
-        '#zoom-out-btn': [L('Отдалить (клавиша −, колесо или щипок).', 'Zoom out (− key, wheel or pinch).'), 'GRN-AC-16'],
-        '#mode-toggle-btn': [L('Режим касания: сыпать зёрна или двигать камеру.', 'Touch mode: pour grains or move the camera.'), 'GRN-AC-17'],
-        '#recenter-btn': [L('Вернуть всё поле в центр (клавиши 0 или Home).', 'Bring the whole field back to the centre (0 or Home key).'), 'GRN-AC-18'],
-        '#lang-toggle-btn': [L('Переключить язык интерфейса.', 'Switch the interface language.'), 'GRN-AC-06'],
-        '#sound-toggle-btn': [L('Звук зёрен и лавин: вкл или выкл.', 'Sound of grains and avalanches: on or off.'), 'GRN-AC-24'],
-        '#btn-schema-toggle': [L('Следующая цветовая схема (клавиша C).', 'Next colour scheme (C key).'), 'GRN-AC-19'],
-        '#btn-rule': [L('Правило обрушения клетки: BTW 4 отдаёт по зерну 4 соседям, Гекс — 6, Манна — 2 случайным, Направленная — вниз и вправо.', 'How a full cell topples: BTW 4 gives a grain to each of 4 neighbours, Hex to 6, Manna to 2 random ones, Directed down and right.'), 'GRN-AC-09'],
-        '#btn-material': [L('Палитра: 5 цветовых схем. Чем светлее клетка, тем больше в ней зёрен.', 'Palette: 5 colour schemes. The lighter a cell, the more grains it holds.'), 'GRN-AC-19'],
-        '#btn-drop': [L('Сколько зёрен падает за тап: 1–128 одним нажатием, точное число до 1 000 000, а также зёрна для ведения и удержания. Клавиша G перебирает 1–128.', 'Grains per tap: 1 to 128 in one click, an exact number up to 1,000,000, and the grains for drag and hold. The G key cycles 1 to 128.'), 'GRN-AC-11, GRN-AC-12, GRN-AC-13, GRN-AC-14'],
-        '#btn-preset': [L('Пресеты: заполнить поле классическим узором или очистить его.', 'Presets: fill the field with a classic pattern or clear it.'), 'GRN-AC-20'],
-        '#btn-labs': [L('Лаборатории: реальные задачи на модели, например как остановить эпидемию.', 'Labs: real-life problems on a model, such as how to stop an outbreak.'), 'GRN-AC-40, GRN-AC-41']
+        '#grain-count': [T('Сколько зёрен сейчас на всём поле. Точка мигает, пока идёт лавина.', 'Grains now on the whole field. The dot pulses while an avalanche runs.'), 'GRN-AC-16'],
+        '#grid-size-row': [T('Сторона поля в клетках. Смена размера заново кладёт текущий узор. На телефоне до 1024.', 'Field side in cells. A new size lays the current pattern again. Phones go up to 1024.'), 'GRN-AC-49'],
+        '#occupied-pct': [T('Доля клеток поля, где есть хотя бы одно зерно.', 'Share of the field cells that hold at least one grain.'), 'GRN-AC-48'],
+        '#zoom-readout': [T('Текущий масштаб: 1× — всё поле на экране.', 'Current zoom: 1× shows the whole field.'), 'GRN-AC-16'],
+        '#cell-inspector': [T('Клетка под указателем: сколько в ней зёрен и название её цвета в текущей палитре (например, Бездна — пустая клетка Неона). Чем больше зёрен, тем светлее цвет.', 'The cell under the pointer: its grains and the name of its colour in the current palette (for example, Void is an empty Neon cell). More grains, lighter colour.'), 'GRN-AC-26'],
+        '#reset-view-btn': [T('Обзор: показать всё поле по центру.', 'Overview: show the whole field, centred.'), 'GRN-AC-18'],
+        '#drops-hud-pill': [T('Сколько раз вы бросали зёрна: тапом, ведением и удержанием.', 'How many times you dropped grains: by tap, drag and hold.'), 'GRN-AC-15'],
+        '#reset-drops-btn': [T('Обнулить счётчик бросков.', 'Reset the drop counter to zero.'), 'GRN-AC-15'],
+        '#game-hud-pill': [T('Уровень и XP. Открывает миссии, Блиц 30 с и награды. ×N — текущее комбо.', 'Level and XP. Opens missions, the 30 s Blitz and badges. ×N is the current combo.'), 'GRN-AC-21'],
+        '#zoom-in-btn': [T('Приблизить (клавиша +, колесо или щипок).', 'Zoom in (+ key, wheel or pinch).'), 'GRN-AC-16'],
+        '#zoom-out-btn': [T('Отдалить (клавиша −, колесо или щипок).', 'Zoom out (− key, wheel or pinch).'), 'GRN-AC-16'],
+        '#mode-toggle-btn': [T('Режим касания: сыпать зёрна или двигать камеру.', 'Touch mode: pour grains or move the camera.'), 'GRN-AC-17'],
+        '#recenter-btn': [T('Вернуть всё поле в центр (клавиши 0 или Home).', 'Bring the whole field back to the centre (0 or Home key).'), 'GRN-AC-18'],
+        '#lang-toggle-btn': [T('Переключить язык интерфейса.', 'Switch the interface language.'), 'GRN-AC-06'],
+        '#sound-toggle-btn': [T('Звук зёрен и лавин: вкл или выкл.', 'Sound of grains and avalanches: on or off.'), 'GRN-AC-24'],
+        '#btn-rule': [T('Правило обрушения клетки: BTW 4 отдаёт по зерну 4 соседям, Гекс — 6, Манна — 2 или 3 случайным (разброс), Каскад — двум соседям в выбранную сторону.', 'How a full cell topples: BTW 4 gives a grain to each of 4 neighbours, Hex to 6, Manna to 2 or 3 random ones (spread), Directed to 2 neighbours the chosen way.'), 'GRN-AC-09, GRN-AC-29, GRN-AC-30'],
+        '#btn-material': [T('Палитра: 5 цветовых схем, клавиша C — следующая. Чем светлее клетка, тем больше в ней зёрен.', 'Palette: 5 colour schemes, the C key picks the next. The lighter a cell, the more grains it holds.'), 'GRN-AC-19'],
+        '#btn-drop': [T('Сколько зёрен падает за касание: тап от 1 до 65 536, ведение и удержание от 1 до 128. Выбранное число, нажатое ещё раз, выключает это касание. Клавиша G перебирает 1–128.', 'Grains per touch: tap 1 to 65,536, drag and hold 1 to 128. Clicking the selected amount again turns that touch off. The G key cycles 1 to 128.'), 'GRN-AC-11, GRN-AC-12, GRN-AC-13, GRN-AC-14'],
+        '#drop-row-tap': [T('Тап: 1–128 в первом ряду, 256–65 536 во втором. Клавиша G перебирает 1–128.', 'Tap: 1 to 128 in the first row, 256 to 65,536 in the second. The G key cycles 1 to 128.'), 'GRN-AC-11, GRN-AC-12'],
+        '#drop-row-drag': [T('Ведение: зёрна в каждую клетку под указателем, 1–128.', 'Drag: grains into each cell under the pointer, 1 to 128.'), 'GRN-AC-13'],
+        '#drop-row-hold': [T('Удержание: зёрна раз за разом, пока нажатие держится, 1–128.', 'Hold: grains again and again while the press is held, 1 to 128.'), 'GRN-AC-14'],
+        '#btn-preset': [T('Пресеты: известные узоры и случаи из жизни. Каждый пресет сам включает своё правило; пустое поле правило не меняет.', 'Presets: known patterns and real-life cases. Each preset switches to its own rule; the empty field keeps the rule.'), 'GRN-AC-20'],
+        '#btn-labs': [T('Лаборатории: реальные задачи на модели, например как остановить эпидемию.', 'Labs: real-life problems on a model, such as how to stop an outbreak.'), 'GRN-AC-40, GRN-AC-41'],
       };
+      localize(TIPS);
+      const TIP_AREAS = {
+        '#grain-count': 'view', '#occupied-pct': 'view', '#grid-size-row': 'presets', '#zoom-readout': 'view', '#cell-inspector': 'view', '#reset-view-btn': 'view', '#zoom-in-btn': 'view', '#zoom-out-btn': 'view',
+        '#mode-toggle-btn': 'view', '#recenter-btn': 'view', '#game-hud-pill': 'game', '#btn-rule': 'rule',
+        '#btn-material': 'palette', '#drops-hud-pill': 'grains', '#reset-drops-btn': 'grains',
+        '#btn-drop': 'grains', '#drop-row-tap': 'grains', '#drop-row-drag': 'grains', '#drop-row-hold': 'grains',
+        '#btn-preset': 'presets', '#lang-toggle-btn': 'settings', '#sound-toggle-btn': 'settings', '#btn-labs': 'labs'
+      };
+      // Each hint ends with the acceptance criteria of docs/records/acceptance.cue that test the control
+      function applyTips(root) {
+        Object.entries(TIPS).forEach(([sel, [text, code]]) => {
+          const el = root.querySelector(sel);
+          if (!el) return;
+          el.dataset.tip = text;
+          el.dataset.tipCode = code;
+          el.dataset.tipArea = AREAS[TIP_AREAS[sel]];
+          el.removeAttribute('title');
+        });
+      }
+      function popTitle(area, sub) {
+        return `<div class="pop-title"><b class="area-code">${AREAS[area]}</b>${sub ? ' · ' + sub : ''}</div>`;
+      }
       (function initTips() {
         const balloon = document.getElementById('tip-balloon');
         let showTimer = 0, hideTimer = 0, longPressEl = null;
         let keyboardNav = false;
         document.addEventListener('keydown', (e) => { if (e.key === 'Tab') keyboardNav = true; });
-        // Each hint ends with the acceptance criteria of docs/records/acceptance.cue that test the control
-        Object.entries(TIPS).forEach(([sel, [text, code]]) => {
-          const el = document.querySelector(sel);
-          if (!el) return;
-          el.dataset.tip = text;
-          el.dataset.tipCode = code;
-          el.removeAttribute('title');
-        });
+        applyTips(document);
         function show(el) {
           clearTimeout(hideTimer);
           balloon.innerHTML = '';
+          if (el.dataset.tipArea) {
+            const areaEl = document.createElement('b');
+            areaEl.className = 'tip-area';
+            areaEl.textContent = el.dataset.tipArea;
+            balloon.append(areaEl, ' · ');
+          }
           balloon.append(el.dataset.tip);
           const codeEl = document.createElement('span');
           codeEl.className = 'tip-code';
@@ -5064,15 +5620,21 @@
             for (let i = 0; i < g.length; i++) sum += g[i];
             return sum;
           },
+          occupied() {
+            const g = readGrid();
+            let n = 0;
+            for (let i = 0; i < g.length; i++) if (g[i]) n++;
+            return n;
+          },
           unstable() {
             const g = readGrid();
-            const th = state.ruleId === 1 ? 6 : (state.ruleId >= 2 ? 2 : 4);
+            const th = ruleThreshold(state.ruleId);
             let n = 0;
             for (let i = 0; i < g.length; i++) if (g[i] >= th) n++;
             return n;
           },
           settle(maxSteps) {
-            const th = state.ruleId === 1 ? 6 : (state.ruleId >= 2 ? 2 : 4);
+            const th = ruleThreshold(state.ruleId);
             for (let done = 0; done < (maxSteps || 20000); done += 200) {
               runSimSteps(200);
               const g = readGrid();
@@ -5084,9 +5646,9 @@
           },
           state() {
             return JSON.parse(JSON.stringify({
-              ruleId: state.ruleId, paletteId: state.paletteId, panMode: state.panMode,
+              ruleId: state.ruleId, directedDir: state.directedDir, mannaSpread: state.mannaSpread, paletteId: state.paletteId, panMode: state.panMode,
               dropAmount: state.dropAmount, dragDropAmount: state.dragDropAmount, holdDropAmount: state.holdDropAmount,
-              zoom: state.zoom, camX: state.camX, camY: state.camY, totalGrains: state.totalGrains, dropStats: state.dropStats,
+              zoom: state.zoom, camX: state.camX, camY: state.camY, totalGrains: state.totalGrains, dropStats: state.dropStats, occupied: state.occupied, occupiedText: document.getElementById('occupied-pct').textContent,
               lang, soundEnabled
             }));
           },
@@ -5122,6 +5684,8 @@
           labRun(maxDays) {
             return labRunDays(maxDays || 2000);
           },
+          bio() { return bioStateForTest(); },
+          bioRun(steps) { return bioRun(steps || 1); },
           labProgress() {
             return JSON.parse(JSON.stringify(labProgress));
           }
