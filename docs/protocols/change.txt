@@ -103,8 +103,8 @@ SECTION 21: EXECUTION
 | PE3 | ARCHITECT, REVIEWER | Review meaning; cue vet (GRN-CC-10) | PE2 | PASS or FAIL | PL5 | PE4; FAIL PE2 |
 | PE4 | DEVELOPER | Implement on a BRANCH of main; open the PULL REQUEST | IN3 | commits | EG2, PL1 | PE5 |
 | PE5 | DEV-LEAD | Run the criteria; record them | IN2 | checks.cue | PL2 | PE6 |
-| PE6 | DEV-LEAD | Stage the candidate; check its staging build; run GRN-AC-02 at the STAGING HOSTNAME | PE5 | staging commit | PL3, HG2, HG3 | PE7 |
-| PE7 | PO | Merge into main: approval of the PROPOSED revisions (GRN-RULE-APPROVED) and production deploy | PE6 | merge commit | PL2, PL3 | PE8 |
+| PE6 | DEV-LEAD | Stage the candidate; check its staging build; run GRN-AC-02 at the STAGING HOSTNAME | PE5 | staging commit, checks.cue | PL3, HG2, HG3 | PE7 |
+| PE7 | PO | Merge into main (GRN-CC-02): approval of the PROPOSED revisions and production deploy | PE6 | merge commit | PL2, PL3 | PE8 |
 | PE8 | DEV-LEAD | Check the production build; run GRN-AC-07, GRN-AC-08; record approval and results | PE7 | checks.cue, lifecycle.cue | PL4, HG2 | PE9 |
 | PE9 | OWNER, PO | The OWNER runs GRN-VAL-AC01; the PO records it | OT1 | validations.cue | XG1 | exit |
 | PE10 | DEV-LEAD, PO | Revert the failing merge through a PULL REQUEST and merge it (GRN-CC-11) | IN3 | revert commit | XG2 | PE8 |

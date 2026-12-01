@@ -21,6 +21,7 @@ GRN-CC-01 Authority per CHANGE-CLASS: a CONTRACT-CHANGE needs the PO or ARCHITEC
   REQUEST or APPROVAL for that EXECUTION (guardrail G2).
 GRN-RULE-APPROVED: only an OWNER INPUT or a PO merge changes a lifecycle-state to APPROVED; lifecycle.cue records it (OWNER GRN-IN-06, GRN-IN-17).
 GRN-CC-02 A merge into main is the PO DECISION that approves the PROPOSED revisions of its PULL REQUEST; it also deploys production.
+  The DEV-LEAD performs it under PO APPROVAL (GRN-IN-17) once GRN-ADL-04 holds.
 RATIONALE-BASIS: FEASIBLE, NECESSARY (OWNER GRN-IN-34 "create change contract"; GRN-IN-17 "i approve all merges from all PRs");
   SWEBOK:software-configuration-management; ISO/IEC/IEEE 828:2012; AZ-DESPAT:gatekeeper.
 
@@ -28,8 +29,8 @@ SECTION 03: TOPOLOGY
 GRN-CC-03 A CHANGE starts from the fetched main HEAD on its own BRANCH and reaches main only through a PULL REQUEST.
 GRN-CC-04 STAGING: a push to BRANCH staging deploys the STAGING WORKER. Each candidate reaches staging before its merge, by fast-forward.
 GRN-CC-05 PRODUCTION: a push to main deploys the production WORKER (system-contract.txt GRN-ADR-02, GRN-ADR-04); a merge is the only
-  push to main, and only an OWNER-approved rollback (GRN-CC-11) deploys production otherwise.
-GRN-CC-06 A NORMATIVE CHANGE sets the lifecycle-state of each changed FILE or RECORD to PROPOSED under one new lifecycle.cue record.
+  push to main. No manual `wrangler deploy` runs; only an OWNER-approved rollback (GRN-CC-11) deploys production otherwise.
+GRN-CC-06 A CHANGE of a FILE or RECORD that has a lifecycle-state sets it to PROPOSED under one new lifecycle.cue record.
   BEHAVIOUR ledgers (docs/plans/, checks.cue, validations.cue, lifecycle.cue, trace.json) grow by appended entries only.
 RATIONALE-BASIS: FEASIBLE, NECESSARY (system-contract.txt GRN-ADR-02, GRN-ADR-04); MF-PRACTICE:bliki/DeploymentPipeline; ISO/IEC/IEEE 12207:2017.
 

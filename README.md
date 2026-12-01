@@ -91,7 +91,7 @@ Change work alone does not make production ready: a release closes with the OWNE
 
 A push to `staging` deploys <https://granula-stage.alxevt.com>; a merge into `main` deploys <https://granula.alxevt.com>.
 Each push starts a Cloudflare Workers Builds run that reports to GitHub as check run `Workers Builds: <WORKER>`.
-Nobody runs `wrangler deploy` by hand. `C` below is the candidate commit (the PULL REQUEST head); `gh` is the GitHub CLI.
+No manual `wrangler deploy` (GRN-CC-05). `C` below is the candidate commit; `gh` is the GitHub CLI.
 
 1. Stage (change protocol PE6). This fast-forwards `staging` to a commit with the candidate's files, without force (GRN-CC-09):
    ```sh
@@ -105,7 +105,7 @@ Nobody runs `wrangler deploy` by hand. `C` below is the candidate commit (the PU
    ```
 3. Verify staging: <https://granula-stage.alxevt.com/> answers 200 with the candidate page, and GRN-AC-02 passes there.
    Record the results in checks.cue and trace.json; a FAIL returns to the candidate's BRANCH (PE4).
-4. Release (PE7): the PO merges the PULL REQUEST into `main` (squash). Its merge commit `M` deploys production.
+4. Release (PE7): the PULL REQUEST is merged into `main` (squash) as GRN-CC-02 states. Its merge commit `M` deploys production.
 5. Check the production build (PE8, GRN-AC-08): the command of step 2 with `M` in place of `$S`. Expected: `Workers Builds: granula`, `success`.
 6. Verify production: run GRN-AC-07 at <https://granula.alxevt.com/>; record both results in checks.cue, the approval in lifecycle.cue, and trace.json.
    If the cloud container cannot reach the host, record NOT-RUN with its cause and ask the OWNER to open the page (HG2).

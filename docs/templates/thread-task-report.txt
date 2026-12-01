@@ -1,0 +1,60 @@
+PURPOSE
+Report every TASK of one PROJECT grouped by the THREAD that holds it, with its status and its SUBAGENTS, to the OWNER or PO.
+
+SCOPE
+One MESSAGE, in mode REGULAR or FULL, from the PROJECT PLAN RECORDS at the header SOURCE REVISIONS and the THREAD list at render time.
+
+FILE MODEL
+Extends the base @gm/references/templates/activity-task-report.txt by reference and copies none of its text. The base SECTION
+DEFAULTS, FILE RULES and BASIS REFERENCES apply unless a deviation below replaces them. One fenced text block holds SECTIONS 01 to 05.
+SOURCES: project.cue threadTaskReportBinding (governance.cue #THREAD_TASK_REPORT_BINDING), which adds agents-source and
+running-source to the base SOURCES of its base-binding. Decoded report: governance.cue #THREAD_TASK_REPORT.
+
+DEVIATIONS FROM THE BASE
+Source: OWNER GRN-IN-38 "List all tasks in each thread and show the number of subagents working on each tasks".
+D1 SECTIONS 02 THREADS and 03 TASKS BY THREAD replace the base SECTIONS 02 ACTIVITIES, 03 TASKS and 04 THREADS: the OWNER reads
+   TASKS per THREAD. The ACTIVITY of a TASK stays in project-tasks.txt.
+D2 Every THREAD of thread-source is a row, resolved ones included; the base lists only "working" and "blocked" THREADS.
+D3 New cell agents, "<running>/<dispatched>" SUBAGENTS; the base counts no SUBAGENT.
+D4 A TASK that a THREAD reports but project-tasks.txt lacks is a row with task-id "-" and a FINDING for the PM; the base has no such row.
+D5 Mode REGULAR also omits a resolved THREAD whose TASK rows are all omitted.
+
+SECTION 01: HEADER
+Base SECTION 01, with "Thread report" in mode REGULAR and "Full thread report" in mode FULL.
+
+SECTION 02: THREADS (ordered by state: working, blocked, review_ready, then the rest; by title within a state)
+Purpose: One row per THREAD in columns "thread name" (30), state (cap 12), tasks (cap 5), agents (cap 7), blockers (cap 40).
+Schema: governance.cue #REPORT_THREAD_SUMMARY_ROW
+Rules:
+- "thread name" and blockers: base SECTION 04 rules.
+- state: the THREAD state of thread-source.
+- tasks: the number of its rows in SECTION 03; agents: the sums of their agents cells, as "<running>/<dispatched>".
+
+SECTION 03: TASKS BY THREAD (grouped in SECTION 02 order, then by task-id number)
+Purpose: One row per TASK in columns "thread name" (30), task-id, semver (cap 16), brief (cap 30), status, agents (cap 7), pr (cap 6).
+Schema: governance.cue #REPORT_THREAD_TASK_ROW
+Rules:
+- "thread name": the THREAD that assignment-source names for the TASK, else the thread of its last #WORK_AGENTS record, else the THREAD
+  whose report names it. The first row of a group shows it; later rows show "".
+- task-id, semver, brief and status: base SECTION 03 rules.
+- agents: "<running>/<dispatched>"; dispatched sums subagents over the TASK's #WORK_AGENTS records, running is the count of
+  running-source for the TASK, and 0 when the THREAD is resolved.
+- pr: "#<number>" of the PULL REQUEST of the TASK's last WORK, else "-".
+
+SECTION 04: COMMENTS
+Base SECTION 05.
+
+SECTION 05: NEEDS PO
+Base SECTION 06.
+
+FILE RULES
+- The base FILE RULES apply.
+- A THREAD's own session is no SUBAGENT; a planned SUBAGENT is not dispatched.
+- A dispatched count that only a THREAD's report gives, with no #WORK_AGENTS record, is a FINDING for that THREAD's DEV-LEAD.
+
+SOURCE BASIS
+- OWNER GRN-IN-38 (project chat, 2026-12-01T11:21:52Z).
+- The base at the GEMS MODEL REFERENCE.
+
+DEFINITION STATUS
+This TEMPLATE holds no EXECUTION or ACCEPTANCE RECORD.

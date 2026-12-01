@@ -25,7 +25,7 @@ fileBindings: {
 	"ENTRY": {path: "AGENTS.md", area: "NORMATIVE", purpose: "Entry of every AGENT: routes, authority order, guardrails G1 and G2.", consumers: ["every AGENT"]}
 	"CLAUDE-ENTRY": {path: "CLAUDE.md", area: "REFERENCES", purpose: "Imports AGENTS.md for Claude Code.", consumers: ["Claude Code"]}
 	"CHANGE-CONTRACT": {"document-type": "PROJECT_CONTRACT", path: "docs/contracts/change-contract.txt", area: "NORMATIVE", purpose: "OBLIGATIONS and CONSTRAINTS of every GRN CHANGE: authority, BRANCHES, BASELINES, REPOSITORY RULES.", consumers: ["every change ROLE"], "template-ref": GM + "templates/project-contract.txt"}
-	"CHANGE-PROTOCOL": {"document-type": "PROTOCOL_DEFINITION", path: "docs/protocols/change.txt", area: "BEHAVIOUR", purpose: "Steps, gates and modes of a GRN CHANGE, from OWNER INPUT to VALIDATION or rollback.", consumers: ["PO", "PM", "ARCHITECT", "DEV-LEAD"], "template-ref": GM + "templates/protocol-instance.txt", "schema-ref": GM + "schemas/protocol-instance.cue"}
+	"CHANGE-PROTOCOL": {"document-type": "PROTOCOL_DEFINITION", path: "docs/protocols/change.txt", area: "BEHAVIOUR", purpose: "Steps, gates and modes of a GRN CHANGE, from OWNER INPUT to VALIDATION or rollback.", consumers: ["PO", "PM", "ARCHITECT", "DEV-LEAD"], "template-ref": GM + "templates/protocol-instance.txt", "schema-ref": GM + "schemas/protocol-instance.cue with protocol-logic.cue and protocol-continuation.cue"}
 	"AGENT-CORE": {path: "docs/contracts/agent-core.txt", area: "NORMATIVE", purpose: "RULES every change ROLE reads.", consumers: ["PM", "ARCHITECT", "DEV-LEAD", "DEVELOPER", "REVIEWER", "AUDITOR", "V&V"]}
 	"ARCHITECT-DEV-LEAD": {path: "docs/contracts/architect-and-dev-lead.txt", area: "NORMATIVE", purpose: "RULES of ARCHITECT and DEV-LEAD ACTIONS.", consumers: ["ARCHITECT", "DEV-LEAD"]}
 	"GOVERNANCE-RECORDS": {"document-type": "RECORD_CARRIER", path: "docs/records/governance.cue", area: "NORMATIVE", purpose: "GRN additions to the gm work model.", consumers: ["PM", "DEV-LEAD"]}
@@ -34,6 +34,7 @@ fileBindings: {
 	"PROJECT-TASKS": {"document-type": "PROJECT_TASKS", path: "docs/plans/project-tasks.txt", area: "BEHAVIOUR", purpose: "TASKS.", consumers: ["PM", "DEV-LEAD"], "template-ref": GM + "templates/project-tasks.txt"}
 	"PROJECT-WORKS": {"document-type": "PROJECT_WORKS", path: "docs/plans/project-works.txt", area: "BEHAVIOUR", purpose: "WORKS.", consumers: ["DEV-LEAD"], "template-ref": GM + "templates/project-works.txt"}
 	"CURRENT-TASKS": {"document-type": "CURRENT_TASKS", path: "docs/plans/current-tasks.txt", area: "BEHAVIOUR", purpose: "Current TASKS view.", consumers: ["OWNER", "PM"], "template-ref": GM + "templates/current-tasks.txt"}
+	"THREAD-TASK-REPORT": {path: "docs/templates/thread-task-report.txt", area: "REFERENCES", purpose: "TEMPLATE of the per-thread task report; extends the gm activity-task report by reference.", consumers: ["PM"], "template-ref": GM + "templates/activity-task-report.txt", "schema-ref": "docs/records/governance.cue #THREAD_TASK_REPORT"}
 	"TRACE": {path: "trace.json", area: "BEHAVIOUR", purpose: "EVIDENCE: TRACE entries per ACTION.", consumers: ["REVIEWER", "AUDITOR"]}
 	"SITE": {path: "public/", area: "PRODUCTION", purpose: "IMPLEMENTATION served by the WORKER.", consumers: ["GRN-COMP-02"]}
 	"BUILD": {path: "wrangler.toml", area: "BUILD", purpose: "WORKER configuration for production and [env.staging].", consumers: ["GRN-COMP-03"]}
@@ -74,4 +75,11 @@ activityTaskReportBinding: #ACTIVITY_TASK_REPORT_BINDING & {
 	"governance-repos":  ["qobeat/gm"]
 	"thread-source":     "the THREAD list of the granula.alxevt.com Claude project, read at render time"
 	"regular-rule":      "docs/records/project.cue configurationValues REPORT REGULAR RULE"
+}
+
+// Per-thread task report (docs/templates/thread-task-report.txt, OWNER GRN-IN-38); it extends activityTaskReportBinding.
+threadTaskReportBinding: #THREAD_TASK_REPORT_BINDING & {
+	"base-binding":   "docs/records/project.cue activityTaskReportBinding"
+	"agents-source":  "docs/plans/project-works.txt SECTION 03 WORK AGENTS (governance.cue #WORK_AGENTS)"
+	"running-source": "each THREAD's own count of its running SUBAGENTS, asked at render time; 0 for a resolved THREAD"
 }

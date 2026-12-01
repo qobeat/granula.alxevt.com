@@ -54,3 +54,8 @@ GRN-IN-23 2026-12-01T10:02:15Z "Also for the gm work:
   e.g. for testing or when call its parts in GitHub, must go through how to run section of readme
   the above is my view, but if you have better suggestions based on your knowledge of how to setup effective agentic runtimes, pls let me know
   any cycles, go back, loops between files in bootstrapping must be removed, with only reasonable exception based on design necessity".
+OWNER INPUTS (source: the granula.alxevt.com project chat, relayed to the THREAD "Document deployment and change process"):
+GRN-IN-33 2026-12-01T11:07:07Z, edited 11:07:19Z "ensure deployment procedure is documented in readme
+  do we have separate file for change contract?".
+GRN-IN-34 2026-12-01T11:08:26Z, edited 11:09:21Z "Readme and How To Change project contract  should reference change contract
+  create change contract using contract template and change protocol using protocol template".

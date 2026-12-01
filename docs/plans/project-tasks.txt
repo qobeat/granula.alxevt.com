@@ -7,7 +7,7 @@ Terminal tasks stay registered. current-tasks.txt is the derived view of the TAS
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-TASKS
   file-id: GRN-PROJECT-TASKS
-  file-version: 0.0.4
+  file-version: 0.0.5
   project-id: GRN
   file-purpose: Own all GRN activities and tasks, open and terminal.
   file-type: PROJECT_TASKS
@@ -186,3 +186,21 @@ Tag: GRN-T-18
   FailStatusInfo: ""
   activity-id: ACT-05
   intent-id: GRN-IN-19
+Tag: GRN-T-19
+  endtime: ""
+  state: in progress
+  directive: Document the deployment procedure in README.md section 03: staging without force, build checks, production checks, rollback and
+    resource setup, with commands; README is its one owner, bindings stay in project-contract.txt SECTION 05.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-03
+  intent-id: GRN-IN-33 "ensure deployment procedure is documented in readme"
+Tag: GRN-T-20
+  endtime: ""
+  state: in progress
+  directive: Create the change contract from a gm contract TEMPLATE and the change protocol from the gm protocol TEMPLATE, both by @gm/ reference;
+    move the change RULES and steps into them; make README How To Change and project-contract.txt reference them; LINE-AUDIT and route-test.
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-06
+  intent-id: GRN-IN-34 "create change contract using contract template and change protocol using protocol template"

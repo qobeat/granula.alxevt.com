@@ -67,7 +67,7 @@ INITIAL IMPLEMENTATION SOURCE: granula-site-pack.zip uploaded by the OWNER 2026-
 SECTION 07: BASELINES
 project.cue baselines GRN-BL-1.1: main at ad8ae5f, product version 1.1.0, product-contract.txt 0.0.2.
 GEMS MODEL REFERENCE: project.cue configurationValues GEMS MODEL REFERENCE, the qobeat/gm revision that @gm/ resolves to.
-Candidate: the head commit of the open PULL REQUEST named in trace.json.
+Candidate and BASELINE of a CHANGE: change-contract.txt SECTION 07.
 
 SECTION 08: LOOKUP IN BOTH DIRECTIONS
 INBOUND: project.cue fileBindings consumers. OUTBOUND: gm supplies MODEL, TEMPLATES and SCHEMAS; OWNER RULES govern authoring

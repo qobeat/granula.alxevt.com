@@ -26,7 +26,7 @@ product-contract.txt indexes requirements.cue; product-acceptance.txt indexes ac
 system-contract.txt and system-components.txt index system.cue. ARCHITECT controls CANONICAL meaning; DEVELOPER implements; REVIEWER reviews.
 
 SECTION 05: PROCESS
-Lifecycle transitions of GRN records; the steps that cause them are the CHANGE-PROTOCOL (SECTION 06).
+Lifecycle transitions of GRN records, writers as agent-core.txt ROLES binds them; the CHANGE-PROTOCOL steps cause them (SECTION 06).
 | Transition | Deciding actor | Record writer | Qualifying EVIDENCE |
 |---|---|---|---|
 | INPUT admitted | OWNER | PM: owner-inputs.txt, project-tasks.txt | The verbatim OWNER message |
@@ -50,7 +50,7 @@ A historical PASS, file write or planning version is not current acceptance.
 SECTION 08: RECORD
 project-contract.txt: bindings; owner-inputs.txt: OWNER INPUTS. requirements.cue: NEED, OBJECTIVES, REQUIREMENTS, capabilities.
 acceptance.cue: criteria and index; checks.cue: VERIFICATION results; validations.cue: VALIDATION; lifecycle.cue: decisions.
-trace.json: TRACE of every ACTION. Writers: ARCHITECT for NORMATIVE records, DEV-LEAD for checks, PO decisions via merge.
+trace.json: TRACE of every ACTION. Writers: SECTION 05.
 
 SECTION 09: RULE
 No RULE is owned here: CHANGE authority, GRN-RULE-APPROVED included, is change-contract.txt SECTION 02.
