@@ -69,11 +69,13 @@ Tag: GRN-T-56
 Tag: GRN-T-57
   state: in progress
 Tag: GRN-T-60
-  state: in progress
+  state: done
 Tag: GRN-T-61
+  state: done
+Tag: GRN-T-62
   state: in progress
 Tag: GRN-T-63
-  state: in progress
+  state: done
 Tag: GRN-T-64
   state: in progress
 

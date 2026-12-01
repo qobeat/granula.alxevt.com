@@ -494,20 +494,22 @@ Tag: GRN-T-59
   activity-id: ACT-05
   intent-id: GRN-IN-84
 Tag: GRN-T-60
-  endtime: ""
-  state: in progress
+  endtime: 2026-12-01
+  state: done
   directive: While a LAB runs, the top bar names the LAB and its experiment and shows the LAB stats, the dock reflects the LAB, and the strains
     have a legend (colour, strain, what it beats); leaving the LAB restores the sandbox stats (THREAD TH-1).
-  actual-outcome: ""
+  actual-outcome: The LAB top bar shows Colonies, the MODEL, the step and the 3 shares with colour dots, a legend line and a share chart
+    (GRN-REQ-51 0.0.3, GRN-AC-51/run-7 PASS on GPU and CPU; staging 19a47da).
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-85
 Tag: GRN-T-61
-  endtime: ""
-  state: in progress
+  endtime: 2026-12-01
+  state: done
   directive: Check every control of the release candidate (sandbox and each LAB, desktop and touch), fix the bugs found, report the list
     (THREAD TH-1).
-  actual-outcome: ""
+  actual-outcome: Sweep of every control on desktop, phone and iPad sizes, mouse and touch; fixed Escape not closing menus, a cleared dish
+    with 1 strain ending at once, the LAB GRID read with RED_INTEGER and the LABS not following the CPU engine; re-sweep 0 findings (GRN-LR-25).
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-85
@@ -521,11 +523,11 @@ Tag: GRN-T-62
   activity-id: ACT-06
   intent-id: GRN-IN-86
 Tag: GRN-T-63
-  endtime: ""
-  state: in progress
+  endtime: 2026-12-01
+  state: done
   directive: Make the LABS detect a GPU texture that stops updating on iPad WebKit (a state that repeats the one 2 steps back) and move to the
     CPU engine, so the Colonies flask no longer shows period-2 points (THREAD TH-1).
-  actual-outcome: ""
+  actual-outcome: LAB guard (GRN-REQ-55) on staging 96eca36; GRN-AC-55/run-8 PASS with ?gpufault=lab0 and lab1; the OWNER's iPad check is pending.
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-91, GRN-IN-89
