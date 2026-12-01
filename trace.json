@@ -135,6 +135,16 @@
    "action": "Staging per GRN-ADR-04: placeholder Worker granula-staging; trigger 'Deploy STAGING from staging' on branch staging reusing repo connection 13a63965-0a8d-4738-bded-94ec524b15ce",
    "result": "script_tag 9fb3c1ec08b8414285ddc17828412cb3; trigger_uuid 9bc99e4b-8e1d-41a0-b609-d83894ee77df",
    "status": "PASS"
+  },
+  {
+   "id": "grn_live_check",
+   "start": "2026-12-01T01:35:00Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "OWNER's Claude desktop built-in browser: fetch / and /missing on granula.alxevt.com; / on granula-stage.alxevt.com",
+   "criterion": "GRN-C06",
+   "result": "granula.alxevt.com / 200 text/html with CSP and nosniff, page renders 65 536 grains, WebGL2 available; /missing 404 text/html; granula-stage.alxevt.com / 200 with CSP, page renders",
+   "status": "PASS"
   }
  ]
 }
