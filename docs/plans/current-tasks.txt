@@ -91,9 +91,9 @@ Tag: GRN-T-58
 Tag: GRN-T-59
   state: in progress
 Tag: GRN-T-60
-  state: in progress
+  state: done
 Tag: GRN-T-61
-  state: in progress
+  state: done
 Tag: GRN-T-62
   state: in progress
 Tag: GRN-T-63
