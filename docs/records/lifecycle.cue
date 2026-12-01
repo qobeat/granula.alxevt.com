@@ -301,3 +301,16 @@ lifecycle: "GRN-LR-24": {
 	"recorded-at": "2026-12-01T16:45:00Z"
 	"reason": "The release carries the patch (OWNER GRN-IN-75): every board stat in the top bar and every configuration control in one dock line, now Rule, Presets, drop, Palette, Labs and Clear; the Lightning name; the GPU self-test with the CPU engine, extended to the Manna spread, the 4 Lightning directions and the portrait field; the LABS read and write through the same engine, so Outbreak and Colonies also run on a GPU that loses its writes (iPad WebKit, GRN-IN-80, GRN-IN-83)."
 }
+lifecycle: "GRN-LR-25": {
+	"subject-ref": "OWNER question on the Colonies screenshot and the control sweep (GRN-T-60, GRN-T-61): requirements.cue GRN-REQ-51 0.0.3; acceptance.cue GRN-AC-51, GRN-ACC-01 and GRN-ACC-04 check-refs; checks.cue run-7 of the release criteria; product-contract.txt and product-acceptance.txt 0.0.12."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-24"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-85"]
+	"evidence-refs": ["trace.json#grn_release15_sweep"]
+	"recorded-at": "2026-12-01T17:30:00Z"
+	"reason": "The OWNER asked how to read a STAGING screenshot, whether the LAB top line should name the experiment, and for a check of all controls. The screenshot shows the SANDBOX broken by the iPad GPU fault; its cause is a ping-pong texture that WebKit leaves stale (GRN-REQ-31), not the Colonies shader as GRN-LR-23 states. The LAB top bar already names the MODEL; it gains a legend of which strain beats which, a colour dot per share and a share chart. A sweep of every control on desktop, phone and iPad sizes found and fixed: Escape did not close menus, a cleared dish seeded with 1 strain ended at once, the LABS read the GRID with RED_INTEGER, and the LABS did not follow the CPU engine."
+}

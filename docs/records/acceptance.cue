@@ -283,10 +283,10 @@ criteria: "GRN-AC-50": {
 	"expected-result": "PASS when the items are rps-plate, rps-flask, eden, dla; the card holds a source link and #bio-start; after Watch bio().phase is bio and the dock holds #bio-pause, #bio-reset, #bio-clear, #lab-menu and #lab-exit; Stop sets paused and Resume clears it; Exit gives gridSum() 65536 and lab().open false. FAIL otherwise."
 }
 criteria: "GRN-AC-51": {
-	"owner-ref": "GRN-REQ-51", "source-refs": ["GRN-REQ-51", "GRN-IN-52", "GRN-IN-80"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.bio() reads the Colonies LAB and bioRun(n) advances it n steps without frames."
+	"owner-ref": "GRN-REQ-51", "source-refs": ["GRN-REQ-51", "GRN-IN-52", "GRN-IN-80", "GRN-IN-85"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.bio() reads the Colonies LAB and bioRun(n) advances it n steps without frames."
 	inputs: ["MODEL rock-paper-scissors: plate, 600 steps", "MODEL rock-paper-scissors: flask, 400 steps", "a tap with Blue chosen"]
-	action:            "Open the plate, Watch, Stop; run bioRun(50) 12 times and read the shares of red, blue and yellow after each. Choose Blue and tap the dish centre; read labCell there. Open the flask, Watch, Stop; run bioRun(400) and read the shares, bio().phase and #lab-card. Repeat with the page ?test&lang=en&biocpu (CPU path)."
-	"expected-result": "PASS when on the plate every share stays at least 2 % from step 100 to 600, the tapped CELL is blue (state 2), and in the flask red and blue are 0, yellow is above 50 %, the phase is bio-done and the card reads One strain is left: yellow, on both paths. FAIL otherwise."
+	action:            "Open the plate, Watch, Stop; run bioRun(50) 12 times and read the shares of red, blue and yellow after each; read #lab-title, #lab-day, #lab-stat, #lab-legend and whether #lab-chart shows. Press Clear, choose Blue and tap the dish centre; read labCell there; run bioRun(30) and read bio().phase. Open the flask, Watch, Stop; run bioRun(400) and read the shares, bio().phase and #lab-card. Repeat with the page ?test&lang=en&cpu (CPU engine)."
+	"expected-result": "PASS when on the plate every share stays at least 2 % from step 100 to 600, the top bar reads Colonies · Rock-paper-scissors: plate, Step N and 3 shares in % with a colour dot each, the legend reads Red poisons Blue, Blue outgrows Yellow, Yellow resists the poison and outgrows Red and the chart shows, the tapped CELL is blue (state 2) and the cleared dish with 1 strain is not bio-done after 30 steps, and in the flask red and blue are 0, yellow is above 50 %, the phase is bio-done and the card reads One strain is left: yellow, on both paths. FAIL otherwise."
 }
 criteria: "GRN-AC-52": {
 	"owner-ref": "GRN-REQ-52", "source-refs": ["GRN-REQ-52", "GRN-IN-52"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.bio() reads the Colonies LAB and bioRun(n) advances it n steps without frames."
@@ -315,7 +315,7 @@ criteria: "GRN-VAL-AC01": {
 	"evidence-required": "The OWNER's report recorded as a #CHECK_RESULT in docs/records/validations.cue."
 }
 
-let C = "docs/contracts/product-contract.txt 0.0.11"
+let C = "docs/contracts/product-contract.txt 0.0.12"
 let REQ_O1 = ["01", "02", "03", "05", "06", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "26", "27", "28", "29", "30", "31"]
 let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
 let REQ_O4 = ["40", "41", "42", "43", "44", "45", "46", "47"]
@@ -325,7 +325,9 @@ let REQ_15_O4 = ["50", "51", "52", "53"]
 // Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5). Run-4: the criteria of RUN4 on patch 1.3.1 candidate 5f3376b
 // (checks.cue run-4); the other criteria keep their run-3 checks, since 1.3.1 changes none of the code they exercise.
 let RUN4 = ["01", "02", "04", "05", "06", "09", "10", "11", "13", "14", "15", "19", "21", "22", "26", "27", "28"]
-let RUN = {for n in list.Concat([REQ_O1, REQ_O2]) {"\(n)": [if list.Contains(RUN4, n) {"run-4"}, "run-3"][0]}}
+// Run-7: the release criteria on the merged candidate c9c8d93 (release 1.4.0+1.5.0 with patch 1.3.1, GPU and ?cpu; GRN-LR-25).
+let RUN7 = ["28", "31", "48", "49", "54"]
+let RUN = {for n in list.Concat([REQ_O1, REQ_O2, REQ_15_O1]) {"\(n)": [if list.Contains(RUN7, n) {"run-7"}, if list.Contains(RUN4, n) {"run-4"}, "run-3"][0]}}
 
 acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 	"contract-ref":  C
@@ -336,7 +338,7 @@ acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 }
 acceptanceIndex: "GRN-ACC-01": {
 	"capability-ref": "simulation"
-	"check-refs": [for n in REQ_O1 {"GRN-AC-\(n)/\(RUN[n])"}]
+	"check-refs": [for n in list.Concat([REQ_O1, REQ_15_O1]) {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
 	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on fd27678; VALIDATION GRN-VAL-AC01 of this revision not recorded."
 	"criteria-refs": list.Concat([[for n in list.Concat([REQ_O1, REQ_15_O1]) {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
@@ -357,10 +359,10 @@ acceptanceIndex: "GRN-ACC-03": {
 }
 acceptanceIndex: "GRN-ACC-04": {
 	"capability-ref": "labs"
-	"candidate-ref":  "qobeat/granula.alxevt.com@3ba52dec5bea615dc390f7c1b45645f3fa2bb4f5"
-	"check-refs": [for n in REQ_O4 {"GRN-AC-\(n)/run-1"}]
+	"candidate-ref":  "qobeat/granula.alxevt.com@c9c8d93dbd002cf8772b24ce9d6cc687b654c09c"
+	"check-refs": [for n in list.Concat([REQ_O4, REQ_15_O4]) {"GRN-AC-\(n)/run-7"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on 3ba52de; VALIDATION GRN-VAL-AC01 of the LABS by the OWNER on the STAGING HOSTNAME not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue on c9c8d93, GPU and CPU engine; VALIDATION GRN-VAL-AC01 of the LABS by the OWNER on the STAGING HOSTNAME not recorded."
 	"criteria-refs": list.Concat([[for n in list.Concat([REQ_O4, REQ_15_O4]) {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 
