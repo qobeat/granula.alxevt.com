@@ -123,3 +123,32 @@ lifecycle: "GRN-LR-08": {
 	"recorded-at": "2026-12-01T10:28:52Z"
 	"reason": "One owner per fact across the contracts and models, one-way agent bootstrap, and the last LINE-AUDIT ROUND FINDINGS F-18 to F-48. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }
+
+lifecycle: "GRN-LR-09": {
+	"subject-ref": "GRN-LR-08 subject (the TXT FILES and records it names, each at its named revision)"
+	"subject-revision": "the revision named per subject in GRN-LR-08 subject-ref"
+	"previous-record-ref": "GRN-LR-08"
+	"previous-state": "PROPOSED"
+	"requested-state": "APPROVED"
+	"recorded-state": "APPROVED"
+	"deciding-actor-refs": ["PO"]
+	"decision-source-refs": ["GRN-IN-17", "PR #6 merged into main as 3129609"]
+	"evidence-refs": ["trace.json#grn_prod_check_pr6"]
+	"recorded-at": "2026-12-01T11:03:21Z"
+	"decided-at": "2026-12-01T11:02:01Z"
+	"reason": "GRN-LR-08 named the merge of its PULL REQUEST as the PO approval; the OWNER approved all merges in GRN-IN-17."
+}
+
+lifecycle: "GRN-LR-10": {
+	"subject-ref": "requirements.cue GRN-REQ-02, GRN-REQ-03, GRN-REQ-04, GRN-REQ-06, GRN-REQ-10, GRN-REQ-11, GRN-REQ-13, GRN-REQ-14, GRN-REQ-15, GRN-REQ-20, GRN-REQ-21 revision 0.0.5 and new GRN-REQ-27, GRN-REQ-28 0.0.5; acceptance.cue GRN-AC-02 to GRN-AC-04, GRN-AC-06, GRN-AC-10, GRN-AC-11, GRN-AC-13, GRN-AC-14, GRN-AC-20 to GRN-AC-22, GRN-AC-26 and new GRN-AC-27, GRN-AC-28; product-contract.txt 0.0.5, product-acceptance.txt 0.0.5, product-model.txt 0.0.4, system-contract.txt 0.0.4, system-components.txt 0.0.4 with system.cue GRN-DC-03 0.0.1."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-09"
+	"previous-state": "APPROVED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-24", "GRN-IN-25", "GRN-IN-26", "GRN-IN-27", "GRN-IN-28", "GRN-IN-29", "GRN-IN-30"]
+	"evidence-refs": ["docs/records/validations.cue GRN-VAL-AC01/run-1", "trace.json#grn_validation_changes"]
+	"recorded-at": "2026-12-01T11:05:34Z"
+	"reason": "The OWNER's VALIDATION notes: no pause, amounts inside the drop menu, one top control, clear tap feedback and missions, hint balloons with test codes, tinted empty cells, and a language switch that keeps the field. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+}

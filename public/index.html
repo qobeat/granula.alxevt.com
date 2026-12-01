@@ -1446,6 +1446,8 @@
       applyStaticLanguage();
       document.getElementById('lang-toggle-btn').addEventListener('click', () => {
         try { localStorage.setItem(LANG_KEY, lang === 'en' ? 'ru' : 'en'); } catch (_) {}
+        // The reload carries the field and the controls, so a language switch does not restart the sandpile (OWNER GRN-IN-30)
+        saveLangCarry();
         const url = new URL(location.href);
         url.searchParams.set('lang', lang === 'en' ? 'ru' : 'en');
         location.replace(url.toString());
@@ -3722,13 +3724,75 @@
         requestAnimationFrame(render);
       }
 
-      // Initialize with 65,536 grains in center & pre-run steps so it opens rich
+      // ------------------------------------------------------------
+      // Language switch carry: the page reloads in the other language with the same field, rule, palette, amounts and camera
+      // (OWNER GRN-IN-30). The GRID goes to sessionStorage as bytes (cells of 255+ GRAINS listed apart), base64-encoded.
+      // ------------------------------------------------------------
+      const CARRY_KEY = 'granula_lang_carry';
+      function saveLangCarry() {
+        try {
+          const grid = readGrid();
+          const bytes = new Uint8Array(grid.length);
+          const big = [];
+          for (let i = 0; i < grid.length; i++) {
+            const v = grid[i];
+            if (v >= 255) { bytes[i] = 255; big.push(i, v); } else bytes[i] = v;
+          }
+          let bin = '';
+          for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+          sessionStorage.setItem(CARRY_KEY, JSON.stringify({
+            grid: btoa(bin), big, ruleId: state.ruleId, paletteId: state.paletteId,
+            dropAmount: chosenDropAmount(), dragDropAmount: state.dragDropAmount, holdDropAmount: state.holdDropAmount,
+            dropStats: state.dropStats, camX: state.camX, camY: state.camY, zoom: state.zoom
+          }));
+        } catch (_) {}
+      }
+      function restoreLangCarry() {
+        let c = null;
+        try {
+          c = JSON.parse(sessionStorage.getItem(CARRY_KEY) || 'null');
+          sessionStorage.removeItem(CARRY_KEY);
+        } catch (_) { return false; }
+        if (!c || typeof c.grid !== 'string') return false;
+        try {
+          const bin = atob(c.grid);
+          if (bin.length !== GRID_SIZE * GRID_SIZE) return false;
+          const grid = new Uint32Array(GRID_SIZE * GRID_SIZE);
+          let sum = 0;
+          for (let i = 0; i < bin.length; i++) grid[i] = bin.charCodeAt(i);
+          for (let k = 0; k + 1 < (c.big || []).length; k += 2) grid[c.big[k]] = c.big[k + 1];
+          for (let i = 0; i < grid.length; i++) sum += grid[i];
+          state.ruleId = RULES[c.ruleId] ? c.ruleId : 0;
+          document.getElementById('label-rule').textContent = RULES[state.ruleId].short;
+          applyPalette(PALETTES[c.paletteId] ? c.paletteId : 0);
+          setDropAmount(c.dropAmount);
+          if (SUB_TOUCH_OPTIONS.some((o) => o.value === c.dragDropAmount)) state.dragDropAmount = c.dragDropAmount;
+          if (SUB_TOUCH_OPTIONS.some((o) => o.value === c.holdDropAmount)) state.holdDropAmount = c.holdDropAmount;
+          if (c.dropStats) Object.assign(state.dropStats, c.dropStats);
+          state.camX = +c.camX || 0.5;
+          state.camY = +c.camY || 0.5;
+          state.zoom = +c.zoom || 1.05;
+          clampCamera();
+          uploadGrid(grid);
+          clearOdometer();
+          state.totalGrains = sum;
+          if (typeof onPresetApplied === 'function') onPresetApplied();
+          updateHUD();
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      // Initialize with 65,536 grains in center & pre-run steps so it opens rich, unless a language switch carried a field
       applyPalette(state.paletteId);
       setDropAmount(state.dropAmount);
       updateSoundButton();
       updateGameHUD();
-      applyPreset('center65k');
-      runSimSteps(180);
+      if (!restoreLangCarry()) {
+        applyPreset('center65k');
+        runSimSteps(180);
+      }
       requestAnimationFrame(render);
 
       // ------------------------------------------------------------

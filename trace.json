@@ -499,6 +499,18 @@
    "status": "PASS",
    "fail-state-info": "",
    "time-source": "observed-at of the first and last criterion, V&V report"
+  },
+  {
+   "id": "grn_prod_check_pr6",
+   "start": "2026-12-01T11:02:01Z",
+   "type": "CHECK",
+   "actor": "DEV-LEAD",
+   "action": "PR #6 merged into main as 3129609 (OWNER GRN-IN-17); read the GitHub check runs of 3129609 for GRN-AC-08.",
+   "criterion": "acceptance.cue GRN-AC-08, GRN-AC-07",
+   "result": "GRN-AC-08 PASS: Workers Builds: granula success at 11:02:58Z (checks.cue GRN-AC-08/run-2). GRN-AC-07 NOT-RUN: the cloud proxy blocks *.alxevt.com. Approval of the GRN-LR-08 subject recorded as GRN-LR-09.",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "GitHub merge response and check run completed_at"
   }
  ]
 }
