@@ -1137,6 +1137,35 @@
       opacity: 0;
     }
 
+    /* The top bar holds every board stat (OWNER GRN-IN-84) and must fit on one line: below 1100 px the drop breakdown stays in the drop menu,
+       below 860 px a drop icon replaces the word "Drops", the XP track goes and Overview takes the zoom readout's place while shown,
+       below 760 px the cell inspector shows only while it reads a CELL and then takes the place of zoom and Overview, below 560 px Overview and the counter reset leave for the zoom rail and the drop menu */
+    .drops-icon { display: none; width: 12px; height: 12px; margin-right: 3px; vertical-align: -1px; }
+    @media (max-width: 1100px) {
+      .hud-bar .hud-drops-breakdown,
+      .hud-bar .hud-drops-pill .hud-sep {
+        display: none;
+      }
+    }
+    @media (max-width: 860px) {
+      .hud-bar .game-xp-track,
+      .hud-bar .drops-word { display: none; }
+      .hud-bar .drops-icon { display: inline-block; }
+      .hud-bar:has(.hud-reset-view.visible) #zoom-readout { display: none; }
+    }
+    @media (max-width: 760px) {
+      .hud-bar .cell-inspector:not(.visible),
+      .hud-bar:not(:has(.cell-inspector.visible)) .hud-sep-inspector,
+      .hud-bar:has(.cell-inspector.visible) #zoom-readout,
+      .hud-bar:has(.cell-inspector.visible) .hud-reset-view { display: none; }
+    }
+    @media (max-width: 560px) {
+      .hud-bar .hud-reset-view.visible,
+      .hud-bar .hud-drops-reset { display: none; }
+      .hud-bar:has(.hud-reset-view.visible) #zoom-readout,
+      .hud-bar:has(.cell-inspector.visible) #zoom-readout { display: inline; }
+    }
+
     @media (max-width: 560px) {
       .dock {
         gap: 2px;
@@ -1159,9 +1188,9 @@
         display: none;
       }
       .hud-bar {
-        gap: 6px;
-        padding: 5px 6px 5px 10px;
-        font-size: 12px;
+        gap: 4px;
+        padding: 5px 4px 5px 8px;
+        font-size: 11px;
       }
       .hud-bar .hud-drops-pill {
         padding: 0 2px 0 4px;
@@ -1197,7 +1226,7 @@
       </div>
       <span class="hud-sep"></span>
       <div id="drops-hud-pill" class="hud-drops-pill" title="Счётчик сбросов по типам касаний">
-        <span id="drops-total-stat" class="hud-stat">Сбросов: 0</span>
+        <span id="drops-total-stat" class="hud-stat"><svg class="drops-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg><span class="drops-word">Сбросов: </span><span id="drops-total-num">0</span></span>
         <span class="hud-sep"></span>
         <span id="drops-breakdown" class="hud-drops-breakdown">Тап 0 · Вед. 0 · Удерж. 0</span>
         <button id="reset-drops-btn" class="hud-drops-reset" title="Сбросить счётчик касаний" aria-label="Сбросить счётчик касаний">↺</button>
@@ -3177,7 +3206,8 @@
           state.zoom >= 10 ? `${Math.round(state.zoom)}×` : `${state.zoom.toFixed(1)}×`;
 
         const totalDrops = state.dropStats.tap + state.dropStats.drag + state.dropStats.hold;
-        document.getElementById('drops-total-stat').textContent = `${L('Сбросов', 'Drops')}: ${totalDrops}`;
+        document.querySelector('#drops-total-stat .drops-word').textContent = `${L('Сбросов', 'Drops')}: `;
+        document.getElementById('drops-total-num').textContent = totalDrops;
         document.getElementById('drops-breakdown').textContent =
           `${L('Тап', 'Tap')} ${state.dropStats.tap} · ${L('Вед.', 'Drag')} ${state.dropStats.drag} · ${L('Удерж.', 'Hold')} ${state.dropStats.hold}`;
         const popStats = document.getElementById('pop-touch-stats');
