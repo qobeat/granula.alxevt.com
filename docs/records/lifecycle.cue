@@ -154,14 +154,14 @@ lifecycle: "GRN-LR-10": {
 }
 
 lifecycle: "GRN-LR-13": {
-	"subject-ref": "TXT: README.md 0.0.4, AGENTS.md authority order, agent-core.txt 0.0.3, project-contract.txt 0.0.5, project-model.txt 0.0.4, new change-contract.txt 0.0.1, new docs/protocols/change.txt 0.0.1. Records: project.cue fileBindings CHANGE-CONTRACT, CHANGE-PROTOCOL and the PROJECT-MODEL purpose."
+	"subject-ref": "TXT: README.md 0.0.4, AGENTS.md authority order, agent-core.txt 0.0.3, project-contract.txt 0.0.5, project-model.txt 0.0.4, new change-contract.txt 0.0.1, new docs/protocols/change.txt 0.0.1. New docs/templates/thread-task-report.txt. Records: project.cue fileBindings CHANGE-CONTRACT, CHANGE-PROTOCOL, THREAD-TASK-REPORT, the PROJECT-MODEL purpose, dependencies GRN-DEP-CF-RUNBOOK and threadTaskReportBinding; governance.cue #WORK_AGENTS and the thread report definitions."
 	"subject-revision": "the revision named per subject in subject-ref"
 	"previous-record-ref": "GRN-LR-09"
 	"previous-state": "APPROVED"
 	"requested-state": "PROPOSED"
 	"recorded-state": "PROPOSED"
 	"deciding-actor-refs": ["ARCHITECT"]
-	"decision-source-refs": ["GRN-IN-33", "GRN-IN-34"]
+	"decision-source-refs": ["GRN-IN-33", "GRN-IN-34", "GRN-IN-38"]
 	"evidence-refs": ["trace.json#grn_change_contract", "trace.json#grn_change_checks"]
 	"recorded-at": "2026-12-01T11:18:57Z"
 	"reason": "The deployment procedure gets one owner in README.md; the change RULES and steps move into a change contract and a change protocol by @gm/ TEMPLATES. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
