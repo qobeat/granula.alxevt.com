@@ -340,3 +340,16 @@ lifecycle: "GRN-LR-27": {
 	"recorded-at": "2026-12-01T18:00:00Z"
 	"reason": "The release carries the final patch top bar: it fits on one line from 375 px by leaving out, as the screen narrows, the drop breakdown, the word Drops and the XP track, the idle cell inspector, Overview and the counter reset; the release keeps the occupied share, Labs and Clear (GRN-REQ-28)."
 }
+lifecycle: "GRN-LR-28": {
+	"subject-ref": "OWNER question on Outbreak One spark (iPad, 2026-12-01T18:43:15Z): requirements.cue GRN-REQ-46 0.0.2; acceptance.cue GRN-AC-46."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-27"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-89"]
+	"evidence-refs": ["trace.json#grn_release15_lab_guard"]
+	"recorded-at": "2026-12-01T18:55:00Z"
+	"reason": "The OWNER saw One spark wait on day 1 and asked how it works: the SCENARIO waits for 2 vaccinations a day, but its how-to was only on the closed brief card. While a SCENARIO plays, the LAB bar now keeps the how-to on a second line."
+}

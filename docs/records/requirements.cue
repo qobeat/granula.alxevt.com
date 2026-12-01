@@ -305,8 +305,8 @@ requirements: "GRN-REQ-45": {
 	"iso-rationale":          "ISO/IEC 25010 functional appropriateness."
 }
 requirements: "GRN-REQ-46": {
-	slug: "lab-measures", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
-	statement:                "Type: Function. Gist: LAB bar. Must: While a LAB is open the LAB bar shows the LAB and SCENARIO name, the day, the infected count, the share never infected and a chart of infected and total infections per day; continuous SCENARIOS advance at their rate of 3 to 16 days a second, at most 12 days per frame (OWNER GRN-IN-40)."
+	slug: "lab-measures", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.2", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-28"
+	statement:                "Type: Function. Gist: LAB bar. Must: While a LAB is open the LAB bar shows the LAB and SCENARIO name, the day, the infected count, the share never infected and a chart of infected and total infections per day, and while a SCENARIO plays a second line shows its how-to; continuous SCENARIOS advance at their rate of 3 to 16 days a second, at most 12 days per frame (OWNER GRN-IN-40; the iPad question of 2026-12-01T18:43:15Z)."
 	"goal-rationale":         "The score is the outcome of the MODEL, so the visitor must see that outcome as it unfolds."
 	"iso-rationale":          "ISO/IEC 25010 user engagement and appropriateness recognizability."
 }
