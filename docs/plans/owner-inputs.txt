@@ -54,8 +54,45 @@ GRN-IN-23 2026-12-01T10:02:15Z "Also for the gm work:
   e.g. for testing or when call its parts in GitHub, must go through how to run section of readme
   the above is my view, but if you have better suggestions based on your knowledge of how to setup effective agentic runtimes, pls let me know
   any cycles, go back, loops between files in bootstrapping must be removed, with only reasonable exception based on design necessity".
-OWNER INPUTS (source: the granula.alxevt.com project chat, relayed to the THREAD "Document deployment and change process"):
+OWNER INPUTS (source: the granula.alxevt.com project chat, relayed to the THREAD "Improve granula color scheme and gameplay"):
+GRN-IN-24 2026-12-01T10:50:11Z "i did the tests, these are notes for problematic steps
+  2.  it is not clear why need play button at all. does it make sense to remove it
+  3. the information under clicks is different and not very clear. 1 - always not visible , 4 - shows 1; 16 - shows 9; 32 - shows 27 +1HP; 64 - 88 +3HP x3; 126 - 342 + 5HP x 4. The messages are changing.
+  4. it works . can we move this control down and replace control that selects 1 4 16 32 64 128. move selector "1 4 16 32 64 128" inside the drops control
+  5. ok
+  6. ok
+  7. ok
+  8. ok
+  9. ok
+  10. ok
+  11. 11
+  12. 12
+  13. not clear - make the missions description more clear
+  Can we add ballons over controls with hints what controls doing".
+GRN-IN-25 2026-12-01T10:52:06Z "also change black colors for empties to color that matches the other palette colors and make it part of the palette".
+GRN-IN-26 2026-12-01T10:53:16Z "i found balloons , just add a code to them same as we use in test scenarios so when i will test , and make a bit more clear".
+GRN-IN-27 2026-12-01T10:54:51Z "center top controls same as bottom controls, after you move drop control down there are must be three top controlsand you can concatenate them into one control".
+GRN-IN-28 2026-12-01T11:01:11Z "sorry wrong answer, i want to remove play pause" (correcting the decision card answer "Keep it, with the hint" chosen at 11:00:42Z).
+GRN-IN-29 2026-12-01T11:01:31Z "why do we need pause, can we remove it to?".
+GRN-IN-30 2026-12-01T11:05:47Z "bounded fix - language change should not restart the sand storm".
+GRN-IN-31 2026-12-01T11:06:23Z "when ready push to staging and then to prod".
+GRN-IN-32 2026-12-01T11:11:21Z "There should be control to set Лавина direction , other modes may also have own controls - architect/design this and implement properly".
+GRN-IN-35 2026-12-01T11:15:26Z "I think we can change game mode goas:
+  goal 1) occupy - expand with fastest speed
+  goal 2) beatify - make symmetry
+  Please redesign game mode accordingly".
+GRN-IN-36 2026-12-01T11:19:12Z "when new version will be deployed to prod? you can redesign and implement new features on staging branch
+  I set Fable model to the thread where game is redesiged , i want a) to make very targeted and meaningfull gameplay and i want to design modes
+  so we can investigate realife problems, probably by adding more algorithms using g. how to control swarm of objects . how to control pandemia , etc
+  Do research how to make the app more useful for real life scenarios learing via gamifcation of them" (line breaks added by the PM).
+GRN-IN-37 2026-12-01T11:20:12Z "Rename the thread with Fable Extra model: call it Fable-Extra: New Gameplay
+  Move other tasks to other thread".
+OWNER INPUTS (source: the granula.alxevt.com project chat, relayed to the THREAD "Opus-Extra: Release, Governance, Controls"):
 GRN-IN-33 2026-12-01T11:07:07Z, edited 11:07:19Z "ensure deployment procedure is documented in readme
   do we have separate file for change contract?".
 GRN-IN-34 2026-12-01T11:08:26Z, edited 11:09:21Z "Readme and How To Change project contract  should reference change contract
   create change contract using contract template and change protocol using protocol template".
+GRN-IN-38 2026-12-01T11:21:52Z "Finish other unfinished tasks in Fable thread
+  List all tasks in each thread and show the number of subagents working on each tasks
+  Create report template for this and use it to report project activity".
+GRN-IN-39 2026-12-01T11:23:11Z "do not send same task to both threadss".

@@ -3,13 +3,13 @@ Template: @gm/references/templates/product-model.txt. Rows below are MODEL recor
 
 SECTION 01: FILE METADATA
   file-id: GRN-PRODUCT-MODEL
-  file-version: 0.0.3
+  file-version: 0.0.4
   project-id: GRN
   file-purpose: Model how a visitor uses the GRANULA sandpile and GAME LAYER: relations, behaviour, states and product INVARIANTS.
   file-type: PRODUCT_MODEL
   normative-sources: product-contract.txt; terminology.txt; system-components.txt
   lifecycle-state: PROPOSED
-  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-08
+  lifecycle-record-ref: docs/records/lifecycle.cue GRN-LR-10
 
 SECTION 02: SCOPE
 Subject: the sandpile a visitor drives and the GAME LAYER around it. Actors: visitor; the page (GRN-COMP-01), which responds.
@@ -31,23 +31,23 @@ Visitor loop below; delivery and change: project-model.txt SECTION 05.
 |---|---|---|---|---|---|
 | V1 | visitor | Tap, click, drag or hold on the GRID | Input mode drop; drag or hold amount not Off | Make a DROP on one CELL (GRN-REQ-02, GRN-REQ-13, GRN-REQ-14) | GRAINS added/V2 |
 | V2 | page | V1 | Simulation running; a CELL reaches its threshold | TOPPLE CELLS under the TOPPLE RULE until none reaches it (GRN-REQ-01) | AVALANCHE finished/V3 |
-| V3 | page | V2 | AVALANCHE started by the DROP | Show its size at the DROP point; award XP, or add size times combo to the BLITZ score (GRN-REQ-04, GRN-REQ-22) | Progress/V4 |
+| V3 | page | V2 | AVALANCHE started by the DROP | Show its TOPPLE count and what it earned at the DROP point; award XP, or add size times combo to the BLITZ score (GRN-REQ-04, GRN-REQ-22) | Progress/V4 |
 | V4 | page | V3 | Storage available | Keep GAME STATE in localStorage (GRN-REQ-25) | Next DROP/V1 |
 Alternate transitions: without WebGL2 a notice replaces V1 (GRN-REQ-05); in pan mode V1 moves the view and drops nothing (GRN-REQ-17);
-no CELL at threshold returns V2 to V1; a paused simulation holds V2 until resumed (SECTION 07); storage that throws skips V4 with no page error (GRN-REQ-25).
+no CELL at threshold returns V2 to V1; storage that throws skips V4 with no page error (GRN-REQ-25).
 
 SECTION 06: PROTOCOL
 No PROTOCOL call applies: the page talks to no server (system.cue GRN-ADR-01).
 
 SECTION 07: STATE
-Simulation: running or paused; a tap DROP or a PRESET sets running (GRN-REQ-02, GRN-REQ-20); drag and hold DROPS keep the state;
-  Play, Space and the paused badge toggle it (GRN-REQ-10). Input mode: drop or pan; pan mode drops nothing (GRN-REQ-17).
+Simulation: always running; the page has no pause (GRN-REQ-10, OWNER GRN-IN-28, GRN-IN-29).
+Input mode: drop or pan; pan mode drops nothing (GRN-REQ-17).
 BLITZ: idle, active, ended; its time limit or Stop ends it (GRN-REQ-22). While active, each tap DROP adds 1 GRAIN and the dock shows +1;
   amount controls and G set the chosen DROP AMOUNT, which the drop menu shows; the end sets it, else the amount before the BLITZ.
 AVALANCHE: none, pending (after a DROP), live, finished; finished is scored once.
 
 SECTION 08: RECORD
-GAME STATE: system.cue GRN-DC-01; language choice: system.cue GRN-DC-02. Each names its localStorage entry, writer and reader.
+GAME STATE: system.cue GRN-DC-01; language choice: GRN-DC-02; language switch carry: GRN-DC-03. Each names its storage entry, writer and reader.
 
 SECTION 09: RULE
 No RULE is owned here: each behaviour obligation is a REQUIREMENT indexed in product-contract.txt SECTION 05.
