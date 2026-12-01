@@ -339,27 +339,29 @@ let RUN8 = ["28", "29", "30", "31", "48", "49", "54"]
 let RUN9 = ["16", "17", "18", "26"]
 // Run-11 (TH-2): the criteria of RUN11 on patch 1.3.3 code commit d509464, merged into the release (checks.cue run-11).
 let RUN11 = ["02", "04", "10", "20", "22", "25", "31"]
-let RUN = {for n in list.Concat([REQ_O1, REQ_O2, REQ_15_O1]) {"\(n)": [if list.Contains(RUN11, n) {"run-11"}, if list.Contains(RUN9, n) {"run-9"}, if list.Contains(RUN8, n) {"run-8"}, if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
+// Run-12 (TH-1): every driver criterion on the merged release candidate 2df7011 (checks.cue run-12); AC-07 and AC-08 keep their deploy checks.
+let RUN12 = [for n in list.Concat([REQ_O1, REQ_O2, REQ_15_O1]) if n != "07" && n != "08" {n}]
+let RUN = {for n in list.Concat([REQ_O1, REQ_O2, REQ_15_O1]) {"\(n)": [if list.Contains(RUN12, n) {"run-12"}, if list.Contains(RUN11, n) {"run-11"}, if list.Contains(RUN9, n) {"run-9"}, if list.Contains(RUN8, n) {"run-8"}, if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
 
 acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 	"contract-ref":  C
 	"scope-ref":     "GRN-SCOPE-ACCEPTANCE"
 	"acceptance-refs": []
 	"activation-conditions": ["VALIDATION GRN-VAL-AC01 by the OWNER"]
-	"candidate-ref":         *"qobeat/granula.alxevt.com@4c27b60f8e517f90b7ee29c442713d5fbdbb210f" | string
+	"candidate-ref":         *"qobeat/granula.alxevt.com@2df7011367f5961646dd5365674cdbe60045f14b" | string
 }
 acceptanceIndex: "GRN-ACC-01": {
 	"capability-ref": "simulation"
 	"check-refs": [for n in list.Concat([REQ_O1, REQ_15_O1]) {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-11 on d509464 and 450dcdc, run-9 on bb4fb00, run-8 on 01de3bb, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on this release."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-12 on 2df7011 (release with patch 1.3.3); VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on this release."
 	"criteria-refs": list.Concat([[for n in list.Concat([REQ_O1, REQ_15_O1]) {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-02": {
 	"capability-ref": "game-layer"
 	"check-refs": [for n in REQ_O2 {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-11 on d509464 and 450dcdc, run-9 on bb4fb00, run-8 on 01de3bb, run-5 on e7924a7 and d0a3ee5, run-3 on fd27678; VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on this release."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-12 on 2df7011 (release with patch 1.3.3); VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on this release."
 	"criteria-refs": list.Concat([[for n in REQ_O2 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-03": {
@@ -371,10 +373,10 @@ acceptanceIndex: "GRN-ACC-03": {
 }
 acceptanceIndex: "GRN-ACC-04": {
 	"capability-ref": "labs"
-	"candidate-ref":  "qobeat/granula.alxevt.com@4c27b60f8e517f90b7ee29c442713d5fbdbb210f"
-	"check-refs": [for n in list.Concat([REQ_O4, REQ_15_O4]) {"GRN-AC-\(n)/run-10"}]
+	"candidate-ref":  "qobeat/granula.alxevt.com@2df7011367f5961646dd5365674cdbe60045f14b"
+	"check-refs": [for n in list.Concat([REQ_O4, REQ_15_O4]) {"GRN-AC-\(n)/run-12"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-10 on 8f388dc, 8b511ad and 4c27b60 (LABS on the CPU; GPU with ?labgpu); VALIDATION GRN-VAL-AC01 of the LABS by the OWNER on the STAGING HOSTNAME not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-12 on 2df7011 (LABS on the CPU; GPU with ?labgpu); VALIDATION GRN-VAL-AC01 of the LABS by the OWNER on the STAGING HOSTNAME not recorded."
 	"criteria-refs": list.Concat([[for n in list.Concat([REQ_O4, REQ_15_O4]) {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 
