@@ -377,3 +377,15 @@ checks: "GRN-AC-28/run-3": {
 	"observed-result": "one centred top bar; drop counter above the dock; 640px ok, 390px ok, 1280px ok", status: "PASS", "FailStatusInfo": ""
 	"observed-at": "2026-12-01T11:51:40Z", "recorded-at": "2026-12-01T11:53:49Z", "evidence-refs": ["trace.json#grn_acceptance_run_fd27678"]
 }
+checks: "GRN-AC-08/run-3": {
+	"check-ref": "GRN-AC-08", "criterion-ref": "GRN-AC-08", "target-ref": "Workers Builds: granula", "target-revision": "a61b33c66f778829d1c6d508e6c8f6bb217ed737"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-08 action", "input-refs": ["GitHub check runs of main HEAD a61b33c"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-08 expected-result"
+	"observed-result": "Workers Builds: granula completed with conclusion success at 2026-12-01T11:56:11Z for main a61b33c (PR #8).", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T11:56:11Z", "recorded-at": "2026-12-01T11:57:02Z", "evidence-refs": ["trace.json#grn_prod_check_pr8"]
+}
+checks: "GRN-AC-07/run-3": {
+	"check-ref": "GRN-AC-07", "criterion-ref": "GRN-AC-07", "target-ref": "https://granula.alxevt.com", "target-revision": "a61b33c66f778829d1c6d508e6c8f6bb217ed737"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-07 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-07 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-07 expected-result"
+	"observed-result": "NOT-RUN: curl from the cloud container got CONNECT tunnel failed, response 403 from the agent proxy (CHANGE-PROTOCOL HG2).", status: null, "FailStatusInfo": "NOT-RUN: the proxy blocks *.alxevt.com; the OWNER checks the HOSTNAME in a browser during GRN-VAL-AC01."
+	"observed-at": "2026-12-01T11:57:08Z", "recorded-at": "2026-12-01T11:57:09Z", "evidence-refs": ["trace.json#grn_prod_check_pr8"]
+}

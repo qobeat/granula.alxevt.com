@@ -166,3 +166,18 @@ lifecycle: "GRN-LR-13": {
 	"recorded-at": "2026-12-01T11:18:57Z"
 	"reason": "The deployment procedure gets one owner in README.md; the change RULES and steps move into a change contract and a change protocol by @gm/ TEMPLATES. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
 }
+
+lifecycle: "GRN-LR-11": {
+	"subject-ref": "GRN-LR-10 subject (the TXT FILES and records it names, each at its named revision)"
+	"subject-revision": "the revision named per subject in GRN-LR-10 subject-ref"
+	"previous-record-ref": "GRN-LR-10"
+	"previous-state": "PROPOSED"
+	"requested-state": "APPROVED"
+	"recorded-state": "APPROVED"
+	"deciding-actor-refs": ["PO"]
+	"decision-source-refs": ["GRN-IN-17", "GRN-IN-31", "PR #8 merged into main as a61b33c"]
+	"evidence-refs": ["trace.json#grn_acceptance_run_fd27678", "trace.json#grn_prod_check_pr8"]
+	"recorded-at": "2026-12-01T11:57:02Z"
+	"decided-at": "2026-12-01T11:55:29Z"
+	"reason": "GRN-LR-10 named the merge of its PULL REQUEST as the PO approval; the OWNER approved all merges in GRN-IN-17 and asked for production in GRN-IN-31."
+}
