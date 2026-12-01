@@ -392,3 +392,29 @@ lifecycle: "GRN-LR-30": {
 	"recorded-at": "2026-12-01T21:15:00Z"
 	"reason": "The OWNER's screenshot shows the outbreak at the edge on day 20 with the DOSES spread inside it. The winning plan of GRN-AC-44 vaccinates only HOUSEHOLDS beside an infected one, at most 5 a day, so One spark now outlines them; a day lasts 6 seconds instead of 4 and the clock starts with the first DOSE, so the brief and the first move are not rushed."
 }
+lifecycle: "GRN-LR-19": {
+	"subject-ref": "requirements.cue GRN-REQ-20 and GRN-REQ-31 revision 0.0.7; acceptance.cue GRN-AC-20, GRN-AC-25 and GRN-AC-31."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-18"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-98", "GRN-IN-100"]
+	"evidence-refs": ["trace.json#grn_patch133"]
+	"recorded-at": "2026-12-01T20:20:00Z"
+	"reason": "Patch 1.3.3: the page opens on an empty GRID with a HUD total of 0 instead of 65 536 GRAINS toppling in the centre, so nothing plays before the first drop or preset; the 65 536 preset stays in the Presets menu. On the OWNER's iPad the 262 144 preset froze after one step while the odometer still counted: the self-test adds a pile of that size and, during an AVALANCHE, a GPU step is compared with the CPU engine's step. The PO approves it by merging its PULL REQUEST (GRN-IN-17)."
+}
+lifecycle: "GRN-LR-31": {
+	"subject-ref": "merge of patch 1.3.3 (GRN-LR-19, code commit d509464, main c666fca) into release 1.4.0+1.5.0: requirements.cue GRN-REQ-20 0.0.8 (the release's 11 PRESETS with the empty start), GRN-REQ-31 0.0.7; acceptance.cue GRN-AC-20, GRN-AC-25, GRN-AC-31 and the run index."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-30"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-98", "GRN-IN-100", "GRN-IN-102"]
+	"evidence-refs": ["trace.json#grn_release15_merge133"]
+	"recorded-at": "2026-12-01T22:20:00Z"
+	"reason": "The OWNER approved the release for production once all known issues are fixed (GRN-IN-102) and asked to merge the release with the patch. The release now opens on an empty GRID like 1.3.3, keeps the portrait-field offsets of its GPU self-test and adds the 262 144 pile to it, and excludes the LAB faults from the new ?gpufault=state0|state1 path."
+}

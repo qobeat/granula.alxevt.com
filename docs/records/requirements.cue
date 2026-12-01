@@ -231,10 +231,10 @@ requirements: "GRN-REQ-19": {
 }
 requirements: "GRN-REQ-20": {
 	slug: "presets", "parent-id": "GRN-O1", criticality: "MEDIUM"
-	statement:                "Type: Function. Gist: start states. Must: The Presets menu holds 11 PRESETS, each a known pattern or real-life case with a one-line description and the rule it sets; choosing one resets the GRID, sets its TOPPLE RULE and rule setting and sets the HUD total to the GRID sum: on BTW 4 65 536, 262 144 or 1 048 576 GRAINS in the centre, two piles of 32 768, the identity element, a random field of 2 or 3 GRAINS per CELL and 3 in every CELL; on Hex 65 536 in the centre; on Manna spread 2 a random field of 0 or 1; on Directed down-right a random field of 0 or 1; and an empty GRID that keeps the rule (OWNER GRN-IN-51)."
+	statement:                "Type: Function. Gist: start states. Must: The page opens on an empty GRID with a HUD total of 0, so nothing topples before the first drop or PRESET (OWNER GRN-IN-98); the Presets menu holds 11 PRESETS, each a known pattern or real-life case with a one-line description and the rule it sets; choosing one resets the GRID, sets its TOPPLE RULE and rule setting and sets the HUD total to the GRID sum: on BTW 4 65 536, 262 144 or 1 048 576 GRAINS in the centre, two piles of 32 768, the identity element, a random field of 2 or 3 GRAINS per CELL and 3 in every CELL; on Hex 65 536 in the centre; on Manna spread 2 a random field of 0 or 1; on Directed down-right a random field of 0 or 1; and an empty GRID that keeps the rule (OWNER GRN-IN-51)."
 	"goal-rationale":         "PRESETS start the classic experiments in one action."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
-	revision: "0.0.7", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-15"
+	revision: "0.0.8", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-31"
 }
 requirements: "GRN-REQ-26": {
 	slug: "cell-inspector", "parent-id": "GRN-O1", criticality: "LOW"
@@ -462,8 +462,8 @@ capabilities: "labs": {
 }
 
 requirements: "GRN-REQ-31": {
-	slug: "engine-fallback", "parent-id": "GRN-O1", criticality: "HIGH", revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-17"
-	statement:                "Type: Function. Gist: works on every WebGL2 browser. Must: The field drops, topples and follows rule changes on a browser whose GPU loses the simulation's writes (iPad WebKit): at start a self-test steps known GRIDS of the 4 rules through both textures and compares them with a CPU engine of the same rules; a difference, a GL error or a missing program, and at run time a drop that leaves the GRID sum unchanged or unstable CELLS that do not topple in 4 samples, move the field to the CPU engine with its GRID and the lost drops; GRID reads use RGBA_INTEGER; ?cpu forces the CPU engine and ?diag shows renderer, programs, framebuffers, self-test and engine (OWNER GRN-IN-80, GRN-IN-81, GRN-IN-83)."
-	"goal-rationale":         "On the OWNER's iPad a tap and a rule change did nothing and the Colonies flask flickered: one ping-pong texture stayed stale."
+	slug: "engine-fallback", "parent-id": "GRN-O1", criticality: "HIGH", revision: "0.0.7", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-19"
+	statement:                "Type: Function. Gist: works on every WebGL2 browser. Must: The field drops, topples and follows rule changes on a browser whose GPU loses the simulation's writes (iPad WebKit): at start a self-test steps known GRIDS of the 4 rules, one with a pile of 262 144 GRAINS, through both textures and compares them with a CPU engine of the same rules; a difference, a GL error or a missing program, and at run time drops missing from the GRID sum (read when their AVALANCHE ends or when they topple nothing), unstable CELLS that do not topple in 4 samples, or a GPU step of the GRID during an AVALANCHE that differs from the CPU engine's step (checked every 2 s for the first 3 checks after a new GRID or drop, then every 15 s), move the field to the CPU engine with its GRID and the lost drops; GRID reads use RGBA_INTEGER; ?cpu forces the CPU engine and ?diag shows renderer, programs, framebuffers, self-test and engine (OWNER GRN-IN-80, GRN-IN-81, GRN-IN-83, GRN-IN-100)."
+	"goal-rationale":         "On the OWNER's iPad a tap and a rule change did nothing and the Colonies flask flickered: one ping-pong texture stayed stale; later the 262 144 preset froze after one step."
 	"iso-rationale":          "ISO/IEC 25010 compatibility (interoperability) and fault tolerance."
 }

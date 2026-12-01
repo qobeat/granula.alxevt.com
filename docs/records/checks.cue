@@ -1083,3 +1083,47 @@ checks: "GRN-AC-55/run-10": {
 	"observed-result": "plain: GPU, LAB CPU, Colonies lag-2 equality 58 %, Outbreak day 48 I 553 R 1904; labgpu: GPU, LAB GPU, 57 %, day 55 I 559 R 2260; labgpu&gpufault=lab0: CPU, LAB CPU, 57 %, day 46 I 473 R 1503; labgpu&gpufault=lab1: CPU, LAB CPU, 56 %, day 51 I 500 R 1416", status: "PASS", "FailStatusInfo": ""
 	"observed-at": "2026-12-01T20:02:00Z", "recorded-at": "2026-12-01T20:05:00Z", "evidence-refs": ["trace.json#grn_release15_lab_cpu"]
 }
+
+// Run-11 (TH-2): patch 1.3.3 (GRN-LR-19), merged into the release.
+checks: "GRN-AC-02/run-11": {
+	"check-ref": "GRN-AC-02", "criterion-ref": "GRN-AC-02", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "450dcdc397b7a72c858acdc82a72d0f01b169898", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-02 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-02 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-02 expected-result"
+	"observed-result": "tap adds exactly 64 GRAINS, the HUD total follows and settling keeps 64; edge drop settles to 111 with the total equal; a field press closes rule, preset, material, drop, game without dropping", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T20:59:29Z", "recorded-at": "2026-12-01T22:08:00Z", "evidence-refs": ["trace.json#grn_patch133"]
+}
+checks: "GRN-AC-04/run-11": {
+	"check-ref": "GRN-AC-04", "criterion-ref": "GRN-AC-04", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "d5094647b8feb39ba83bcd3d7e1f0f13b5e21815", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-04 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-04 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-04 expected-result"
+	"observed-result": "AVALANCHE pop \"Avalanche: 342 topplings / +5 XP · combo ×2\", dud pop \"+1 grain · no avalanche\", XP 0→41; 6 rapid taps gave 6 XP in 7.3 s", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T22:04:21Z", "recorded-at": "2026-12-01T22:08:00Z", "evidence-refs": ["trace.json#grn_patch133"]
+}
+checks: "GRN-AC-10/run-11": {
+	"check-ref": "GRN-AC-10", "criterion-ref": "GRN-AC-10", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "450dcdc397b7a72c858acdc82a72d0f01b169898", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-10 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-10 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-10 expected-result"
+	"observed-result": "no Play button or paused badge; after Space the 64-GRAIN stack still topples", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T20:59:29Z", "recorded-at": "2026-12-01T22:08:00Z", "evidence-refs": ["trace.json#grn_patch133"]
+}
+checks: "GRN-AC-20/run-11": {
+	"check-ref": "GRN-AC-20", "criterion-ref": "GRN-AC-20", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "450dcdc397b7a72c858acdc82a72d0f01b169898", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-20 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-20 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-20 expected-result"
+	"observed-result": "fresh page 0 GRAINS, 0 unstable, center65k 65536, center262k 262144, center1m 1048576, identity 43168, random3 655300, clear 0", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T20:59:29Z", "recorded-at": "2026-12-01T22:08:00Z", "evidence-refs": ["trace.json#grn_patch133"]
+}
+checks: "GRN-AC-22/run-11": {
+	"check-ref": "GRN-AC-22", "criterion-ref": "GRN-AC-22", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "d5094647b8feb39ba83bcd3d7e1f0f13b5e21815", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-22 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-22 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-22 expected-result"
+	"observed-result": "Blitz: 1 GRAIN per tap, score 1103 after 13 taps, end at 0 s records best 1103, stop works, amount 16 after the end and after Stop", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T22:04:21Z", "recorded-at": "2026-12-01T22:08:00Z", "evidence-refs": ["trace.json#grn_patch133"]
+}
+checks: "GRN-AC-25/run-11": {
+	"check-ref": "GRN-AC-25", "criterion-ref": "GRN-AC-25", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "450dcdc397b7a72c858acdc82a72d0f01b169898", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-25 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-25 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-25 expected-result"
+	"observed-result": "XP 54, 1 drops and palettes restored after reload; storage throwing raises no error", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T20:59:29Z", "recorded-at": "2026-12-01T22:08:00Z", "evidence-refs": ["trace.json#grn_patch133"]
+}
+checks: "GRN-AC-31/run-11": {
+	"check-ref": "GRN-AC-31", "criterion-ref": "GRN-AC-31", "target-ref": "qobeat/granula.alxevt.com public/", "target-revision": "d5094647b8feb39ba83bcd3d7e1f0f13b5e21815", method: "TEST"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-31 action", "input-refs": ["docs/records/acceptance.cue GRN-AC-31 inputs"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-31 expected-result"
+	"observed-result": "a 64-GRAIN tap adds 64 to the GRID and the total: plain GPU, gpufault=init0 CPU, gpufault=init1 CPU, gpufault=run0 CPU, gpufault=run1 CPU, cpu CPU; 262 144 preset keeps all GRAINS and grows: plain rule 0 GPU (unstable 1908 -> 2201), plain rule 2 GPU (unstable 26 -> 44), gpufault=state0 rule 0 CPU (unstable 9 -> 1249), gpufault=state1 rule 0 CPU (unstable 2201 -> 3233)", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T22:04:21Z", "recorded-at": "2026-12-01T22:08:00Z", "evidence-refs": ["trace.json#grn_patch133"]
+}

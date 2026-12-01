@@ -6,7 +6,7 @@ Writer: the PM. A derived view: change project-tasks.txt first, then regenerate 
 SECTION 01: FILE METADATA
 Tag: GRN-CURRENT-TASKS
   file-id: GRN-CURRENT-TASKS
-  file-version: 0.0.12
+  file-version: 0.0.13
   project-id: GRN
   file-purpose: Show the GRN TASKS not yet done or failed, with their holder, blocker and wait time.
   file-type: CURRENT_TASKS
@@ -16,13 +16,13 @@ SECTION 02: VIEW
 Tag: GRN-CURRENT-VIEW
   view-kind: CURRENT-TASKS
   scope: every project-tasks.txt TASK whose state is null or "in progress"
-  build-ref: product version 1.3.1 on main 692690c (PR #13)
-  generated-at: 2026-12-01T18:55:00Z
+  build-ref: product version 1.3.2 on main 89d3bbd (PR #15)
+  generated-at: 2026-12-01T20:20:00Z
 
 SECTION 03: SOURCE REVISIONS
 Tag: GRN-CURRENT-SRC-01
   path: docs/plans/project-tasks.txt
-  revision: file-version 0.0.14
+  revision: file-version 0.0.15
 
 SECTION 04: ROWS
 Common: FailStatusInfo "".
@@ -76,7 +76,9 @@ Tag: GRN-T-62
   state: in progress
 Tag: GRN-T-63
   state: done
-Tag: GRN-T-64
+Tag: GRN-T-65
+  state: in progress
+Tag: GRN-T-66
   state: in progress
 
 SECTION 05: ASSIGNMENTS
@@ -156,7 +158,7 @@ Tag: GRN-T-41
   pr: "-"
   type: IMPLEMENTATION
   who-work: "PM: GRN-T-41/work-1"
-  thread: Opus-High - TH-2 - patch-1-3-2, gm-governance
+  thread: Opus-High - TH-2 - patch-1-3-3, gm-governance
   wait-time: UNKNOWN
 Tag: GRN-T-42
   pr: "-"
@@ -174,7 +176,7 @@ Tag: GRN-T-52
   pr: "-"
   type: DESIGN
   who-work: "PM: GRN-T-52/work-1"
-  thread: Opus-High - TH-2 - patch-1-3-2, gm-governance
+  thread: Opus-High - TH-2 - patch-1-3-3, gm-governance
   wait-time: UNKNOWN
 Tag: GRN-T-55
   pr: "-"
@@ -212,11 +214,17 @@ Tag: GRN-T-63
   who-work: "PM: not dispatched"
   thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
-Tag: GRN-T-64
+Tag: GRN-T-65
   pr: "-"
   type: IMPLEMENTATION
-  who-work: "DEV-LEAD: GRN-T-64/work-1"
-  thread: Opus-High - TH-2 - patch-1-3-2, gm-governance
+  who-work: "DEV-LEAD: GRN-T-65/work-1"
+  thread: Opus-High - TH-2 - patch-1-3-3, gm-governance
+  wait-time: UNKNOWN
+Tag: GRN-T-66
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "PM: not dispatched"
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-53
   pr: "-"
@@ -228,5 +236,5 @@ Tag: GRN-T-47
   pr: "-"
   type: DESIGN
   who-work: "PM: not dispatched"
-  thread: Opus-High - TH-2 - patch-1-3-2, gm-governance
+  thread: Opus-High - TH-2 - patch-1-3-3, gm-governance
   wait-time: UNKNOWN
