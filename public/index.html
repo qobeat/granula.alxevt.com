@@ -63,7 +63,7 @@
       cursor: grabbing;
     }
 
-    /* Top-left minimal telemetry pill */
+    /* Top bar: one centred control */
     .hud-top {
       position: fixed;
       top: calc(14px + var(--safe-top));
@@ -72,23 +72,33 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       pointer-events: none;
       z-index: 20;
       gap: 8px;
     }
 
-    .hud-left-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+    .hud-bar {
+      max-width: calc(100vw - 28px);
+      gap: 9px;
+      padding: 6px 8px 6px 14px;
     }
 
     .hud-drops-pill {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-      padding: 7px 12px;
+      padding: 0 4px 0 8px;
+      font-size: 12px;
+      white-space: nowrap;
       cursor: pointer;
+    }
+
+    .quick-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--glass-border);
+      flex-shrink: 0;
     }
 
     .hud-drops-breakdown {
@@ -145,11 +155,6 @@
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
-    .hud-dot.idle {
-      opacity: 0.45;
-      box-shadow: none;
-    }
-
     .hud-stat {
       font-variant-numeric: tabular-nums;
       font-weight: 500;
@@ -197,24 +202,18 @@
       pointer-events: none;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+      gap: 7px;
+      min-width: 120px;
       font-size: 12px;
       color: var(--text-secondary);
-      opacity: 0;
-      transform: translateY(-4px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+      opacity: 0.45;
+      transition: opacity 0.2s ease;
     }
 
     .cell-inspector.visible {
       opacity: 1;
-      transform: translateY(0);
+      color: var(--text-primary);
     }
 
     .swatch-mini {
@@ -349,18 +348,6 @@
     .dock-btn.seed-btn:hover,
     .dock-btn.seed-btn.open {
       background: rgba(223, 142, 88, 0.26);
-    }
-
-    .dock-btn.primary {
-      background: linear-gradient(135deg, #e59a66, #cf7943);
-      color: #16110d;
-      font-weight: 600;
-      padding: 0 15px;
-      box-shadow: 0 4px 18px var(--accent-glow);
-    }
-
-    .dock-btn.primary:hover {
-      background: linear-gradient(135deg, #eea774, #da844d);
     }
 
     .dock-btn svg {
@@ -630,7 +617,7 @@
     }
 
 
-    /* Quick-toggle bar above dock: grain presets (1..128) + color schema switch */
+    /* Bar above the dock: drop counter and colour scheme switch; the grain amounts 1..128 live in the drops menu (OWNER GRN-IN-24, GRN-IN-27) */
     .quick-bar {
       pointer-events: auto;
       display: inline-flex;
@@ -650,50 +637,6 @@
 
     .quick-bar::-webkit-scrollbar {
       display: none;
-    }
-
-    .quick-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .quick-chip {
-      height: 28px;
-      min-width: 30px;
-      padding: 0 8px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 11.5px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      cursor: pointer;
-      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
-    }
-
-    .quick-chip:hover {
-      background: rgba(255, 255, 255, 0.09);
-      color: var(--text-primary);
-    }
-
-    .quick-chip:active {
-      transform: scale(0.94);
-    }
-
-    .quick-chip.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--text-primary);
-      box-shadow: 0 0 12px var(--accent-glow);
-    }
-
-    .quick-divider {
-      width: 1px;
-      height: 16px;
-      background: var(--glass-border);
-      flex-shrink: 0;
     }
 
     .schema-switch {
@@ -757,29 +700,28 @@
     }
 
     /* Gamification HUD & Panel */
-    .hud-right-group {
-      display: flex;
+    .hud-game-pill {
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      pointer-events: none;
-    }
-
-    .hud-game-pill {
-      gap: 8px;
-      padding: 7px 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.06);
+      color: inherit;
+      font: inherit;
       cursor: pointer;
-      border-color: rgba(255, 255, 255, 0.16);
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.12s ease;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .hud-game-pill:hover {
       border-color: var(--accent);
-      background: rgba(24, 27, 34, 0.86);
+      background: rgba(255, 255, 255, 0.1);
     }
 
     .hud-game-pill.blitz-active {
       border-color: var(--accent);
-      box-shadow: 0 0 22px var(--accent-glow), 0 10px 34px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 0 18px var(--accent-glow);
     }
 
     .game-level-badge {
@@ -871,7 +813,9 @@
       letter-spacing: -0.01em;
       color: var(--text-primary);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 0 14px var(--accent-glow);
-      white-space: nowrap;
+      white-space: pre;
+      text-align: center;
+      line-height: 1.25;
       animation: avalRise 1.4s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
     }
     .aval-pop.big { font-size: 17px; color: var(--accent); }
@@ -891,19 +835,6 @@
       to { transform: scale(1.6); }
     }
 
-    .paused-badge {
-      display: none;
-      pointer-events: auto;
-      cursor: pointer;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent);
-      color: var(--text-primary);
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .paused-badge.visible { display: inline-flex; }
 
     .game-panel {
       position: fixed;
@@ -1052,6 +983,20 @@
       line-height: 1.35;
     }
 
+    .mission-progress {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mission-howto {
+      margin: 0 0 8px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
     .mission-bar {
       height: 5px;
       border-radius: 999px;
@@ -1183,11 +1128,14 @@
     /* Subtle gesture hint on first load */
     .hint-toast {
       position: fixed;
-      bottom: calc(114px + var(--safe-bottom));
+      bottom: calc(124px + var(--safe-bottom));
       left: 50%;
       transform: translateX(-50%);
+      max-width: calc(100vw - 24px);
+      box-sizing: border-box;
+      text-align: center;
       padding: 7px 14px;
-      border-radius: 999px;
+      border-radius: 16px;
       background: rgba(16, 18, 22, 0.8);
       border: 1px solid var(--glass-border);
       backdrop-filter: blur(14px);
@@ -1196,9 +1144,37 @@
       color: var(--text-secondary);
       pointer-events: none;
       z-index: 25;
-      white-space: nowrap;
       transition: opacity 0.5s ease;
     }
+
+    /* Hint balloon over a control: hover (mouse), focus (keyboard) or long-press (touch), OWNER GRN-IN-24, GRN-IN-26 */
+    .tip-balloon {
+      position: fixed;
+      left: 0;
+      top: 0;
+      max-width: min(280px, calc(100vw - 24px));
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: rgba(16, 18, 22, 0.94);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      color: var(--text-primary);
+      font-size: 12px;
+      line-height: 1.4;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+    .tip-balloon.visible { opacity: 1; }
+    .tip-code {
+      display: block;
+      margin-top: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      color: var(--text-secondary);
+    }
+    [data-tip] { -webkit-touch-callout: none; }
 
     .hint-toast.hidden {
       opacity: 0;
@@ -1215,25 +1191,25 @@
         height: 38px;
         gap: 5px;
       }
-      .dock-btn.primary {
-        padding: 0 12px;
-      }
       .dock-btn.seed-btn {
         padding: 0 9px;
       }
       .dock-btn .btn-label-hide-xs {
         display: none;
       }
-      .cell-inspector {
+      .cell-inspector,
+      .hud-sep-inspector {
+        display: none;
+      }
+      .hud-bar {
+        gap: 7px;
+        padding: 5px 6px 5px 12px;
+      }
+      .hud-drops-breakdown {
         display: none;
       }
       .zoom-rail {
         right: 10px;
-      }
-      .quick-chip {
-        min-width: 26px;
-        padding: 0 6px;
-        font-size: 11px;
       }
       .schema-switch-name {
         display: none;
@@ -1248,30 +1224,20 @@
   <canvas id="gl-canvas"></canvas>
 
   <div class="hud-top">
-    <div class="hud-left-group">
-      <div class="hud-pill">
-        <span id="status-dot" class="hud-dot"></span>
-        <span id="grain-count" class="hud-stat">65 536 зёрен</span>
-        <span class="hud-sep"></span>
-        <span id="zoom-readout" class="hud-sub">1.0×</span>
-        <button id="reset-view-btn" class="hud-reset-view" title="Вернуть камеру к центру">Обзор</button>
-      </div>
-
-      <div id="drops-hud-pill" class="hud-pill hud-drops-pill" title="Счётчик сбросов по типам касаний (нажмите для настройки)">
-        <span id="drops-total-stat" class="hud-stat">Сбросов: 0</span>
-        <span class="hud-sep"></span>
-        <span id="drops-breakdown" class="hud-drops-breakdown">Тап 0 · Вед. 0 · Удерж. 0</span>
-        <button id="reset-drops-btn" class="hud-drops-reset" title="Сбросить счётчик касаний" aria-label="Сбросить счётчик касаний">↺</button>
-      </div>
-    </div>
-
-    <div class="hud-right-group">
+    <!-- One top control (OWNER GRN-IN-27): field status, cell inspector and game progress -->
+    <div class="hud-pill hud-bar">
+      <span id="status-dot" class="hud-dot"></span>
+      <span id="grain-count" class="hud-stat">65 536 зёрен</span>
+      <span class="hud-sep"></span>
+      <span id="zoom-readout" class="hud-sub">1.0×</span>
+      <button id="reset-view-btn" class="hud-reset-view" title="Вернуть камеру к центру">Обзор</button>
+      <span class="hud-sep hud-sep-inspector"></span>
       <div id="cell-inspector" class="cell-inspector">
         <span id="inspector-swatch" class="swatch-mini"></span>
-        <span id="inspector-text">0 зёрен · Обсидиан</span>
+        <span id="inspector-text">0 зёрен · Лагуна</span>
       </div>
-
-      <button id="game-hud-pill" class="hud-pill hud-game-pill" type="button" title="Испытания, Блиц 30с и награды">
+      <span class="hud-sep"></span>
+      <button id="game-hud-pill" class="hud-game-pill" type="button" title="Испытания, Блиц 30с и награды">
         <span id="game-level-badge" class="game-level-badge">Ур. 1</span>
         <span id="game-hud-stat" class="hud-stat">0 XP</span>
         <span class="game-xp-track"><span id="game-xp-fill" class="game-xp-fill"></span></span>
@@ -1325,21 +1291,18 @@
     </button>
   </div>
 
-  <div id="hint-toast" class="hint-toast">Касание — сброс зёрен · Щипок или колесо — зум · Shift+колесо — сдвиг</div>
+  <div id="hint-toast" class="hint-toast">Касание — сброс зёрен · Щипок или колесо — зум · Удерживайте кнопку — подсказка</div>
+  <div id="tip-balloon" class="tip-balloon" role="tooltip"></div>
 
   <div class="dock-wrap">
     <div id="popover" class="popover" role="dialog" aria-hidden="true"></div>
 
-    <button id="paused-badge" class="paused-badge" type="button">Пауза · нажмите ▶ или пробел</button>
-
-    <div class="quick-bar" role="group" aria-label="Быстрые пресеты зёрен и переключение цветовой схемы">
-      <div id="quick-grain-toggles" class="quick-group" aria-label="Пресеты зёрен: 1, 4, 16, 32, 64, 128">
-        <button class="quick-chip" data-qdrop="1" type="button">1</button>
-        <button class="quick-chip" data-qdrop="4" type="button">4</button>
-        <button class="quick-chip" data-qdrop="16" type="button">16</button>
-        <button class="quick-chip" data-qdrop="32" type="button">32</button>
-        <button class="quick-chip active" data-qdrop="64" type="button">64</button>
-        <button class="quick-chip" data-qdrop="128" type="button">128</button>
+    <div class="quick-bar" role="group" aria-label="Счётчик бросков и цветовая схема">
+      <div id="drops-hud-pill" class="hud-drops-pill" title="Счётчик сбросов по типам касаний (нажмите для настройки)">
+        <span id="drops-total-stat" class="hud-stat">Сбросов: 0</span>
+        <span class="hud-sep"></span>
+        <span id="drops-breakdown" class="hud-drops-breakdown">Тап 0 · Вед. 0 · Удерж. 0</span>
+        <button id="reset-drops-btn" class="hud-drops-reset" title="Сбросить счётчик касаний" aria-label="Сбросить счётчик касаний">↺</button>
       </div>
       <span class="quick-divider"></span>
       <button id="btn-schema-toggle" class="schema-switch" type="button" title="Переключить цветовую схему (5 палитр, клавиша C)">
@@ -1372,13 +1335,6 @@
           <path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor" opacity="0.35"/>
         </svg>
         <span id="label-material" class="btn-label-hide-xs">Глина и бирюза</span>
-      </button>
-
-      <button id="btn-play" class="dock-btn primary" title="Пауза / Старт">
-        <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor">
-          <rect x="6" y="4" width="4" height="16" rx="1"/>
-          <rect x="14" y="4" width="4" height="16" rx="1"/>
-        </svg>
       </button>
 
       <button id="btn-drop" class="dock-btn seed-btn" data-menu="drop" title="Количество зёрен за касание">
@@ -1417,6 +1373,15 @@
       })();
       function L(ru, en) { return lang === 'en' ? en : ru; }
       function uiLocale() { return lang === 'en' ? 'en-US' : 'ru-RU'; }
+      function ruPlural(n, one, few, many) {
+        const m10 = n % 10, m100 = n % 100;
+        if (m10 === 1 && m100 !== 11) return one;
+        if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+        return many;
+      }
+      function toppleWord(n) {
+        return lang === 'en' ? (n === 1 ? 'toppling' : 'topplings') : ruPlural(n, 'обрушение', 'обрушения', 'обрушений');
+      }
       function grainsWord(n) {
         if (lang === 'en') return n === 1 ? 'grain' : 'grains';
         const m10 = n % 10, m100 = n % 100;
@@ -1467,15 +1432,12 @@
         set('#mode-toggle-btn', null, { title: 'Toggle: pour grains / move camera' });
         set('#recenter-btn', null, { title: 'Centre the tablet (0)', 'aria-label': 'Centre the tablet' });
         set('#sound-toggle-btn', null, { title: 'Grain and avalanche sound (on/off)', 'aria-label': 'Toggle sound' });
-        set('#hint-toast', 'Tap — drop grains · Pinch or wheel — zoom · Shift+wheel — pan');
-        set('#paused-badge', 'Paused · press ▶ or Space');
-        set('.quick-bar', null, { 'aria-label': 'Quick grain amounts and colour scheme switch' });
-        set('#quick-grain-toggles', null, { 'aria-label': 'Grain amounts: 1, 4, 16, 32, 64, 128' });
+        set('#hint-toast', 'Tap — drop grains · Pinch or wheel — zoom · Hover or long-press a button — hint');
+        set('.quick-bar', null, { 'aria-label': 'Drop counter and colour scheme' });
         set('#btn-schema-toggle', null, { title: 'Next colour scheme (5 palettes, key C)' });
         set('.dock', null, { 'aria-label': 'Simulation controls' });
         set('#btn-rule', null, { title: 'Automaton rule' });
         set('#btn-material', null, { title: 'Textured palette' });
-        set('#btn-play', null, { title: 'Pause / Play' });
         set('#btn-drop', null, { title: 'Grains per touch' });
         set('#btn-preset', null, { title: 'Presets and reset' });
         set('#btn-preset .btn-label-hide-xs', 'Presets');
@@ -1499,6 +1461,7 @@
         { id: 3, short: L('Лавина', 'Directed'), name: L('Направленная лавина', 'Directed avalanche'), desc: L('Порог 2 · каскад вниз и вправо', 'Threshold 2 · cascades down and right') }
       ];
 
+      // Tier 0 (empty CELLS) is a deep tone of the palette, not black (OWNER GRN-IN-25).
       // Each palette: tiers 0..3 rise monotonically in lightness so the fractal reads at any zoom
       // and tier 3 (one grain from toppling) is always the most salient colour. Finals vary by palette.
       // hot: toppling glow (low, mid, peak); topple colours stay distinct from every tier colour.
@@ -1507,10 +1470,10 @@
           id: 0,
           short: L('Глина и бирюза', 'Clay & Teal'),
           name: L('Глина, бирюза и песчаник', 'Clay, teal and sandstone'),
-          desc: L('Обсидиан · глубокая бирюза · обожжённая глина · тёплый песчаник', 'Obsidian · deep teal · fired clay · warm sandstone'),
-          dots: ['#141316', '#1d5c58', '#cf6d4a', '#f0cf94'],
+          desc: L('Лагуна · глубокая бирюза · обожжённая глина · тёплый песчаник', 'Lagoon · deep teal · fired clay · warm sandstone'),
+          dots: ['#12302e', '#1d5c58', '#cf6d4a', '#f0cf94'],
           hot: ['#6fe8ff', '#c4f8ff', '#ffffff'],
-          names: L(['Обсидиан', 'Бирюза', 'Глина', 'Песчаник', 'Расплав'], ['Obsidian', 'Teal', 'Clay', 'Sandstone', 'Molten']),
+          names: L(['Лагуна', 'Бирюза', 'Глина', 'Песчаник', 'Расплав'], ['Lagoon', 'Teal', 'Clay', 'Sandstone', 'Molten']),
           accent: '#e0875f',
           accentSoft: 'rgba(224, 135, 95, 0.20)',
           accentGlow: 'rgba(224, 135, 95, 0.36)'
@@ -1519,10 +1482,10 @@
           id: 1,
           short: L('Минералы', 'Minerals'),
           name: L('Лазурит, нефрит и розовый кварц', 'Lapis, jade and rose quartz'),
-          desc: L('Графит · лазурит · нефрит · розовый кварц', 'Graphite · lapis lazuli · jade · rose quartz'),
-          dots: ['#121520', '#2a4c9c', '#3a9c78', '#f2b8c6'],
+          desc: L('Индиго · лазурит · нефрит · розовый кварц', 'Indigo · lapis lazuli · jade · rose quartz'),
+          dots: ['#161d3d', '#2a4c9c', '#3a9c78', '#f2b8c6'],
           hot: ['#ffd24a', '#fff0a0', '#fffbe8'],
-          names: L(['Графит', 'Лазурит', 'Нефрит', 'Розовый кварц', 'Искра'], ['Graphite', 'Lapis', 'Jade', 'Rose quartz', 'Spark']),
+          names: L(['Индиго', 'Лазурит', 'Нефрит', 'Розовый кварц', 'Искра'], ['Indigo', 'Lapis', 'Jade', 'Rose quartz', 'Spark']),
           accent: '#ec9bb0',
           accentSoft: 'rgba(236, 155, 176, 0.20)',
           accentGlow: 'rgba(236, 155, 176, 0.36)'
@@ -1530,11 +1493,11 @@
         {
           id: 2,
           short: L('Монохром', 'Monochrome'),
-          name: L('Базальт, олово и фарфор', 'Basalt, pewter and porcelain'),
-          desc: L('Базальт · матовое олово · серебро · тёплый фарфор', 'Basalt · matte pewter · silver · warm porcelain'),
-          dots: ['#101113', '#4b5058', '#9097a1', '#f2efe9'],
+          name: L('Графит, олово и фарфор', 'Graphite, pewter and porcelain'),
+          desc: L('Графит · матовое олово · серебро · тёплый фарфор', 'Graphite · matte pewter · silver · warm porcelain'),
+          dots: ['#22262d', '#4b5058', '#9097a1', '#f2efe9'],
           hot: ['#4d8dff', '#86b3ff', '#b8d3ff'],
-          names: L(['Базальт', 'Олово', 'Серебро', 'Фарфор', 'Платина'], ['Basalt', 'Pewter', 'Silver', 'Porcelain', 'Platinum']),
+          names: L(['Графит', 'Олово', 'Серебро', 'Фарфор', 'Платина'], ['Graphite', 'Pewter', 'Silver', 'Porcelain', 'Platinum']),
           accent: '#a9b7c8',
           accentSoft: 'rgba(169, 183, 200, 0.20)',
           accentGlow: 'rgba(169, 183, 200, 0.34)'
@@ -1544,7 +1507,7 @@
           short: L('Неон', 'Neon'),
           name: L('Ультрафиолет, плазма и неон', 'Ultraviolet, plasma and neon'),
           desc: L('Бездна · ультрафиолет · плазма · неоновый циан', 'Void · ultraviolet · plasma · neon cyan'),
-          dots: ['#0a0b1a', '#4a25b8', '#e23d82', '#5ee6f5'],
+          dots: ['#1a1040', '#4a25b8', '#e23d82', '#5ee6f5'],
           hot: ['#ffd84a', '#fff1a0', '#ffffff'],
           names: L(['Бездна', 'Ультрафиолет', 'Плазма', 'Неон', 'Разряд'], ['Void', 'Ultraviolet', 'Plasma', 'Neon', 'Discharge']),
           accent: '#4fe6f5',
@@ -1556,7 +1519,7 @@
           short: L('Кинцуги', 'Kintsugi'),
           name: L('Кинцуги: лак, киноварь и золото', 'Kintsugi: lacquer, cinnabar and gold'),
           desc: L('Уруси-лак · бычья кровь · киноварь · сусальное золото', 'Urushi lacquer · oxblood · cinnabar · gold leaf'),
-          dots: ['#120c0b', '#7a1d16', '#d64a2b', '#f2c04c'],
+          dots: ['#2e1512', '#7a1d16', '#d64a2b', '#f2c04c'],
           hot: ['#8fe3ff', '#d4f6ff', '#ffffff'],
           names: L(['Уруси-лак', 'Бычья кровь', 'Киноварь', 'Золото', 'Лава'], ['Urushi', 'Oxblood', 'Cinnabar', 'Gold', 'Lava']),
           accent: '#ebb948',
@@ -1601,7 +1564,6 @@
       const state = {
         ruleId: 0,
         paletteId: 0,
-        playing: true,
         panMode: false,
         stepsPerFrame: 48,
         totalGrains: 65536,
@@ -1651,12 +1613,6 @@
         return `${head} — ${L('крупный фрактал одним тапом', 'a large fractal in one tap')}`;
       }
 
-      function syncQuickGrainToggles() {
-        document.querySelectorAll('#quick-grain-toggles .quick-chip').forEach((btn) => {
-          btn.classList.toggle('active', parseInt(btn.dataset.qdrop, 10) === state.dropAmount);
-        });
-      }
-
       // The amount the visitor chose: during a Blitz it waits in blitzPrevDrop while every tap drops 1 grain
       function chosenDropAmount() {
         return gameRuntime.blitzActive && gameRuntime.blitzPrevDrop ? gameRuntime.blitzPrevDrop : state.dropAmount;
@@ -1668,12 +1624,10 @@
         if (!force && gameRuntime.blitzActive) {
           gameRuntime.blitzPrevDrop = clamped;
           showGameToast(L('В Блице каждый тап — 1 зерно; ', 'In Blitz every tap is 1 grain; ') + formatDropShort(clamped) + L(' включится после Блица', ' applies after the Blitz'));
-          syncQuickGrainToggles();
           return;
         }
         state.dropAmount = clamped;
         document.getElementById('label-drop').textContent = formatDropShort(clamped);
-        syncQuickGrainToggles();
       }
 
       function applyPalette(id) {
@@ -2334,12 +2288,6 @@
       function dropGrainsAt(cx, cy, amount, triggerRipple, touchKind) {
         if (amount <= 0) return;
         if (cx < 0 || cy < 0 || cx >= GRID_SIZE || cy >= GRID_SIZE) return;
-        // A tap while paused resumes the simulation: grains that cannot topple look like a broken control.
-        // Hold and drag pours do not resume, so Space during a pour keeps the pause.
-        if (!state.playing && touchKind === 'tap') {
-          state.playing = true;
-          updatePlayButton();
-        }
         const single = new Uint32Array(1);
         gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[curIdx]);
         gl.readPixels(cx, cy, 1, 1, gl.RED_INTEGER, gl.UNSIGNED_INT, single);
@@ -2443,8 +2391,6 @@
         }
         clearOdometer();
         if (typeof onPresetApplied === 'function') onPresetApplied();
-        state.playing = true;
-        updatePlayButton();
         updateHUD();
       }
 
@@ -2747,7 +2693,6 @@
       const btnMaterial = document.getElementById('btn-material');
       const btnDrop = document.getElementById('btn-drop');
       const btnPreset = document.getElementById('btn-preset');
-      const btnPlay = document.getElementById('btn-play');
       const modeToggleBtn = document.getElementById('mode-toggle-btn');
 
       function closeMenu() {
@@ -2793,7 +2738,7 @@
         const totalDrops = state.dropStats.tap + state.dropStats.drag + state.dropStats.hold;
 
         return `
-          <div class="pop-title">${L('Тап (одиночное касание)', 'Tap (single touch)')}</div>
+          <div class="pop-title">${L('Зёрен за тап', 'Grains per tap')}</div>
           <div class="seed-grid">${chips}</div>
           <div class="seed-custom-box">
             <div class="seed-custom-row">
@@ -2976,36 +2921,7 @@
       btnDrop.addEventListener('click', () => openMenu('drop'));
       btnPreset.addEventListener('click', () => openMenu('preset'));
 
-      function updatePlayButton() {
-        const icon = document.getElementById('icon-play');
-        const dot = document.getElementById('status-dot');
-        if (state.playing) {
-          icon.innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
-          dot.classList.remove('idle');
-        } else {
-          icon.innerHTML = '<polygon points="7 4 20 12 7 20 7 4"/>';
-          dot.classList.add('idle');
-        }
-        btnPlay.classList.toggle('paused', !state.playing);
-        document.getElementById('paused-badge').classList.toggle('visible', !state.playing);
-      }
-
-      function togglePlaying() {
-        state.playing = !state.playing;
-        updatePlayButton();
-      }
-      btnPlay.addEventListener('click', togglePlaying);
-      document.getElementById('paused-badge').addEventListener('click', togglePlaying);
       document.getElementById('recenter-btn').addEventListener('click', resetCamera);
-
-      // A clicked button must not keep focus: Space would then both "click" it and toggle pause
-      document.addEventListener('click', (e) => {
-        const b = e.target.closest && e.target.closest('button');
-        if (b) b.blur();
-      });
-      window.addEventListener('keyup', (e) => {
-        if (e.key === ' ' && e.target && e.target.tagName === 'BUTTON') e.preventDefault();
-      });
 
       modeToggleBtn.addEventListener('click', () => {
         state.panMode = !state.panMode;
@@ -3140,7 +3056,7 @@
         {
           id: 'm_spark',
           name: L('Первая искра', 'First spark'),
-          desc: L('Сделайте 3 сброса зёрен в любую точку поля', 'Drop grains 3 times anywhere on the field'),
+          desc: L('Бросьте зёрна на поле 3 раза: тапом, ведением или удержанием, в любую точку', 'Drop grains on the field 3 times: tap, drag or hold, anywhere'),
           xp: 50,
           target: 3,
           progress: (g) => g.totalDrops
@@ -3148,7 +3064,7 @@
         {
           id: 'm_precision',
           name: L('Точность хирурга', 'Surgical precision'),
-          desc: L('Приблизьте поле (≥ 3×) и сбросьте пресет 1 или 4', 'Zoom in (≥ 3×) and drop 1 or 4 grains'),
+          desc: L('Приблизьте поле до 3× или больше (кнопка + или колесо), выберите 1–4 зерна в меню капли и коснитесь клетки', 'Zoom in to 3× or more (+ button or wheel), choose 1 to 4 grains in the drop menu and tap a cell'),
           xp: 80,
           target: 1,
           progress: (g) => g.precisionDrops
@@ -3156,7 +3072,7 @@
         {
           id: 'm_128',
           name: L('Резонанс 128', 'Resonance 128'),
-          desc: L('Используйте пресет 128 зёрен 5 раз', 'Drop 128 grains 5 times'),
+          desc: L('Выберите 128 в меню капли и коснитесь поля 5 раз', 'Choose 128 in the drop menu and tap the field 5 times'),
           xp: 110,
           target: 5,
           progress: (g) => g.drops128
@@ -3164,7 +3080,7 @@
         {
           id: 'm_hex',
           name: L('Гекса-архитектор', 'Hex architect'),
-          desc: L('Переключитесь на BTW Гекс и сбросьте 500+ зёрен', 'Switch to BTW Hex and drop 500+ grains'),
+          desc: L('Выберите правило BTW Гекс в меню правил и бросьте всего 500 зёрен (например, 4 тапа по 128)', 'Choose the BTW Hex rule in the rule menu and drop 500 grains in total (for example 4 taps of 128)'),
           xp: 120,
           target: 500,
           progress: (g) => g.hexGrains
@@ -3172,7 +3088,7 @@
         {
           id: 'm_palettes',
           name: L('Палитра алхимика', 'Alchemist palette'),
-          desc: L('Испробуйте все 5 цветовых схем (включая Неон и Кинцуги)', 'Try all 5 colour schemes (including Neon and Kintsugi)'),
+          desc: L('Включите каждую из 5 цветовых схем: переключатель над панелью, меню палитры или клавиша C', 'Turn on each of the 5 colour schemes: the switch above the dock, the palette menu or the C key'),
           xp: 140,
           target: 5,
           progress: (g) => g.visitedPalettes.length
@@ -3180,7 +3096,7 @@
         {
           id: 'm_mega',
           name: L('Гранд-лавина', 'Grand avalanche'),
-          desc: L('Вызовите одним касанием лавину из 10 000+ обрушений', 'Trigger an avalanche of 10,000+ topplings with one touch'),
+          desc: L('Одним тапом вызовите лавину из 10 000 обрушений: выберите 10K или 65K в меню капли', 'Cause an avalanche of 10,000 topplings with one tap: choose 10K or 65K in the drop menu'),
           xp: 200,
           target: 10000,
           progress: (g) => g.bestAvalanche
@@ -3348,7 +3264,7 @@
         }
         if (gameRuntime.blitzActive && touchKind === 'tap') gameRuntime.blitzDrops += 1;
 
-        const drop = { ts: now, cx, cy, kind: touchKind };
+        const drop = { ts: now, cx, cy, kind: touchKind, amount };
         if (gameRuntime.aval) {
           gameRuntime.aval.drops += 1;
         } else {
@@ -3407,12 +3323,14 @@
         if (size > game.bestAvalanche && a.drops <= 1) game.bestAvalanche = size;
         if (a.peak > game.peakAvalanche) game.peakAvalanche = a.peak;
 
-        let label = size.toLocaleString(uiLocale());
+        // Two lines: what the drop caused, then what it earned (OWNER GRN-IN-24: the old bare numbers were unclear)
+        const sizeText = `${L('Лавина', 'Avalanche')}: ${size.toLocaleString(uiLocale())} ${toppleWord(size)}`;
+        const earned = [];
         if (gameRuntime.blitzActive) {
           const pts = size * combo;
           gameRuntime.blitzScore += pts;
           if (size > gameRuntime.blitzBest) gameRuntime.blitzBest = size;
-          label = '+' + pts.toLocaleString(uiLocale()) + (combo > 1 ? ' ×' + combo : '');
+          earned.push(`+${pts.toLocaleString(uiLocale())} ${L('очков', 'points')}`);
         } else {
           // Log-scaled XP for bigger avalanches; spacing taps out keeps the full reward
           const fresh = Math.max(0.25, Math.min(1, (a.startTs - gameRuntime.lastRewardTs) / 1500));
@@ -3420,10 +3338,11 @@
           gameRuntime.lastRewardTs = a.startTs;
           if (xp > 0) {
             awardXP(xp);
-            label += ' · +' + xp + ' XP';
+            earned.push(`+${xp} XP`);
           }
-          if (combo > 1) label += ' ×' + combo;
         }
+        if (combo > 1) earned.push(`${L('комбо', 'combo')} ×${combo}`);
+        const label = earned.length ? sizeText + '\n' + earned.join(' · ') : sizeText;
         const cls = size >= 5000 ? 'huge' : (size >= 400 ? 'big' : (size < GOOD_AVALANCHE ? 'dud' : ''));
         showAvalanchePop(a.cx, a.cy, label, cls);
 
@@ -3454,6 +3373,7 @@
               size: 0,
               peak: 0,
               drops: pd ? 1 : 0,
+              grains: pd ? pd.amount : 0,
               startTs: pd ? pd.ts : now
             };
           }
@@ -3470,7 +3390,9 @@
         } else if (pd && pd.kind === 'tap') {
           // The drop toppled nothing: a dud breaks the combo
           setCombo(1);
-          if (gameRuntime.blitzActive) showAvalanchePop(pd.cx, pd.cy, '0', 'dud');
+          showAvalanchePop(pd.cx, pd.cy, gameRuntime.blitzActive
+            ? L('0 очков · нет лавины', '0 points · no avalanche')
+            : `+${pd.amount.toLocaleString(uiLocale())} ${grainsWord(pd.amount)} · ${L('нет лавины', 'no avalanche')}`, 'dud');
           updateGameHUD();
         }
       }
@@ -3567,7 +3489,11 @@
         });
 
         if (gameRuntime.activeTab === 'missions') {
-          body.innerHTML = MISSIONS.map((m) => {
+          const howTo = `<div class="mission-howto">${L(
+            'Каждая миссия даёт XP один раз. XP также дают лавины: чем больше обрушений вызвал тап, тем больше XP. Лавины от 32 обрушений подряд (с паузой до 6 с) растят комбо до ×5.',
+            'Each mission gives XP once. Avalanches give XP too: the more topplings a tap causes, the more XP. Avalanches of 32+ topplings in a row (less than 6 s apart) raise the combo up to ×5.'
+          )}</div>`;
+          body.innerHTML = howTo + MISSIONS.map((m) => {
             const cur = Math.min(m.target, m.progress(game));
             const pct = Math.round((cur / m.target) * 100);
             const done = game.completedMissions.includes(m.id);
@@ -3577,7 +3503,8 @@
                   <span class="mission-name">${done ? '✓ ' : ''}${m.name}</span>
                   <span class="mission-xp">+${m.xp} XP</span>
                 </div>
-                <div class="mission-desc">${m.desc} (${cur}/${m.target})</div>
+                <div class="mission-desc">${m.desc}</div>
+                <div class="mission-progress">${L('Прогресс', 'Progress')}: ${cur.toLocaleString(uiLocale())} / ${m.target.toLocaleString(uiLocale())}</div>
                 <div class="mission-bar"><span style="width:${pct}%"></span></div>
               </div>
             `;
@@ -3658,13 +3585,7 @@
         }
       }
 
-      // Bind Quick-Toggle Bar, Color Schema Switch, Sound & Game Panel
-      document.getElementById('quick-grain-toggles').addEventListener('click', (e) => {
-        const chip = e.target.closest('.quick-chip');
-        if (!chip) return;
-        setDropAmount(parseInt(chip.dataset.qdrop, 10));
-      });
-
+      // Bind Color Schema Switch, Sound & Game Panel
       document.getElementById('btn-schema-toggle').addEventListener('click', () => {
         applyPalette(state.paletteId + 1);
       });
@@ -3730,9 +3651,6 @@
           const curIdxPreset = QUICK_DROP_PRESETS.indexOf(chosenDropAmount());
           const nextPreset = QUICK_DROP_PRESETS[(curIdxPreset + 1) % QUICK_DROP_PRESETS.length];
           setDropAmount(nextPreset);
-        } else if (e.key === ' ') {
-          e.preventDefault();
-          togglePlaying();
         } else if (e.key === '0' || e.key === 'Home') {
           resetCamera();
         }
@@ -3757,11 +3675,10 @@
           }
         }
 
-        if (state.playing) {
-          runSimSteps(state.stepsPerFrame);
-          if (state.frameCount % 3 === 0) {
-            sampleAvalancheActivity();
-          }
+        // The simulation always runs: no pause control (OWNER GRN-IN-28, GRN-IN-29)
+        runSimSteps(state.stepsPerFrame);
+        if (state.frameCount % 3 === 0) {
+          sampleAvalancheActivity();
         }
 
         if (gameRuntime.combo > 1 && performance.now() - gameRuntime.lastGoodTs > 6000) {
@@ -3814,6 +3731,105 @@
       runSimSteps(180);
       requestAnimationFrame(render);
 
+      // ------------------------------------------------------------
+      // Hint balloons: one text per control replaces the native title and names its acceptance criteria (OWNER GRN-IN-24, GRN-IN-26)
+      // ------------------------------------------------------------
+      const TIPS = {
+        '#grain-count': [L('Сколько зёрен сейчас на поле и текущий масштаб.', 'Grains now on the field and the current zoom.'), 'GRN-AC-16'],
+        '#reset-view-btn': [L('Обзор: показать всё поле по центру.', 'Overview: show the whole field, centred.'), 'GRN-AC-18'],
+        '#drops-hud-pill': [L('Сколько раз вы бросали зёрна: тапом, ведением и удержанием. Нажмите, чтобы открыть настройки капли.', 'How many times you dropped grains: by tap, drag and hold. Click to open the drop settings.'), 'GRN-AC-15'],
+        '#reset-drops-btn': [L('Обнулить счётчик бросков.', 'Reset the drop counter to zero.'), 'GRN-AC-15'],
+        '#game-hud-pill': [L('Уровень и XP. Открывает миссии, Блиц 30 с и награды. ×N — текущее комбо.', 'Level and XP. Opens missions, the 30 s Blitz and badges. ×N is the current combo.'), 'GRN-AC-21'],
+        '#zoom-in-btn': [L('Приблизить (клавиша +, колесо или щипок).', 'Zoom in (+ key, wheel or pinch).'), 'GRN-AC-16'],
+        '#zoom-out-btn': [L('Отдалить (клавиша −, колесо или щипок).', 'Zoom out (− key, wheel or pinch).'), 'GRN-AC-16'],
+        '#mode-toggle-btn': [L('Режим касания: сыпать зёрна или двигать камеру.', 'Touch mode: pour grains or move the camera.'), 'GRN-AC-17'],
+        '#recenter-btn': [L('Вернуть всё поле в центр (клавиши 0 или Home).', 'Bring the whole field back to the centre (0 or Home key).'), 'GRN-AC-18'],
+        '#lang-toggle-btn': [L('Переключить язык интерфейса.', 'Switch the interface language.'), 'GRN-AC-06'],
+        '#sound-toggle-btn': [L('Звук зёрен и лавин: вкл или выкл.', 'Sound of grains and avalanches: on or off.'), 'GRN-AC-24'],
+        '#btn-schema-toggle': [L('Следующая цветовая схема (клавиша C).', 'Next colour scheme (C key).'), 'GRN-AC-19'],
+        '#btn-rule': [L('Правило обрушения клетки: BTW 4 отдаёт по зерну 4 соседям, Гекс — 6, Манна — 2 случайным, Направленная — вниз и вправо.', 'How a full cell topples: BTW 4 gives a grain to each of 4 neighbours, Hex to 6, Manna to 2 random ones, Directed down and right.'), 'GRN-AC-09'],
+        '#btn-material': [L('Палитра: 5 цветовых схем. Чем светлее клетка, тем больше в ней зёрен.', 'Palette: 5 colour schemes. The lighter a cell, the more grains it holds.'), 'GRN-AC-19'],
+        '#btn-drop': [L('Сколько зёрен падает за тап: 1–128 одним нажатием, точное число до 1 000 000, а также зёрна для ведения и удержания. Клавиша G перебирает 1–128.', 'Grains per tap: 1 to 128 in one click, an exact number up to 1,000,000, and the grains for drag and hold. The G key cycles 1 to 128.'), 'GRN-AC-11, GRN-AC-12, GRN-AC-13, GRN-AC-14'],
+        '#btn-preset': [L('Пресеты: заполнить поле классическим узором или очистить его.', 'Presets: fill the field with a classic pattern or clear it.'), 'GRN-AC-20']
+      };
+      (function initTips() {
+        const balloon = document.getElementById('tip-balloon');
+        let showTimer = 0, hideTimer = 0, longPressEl = null;
+        let keyboardNav = false;
+        document.addEventListener('keydown', (e) => { if (e.key === 'Tab') keyboardNav = true; });
+        // Each hint ends with the acceptance criteria of docs/records/acceptance.cue that test the control
+        Object.entries(TIPS).forEach(([sel, [text, code]]) => {
+          const el = document.querySelector(sel);
+          if (!el) return;
+          el.dataset.tip = text;
+          el.dataset.tipCode = code;
+          el.removeAttribute('title');
+        });
+        function show(el) {
+          clearTimeout(hideTimer);
+          balloon.innerHTML = '';
+          balloon.append(el.dataset.tip);
+          const codeEl = document.createElement('span');
+          codeEl.className = 'tip-code';
+          codeEl.textContent = L('Проверка: ', 'Test: ') + el.dataset.tipCode;
+          balloon.append(codeEl);
+          balloon.classList.add('visible');
+          const r = el.getBoundingClientRect();
+          const b = balloon.getBoundingClientRect();
+          const below = r.top < window.innerHeight / 2;
+          const top = below ? r.bottom + 8 : r.top - b.height - 8;
+          const left = Math.max(12, Math.min(window.innerWidth - b.width - 12, r.left + r.width / 2 - b.width / 2));
+          balloon.style.left = left + 'px';
+          balloon.style.top = Math.max(8, top) + 'px';
+        }
+        function hide(delay) {
+          clearTimeout(showTimer);
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => balloon.classList.remove('visible'), delay || 0);
+        }
+        document.addEventListener('pointerover', (e) => {
+          const el = e.target.closest && e.target.closest('[data-tip]');
+          if (!el || e.pointerType !== 'mouse') return;
+          clearTimeout(showTimer);
+          showTimer = setTimeout(() => show(el), 350);
+        });
+        document.addEventListener('pointerout', (e) => {
+          const el = e.target.closest && e.target.closest('[data-tip]');
+          if (el && e.pointerType === 'mouse' && !el.contains(e.relatedTarget)) hide();
+        });
+        document.addEventListener('focusin', (e) => {
+          const el = e.target.closest && e.target.closest('[data-tip]');
+          if (el && keyboardNav) show(el);
+        });
+        document.addEventListener('focusout', () => hide());
+        // Touch: a long press shows the hint and swallows the click, a short tap acts as before
+        document.addEventListener('pointerdown', (e) => {
+          longPressEl = null;
+          keyboardNav = false;
+          const el = e.target.closest && e.target.closest('[data-tip]');
+          if (e.pointerType === 'mouse') { hide(); return; }
+          if (!el) return;
+          clearTimeout(showTimer);
+          showTimer = setTimeout(() => { longPressEl = el; show(el); }, 450);
+        });
+        document.addEventListener('pointerup', (e) => {
+          if (e.pointerType === 'mouse') return;
+          clearTimeout(showTimer);
+          if (longPressEl) hide(1800);
+        });
+        document.addEventListener('pointercancel', () => hide());
+        document.addEventListener('click', (e) => {
+          if (longPressEl && longPressEl.contains(e.target)) {
+            e.preventDefault();
+            e.stopPropagation();
+            longPressEl = null;
+          }
+        }, true);
+        document.addEventListener('contextmenu', (e) => {
+          if (e.target.closest && e.target.closest('[data-tip]')) e.preventDefault();
+        });
+      })();
+
       // Test hook for the acceptance criteria (product-acceptance.txt), enabled by ?test.
       // cell, gridSum, unstable, state, game, palettes and cellToClient only read; settle runs the simulation; setBlitzEnd moves the Blitz end.
       if (new URLSearchParams(location.search).has('test')) {
@@ -3851,7 +3867,7 @@
           },
           state() {
             return JSON.parse(JSON.stringify({
-              ruleId: state.ruleId, paletteId: state.paletteId, playing: state.playing, panMode: state.panMode,
+              ruleId: state.ruleId, paletteId: state.paletteId, panMode: state.panMode,
               dropAmount: state.dropAmount, dragDropAmount: state.dragDropAmount, holdDropAmount: state.holdDropAmount,
               zoom: state.zoom, camX: state.camX, camY: state.camY, totalGrains: state.totalGrains, dropStats: state.dropStats,
               lang, soundEnabled
