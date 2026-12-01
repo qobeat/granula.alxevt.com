@@ -6301,6 +6301,11 @@
             const v = labCellRead(r.x0 + x, r.y0 + y);
             return { state: v & 15, age: v >>> 8 };
           },
+          // States of a region rectangle in one read-back (GRN-AC-55)
+          labCells(x, y, w, h) {
+            const r = labRuntime.region;
+            return r ? Array.from(labReadRegion(r.x0 + x, r.y0 + y, w, h), (v) => v & 15) : null;
+          },
           labCellToClient(x, y) {
             const r = labRuntime.region;
             return r ? gridToScreen((r.x0 + x + 0.5) / GRID_SIZE, (r.y0 + y + 0.5) / GRID_SIZE) : null;
