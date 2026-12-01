@@ -1,5 +1,5 @@
 # PROJECT PLAN
-Template: gm references/templates/project-plan.txt (references/templates/gm/project-plan.txt); records per gm references/schemas/project-plan.cue.
+Template: @gm/references/templates/project-plan.txt; records per @gm/references/schemas/project-plan.cue.
 Record convention: Tag is the record id. A Common line gives the mandatory field values shared by every record of its section.
 TASK state stays in project-tasks.txt; this file plans those tasks and copies no state.
 

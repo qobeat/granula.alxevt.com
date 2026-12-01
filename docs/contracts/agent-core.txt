@@ -36,7 +36,7 @@ Claim github_sync PASS only after fetch establishes a synchronized checkout whos
 Preserve external advancement and unrelated edits. Use one writer per affected FILE.
 Do not force-push `main`, rewrite published history or discard existing DATA.
 Deliver each CHANGE through a PULL REQUEST into `main`; a merge into `main` deploys production (system-contract.txt GRN-ADR-02).
-Before a push that changes a *.cue FILE, run `cue vet -c references/schemas/gm/*.cue docs/records/*.cue`; push only on exit 0, else record the CHECK as NOT-RUN.
+Before a push that changes a *.cue FILE, run `cue vet -c <gm checkout>/references/schemas/*.cue docs/records/*.cue` against a checkout of GEMS MODEL REFERENCE; push only on exit 0, else record the CHECK as NOT-RUN.
 RATIONALE-BASIS: FEASIBLE, NECESSARY (system-contract.txt GRN-ADR-02); SWEBOK:software-configuration-management; ISO/IEC/IEEE 828:2012; AZ-DESPAT:gatekeeper.
 
 ## Authoring and DELIVERY

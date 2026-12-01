@@ -1,6 +1,6 @@
 package gmdefinitions
 
-// GRN additions to the gm work model (references/schemas/gm/), copied from qobeat/gpt-cursor-mcp docs/records/governance.cue without its MESSAGE LEDGER record TASK_LINKS (OWNER GRN-IN-03).
+// GRN additions to the gm work model (@gm/references/schemas/), copied from qobeat/gpt-cursor-mcp docs/records/governance.cue without its MESSAGE LEDGER record TASK_LINKS (OWNER GRN-IN-03).
 // Origin in GCM: OWNER GCM-IN-56 (current-tasks columns Who:Work, blocker, QUESTION, WAIT-TIME; the work-thread report fields); GCM-IN-57 (gm is the model).
 // gm #CURRENT_TASK_ROW, #WORK and #ATTEMPT stay unchanged; nothing here adds a TASK, WORK or ATTEMPT field.
 

@@ -1,5 +1,5 @@
 # PRODUCT CONTRACT
-Template: gm references/templates/product-contract.txt (references/templates/gm/product-contract.txt); records per gm references/schemas/product-contract.cue.
+Template: @gm/references/templates/product-contract.txt; records per @gm/references/schemas/product-contract.cue.
 Record convention: Tag is the record id. A Common line gives the mandatory field values shared by every record of its section.
 An omitted optional or conditional field does not apply. criticality is null until project-contract.txt binds a CRITICALITY_DOMAIN.
 
@@ -165,5 +165,5 @@ Tag: GRN-CAP-03
 Full VERIFICATION and VALIDATION CRITERIA GRN-C01 to GRN-C07: product-acceptance.txt section 7.
 
 8. GOVERNANCE REFERENCES
-Manifest: project-contract.txt. Invariants: qobeat/gm references/invariants.txt. Lifecycle carrier: docs/records/lifecycle.cue.
+Manifest: project-contract.txt. Invariants: @gm/references/invariants.txt. Lifecycle carrier: docs/records/lifecycle.cue.
 Acceptance procedure: product-acceptance.txt; VALIDATION results: docs/records/validations.cue.

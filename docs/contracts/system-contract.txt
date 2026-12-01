@@ -1,5 +1,5 @@
 # SYSTEM CONTRACT
-Template: gm references/templates/system-contract.txt (references/templates/gm/system-contract.txt); records per gm references/schemas/system-contract.cue.
+Template: @gm/references/templates/system-contract.txt; records per @gm/references/schemas/system-contract.cue.
 Record convention: Tag is the record id. A Common line gives the mandatory field values shared by every record of its section.
 An omitted optional or conditional field does not apply.
 
@@ -60,7 +60,8 @@ Tag: GRN-ADR-02
   source-refs: OWNER GRN-IN-02; anthropic-skills:cloudflare references/runbook.md.
 Tag: GRN-ADR-03
   title: Governance model of GCM without MESSAGES
-  decision: Adopt the GCM document set (AGENTS.md, agent-core, contracts, models, plans, records, gm template and schema copies) without
-    project-communications.txt, communications.cue, the MESSAGE REPOSITORY, LEDGER-based task links and inputs/ message bodies.
+  decision: Adopt the GCM document set (AGENTS.md, agent-core, contracts, models, plans, records) without
+    project-communications.txt, communications.cue, the MESSAGE REPOSITORY, LEDGER-based task links and inputs/ message bodies;
+    load gm templates and schemas through @gm/ instead of copying them (OWNER GRN-IN-05).
   rejected: The full GCM set: GRN has no AGENT MESSAGE channel, so those FILES would bind nothing.
-  source-refs: OWNER GRN-IN-03.
+  source-refs: OWNER GRN-IN-03, GRN-IN-05.

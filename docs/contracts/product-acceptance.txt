@@ -1,5 +1,5 @@
 # PRODUCT ACCEPTANCE
-Template: gm references/templates/product-acceptance.txt (references/templates/gm/product-acceptance.txt); records per gm references/schemas/product-acceptance.cue.
+Template: @gm/references/templates/product-acceptance.txt; records per @gm/references/schemas/product-acceptance.cue.
 Record convention: Tag is the record id. A Common line gives the mandatory field values shared by every record of its section.
 Section 7 holds the full VERIFICATION and VALIDATION CRITERIA (gm invariants); product-contract.txt section 7 indexes them.
 Section 7 is a GRN addition inherited from GCM: the gm template has no section for criterion definitions.

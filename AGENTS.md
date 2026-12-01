@@ -7,6 +7,17 @@ date: 2026-12-01
 GRN index for every AGENT (CLAUDE.md imports it): start from [gm AGENTS.md](https://github.com/qobeat/gm/blob/main/AGENTS.md), read the FILES of your ROLE row,
 then the FILES your DIRECTIVE or WORK names.
 
+## Load from gm
+
+gm governance FILES are not copied here; load them from qobeat/gm at docs/contracts/project-contract.txt GEMS MODEL REFERENCE.
+`@gm/<path>` names `<path>` in that REPOSITORY:
+
+@gm/AGENTS.md
+@gm/references/invariants.txt
+@gm/references/terminology.txt
+@gm/references/templates/
+@gm/references/schemas/
+
 ## Roles
 
 | ROLE | FILES read at start |

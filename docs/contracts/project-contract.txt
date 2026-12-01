@@ -24,12 +24,13 @@ PROJECT-TASKS: docs/plans/project-tasks.txt.
 WORK FILES (gm TEMPLATES and SCHEMAS of the same names): CURRENT-TASKS docs/plans/current-tasks.txt, PM; PROJECT-WORKS docs/plans/project-works.txt, DEV-LEAD;
   GRN additions docs/records/governance.cue.
 NATIVE EVIDENCE: trace.json.
-TEMPLATES: references/templates/gm/, verbatim copies of gm references/templates/ at GEMS MODEL REFERENCE.
-TEMPLATE SCHEMAS: references/schemas/gm/, verbatim copies of gm references/schemas/*.cue at GEMS MODEL REFERENCE.
+GM REFERENCE NOTATION: @gm/<path> names <path> in qobeat/gm at GEMS MODEL REFERENCE; load it from there, never from a copy in this REPOSITORY (OWNER GRN-IN-05).
+TEMPLATES: @gm/references/templates/.
+TEMPLATE SCHEMAS: @gm/references/schemas/*.cue.
 RECORDS: docs/records/: LIFECYCLE_RECORDs in lifecycle.cue; the OWNER's VALIDATION results as gm #CHECK_RESULT in validations.cue;
-  all in package gmdefinitions over references/schemas/gm/.
+  all in package gmdefinitions over @gm/references/schemas/.
 FILE SIZE EXCEPTIONS (to the gm NORMATIVE FILE size limit): the CONTRACT STRUCTURE FILES, project-plan.txt and project-tasks.txt (inherited from GCM, OWNER GRN-IN-03);
-  the verbatim copies in references/; public/index.html as IMPLEMENTATION, not NORMATIVE.
+  public/index.html as IMPLEMENTATION, not NORMATIVE.
 
 COMPONENTS: SYSTEM-COMPONENTS COMPONENT implementation-refs.
 
@@ -42,20 +43,20 @@ DEPLOY RUNBOOK: anthropic-skills:cloudflare references/runbook.md (account const
 
 SOURCE BASELINES:
 GM: qobeat/gm `main`, unpinned; trace.json RECORDS each gm SHA read; read only: AGENTS.md BOOTSTRAP, references/invariants.txt, references/terminology/,
-  and for the WORK FILES references/schemas/ and references/templates/.
-GEMS MODEL REFERENCE: qobeat/gm@890cb30a78d57e251972f1100729006010d96778, the source of references/templates/gm/ and references/schemas/gm/.
+  and for the WORK FILES @gm/references/schemas/ and @gm/references/templates/.
+GEMS MODEL REFERENCE: qobeat/gm@890cb30a78d57e251972f1100729006010d96778, the revision that @gm/ resolves to.
 GOVERNANCE SOURCE: qobeat/gpt-cursor-mcp `main` (GCM) governance model, copied without its MESSAGE subject (OWNER GRN-IN-03).
 INITIAL IMPLEMENTATION SOURCE: granula-site-pack.zip uploaded by the OWNER 2026-12-01 (index.html, README.md, publish helpers, GitHub Pages workflow).
 OWNER RULES: qobeat/b boot.txt, only when qobeat/gm AGENTS.md is unavailable.
 
-ROLE BINDINGS (ROLES per gm references/terminology/roles.txt):
+ROLE BINDINGS (ROLES per @gm/references/terminology/roles.txt):
 OWNER: Alex.
 PO: Alex.
 PM, ARCHITECT, DEV-LEAD: the granula.alxevt.com project coordinator Claude and the THREADS it dispatches.
 DEVELOPER, REVIEWER, AUDITOR, V&V: a SUBAGENT or THREAD of the DEV-LEAD.
 ROLE RULES: AGENTS.md Roles.
 
-GUARDED-AREA (controlling ACTOR: the OWNER): gm references/invariants.txt CONFIGURATION-VALUES GUARDED-AREA,
+GUARDED-AREA (controlling ACTOR: the OWNER): @gm/references/invariants.txt CONFIGURATION-VALUES GUARDED-AREA,
   plus DEPLOYMENT above and the Cloudflare RESOURCES it names (AGENTS.md G2).
 
 INBOUND LOOKUP:
@@ -74,3 +75,4 @@ GRN-IN-01 2026-12-01T00:54:41Z "finish this implementation" (with granula-site-p
 GRN-IN-02 2026-12-01T00:55:09Z "use cloud flare admin mcp, same as you deployed gcm".
 GRN-IN-03 2026-12-01T00:55:46Z "copy governance model from gcm but without messages".
 GRN-IN-04 2026-12-01T00:59:46Z decision "Give qob-claude write access" for pushing to qobeat/granula.alxevt.com.
+GRN-IN-05 2026-12-01T01:21:26Z "do not duplicate governance files from gm repo, load them via @".

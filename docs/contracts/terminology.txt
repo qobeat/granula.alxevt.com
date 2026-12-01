@@ -3,7 +3,7 @@
 
 # TERMINOLOGY
 Use controlled TERMS in capitals; preserve exact field names, code literals, filenames and source titles.
-Take every other controlled TERM from gm references/terminology.txt and its modules.
+Take every other controlled TERM from @gm/references/terminology.txt and its modules.
 
 GRANULA: Web PRODUCT simulating a sandpile on a GRID in the browser and rendering it with WebGL2.
 GRID: Square lattice of 512 x 512 CELLS holding the simulation state.

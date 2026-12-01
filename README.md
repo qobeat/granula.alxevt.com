@@ -64,5 +64,5 @@ Criteria GRN-C01 to GRN-C07 and GRN-VAL-C01: [product-acceptance.txt](docs/contr
 | `docs/contracts/` | Project, product, acceptance and system contracts, models, terminology |
 | `docs/plans/` | Plan, tasks, current tasks, works |
 | `docs/records/` | CUE records: lifecycle, validations, governance additions |
-| `references/` | Verbatim gm templates and schemas |
+| `@gm/…` | gm invariants, terminology, templates and schemas, loaded from `qobeat/gm` (not copied) |
 | `trace.json` | Evidence trace |

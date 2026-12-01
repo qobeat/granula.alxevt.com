@@ -4,7 +4,7 @@ package gmdefinitions
 
 lifecycle: [ID=string]: #LIFECYCLE_RECORD & {"lifecycle-record-id": ID} & {
 	"project-id": "GRN"
-	"authority-refs": ["qobeat/gm references/invariants.txt AUTHORITY", "project-contract.txt ROLE BINDINGS (OWNER, PO)"]
+	"authority-refs": ["@gm/references/invariants.txt AUTHORITY", "project-contract.txt ROLE BINDINGS (OWNER, PO)"]
 	"recording-actor-ref": "ARCHITECT"
 }
 

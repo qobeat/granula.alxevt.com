@@ -1,7 +1,7 @@
 # PROJECT TASKS
-Template: gm references/templates/project-tasks.txt (references/templates/gm/project-tasks.txt).
+Template: @gm/references/templates/project-tasks.txt.
 Record convention: Tag is the record id. A Common line gives the mandatory field values shared by every record of its section.
-Records follow gm references/schemas/project-tasks.cue: state is null | "in progress" | done | failed, with FailStatusInfo nonempty only for failed.
+Records follow @gm/references/schemas/project-tasks.cue: state is null | "in progress" | done | failed, with FailStatusInfo nonempty only for failed.
 Terminal tasks stay registered. current-tasks.txt is the derived view of the TASKS not yet done or failed.
 
 1. FILE METADATA

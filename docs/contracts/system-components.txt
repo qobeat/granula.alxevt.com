@@ -1,5 +1,5 @@
 # SYSTEM COMPONENTS
-Template: gm references/templates/system-components.txt (references/templates/gm/system-components.txt); records per gm references/schemas/system-components.cue.
+Template: @gm/references/templates/system-components.txt; records per @gm/references/schemas/system-components.cue.
 Record convention: Tag is the record id. A Common line gives the mandatory field values shared by every record of its section.
 An omitted optional or conditional field does not apply. Requirement statements stay in product-contract.txt.
 

@@ -9,7 +9,7 @@ RATIONALE-BASIS: FEASIBLE, NECESSARY (system-contract.txt GRN-ADR-01, GRN-ADR-02
 ## DEV-LEAD
 Have the DEV-LEAD start a WORK only after a NORMATIVE update or a direct OWNER REQUEST.
 Have the DEV-LEAD register each WORK of a TASK registered in project-tasks.txt in project-works.txt before its dispatch.
-Keep TASK and WORK RECORDS to the STATES, FailStatusInfo and work-id RULES of the gm SCHEMAS project-tasks.cue and project-works.cue in references/schemas/gm/.
+Keep TASK and WORK RECORDS to the STATES, FailStatusInfo and work-id RULES of the gm SCHEMAS @gm/references/schemas/project-tasks.cue and @gm/references/schemas/project-works.cue.
 Record neither VERIFICATION nor VALIDATION as an ATTEMPT.
 Report work state as a #DEV_LEAD_REPORT of docs/records/governance.cue in the WORK THREAD.
 GRN-ADL-03 Before a dispatch, write its IMMUTABLE DIRECTIVE: RECEIVER, REPOSITORY and write BOUNDARY, GOVERNANCE naming AGENTS.md and

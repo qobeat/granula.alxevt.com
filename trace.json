@@ -16,7 +16,7 @@
    "start": "2026-12-01T00:58:00Z",
    "type": "OBSERVATION",
    "actor": "ARCHITECT",
-   "action": "Read qobeat/gm AGENTS.md, references/invariants.txt, references/terminology.txt; copied references/schemas/*.cue and references/templates/* verbatim.",
+   "action": "Read qobeat/gm AGENTS.md, references/invariants.txt, references/terminology.txt, references/templates/ and references/schemas/.",
    "result": "qobeat/gm@890cb30a78d57e251972f1100729006010d96778",
    "status": "PASS"
   },
@@ -79,6 +79,15 @@
    "result": "config_autofill default_worker_name granula; script_tag d256455c4b4649a2b6501d6616052287; repo_connection_uuid 13a63965-0a8d-4738-bded-94ec524b15ce; trigger_uuid 5fee2a70-a4c7-49d3-881f-be2a653514cb",
    "status": "PASS",
    "fail-state-info": "Steps 5-7 (first build, custom domain, HTTP check) wait for the merge of PR #1 into main."
+  },
+  {
+   "id": "grn_gm_by_reference",
+   "start": "2026-12-01T01:23:00Z",
+   "type": "CHANGE",
+   "actor": "ARCHITECT",
+   "action": "Removed the references/ copies of gm templates and schemas; every gm FILE is now named by @gm/<path> at GEMS MODEL REFERENCE (OWNER GRN-IN-05).",
+   "result": "AGENTS.md Load from gm; project-contract.txt GM REFERENCE NOTATION",
+   "status": "PASS"
   }
  ]
 }
