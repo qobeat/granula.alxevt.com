@@ -431,3 +431,16 @@ lifecycle: "GRN-LR-32": {
 	"recorded-at": "2026-12-02T07:20:00Z"
 	"reason": "After release 1.4.0+1.5.0 the OWNER found the Outbreak SCENARIOS and Colonies MODELS unclear: no visible HOUSEHOLDS, no hint what to do, a result that did not say what happened, MODELS that never stopped and ran too fast. The OWNER named the strains Snake, Hare and Mongoose, asked for icons on cells only at big zoom, Eden to stop at 90 %, and approved the staging build for production (07:09:36Z)."
 }
+lifecycle: "GRN-LR-33": {
+	"subject-ref": "Game LABS: requirements.cue GRN-REQ-58 0.0.1; acceptance.cue GRN-AC-40, GRN-AC-58, GRN-AC-59, GRN-AC-60 and the run index."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-32"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["OWNER", "ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-40", "GRN-IN-109"]
+	"evidence-refs": ["trace.json#grn_game_labs_run16"]
+	"recorded-at": "2026-12-02T10:30:00Z"
+	"reason": "The OWNER approved the four-Lab gameplay proposal (GRN-IN-40) and answered yes to building Blackout, Swarm and Wildfire after the clarity fixes (GRN-IN-109). The three LABS replace the coming items of the Labs menu; production waits for the OWNER's check on staging."
+}

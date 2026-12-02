@@ -218,10 +218,10 @@ criteria: "GRN-AC-30": {
 	"expected-result": "PASS when spread 3 leaves the centre 0 and exactly 3 neighbours at 1 with label Manna 3, spread 2 leaves gridSum 3 with label Manna, and each 256-GRAIN pile settles with gridSum 256 and 0 unstable CELLS. FAIL otherwise."
 }
 criteria: "GRN-AC-40": {
-	"owner-ref": "GRN-REQ-40", "source-refs": ["GRN-REQ-40", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
+	"owner-ref": "GRN-REQ-40", "source-refs": ["GRN-REQ-40", "GRN-IN-40", "GRN-REQ-58"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
 	inputs: ["Labs control #btn-labs", "Presets > Empty field, one click with 64 at the GRID centre, settled"]
-	action:            "Read gridSum and state(); click #btn-labs; read the menu; click Outbreak 3. Too few doses; read .hud-top, .quick-bar, the SANDBOX .dock and #lab-dock visibility and lab(); click Blackout in the Labs menu of #lab-menu; click Exit (#lab-exit); read gridSum, state() and visibility again."
-	"expected-result": "PASS when the menu lists Outbreak with 4 SCENARIOS and a Sandbox item and Blackout, Swarm and Wildfire as coming; in the LAB .hud-top, .quick-bar and the SANDBOX dock are hidden, #lab-top and #lab-dock are shown and lab() has open true and scenarioId ob3; Blackout leaves scenarioId ob3; after Exit lab().open is false, the SANDBOX controls are shown and gridSum, camX, camY and zoom equal the values before. FAIL otherwise."
+	action:            "Read gridSum and state(); click #btn-labs; read the menu; click Outbreak 3. Too few doses; read .hud-top, .quick-bar, the SANDBOX .dock and #lab-dock visibility and lab(); click Blackout 1 in the Labs menu of #lab-menu and read lab(); click Exit (#lab-exit); read gridSum, state() and visibility again."
+	"expected-result": "PASS when the menu lists Outbreak with 4 SCENARIOS and a Sandbox item, Blackout, Swarm and Wildfire with the items bo1, bo2, bo-sandbox, sw1, sw2, sw-sandbox, wf1, wf2, wf-sandbox and no item as coming; in the LAB .hud-top, .quick-bar and the SANDBOX dock are hidden, #lab-top and #lab-dock are shown and lab() has open true and scenarioId ob3; Blackout 1 gives labId blackout and scenarioId bo1; after Exit lab().open is false, the SANDBOX controls are shown and gridSum, camX, camY and zoom equal the values before. FAIL otherwise."
 }
 criteria: "GRN-AC-41": {
 	"owner-ref": "GRN-REQ-41", "source-refs": ["GRN-REQ-41", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
@@ -325,6 +325,24 @@ criteria: "GRN-AC-57": {
 	action:            "Open each Colonies MODEL and read #lab-card; run Eden with bioRun(20) until bio-done and read bio() and the card; run DLA with bioRun(1) until bio-done and read the card; run the plate with bioRun(300) and read the card; Again, Stop, count drawn pixels of #bio-icons, zoom in 14 wheel steps at the centre and count again, count the icons in #lab-stat; play Act early with Run and labRun(3000) and read the card; open Threshold and read the luminance range of a 24 px screenshot around HOUSEHOLD (30,30)."
 	"expected-result": "PASS when each card has What it is., What to do., Colours., What you will see. and Where it is real.; Eden ends with 90 to 97 % of the dish and the card reads The colony covers N %; DLA ends and its card reads reached the edge of the dish; the plate ends at step 300 and names red snake, blue hare and yellow mongoose alive; #bio-icons has 0 drawn pixels at the fit and more than 500 zoomed, with 3 icons in the top bar; the Act early card reads Distancing was never used, Stars: 3 from 96 points, 2 from 90, 1 from 50., Tip: press Replay and switch Distancing on on the first day. and The bet does not change the stars.; and the Threshold crop spans more than 40 levels of luminance (grid lines). FAIL otherwise."
 }
+criteria: "GRN-AC-58": {
+	"owner-ref": "GRN-REQ-58", "source-refs": ["GRN-REQ-58", "GRN-IN-40", "GRN-IN-109"], condition: "Fresh context; page ?test&lang=en loaded at 640 by 480; window.__granulaTest present; gm() reads the game LAB and gmCellToClient(x, y) maps a MODEL CELL (row 0 on top) to the page."
+	inputs: ["Labs menu items wf1, wf2 and wf-sandbox", "a mouse drag over MODEL CELLS (79,64), (64,64), (64,79)", "taps at (20,20), (48,48), (75,75)", "gmRun(5000)"]
+	action:            "Open Firebreaks from the Labs menu, read the card, Start and bet; drag the path; read gm() and #lab-dock; Run, wait 1.2 s, read gm() and the dock; gmRun(5000); read gm() and the card; Debrief and read it; Replay, Run, gmRun(5000) and read gm(). Open Controlled burns, Start, bet, Stop, tap the 3 CELLS, read gm() and the dock, Resume, gmRun(5000), read gm(). Open the Wildfire Sandbox, read the dock tools, gmRun(3000), read gm()."
+	"expected-result": "PASS when the brief has What it is., What to do. and Colours.; before Run the region is 80 CELLS wide and not running; the drag uses 31 breaks and the dock reads Firebreak · 9; after Run the step grows and no Firebreak tool is offered; the season ends with 100 % of the town, 3 stars and a card that reads 100 % of the town survived and The bet does not change the stars.; the debrief has What happened., Why., How to win., Where it is real. with a source link and What the model leaves out.; the replay with no break keeps less than 100 % of the town; Controlled burns runs at once, 3 taps use 3 burns and the dock reads Controlled burn · 27, and it ends at step 1 500 with a largest fire; the Sandbox offers ignite, break, burn and suppress, shows no card and still plays after 3 000 steps. FAIL otherwise."
+}
+criteria: "GRN-AC-59": {
+	"owner-ref": "GRN-REQ-58", "source-refs": ["GRN-REQ-58", "GRN-IN-40", "GRN-IN-109"], condition: "Fresh context; page ?test&lang=en loaded at 640 by 480; window.__granulaTest present."
+	inputs: ["Labs menu items bo1, bo2 and bo-sandbox", "taps at MODEL CELLS (24,24), (10,10)", "taps at the 9 CELLS (12|24|36, 12|24|36)", "gmRun(5000)"]
+	action:            "Open Shed load, read the card, Start, bet, Stop, tap 2 CELLS, read gm() and the dock, Resume, gmRun(5000), read gm(), Debrief and read it. Open Spare capacity, Start, bet, tap the 9 CELLS, read gm(), the dock and the drawn pixels of #bio-icons; Run, gmRun(5000), read gm(); Replay, Run, gmRun(5000), read gm(). Open the Blackout Sandbox and read the dock tools."
+	"expected-result": "PASS when the brief has What it is., What to do. and Colours.; Shed load runs at once on a 48-node-wide region, 2 taps use 2 sheds, shed load above 0 and the dock reads Shed load · 18; it ends after 1 500 units of load; the debrief has its 5 parts and a source link; Spare capacity takes 9 relief nodes before Run, the dock reads Relief · 0 and the relief rings draw more than 100 pixels; with the 3 by 3 grid the largest cascade is 1 500 or less with 3 stars; the replay with no relief node has a largest cascade of 3 800 or more and 0 stars; the Sandbox offers drop, shed and relief. FAIL otherwise."
+}
+criteria: "GRN-AC-60": {
+	"owner-ref": "GRN-REQ-58", "source-refs": ["GRN-REQ-58", "GRN-IN-40", "GRN-IN-109"], condition: "Fresh context; page ?test&lang=en loaded at 640 by 480; window.__granulaTest present."
+	inputs: ["Labs menu items sw1, sw2 and sw-sandbox", "a mouse drag over MODEL CELLS (1,9), (1,17), (18,17), (18,16), (34,16), (34,9)", "gmRun(5000)"]
+	action:            "Open Deliver, read the card, Start, bet, Run, gmRun(5000), read gm(); Replay, drag the path, read gm() and the drawn pixels of #bio-icons; Run, gmRun(5000), read gm(); Debrief and read it. Open Cover, Start, bet, Run, gmRun(5000), read gm(). Open the Swarm Sandbox and read the dock tools."
+	"expected-result": "PASS when the brief has What it is., What to do. and Colours.; with no beacons at most 10 units arrive and the result has 0 stars; the drag sets 45 beacons or more within the budget of 60 and the arrows draw more than 500 pixels; with the path all 300 units arrive, none is lost and the result has 3 stars; the debrief has its 5 parts and a source link; Cover with no beacons reaches 90 % of the building with 2 stars or more; the Sandbox offers beacon, wall and hazard. FAIL otherwise."
+}
 criteria: "GRN-VAL-AC01": {
 	"owner-ref": "GRN-NEED-01", "source-refs": ["GRN-NEED-01"], method: "DEMONSTRATION"
 	condition:           "The OWNER on one phone and one desktop at https://HOSTNAME (project.cue configurationValues)."
@@ -340,7 +358,7 @@ let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
 let REQ_O4 = ["40", "41", "42", "43", "44", "45", "46", "47"]
 // Release 1.5.0 criteria: field size and occupied share (simulation), Colonies LAB (labs); runs recorded in checks.cue
 let REQ_15_O1 = ["48", "49", "54"]
-let REQ_15_O4 = ["50", "51", "52", "53", "55", "56", "57"]
+let REQ_15_O4 = ["50", "51", "52", "53", "55", "56", "57", "58", "59", "60"]
 // Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5). Run-5: the criteria of RUN5 on patch 1.3.1 candidate e7924a7
 // (checks.cue run-5; run-4 on 5f3376b predates the WebKit fix); the other criteria keep their run-3 checks, since 1.3.1 changes none of the code they exercise.
 let RUN5 = ["01", "02", "04", "05", "06", "09", "10", "11", "13", "14", "15", "18", "19", "21", "22", "26", "27", "28", "31"]
@@ -353,6 +371,7 @@ let RUN9 = ["16", "17", "18", "26"]
 let RUN11 = ["02", "04", "10", "20", "22", "25", "31"]
 // Run-12 (TH-1): every driver criterion on the merged release candidate 2df7011 (checks.cue run-12); AC-07 and AC-08 keep their deploy checks.
 let RUN12 = [for n in list.Concat([REQ_O1, REQ_O2, REQ_15_O1]) if n != "07" && n != "08" {n}]
+// Run-16 (TH-1): the LAB criteria (REQ_O4, REQ_15_O4) and GRN-AC-54 on the game LABS candidate f0be370 (checks.cue run-16, GRN-LR-33); GRN-ACC-04 reads run-16.
 // Run-14 (TH-1): every driver criterion on the Labs clarity candidate 39ac041 (checks.cue run-14, GRN-LR-32); AC-07 and AC-08 keep their deploy checks.
 let RUN14 = [for n in list.Concat([REQ_O1, REQ_O2, REQ_15_O1]) if n != "07" && n != "08" {n}]
 let RUN = {for n in list.Concat([REQ_O1, REQ_O2, REQ_15_O1]) {"\(n)": [if list.Contains(RUN14, n) {"run-14"}, if list.Contains(RUN12, n) {"run-12"}, if list.Contains(RUN11, n) {"run-11"}, if list.Contains(RUN9, n) {"run-9"}, if list.Contains(RUN8, n) {"run-8"}, if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
@@ -387,10 +406,10 @@ acceptanceIndex: "GRN-ACC-03": {
 }
 acceptanceIndex: "GRN-ACC-04": {
 	"capability-ref": "labs"
-	"candidate-ref":  "qobeat/granula.alxevt.com@39ac0418fdfabc2a40d094ceba60b2673df28372"
-	"check-refs": [for n in list.Concat([REQ_O4, REQ_15_O4]) {"GRN-AC-\(n)/run-14"}]
+	"candidate-ref":  "qobeat/granula.alxevt.com@f0be370f2fe43458eef2b4173911b7c2f035a7f6"
+	"check-refs": [for n in list.Concat([REQ_O4, REQ_15_O4]) {"GRN-AC-\(n)/run-16"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-14 on 39ac041 (Labs clarity; LABS on the CPU; GPU with ?labgpu); the OWNER approved the staging build for production (GRN-IN-109); VALIDATION GRN-VAL-AC01 of the LABS not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-16 on f0be370 (Wildfire, Blackout and Swarm added to the Labs clarity release; LABS on the CPU; GPU with ?labgpu); staging build 89603f0 success; production waits for the OWNER; VALIDATION GRN-VAL-AC01 of the LABS not recorded."
 	"criteria-refs": list.Concat([[for n in list.Concat([REQ_O4, REQ_15_O4]) {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 

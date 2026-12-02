@@ -373,6 +373,12 @@ requirements: "GRN-REQ-57": {
 	"goal-rationale":         "The OWNER found the MODELS too fast to follow and asked for a speed control."
 	"iso-rationale":          "ISO/IEC 25010 operability."
 }
+requirements: "GRN-REQ-58": {
+	slug: "game-labs", "parent-id": "GRN-O4", criticality: "HIGH", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-33"
+	statement:                "Type: Function. Gist: Wildfire, Blackout and Swarm LABS. Must: The Labs menu lists Wildfire, Blackout and Swarm with 2 SCENARIOS each and a Sandbox, and no LAB as coming. Wildfire runs the Drossel-Schwabl forest fire (trees grow on bare ground, lightning ignites a tree, fire spreads to 4 neighbours and burns out in a step): Firebreaks gives 40 firebreak CELLS to drag before an 800-step season and scores the share of the town left; Controlled burns gives 30 burns of an 11 by 11 square during a 1 500-step season and scores the largest fire. Blackout runs the BTW sandpile as a loaded network (a node with 4 units fails and passes one to each neighbour): Shed load gives 20 sheds of a 5 by 5 square during 1 500 units of load; Spare capacity gives 9 relief nodes that absorb load before the run; both score the largest cascade. Swarm moves units by a rotor-router (each CELL sends one unit a step to its exits in turn, or along its beacon): Deliver gives 60 beacons, drawn by dragging a path, to bring 300 units from the source to the target past hazards; Cover gives 20 beacons and scores the step at which units have visited 90 % of a building. Each SCENARIO has a brief with What it is, What to do and Colours, a bet, a result with its score, star rules and a tip, and a debrief with What happened, Why, How to win, Where it is real with a source, and What the model leaves out; each Sandbox has every tool of its LAB and no end; the Speed control applies (OWNER GRN-IN-40, GRN-IN-109)."
+	"goal-rationale":         "The OWNER approved the four-Lab gameplay proposal and asked to build Blackout, Swarm and Wildfire after the clarity fixes."
+	"iso-rationale":          "ISO/IEC 25010 functional completeness and appropriateness recognizability."
+}
 requirements: "GRN-REQ-54": {
 	slug: "clear-field", "parent-id": "GRN-O1", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-23"
 	statement:                "Type: Function. Gist: empty the field. Must: The Clear button, last in the dock, closes any open menu, stops a BLITZ and lays the empty field: every CELL of the GRID holds 0 GRAINS, the rule, its settings, the PALETTE and the GRID size stay as chosen, and the empty field is the PRESET laid again after a GRID size change (OWNER GRN-IN-80)."
@@ -469,7 +475,7 @@ capabilities: "labs": {
 	"objective-id": "GRN-O4", "target-actors": ["visitor"], surface: "https://HOSTNAME"
 	"intended-outcome": "A visitor tests a strategy against a real-life problem in a MODEL and learns why it worked or failed."
 	conditions:         "As simulation; storage optional."
-	"requirement-refs": ["GRN-REQ-40", "GRN-REQ-41", "GRN-REQ-42", "GRN-REQ-43", "GRN-REQ-44", "GRN-REQ-45", "GRN-REQ-46", "GRN-REQ-47", "GRN-REQ-50", "GRN-REQ-51", "GRN-REQ-52", "GRN-REQ-53", "GRN-REQ-55", "GRN-REQ-56", "GRN-REQ-57"]
+	"requirement-refs": ["GRN-REQ-40", "GRN-REQ-41", "GRN-REQ-42", "GRN-REQ-43", "GRN-REQ-44", "GRN-REQ-45", "GRN-REQ-46", "GRN-REQ-47", "GRN-REQ-50", "GRN-REQ-51", "GRN-REQ-52", "GRN-REQ-53", "GRN-REQ-55", "GRN-REQ-56", "GRN-REQ-57", "GRN-REQ-58"]
 	"realization-refs": ["GRN-COMP-01"]
 }
 

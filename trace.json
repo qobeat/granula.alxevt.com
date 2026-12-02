@@ -883,6 +883,18 @@
    "status": "PASS",
    "fail-state-info": "",
    "time-source": "container clock (UTC)"
+  },
+  {
+   "id": "grn_game_labs_run16",
+   "start": "2026-12-02T10:40:00Z",
+   "type": "VERIFICATION",
+   "actor": "DEV-LEAD",
+   "action": "Ran run.js (GRN-AC-40 to 47, 56 to 60) and run-1.5.0.js (GRN-AC-50 to 55, in two groups) on the game LABS candidate f0be370 (GRN-LR-33, OWNER GRN-IN-40, GRN-IN-109); run.js gained GRN-AC-58 (Wildfire), GRN-AC-59 (Blackout) and GRN-AC-60 (Swarm), and GRN-AC-40 reads the game LAB items instead of the coming items.",
+   "criterion": "GRN-AC-40 to 47, 50 to 60",
+   "result": "19 criteria PASS (checks.cue run-16); staging build 89603f0 Workers Builds: granula-staging success",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "container clock (UTC)"
   }
  ]
 }

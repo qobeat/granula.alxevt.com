@@ -6,7 +6,7 @@ Writer: the PM. A derived view: change project-tasks.txt first, then regenerate 
 SECTION 01: FILE METADATA
 Tag: GRN-CURRENT-TASKS
   file-id: GRN-CURRENT-TASKS
-  file-version: 0.0.14
+  file-version: 0.0.15
   project-id: GRN
   file-purpose: Show the GRN TASKS not yet done or failed, with their holder, blocker and wait time.
   file-type: CURRENT_TASKS
@@ -41,11 +41,11 @@ Tag: GRN-T-29
 Tag: GRN-T-30
   state: done
 Tag: GRN-T-32
-  state: null
+  state: in progress
 Tag: GRN-T-33
-  state: null
+  state: in progress
 Tag: GRN-T-34
-  state: null
+  state: in progress
 Tag: GRN-T-35
   state: null
 Tag: GRN-T-36
@@ -79,11 +79,11 @@ Tag: GRN-T-63
 Tag: GRN-T-65
   state: in progress
 Tag: GRN-T-67
-  state: in progress
+  state: done
 Tag: GRN-T-68
-  state: in progress
+  state: done
 Tag: GRN-T-69
-  state: in progress
+  state: done
 Tag: GRN-T-66
   state: done
 
@@ -151,19 +151,19 @@ Tag: GRN-T-30
 Tag: GRN-T-32
   pr: "-"
   type: IMPLEMENTATION
-  who-work: "DEVELOPER: not dispatched"
+  who-work: "DEVELOPER: GRN-T-32/work-1"
   thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-33
   pr: "-"
   type: IMPLEMENTATION
-  who-work: "DEVELOPER: not dispatched"
+  who-work: "DEVELOPER: GRN-T-33/work-1"
   thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-34
   pr: "-"
   type: IMPLEMENTATION
-  who-work: "DEVELOPER: not dispatched"
+  who-work: "DEVELOPER: GRN-T-34/work-1"
   thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-35
