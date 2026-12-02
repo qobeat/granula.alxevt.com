@@ -417,7 +417,7 @@ acceptanceIndex: "GRN-ACC-04": {
 	"candidate-ref":  "qobeat/granula.alxevt.com@379af9bbc37577b279f9ad156902659d5e418865"
 	"check-refs": [for n in list.Concat([REQ_O4, REQ_15_O4]) {"GRN-AC-\(n)/run-18"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-18 on 379af9b (the OWNER feedback round on staging: Rules, results without a bet, Swarm beacon headings, Outbreak Sandbox pause and quarantine, Wildfire weather and air drops); staging build 28b9795 success; production waits for the OWNER; VALIDATION GRN-VAL-AC01 of the LABS not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-18 on 379af9b (the OWNER feedback round on staging: Rules, results without a bet, Swarm beacon headings, Outbreak Sandbox pause and quarantine, Wildfire weather and air drops); staging build 28b9795 success; in production via PR #19, main 4e6b3cf, Workers Builds granula success 2026-12-02T11:47:09Z after the OWNER OK at 11:44:37Z; VALIDATION GRN-VAL-AC01 of the LABS not recorded."
 	"criteria-refs": list.Concat([[for n in list.Concat([REQ_O4, REQ_15_O4]) {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 
