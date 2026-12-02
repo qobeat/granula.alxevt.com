@@ -212,3 +212,36 @@ GRN-IN-107 2026-12-02T06:52:37Z "Надо им дать характеристи
 GRN-IN-108 2026-12-02T06:56:28Z "and add stop"; 06:56:35Z "auto stop"; 06:56:58Z "auto stop when 90%" (Colonies Eden).
 GRN-IN-109 2026-12-02T06:46:59Z "when these coming soon will be ready?"; 06:47:13Z "yes" to starting Blackout, Swarm and Wildfire after the current
   fixes; 07:09:36Z "OK" to the staging Labs clarity build going to production.
+GRN-IN-110 2026-12-02T10:01:05Z "1. remove header names like Рой , put them into corresponding game names like Рой: .. 2. Clarify game rules for
+  games. Add url Rules to the top bar that can be opened any time. Game popup should just give brief intro and suggest to open Rules"
+  (screenshot: the Labs menu with the Рой and Пожар headers).
+GRN-IN-111 2026-12-02T10:02:33Z "Add possiblilty to drag gameplay with mouse if mouse click with Ctril, same as two finger move on Ipad".
+GRN-IN-112 2026-12-02T10:04:17Z "add possinbility to remove bacons with continues mouse click same as i can set them, no i have to remove one bacon
+  per click" (Swarm beacons).
+GRN-IN-113 2026-12-02T10:06:30Z "the resulting popup is confusing, improve it" (screenshot: Swarm Deliver result, 1 star, a path that missed the source).
+GRN-IN-114 2026-12-02T10:08:26Z "i did 100% but the popup says i did all wrong" (Swarm Deliver result, 3 stars, bet wrong); 10:09:15Z "i do't remember I
+  selected прогноз Why do we need it and how to use it and set it"; 10:10:06Z "check this too" (screenshot: Swarm Cover bet card).
+GRN-IN-115 2026-12-02T10:09:40Z "check this too" (screenshot: Swarm Deliver debrief after 3 stars).
+GRN-IN-116 2026-12-02T10:11:54Z "yes remove it. the more legitimate goal is here is to achieve result with minum number of bacons" (answer to "remove the
+  bet completely?").
+GRN-IN-117 2026-12-02T10:13:43Z "also lets change bacon concept - they should give direction that bot must follow till the obstacle including clash with
+  other bot. the direction should work for 5 number of moves by default and this number should be configurable".
+GRN-IN-118 2026-12-02T10:16:39Z "after direction stop working the next move direction is calculated randomly but the probaility to go ahead must be
+  higher, these are probabilities for all directions in free move continue, left, right bach: 40,25,25,10. if bot clash with obstacle these are
+  probabilities to : 0, 25,25,50".
+GRN-IN-119 2026-12-02T10:19:19Z "how carantine works ?"; 10:21:19Z "there are no houses in this screen. mouse does not work well when i am setting the
+  protectoon add control speed add button pause" (screenshot: Outbreak Sandbox at day 997 with 0 infected).
+GRN-IN-120 2026-12-02T10:22:10Z "i see speed button but 1 is too fast aready , it must be 3 time slower at 1" (Outbreak Sandbox).
+GRN-IN-121 2026-12-02T10:23:52Z "it should stop when all reds are gone or after 90 % of sicj"; 10:24:31Z "explain the graph in top right"; 10:25:04Z "ah
+  got it house is just green square." (Outbreak Sandbox).
+GRN-IN-122 2026-12-02T10:27:42Z "«Карантин» does not work clearly, not sure how it is different from vacination. logically carantine should be
+  applicable only to red cells and stop the red cells from moving".
+GRN-IN-123 2026-12-02T10:29:36Z "how this work? i do not see просека"; 10:29:57Z "now it changed" (screenshots: Wildfire Controlled burns at steps 35
+  and 115, a diamond fire front).
+  10:31:43Z "i think лес should be green и сухой green trees are not firing same as сухой лес"; 10:33:33Z "сухой лес возникает в конце весны и
+  летом только у деревтев старше определенного возраста а зимой выпадает снег который тормозит пожар очень силбно".
+GRN-IN-124 2026-12-02T10:34:21Z "alsi add rain that slow down fire"; 10:36:16Z "also wind that increase speed of fire and add river or spring that
+  slow down which fire may jump over only if wind speed is more than threshold depending on the width of the river / spring"; 10:37:36Z "also add
+  button to call aviation that will drop water on the fire after some time and there button can't be clicjed too ofter".
+GRN-IN-125 2026-12-02T10:43:07Z "rename 2> 1 3>2 and remove разброс" (screenshot: the rule menu, Manna); 10:44:12Z "замени классика из видео на более
+  понятно короткое объяснение"; 10:44:49Z "mouse move works with shift, it is enough" (Ctrl + drag pan, GRN-IN-111).
