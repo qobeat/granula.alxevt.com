@@ -7,7 +7,7 @@ Terminal tasks stay registered. current-tasks.txt is the derived view of the TAS
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-TASKS
   file-id: GRN-PROJECT-TASKS
-  file-version: 0.0.18
+  file-version: 0.0.19
   project-id: GRN
   file-purpose: Own all GRN activities and tasks, open and terminal.
   file-type: PROJECT_TASKS
@@ -298,26 +298,26 @@ Tag: GRN-T-31
   activity-id: ACT-06
   intent-id: GRN-IN-54 "do you maintan project-plans.txt ? if not why?"
 Tag: GRN-T-32
-  endtime: ""
-  state: in progress
+  endtime: "2026-12-02T11:47:09Z"
+  state: done
   directive: Build the Blackout Lab (power grid cascades) on the Labs engine; THREAD TH-1; staging first.
-  actual-outcome: ""
+  actual-outcome: In production via PR #19 (main 4e6b3cf, Workers Builds granula success 11:47:09Z); checks run-18.
   FailStatusInfo: ""
   activity-id: ACT-04
   intent-id: GRN-IN-40, GRN-IN-109
 Tag: GRN-T-33
-  endtime: ""
-  state: in progress
+  endtime: "2026-12-02T11:47:09Z"
+  state: done
   directive: Build the Swarm Lab (occupy and expand) on the Labs engine; THREAD TH-1; staging first.
-  actual-outcome: ""
+  actual-outcome: In production via PR #19 (main 4e6b3cf, Workers Builds granula success 11:47:09Z); checks run-18.
   FailStatusInfo: ""
   activity-id: ACT-04
   intent-id: GRN-IN-40, GRN-IN-109
 Tag: GRN-T-34
-  endtime: ""
-  state: in progress
+  endtime: "2026-12-02T11:47:09Z"
+  state: done
   directive: Build the Wildfire Lab on the Labs engine; THREAD TH-1; staging first.
-  actual-outcome: ""
+  actual-outcome: In production via PR #19 (main 4e6b3cf, Workers Builds granula success 11:47:09Z); checks run-18.
   FailStatusInfo: ""
   activity-id: ACT-04
   intent-id: GRN-IN-40, GRN-IN-109
@@ -586,76 +586,85 @@ Tag: GRN-T-69
   activity-id: ACT-04
   intent-id: GRN-IN-106
 Tag: GRN-T-70
-  endtime: ""
-  state: in progress
+  endtime: "2026-12-02T11:47:09Z"
+  state: done
   directive: Make the Labs menu one flat list whose items carry their LAB name ("Swarm: Deliver"), add a Rules link to the LAB bar that opens
     the full rules of the LAB on screen at any time, and cut every start card to a short intro that points to Rules (THREAD TH-1).
-  actual-outcome: ""
+  actual-outcome: In production via PR #19 (main 4e6b3cf, Workers Builds granula success 11:47:09Z); checks run-18.
   FailStatusInfo: ""
   activity-id: ACT-04
   intent-id: GRN-IN-110
 Tag: GRN-T-71
-  endtime: ""
-  state: in progress
+  endtime: "2026-12-02T11:47:09Z"
+  state: done
   directive: Pan the field with Ctrl (or Cmd) and a mouse drag, as with two fingers on a touch screen, in the SANDBOX and in every LAB (THREAD TH-1).
-  actual-outcome: ""
+  actual-outcome: In production via PR #19 (main 4e6b3cf, Workers Builds granula success 11:47:09Z); checks run-18.
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-111
 Tag: GRN-T-72
-  endtime: ""
-  state: in progress
+  endtime: "2026-12-02T11:47:09Z"
+  state: done
   directive: In Swarm, a press on a beacon followed by a drag erases every beacon on the way (THREAD TH-1).
-  actual-outcome: ""
+  actual-outcome: In production via PR #19 (main 4e6b3cf, Workers Builds granula success 11:47:09Z); checks run-18.
   FailStatusInfo: ""
   activity-id: ACT-04
   intent-id: GRN-IN-112
 Tag: GRN-T-73
-  endtime: ""
-  state: in progress
+  endtime: "2026-12-02T11:47:09Z"
+  state: done
   directive: Make every LAB result and debrief clear: a verdict and a star meter, one concrete next step (in Swarm Deliver the first gap of the
     path, ringed on the field), a debrief that follows the outcome, and no bet in any LAB (THREAD TH-1).
-  actual-outcome: ""
+  actual-outcome: In production via PR #19 (main 4e6b3cf, Workers Builds granula success 11:47:09Z); checks run-18.
   FailStatusInfo: ""
   activity-id: ACT-04
   intent-id: GRN-IN-113, GRN-IN-114, GRN-IN-115, GRN-IN-116
 Tag: GRN-T-74
-  endtime: ""
-  state: in progress
+  endtime: "2026-12-02T11:47:09Z"
+  state: done
   directive: In Swarm, a beacon gives a robot its heading for 5 moves (2 to 12 in the Sandbox) or until a wall or robot stops it; a robot
     with no heading moves at random ahead, left, right or back with 40/25/25/10 % (0/25/25/50 % when the CELL ahead is blocked); taps place and
     turn beacons; the stars reward the fewest beacons (THREAD TH-1).
-  actual-outcome: ""
+  actual-outcome: In production via PR #19 (main 4e6b3cf, Workers Builds granula success 11:47:09Z); checks run-18.
   FailStatusInfo: ""
   activity-id: ACT-04
   intent-id: GRN-IN-116, GRN-IN-117, GRN-IN-118
 Tag: GRN-T-75
-  endtime: ""
-  state: in progress
+  endtime: "2026-12-02T11:47:09Z"
+  state: done
   directive: In the Outbreak Sandbox make x1 3 times slower, add Pause, let a mouse drag reach every CELL, pause by itself once nobody is
     infected or 90 % have been ill, show the colour legend and explain the chart, and let Quarantine isolate infected households only (THREAD TH-1).
-  actual-outcome: ""
+  actual-outcome: In production via PR #19 (main 4e6b3cf, Workers Builds granula success 11:47:09Z); checks run-18.
   FailStatusInfo: ""
   activity-id: ACT-04
   intent-id: GRN-IN-119, GRN-IN-120, GRN-IN-121, GRN-IN-122
 Tag: GRN-T-76
-  endtime: ""
-  state: in progress
+  endtime: "2026-12-02T11:47:09Z"
+  state: done
   directive: Rebuild the Wildfire MODEL: tree age, dry and green forest, seasons with snow, rain, wind that speeds fire and throws sparks over
     gaps narrower than its speed, rivers, lightning rings, water planes with a delay and a cool-down, a legend per SCENARIO; re-tune both
     SCENARIOS (THREAD TH-1).
-  actual-outcome: ""
+  actual-outcome: In production via PR #19 (main 4e6b3cf, Workers Builds granula success 11:47:09Z); checks run-18.
   FailStatusInfo: ""
   activity-id: ACT-04
   intent-id: GRN-IN-123, GRN-IN-124
 Tag: GRN-T-77
-  endtime: ""
-  state: in progress
+  endtime: "2026-12-02T11:47:09Z"
+  state: done
   directive: In the rule menu label the Manna buttons by cell capacity 1 and 2 with no "разброс", and explain BTW 4 in one short phrase (THREAD TH-1).
-  actual-outcome: ""
+  actual-outcome: In production via PR #19 (main 4e6b3cf, Workers Builds granula success 11:47:09Z); checks run-18.
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-125
+Tag: GRN-T-78
+  endtime: ""
+  state: in progress
+  directive: Rework the Wildfire SCENARIO "Пал и авиация" into "Hold the river": a drought, a fire front from the west and an east wind of 3
+    to 4 that throws sparks over the river; 8 burns and the air drop keep the far bank; score the share of the far bank that burns (THREAD TH-1).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-04
+  intent-id: GRN-IN-126
 Tag: GRN-T-53
   endtime: 2026-12-01
   state: done

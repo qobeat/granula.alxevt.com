@@ -6313,21 +6313,27 @@
         const W = sc.w, H = sc.h, rnd = gmRng(sc.seed);
         const g = new Uint8Array(W * H), age = new Uint16Array(W * H);
         for (let i = 0; i < g.length; i++) if (rnd() < sc.density) { g[i] = 1; age[i] = Math.floor(rnd() * 400); }
-        if (sc.river) for (const [x0, rw] of sc.river) for (let y = 0; y < H; y++) { const xs = x0 + Math.round(3 * Math.sin(y / 9)); for (let x = xs; x < xs + rw; x++) if (x >= 0 && x < W) g[y * W + x] = 7; }
+        // bank[y]: the first x east of the first river in row y (W with no river); the CELLS east of it are the far bank
+        const bank = new Int16Array(H).fill(W);
+        if (sc.river) sc.river.forEach(([x0, rw], n) => { for (let y = 0; y < H; y++) { const xs = x0 + Math.round(3 * Math.sin(y / 9)); if (n === 0) bank[y] = xs + rw; for (let x = xs; x < xs + rw; x++) if (x >= 0 && x < W) g[y * W + x] = 7; } });
+        let far = 0; for (let y = 0; y < H; y++) far += W - bank[y];
         if (sc.town) { const t = sc.town; for (let y = t.y0; y < t.y0 + t.h; y++) for (let x = t.x0; x < t.x0 + t.w; x++) g[y * W + x] = 3; }
         let town = 0; for (let i = 0; i < g.length; i++) if (g[i] === 3) town++;
-        const w = { tame: {}, strikes: [], drops: [], planeReady: 0, wet: new Uint8Array(W * H), W, H, g, age, rnd, step: 0, p: sc.p, f: sc.f, old: sc.old || 150,
+        const w = { tame: {}, strikes: [], bank, far, crossed: 0, drops: [], planeReady: 0, wet: new Uint8Array(W * H), W, H, g, age, rnd, step: 0, p: sc.p, f: sc.f, old: sc.old || 150,
           pGreen: sc.pGreen ?? 0.08, pDry: sc.pDry ?? 0.9, snowK: sc.snowK ?? 0.1, wetK: sc.wetK ?? 0.25, rain: 0, rainP: sc.rainP ?? 0.03,
-          wind: 0, windDir: 0, windMax: sc.windMax ?? 4, season: 0, dryNow: false, snow: false,
+          wind: 0, windDir: 0, windMax: sc.windMax ?? 4, windMin: sc.windMin || 0, windEast: sc.windEast || 0, summer: !!sc.summer, season: 0, dryNow: false, snow: false,
           town0: town, townLost: 0, burning: 0, largest: 0, burned: 0, fires: 0, coverSum: 0, coverN: 0, fid: new Int32Array(W * H), size: [0], burnR: sc.burnR || 5 };
+        // A fire front along column sc.front: one fire, alight before play (OWNER GRN-IN-126)
+        if (sc.front !== undefined) { w.size.push(0); for (let y = 0; y < H; y++) { const i = y * W + sc.front; if (g[i] === 1) { g[i] = 2; w.fid[i] = 1; w.size[1]++; } } w.fires++; }
         fireWeather(w);
         return w;
       }
       // Season, rain and wind for the coming step
       function fireWeather(w) {
-        const se = fireSeason(w.step);
+        // a `summer` SCENARIO is one long dry summer
+        const se = w.summer ? { season: 1, dry: true, snow: false } : fireSeason(w.step);
         if (w.rain > 0) w.rain--; else if (!se.snow && w.rnd() < w.rainP) w.rain = 6 + Math.floor(w.rnd() * 7);
-        if (w.step % 25 === 0) { w.windDir = Math.floor(w.rnd() * 4); w.wind = Math.floor(w.rnd() * (w.windMax + 1)); }
+        if (w.step % 25 === 0) { w.windDir = w.windEast && w.rnd() < w.windEast ? 0 : Math.floor(w.rnd() * 4); w.wind = w.windMin + Math.floor(w.rnd() * (w.windMax - w.windMin + 1)); }
         w.season = se.season; w.snow = se.snow; w.dryNow = se.dry && !w.rain;
       }
       function fireDry(w, i) { return w.g[i] === 1 && w.dryNow && w.age[i] >= w.old; }
@@ -6364,7 +6370,7 @@
                   if (bx >= 0 && by >= 0 && bx < W && by < H && g[by * W + bx] === 2 && rnd() < pc * 0.5) { hot = fid[by * W + bx]; break; }
                 }
               }
-              if (hot) { nx[i] = 2; nf[i] = hot; size[hot]++; if (size[hot] > w.largest && hot > 0 && !w.tame[hot]) w.largest = size[hot]; burning++; newBurn++; if (v === 3) w.townLost++; continue; }
+              if (hot) { if (x >= w.bank[y]) w.crossed++; nx[i] = 2; nf[i] = hot; size[hot]++; if (size[hot] > w.largest && hot > 0 && !w.tame[hot]) w.largest = size[hot]; burning++; newBurn++; if (v === 3) w.townLost++; continue; }
               if (v === 1 && dry && rnd() < w.f) { nx[i] = 2; nf[i] = size.length; size.push(1); burning++; newBurn++; w.fires++; w.strikes.push({ i, s: w.step }); continue; }
               nx[i] = v; if (v === 1) { trees++; if (age[i] < 65535) age[i]++; }
               continue;
@@ -6546,6 +6552,7 @@
       const GM_SOURCES = {
         ds: { title: 'Drossel, Schwabl. Self-organized critical forest-fire model. Phys. Rev. Lett. 69, 1629 (1992)', url: 'https://doi.org/10.1103/PhysRevLett.69.1629' },
         breaks: { title: 'Firebreak. Wikipedia', url: 'https://en.wikipedia.org/wiki/Firebreak' },
+        backburn: { title: 'Backfire (firefighting). Wikipedia', url: 'https://en.wikipedia.org/wiki/Backfire_(firefighting)' },
         btw: { title: 'Bak, Tang, Wiesenfeld. Self-organized criticality. Phys. Rev. Lett. 59, 381 (1987)', url: 'https://doi.org/10.1103/PhysRevLett.59.381' },
         grid: { title: 'Brummitt, D\'Souza, Leicht. Suppressing cascades of load in interdependent networks. PNAS 109, E680 (2012)', url: 'https://doi.org/10.1073/pnas.1110586109' },
         crw: { title: 'Codling, Plank, Benhamou. Random walk models in biology. J. R. Soc. Interface 5, 813 (2008)', url: 'https://doi.org/10.1098/rsif.2008.0014' },
@@ -6638,19 +6645,19 @@
           score: (w) => Math.round(100 * (1 - w.townLost / Math.max(1, w.town0))), stars: [100, 75, 40], better: 'high'
         },
         {
-          meterMax: 2000, id: 'wf2', lab: 'wildfire', kind: 'fire', w: 96, h: 96, seed: 3, density: 0.4, p: 0.015, f: 0.00002, burnR: 5, river: [[60, 2]],
-          steps: 1500, rate: 12, pre: false, tools: [{ id: 'burn', budget: 30 }, { id: 'plane' }],
-          name: T('Пал и авиация', 'Burns and air drops'), short: T('Сделать самый большой пожар за 15 лет как можно меньше', 'Keep the largest fire of 15 years as small as you can'),
-          brief: T('Лес с рекой живёт 15 лет: летом старые деревья сохнут и в них бьют молнии, зимой снег, весной и осенью дожди, ветер меняется. У вас 30 контролируемых палов, а самолёт с водой можно вызывать раз в 60 шагов.', 'A forest with a river lives for 15 years: in summer old trees dry out and lightning strikes them, winter brings snow, spring and autumn rain, and the wind changes. You have 30 controlled burns, and a water plane can be called every 60 steps.'),
-          howto: T('Модель уже идёт. «Пал» выжигает квадрат 11 на 11 старого леса заранее; «Авиация» через 15 шагов тушит квадрат 9 на 9 — ставьте её перед фронтом огня. Цель — чтобы самый большой пожар за 1 500 шагов был как можно меньше.', 'The model is running. Burn clears an 11 by 11 square of old forest in advance; Air drop puts out a 9 by 9 square 15 steps later: aim it ahead of the fire front. The goal is the smallest largest fire over 1,500 steps.'),
-          colors: T('Зелёный — живой лес, жёлто-коричневый — сухой лес, оранжевый — огонь, тёмное — голая земля или гарь, синий — река, жёлтое кольцо — удар молнии, голубой пунктир — сюда летит самолёт. Зимой земля белая от снега, в дождь темнеет.', 'Green is live forest, yellow-brown dry forest, orange fire, dark bare or burnt ground, blue the river, a yellow ring a lightning strike, a dashed blue square where a plane is heading. In winter the ground is white with snow, in rain it darkens.'),
-          bet: { q: T('Что лучше защищает лес от большого пожара?', 'What protects the forest from a large fire best?'), options: [T('Не трогать лес', 'Leave the forest alone'), T('Выжигать понемногу заранее', 'Burn a little in advance')], answer: 1 },
-          why: T('Большим пожар становится только в сухом старом лесу летом. Пал заменяет старый лес молодым зелёным, который почти не горит, а самолёт гасит фронт, пока пожар мал. Река держит огонь, пока ветер слабее её ширины.', 'A fire grows large only in dry old forest in summer. A burn replaces old forest with young green trees that hardly burn, and a plane puts the front out while the fire is small. The river holds fire while the wind is weaker than its width.'),
-          tip: T('Жгите весной и осенью самые старые массивы, а летом держите самолёт наготове: вызывайте его, как только увидите кольцо молнии.', 'Burn the oldest stands in spring and autumn, and keep the plane ready in summer: call it as soon as you see a lightning ring.'),
-          real: T('Предписанные палы применяют в США, Австралии и Африке, чтобы убрать горючий материал; в модели Дросселя — Швабля чем реже возгорания, тем крупнее пожары.', 'Prescribed burns are used in the USA, Australia and Africa to remove fuel; in the Drossel-Schwabl model the rarer the ignitions, the larger the fires.'),
-          limits: T('Настоящий пал может выйти из-под контроля, а самолёт не всегда долетает вовремя; здесь пал всегда безопасен, а вода всегда точна.', 'A real burn can escape and a plane does not always arrive in time; here a burn is always safe and the water always lands on target.'),
-          source: 'ds',
-          score: (w) => w.largest, stars: [1000, 1200, 1350], better: 'low'
+          meterMax: 60, id: 'wf2', lab: 'wildfire', kind: 'fire', w: 96, h: 96, seed: 3, density: 0.7, p: 0.015, f: 0, old: 60, burnR: 5, river: [[50, 2]],
+          front: 1, summer: true, rainP: 0, windEast: 1, windMin: 3, windMax: 4,
+          steps: 120, rate: 4, pre: true, tools: [{ id: 'burn', budget: 8 }, { id: 'plane' }],
+          name: T('Удержать реку', 'Hold the river'), short: T('Не дать огню перейти реку', 'Keep the fire from crossing the river'),
+          brief: T('Засуха: весь лес сухой. С запада идёт стена огня, ветер силой 3–4 дует на восток и перебрасывает искры через реку шириной 2 клетки. У вас 8 палов, а самолёт с водой можно вызывать раз в 60 шагов.', 'A drought: the whole forest is dry. A wall of fire comes from the west, and a wind of 3 to 4 blows east and throws sparks over the river, which is 2 CELLS wide. You have 8 burns, and a water plane can be called every 60 steps.'),
+          howto: T('До «Запуска» и во время сезона нажимайте на лес: «Пал» выжигает квадрат 11 на 11, огню там нечего жечь. «Авиация» через 15 шагов тушит и мочит квадрат 9 на 9 на 30 шагов. Цель — чтобы за 120 шагов за рекой сгорело как можно меньше.', 'Before Run and during the season tap the forest: Burn clears an 11 by 11 square, so the fire finds nothing there. Air drop puts out and wets a 9 by 9 square for 30 steps, 15 steps after the call. The goal is to lose as little forest beyond the river as you can in 120 steps.'),
+          colors: T('Жёлто-коричневый — сухой лес, зелёный — молодой лес после пала, оранжевый — огонь, тёмное — голая земля или гарь, синий — река, голубой пунктир — сюда летит самолёт.', 'Yellow-brown is dry forest, green young forest after a burn, orange fire, dark bare or burnt ground, blue the river, a dashed blue square where a plane is heading.'),
+          why: T('Искры перелетают полосу уже силы ветра. Река в 2 клетки не держит ветер 3, а река вместе с выжженной полосой в 11 клеток держит. 8 палов закрывают 88 строк берега из 96, остальное закрывает вода самолёта, пока фронт проходит.', 'Sparks fly over a strip narrower than the wind speed. A river 2 CELLS wide does not hold a wind of 3, but the river plus an 11-CELL burnt strip does. 8 burns cover 88 of the 96 rows of the bank; the plane\'s water covers the rest while the front passes.'),
+          tip: T('Выжгите полосу вдоль западного берега реки сплошь, сверху вниз, а самолёт сразу пошлите на оставшийся просвет у берега.', 'Burn an unbroken strip along the west bank of the river, from top to bottom, and send the plane at once to the gap that is left by the bank.'),
+          real: T('Пожарные жгут встречный пал (backburn) перед фронтом и опираются на реки и дороги; ветер переносит угли через такие преграды, поэтому полосу делают шире.', 'Firefighters light a backburn ahead of the front and hold it at rivers and roads; wind carries embers over such barriers, so the strip is made wider.'),
+          limits: T('Здесь ветер всё время дует на восток, а искры летят ровно на силу ветра; настоящие угли летят на сотни метров, а пал может уйти из-под контроля.', 'Here the wind always blows east and sparks fly exactly as far as the wind speed; real embers fly hundreds of metres and a burn can escape.'),
+          source: 'backburn',
+          score: (w) => Math.round(1000 * w.crossed / Math.max(1, w.far)) / 10, stars: [1, 10, 40], better: 'low'
         },
         {
           meterMax: 4800, id: 'bo1', lab: 'blackout', kind: 'grid', w: 48, h: 48, seed: 1, warm: 6000, steps: 1500, rate: 15, pre: false, tools: [{ id: 'shed', budget: 20 }],
@@ -6803,7 +6810,7 @@
       function gmPointer(clientX, clientY, kind) {
         const sc = gm.sc;
         if (!sc || labRuntime.phase !== 'gm-play' || !gm.w) return;
-        if (sc.pre && labRuntime.running && !sc.sandbox && gm.tool !== 'burn' && gm.tool !== 'shed') return;
+        if (sc.pre && labRuntime.running && !sc.sandbox && gm.tool !== 'burn' && gm.tool !== 'shed' && gm.tool !== 'plane') return;
         const { cx, cy } = screenToGrid(clientX, clientY);
         const r = labRuntime.region;
         const x = cx - r.x0, y = r.h - 1 - (cy - r.y0);
@@ -6891,7 +6898,7 @@
         labRuntime.running = false;
         const v = sc.score(gm.w);
         const stars = gmStars(sc, v);
-        gm.result = { value: v, stars, betRight: gm.bet === sc.bet.answer, step: gm.w.step };
+        gm.result = { value: v, stars, betRight: !!sc.bet && gm.bet === sc.bet.answer, step: gm.w.step };
         if (stars > (labProgress.stars[sc.id] || 0)) labProgress.stars[sc.id] = stars;
         saveLabProgress();
         labSetPhase('gm-result');
@@ -6904,8 +6911,8 @@
           out.push(L(`Посёлок уцелел на ${v} %. Пожаров от молний: ${w.fires}; крупнейший сжёг ${gmFmt(w.largest)} клеток.`, `${v} % of the town survived. Lightning fires: ${w.fires}; the largest burned ${gmFmt(w.largest)} CELLS.`));
           out.push(L(`Звёзды: 3 — посёлок цел полностью, 2 — от ${s[1]} %, 1 — от ${s[2]} %.`, `Stars: 3 when the whole town survives, 2 from ${s[1]} %, 1 from ${s[2]} %.`));
         } else if (sc.id === 'wf2') {
-          out.push(L(`Крупнейший пожар сжёг ${gmFmt(v)} клеток. Палов использовано: ${gm.used.burn || 0} из 30.`, `The largest fire burned ${gmFmt(v)} CELLS. Burns used: ${gm.used.burn || 0} of 30.`));
-          out.push(L(`Звёзды: 3 — не больше ${gmFmt(s[0])}, 2 — не больше ${gmFmt(s[1])}, 1 — не больше ${gmFmt(s[2])}.`, `Stars: 3 at most ${gmFmt(s[0])}, 2 at most ${gmFmt(s[1])}, 1 at most ${gmFmt(s[2])}.`));
+          out.push(L(`За рекой сгорело ${v} % леса (${gmFmt(w.crossed)} клеток). Палов использовано: ${gm.used.burn || 0} из 8.`, `${v} % of the forest beyond the river burned (${gmFmt(w.crossed)} CELLS). Burns used: ${gm.used.burn || 0} of 8.`));
+          out.push(L(`Звёзды: 3 — не больше ${s[0]} %, 2 — не больше ${s[1]} %, 1 — не больше ${s[2]} %.`, `Stars: 3 at most ${s[0]} %, 2 at most ${s[1]} %, 1 at most ${s[2]} %.`));
         } else if (sc.kind === 'grid') {
           out.push(L(`Крупнейший каскад: ${gmFmt(v)} отказов. Каскадов от 100 отказов: ${w.big}.`, `The largest cascade: ${gmFmt(v)} failures. Cascades of 100 failures or more: ${w.big}.`) + (sc.id === 'bo1' ? L(` Отключено нагрузки: ${gmFmt(w.shed)} единиц.`, ` Load shed: ${gmFmt(w.shed)} units.`) : ''));
           out.push(L(`Звёзды: 3 — не больше ${gmFmt(s[0])}, 2 — не больше ${gmFmt(s[1])}, 1 — не больше ${gmFmt(s[2])}.`, `Stars: 3 at most ${gmFmt(s[0])}, 2 at most ${gmFmt(s[1])}, 1 at most ${gmFmt(s[2])}.`));
@@ -6975,7 +6982,7 @@
           const setup = sc.pre && !labRuntime.running;
           sc.tools.forEach((t) => {
             const left = gmLeft(t.id);
-            const usable = sc.sandbox || !sc.pre || setup || t.id === 'burn' || t.id === 'shed';
+            const usable = sc.sandbox || !sc.pre || setup || t.id === 'burn' || t.id === 'shed' || t.id === 'plane';
             if (!usable) return;
             html += labBtn(`gm-tool-${t.id}`, `lab-tool${gm.tool === t.id ? ' selected' : ''}`,
               `<span>${esc(GM_TOOLS[t.id].name)}${t.id === 'plane' ? ` · <b id="gm-plane-cd">${gm.w.step >= gm.w.planeReady ? L('готова', 'ready') : L(`через ${gm.w.planeReady - gm.w.step}`, `in ${gm.w.planeReady - gm.w.step}`)}</b>` : left === Infinity ? '' : ` · <b>${left}</b>`}</span>`, [GM_TOOLS[t.id].tip, { fire: 'GRN-AC-58', grid: 'GRN-AC-59', swarm: 'GRN-AC-60' }[sc.kind]], ` data-gm-tool="${t.id}"`);
@@ -7015,7 +7022,7 @@
           const wind = w.wind ? `${L('ветер', 'wind')} ${'→↓←↑'[w.windDir]} ${w.wind}` : L('штиль', 'calm');
           stat.textContent = `${season[0].toUpperCase()}${season.slice(1)}${weather ? ', ' + weather : ''}, ${wind} · ` + L(`Лес ${pct(trees / w.g.length)}`, `Forest ${pct(trees / w.g.length)}`) +
             (w.town0 ? L(` · Посёлок ${Math.round(100 * (1 - w.townLost / w.town0))} %`, ` · Town ${Math.round(100 * (1 - w.townLost / w.town0))} %`) : '') +
-            L(` · Крупнейший пожар ${gmFmt(w.largest)}`, ` · Largest fire ${gmFmt(w.largest)}`);
+            (sc.id === 'wf2' ? L(` · За рекой сгорело ${Math.round(1000 * w.crossed / Math.max(1, w.far)) / 10} %`, ` · Burned beyond the river ${Math.round(1000 * w.crossed / Math.max(1, w.far)) / 10} %`) : L(` · Крупнейший пожар ${gmFmt(w.largest)}`, ` · Largest fire ${gmFmt(w.largest)}`));
           const cd = document.getElementById('gm-plane-cd');
           if (cd) cd.textContent = w.step >= w.planeReady ? L('готова', 'ready') : L(`через ${w.planeReady - w.step}`, `in ${w.planeReady - w.step}`);
         } else if (sc.kind === 'grid') {
@@ -7032,10 +7039,10 @@
           const dot = (k, t) => `<span class="bio-dot" style="${k < 0 ? 'background:transparent;box-shadow:inset 0 0 0 2px #ffe066' : `background:${col[k]}`}"></span>${t}<span class="hud-sep"></span>`;
           const has = (id) => sc.tools.some((t) => t.id === id);
           const keys = sc.kind === 'fire' ? [[1, L('зелёный лес', 'green forest')], [6, L('сухой лес', 'dry forest')], [2, L('огонь', 'fire')], [0, L('земля, гарь', 'bare or burnt ground')]]
-            .concat(sc.river ? [[7, L('река', 'river')]] : [], has('break') ? [[4, L('просека', 'firebreak')]] : [], w.town0 ? [[3, L('посёлок', 'town')]] : [], [[-1, L('кольцо — молния', 'ring: lightning')]])
+            .concat(sc.river ? [[7, L('река', 'river')]] : [], has('break') ? [[4, L('просека', 'firebreak')]] : [], w.town0 ? [[3, L('посёлок', 'town')]] : [], sc.f > 0 ? [[-1, L('кольцо — молния', 'ring: lightning')]] : [])
             : sc.kind === 'grid' ? [[3, L('на грани', 'on the edge')], [4, L('отказ', 'failure')]] : [[2, L('роботы', 'robots')], [3, L('цель', 'target')], [1, L('посещено', 'visited')]];
           const setup = sc.pre && !labRuntime.running && !sc.sandbox;
-          const left = sc.tools.filter((t) => t.budget !== undefined && (!sc.pre || setup)).map((t) => `${GM_TOOLS[t.id].name}: ${gmLeft(t.id)}`).join(', ');
+          const left = sc.tools.filter((t) => t.budget !== undefined && (!sc.pre || setup || t.id === 'burn' || t.id === 'shed')).map((t) => `${GM_TOOLS[t.id].name}: ${gmLeft(t.id)}`).join(', ');
           const live = setup ? L(`Подготовка. ${left}. Затем «Запуск».`, `Setup. ${left}. Then press Run.`) : sc.sandbox ? L('Песочница: любые инструменты без ограничений.', 'Sandbox: every tool, no limits.') : (left ? left : '');
           legend.innerHTML = keys.map(([k, t]) => dot(k, t)).join('') + esc(live);
         }
@@ -7101,7 +7108,7 @@
         const w = gm.w, sc = gm.sc;
         if (!w) return null;
         const base = { mark: gm.mark, scenarioId: sc.id, kind: sc.kind, phase: labRuntime.phase, running: labRuntime.running, paused: gm.paused, step: w.step, tool: gm.tool, used: { ...gm.used }, result: gm.result, region: labRuntime.region };
-        if (sc.kind === 'fire') return { ...base, townLost: w.townLost, town0: w.town0, largest: w.largest, fires: w.fires, season: w.season, snow: w.snow, rain: w.rain, dryNow: w.dryNow, wind: w.wind, windDir: w.windDir, drops: w.drops.length, planeReady: w.planeReady, wet: w.wet.reduce((a, b) => a + (b ? 1 : 0), 0) };
+        if (sc.kind === 'fire') return { ...base, crossed: w.crossed, far: w.far, townLost: w.townLost, town0: w.town0, largest: w.largest, fires: w.fires, season: w.season, snow: w.snow, rain: w.rain, dryNow: w.dryNow, wind: w.wind, windDir: w.windDir, drops: w.drops.length, planeReady: w.planeReady, wet: w.wet.reduce((a, b) => a + (b ? 1 : 0), 0) };
         if (sc.kind === 'grid') return { ...base, largest: w.largest, last: w.last, big: w.big, shed: w.shed, served: w.served };
         return { ...base, delivered: w.delivered, lost: w.lost, released: w.released, covered: w.covered, open: w.open, cover90: w.cover90, beacons: Array.from(w.beacon).filter((d) => d >= 0).length, moves: w.beaconMoves };
       }
@@ -7168,7 +7175,7 @@
       function gmStarRule(sc) {
         const s = sc.stars.map(gmFmt);
         if (sc.id === 'wf1') return L('Счёт — доля посёлка, которая уцелела. Звёзды: 3 — весь посёлок, 2 — от 75 %, 1 — от 40 %.', 'Score: the share of the town that survives. Stars: 3 for the whole town, 2 from 75 %, 1 from 40 %.');
-        if (sc.id === 'wf2') return L(`Счёт — число клеток, сгоревших в самом большом пожаре сезона. Звёзды: 3 — не больше ${s[0]}, 2 — не больше ${s[1]}, 1 — не больше ${s[2]}.`, `Score: the CELLS burned by the largest fire of the season. Stars: 3 at most ${s[0]}, 2 at most ${s[1]}, 1 at most ${s[2]}.`);
+        if (sc.id === 'wf2') return L(`Счёт — доля леса за рекой (к востоку от неё), которая сгорела. Звёзды: 3 — не больше ${s[0]} %, 2 — не больше ${s[1]} %, 1 — не больше ${s[2]} %.`, `Score: the share of the forest beyond (east of) the river that burned. Stars: 3 at most ${s[0]} %, 2 at most ${s[1]} %, 1 at most ${s[2]} %.`);
         if (sc.kind === 'grid') return L(`Счёт — число отказов в самом большом каскаде. Звёзды: 3 — не больше ${s[0]}, 2 — не больше ${s[1]}, 1 — не больше ${s[2]}.`, `Score: the failures of the largest cascade. Stars: 3 at most ${s[0]}, 2 at most ${s[1]}, 1 at most ${s[2]}.`);
         if (sc.id === 'sw1') return L(`Условие: доставить хотя бы ${sc.need} роботов. Счёт — число маяков на поле. Звёзды: 3 — не больше ${s[0]}, 2 — не больше ${s[1]}, 1 — не больше ${s[2]}; без условия звёзд нет.`, `To pass, deliver at least ${sc.need} robots. Score: the beacons on the field. Stars: 3 at most ${s[0]}, 2 at most ${s[1]}, 1 at most ${s[2]}; no stars without the pass.`);
         return L(`Условие: роботы побывали в 90 % клеток за ${sc.steps} шагов. Счёт — число маяков на поле. Звёзды: 3 — не больше ${s[0]}, 2 — не больше ${s[1]}, 1 — не больше ${s[2]}; без условия звёзд нет.`, `To pass, robots visit 90 % of the CELLS within ${sc.steps} steps. Score: the beacons on the field. Stars: 3 at most ${s[0]}, 2 at most ${s[1]}, 1 at most ${s[2]}; no stars without the pass.`);
