@@ -287,14 +287,14 @@ requirements: "GRN-REQ-42": {
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
 }
 requirements: "GRN-REQ-43": {
-	slug: "outbreak-tools", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.3", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-30"
-	statement:                "Type: Function. Gist: Outbreak tools. Must: In play a tap on a healthy HOUSEHOLD vaccinates it while the SCENARIO grants a DOSE; One spark outlines every healthy HOUSEHOLD beside an infected one, grants 2 DOSES a day and starts the next day after the second DOSE, Skip day or 6 seconds of the day, whichever comes first, losing the unused DOSES; the clock starts with the first DOSE and Skip day shows the seconds left (?test stops the clock until the test hook labClock(true)); Too few doses grants 8 DOSES before Run and Scatter gives the rest at random; Threshold offers distancing levels 0 to 90 % before Run, which multiply beta by 1 minus the level; Act early offers a Distancing switch that multiplies beta by 0.1 while on and spends one of its 20 budget days per day on. A tap on any other HOUSEHOLD or outside the region changes nothing (OWNER GRN-IN-40, GRN-IN-97, GRN-IN-101)."
+	slug: "outbreak-tools", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.4", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-32"
+	statement:                "Type: Function. Gist: Outbreak tools. Must: In play a tap on a healthy HOUSEHOLD vaccinates it while the SCENARIO grants a DOSE; One spark outlines every healthy HOUSEHOLD beside an infected one, grants 2 DOSES a day and starts the next day after the second DOSE, Skip day or 8 seconds of the day, whichever comes first, losing the unused DOSES; the clock starts with the first DOSE and Skip day shows the seconds left (?test stops the clock until the test hook labClock(true)); Too few doses grants 8 DOSES before Run and Scatter gives the rest at random; Threshold offers distancing levels 0 to 90 % before Run, which multiply beta by 1 minus the level; Act early offers a Distancing switch that multiplies beta by 0.1 while on and spends one of its 20 budget days per day on. A tap on any other HOUSEHOLD or outside the region changes nothing (OWNER GRN-IN-40, GRN-IN-97, GRN-IN-101, GRN-IN-103)."
 	"goal-rationale":         "Each tool is one real intervention: vaccination, distancing level, timing of measures."
 	"iso-rationale":          "ISO/IEC 25010 operability."
 }
 requirements: "GRN-REQ-44": {
-	slug: "outbreak-scenarios", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
-	statement:                "Type: Function. Gist: Outbreak SCENARIOS. Must: Offer the 4 SCENARIOS of public/index.html OUTBREAK_SCENARIOS with their worlds, seeds, beta, D, scores and stars: One spark (41x41, beta 1, D 1; score: HOUSEHOLDS lost; 3 stars at most 24, 2 at most 50, 0 when the outbreak reaches the edge), Threshold (96x96, beta 0.2, D 5; score 100 saved minus 0.4 per distancing percent; stars at 78, 70, 50), Too few doses (96x64, a river with two bridges; score: percent saved; stars at 50, 25, 5) and Act early (96x96; score 100 saved minus half a point per day of distancing; stars at 96, 90, 50). Saved is the share of HOUSEHOLDS never infected; a SCENARIO ends when no HOUSEHOLD is infected, and One spark also at the edge or day 80 (OWNER GRN-IN-40)."
+	slug: "outbreak-scenarios", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.2", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-32"
+	statement:                "Type: Function. Gist: Outbreak SCENARIOS. Must: Offer the 4 SCENARIOS of public/index.html OUTBREAK_SCENARIOS with their worlds, seeds, beta, D, scores and stars: One spark (51x51, beta 1, D 1; score: HOUSEHOLDS lost; 3 stars at most 30, 2 at most 60, 0 when the outbreak reaches the edge), Threshold (96x96, beta 0.2, D 5; score 100 saved minus 0.4 per distancing percent; stars at 78, 70, 50), Too few doses (96x64, a river with two bridges; score: percent saved; stars at 50, 25, 5) and Act early (96x96; score 100 saved minus half a point per day of distancing; stars at 96, 90, 50). Saved is the share of HOUSEHOLDS never infected; a SCENARIO ends when no HOUSEHOLD is infected, and One spark also at the edge or day 80 (OWNER GRN-IN-40, GRN-IN-103)."
 	"goal-rationale":         "Each SCENARIO teaches one lesson found in the literature: containment speed, the epidemic threshold, placement at a cut, early action."
 	"iso-rationale":          "ISO/IEC 25010 functional completeness."
 }
@@ -337,20 +337,20 @@ requirements: "GRN-REQ-50": {
 	"iso-rationale":          "ISO/IEC 25010 operability and recoverability."
 }
 requirements: "GRN-REQ-51": {
-	slug: "rps-strains", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.4", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-29"
-	statement:                "Type: Function. Gist: rock-paper-scissors strains. Must: On a dish of 256 by 256 CELLS (at most the GRID) 3 strains start in 16 by 16 patches with half the spots empty; each step an occupied spot dies with probability 1/3 (red, killer), 0.25 plus 1.5 times the share of red among its 8 neighbours (blue, sensitive) or 0.30 (yellow, resistant), and an empty spot takes the strain of 1 random neighbour (plate) or of 1 random spot of the dish (flask). A tap seeds a 5 by 5 patch of the chosen strain. The MODEL runs 6 steps a second; when 1 strain is left of a dish that held 2 or more it stops and its card names the strain, the step and the lesson. The LAB top bar shows Colonies, the MODEL name, the step and each strain's share beside a dot of its colour, a legend line of which strain beats which, and a chart of the 3 shares over time (Kerr et al. 2002; OWNER GRN-IN-52, GRN-IN-80, GRN-IN-85; the iPad video of 2026-12-01T18:46:08Z)."
+	slug: "rps-strains", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.5", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-32"
+	statement:                "Type: Function. Gist: rock-paper-scissors strains. Must: On a dish of 256 by 256 CELLS (at most the GRID) 3 strains start in 16 by 16 patches with half the spots empty; each step an occupied spot dies with probability 1/3 (red, killer), 0.25 plus 1.5 times the share of red among its 8 neighbours (blue, sensitive) or 0.30 (yellow, resistant), and an empty spot takes the strain of 1 random neighbour (plate) or of 1 random spot of the dish (flask). A tap seeds a 5 by 5 patch of the chosen strain. The strains are named Snake (red), Hare (blue) and Mongoose (yellow). The MODEL runs 2 steps a second; when 1 strain is left of a dish that held 2 or more it stops and its card names the strain, the step and the lesson; the plate, unless stopped by the visitor, ends after 300 steps and its card names the strains alive. The LAB top bar shows Colonies, the MODEL name, the step and each strain's share beside its icon, a legend line of which strain beats which and that black is empty, and a chart of the 3 shares over time (Kerr et al. 2002; OWNER GRN-IN-52, GRN-IN-80, GRN-IN-85, GRN-IN-105, GRN-IN-106, GRN-IN-107; the iPad video of 2026-12-01T18:46:08Z)."
 	"goal-rationale":         "Local dispersal keeps all 3 strains; mixing leaves 1, as in the experiment of Kerr et al. 2002."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
 }
 requirements: "GRN-REQ-52": {
-	slug: "eden-growth", "parent-id": "GRN-O4", criticality: "LOW", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-22"
-	statement:                "Type: Function. Gist: Eden colony. Must: From 1 cell in the centre of a 256 by 256 dish, each step an empty spot with a colony cell among its 8 neighbours joins with probability 0.25; a colony cell with an empty spot among its 4 neighbours shows as the light rim; a tap plants a cell (Eden 1961; OWNER GRN-IN-52)."
+	slug: "eden-growth", "parent-id": "GRN-O4", criticality: "LOW", revision: "0.0.2", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-32"
+	statement:                "Type: Function. Gist: Eden colony. Must: From 1 cell in the centre of a 256 by 256 dish, each step an empty spot with a colony cell among its 8 neighbours joins with probability 0.25; a colony cell with an empty spot among its 4 neighbours shows as the light rim; a tap plants a cell; the MODEL runs 2.5 steps a second and stops when the colony covers 90 % of the dish, and its card names the share, the steps and the cells (Eden 1961; OWNER GRN-IN-52, GRN-IN-106, GRN-IN-108)."
 	"goal-rationale":         "Growth at the edge with plenty of food gives a solid colony with a rough edge."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
 }
 requirements: "GRN-REQ-53": {
-	slug: "dla-growth", "parent-id": "GRN-O4", criticality: "LOW", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-22"
-	statement:                "Type: Function. Gist: branching colony. Must: From 1 cell in the centre of a 192 by 192 dish, walkers start one at a time 5 CELLS outside the colony radius, step to 1 of 4 neighbours (strides of half the gap far from it), restart beyond twice the radius plus 20 and stick on first touch of the colony among 8 neighbours; the last 120 stuck cells show light; growth stops 6 CELLS before the dish edge; a tap plants a seed (Witten and Sander 1981; OWNER GRN-IN-52)."
+	slug: "dla-growth", "parent-id": "GRN-O4", criticality: "LOW", revision: "0.0.2", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-32"
+	statement:                "Type: Function. Gist: branching colony. Must: From 1 cell in the centre of a 192 by 192 dish, walkers start one at a time 5 CELLS outside the colony radius, step to 1 of 4 neighbours (strides of half the gap far from it), restart beyond twice the radius plus 20 and stick on first touch of the colony among 8 neighbours; the last 120 stuck cells show light; growth stops 6 CELLS before the dish edge, where the MODEL ends and its card names the steps and the cells; a tap plants a seed (Witten and Sander 1981; OWNER GRN-IN-52, GRN-IN-105)."
 	"goal-rationale":         "Food that arrives by diffusion reaches branch tips first, so the colony branches like Bacillus subtilis on poor agar."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
 }
@@ -360,6 +360,18 @@ requirements: "GRN-REQ-55": {
 	statement:                "Type: Function. Gist: the LABS work when a GPU texture stays stale. Must: The LABS step on the CPU over their region and write the result into the GRID textures; ?labgpu steps them on the GPU, where on every GPU step of Colonies or Outbreak a checksum of the central 64 by 64 CELLS of the LAB region is compared with the 2 steps before; when the state equals the one 2 steps back and differs from the step before 3 times, the LAB goes on from the texture that changed on the CPU engine and ?diag names the switch; ?gpufault=lab0 and lab1 lose the LAB writes into texture 0 or 1 with ?labgpu (OWNER GRN-IN-91; the iPad screenshot of 2026-12-01T18:49:12Z)."
 	"goal-rationale":         "On the OWNER's iPad the Colonies plate froze and every second step showed the old state, so empty spots jumped between 2 places; the start self-test checks only the SANDBOX; in One spark a DOSE is written every day, so the guard never saw 3 GPU steps in a row and the iPad lost the spread."
 	"iso-rationale":          "ISO/IEC 25010 fault tolerance."
+}
+requirements: "GRN-REQ-56": {
+	slug: "lab-clarity", "parent-id": "GRN-O4", criticality: "HIGH", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-32"
+	statement:                "Type: Function. Gist: every LAB explains itself. Must: Outbreak draws a darker 1 px line between HOUSEHOLDS when a cell is 3 to 9 px wide; the Threshold how-to line names the chosen level and the daily infection chance it gives, and the Act early line names whether distancing is on, the days left and the infected count; each result names the outcome, how the score is made, what each star needs, one tip when below 3 stars, and that the bet does not change the stars; the One spark debrief adds How to win. Every Colonies MODEL card has What it is, What to do (with how the MODEL ends), Colours, What you will see and Where it is real, its result card has What happened, Why and Where it is real, and the LAB bar keeps a colour legend; at 28 CSS px per cell or more the rock-paper-scissors cells carry the outline of their animal (OWNER GRN-IN-103, GRN-IN-104, GRN-IN-105, GRN-IN-107)."
+	"goal-rationale":         "The OWNER could not see the HOUSEHOLDS, did not know what to do in Threshold and Act early, read a 0-star result with a right bet as a contradiction, and asked what each Colonies MODEL shows and how it ends."
+	"iso-rationale":          "ISO/IEC 25010 appropriateness recognizability and learnability."
+}
+requirements: "GRN-REQ-57": {
+	slug: "lab-speed", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-32"
+	statement:                "Type: Function. Gist: LAB speed. Must: Every running LAB except One spark shows a Speed button that steps through x1, x2, x4, x1/4 and x1/2 and multiplies the steps a second of the SCENARIO or MODEL (OWNER GRN-IN-106)."
+	"goal-rationale":         "The OWNER found the MODELS too fast to follow and asked for a speed control."
+	"iso-rationale":          "ISO/IEC 25010 operability."
 }
 requirements: "GRN-REQ-54": {
 	slug: "clear-field", "parent-id": "GRN-O1", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-23"
@@ -457,7 +469,7 @@ capabilities: "labs": {
 	"objective-id": "GRN-O4", "target-actors": ["visitor"], surface: "https://HOSTNAME"
 	"intended-outcome": "A visitor tests a strategy against a real-life problem in a MODEL and learns why it worked or failed."
 	conditions:         "As simulation; storage optional."
-	"requirement-refs": ["GRN-REQ-40", "GRN-REQ-41", "GRN-REQ-42", "GRN-REQ-43", "GRN-REQ-44", "GRN-REQ-45", "GRN-REQ-46", "GRN-REQ-47", "GRN-REQ-50", "GRN-REQ-51", "GRN-REQ-52", "GRN-REQ-53", "GRN-REQ-55"]
+	"requirement-refs": ["GRN-REQ-40", "GRN-REQ-41", "GRN-REQ-42", "GRN-REQ-43", "GRN-REQ-44", "GRN-REQ-45", "GRN-REQ-46", "GRN-REQ-47", "GRN-REQ-50", "GRN-REQ-51", "GRN-REQ-52", "GRN-REQ-53", "GRN-REQ-55", "GRN-REQ-56", "GRN-REQ-57"]
 	"realization-refs": ["GRN-COMP-01"]
 }
 

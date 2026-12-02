@@ -418,3 +418,16 @@ lifecycle: "GRN-LR-31": {
 	"recorded-at": "2026-12-01T22:20:00Z"
 	"reason": "The OWNER approved the release for production once all known issues are fixed (GRN-IN-102) and asked to merge the release with the patch. The release now opens on an empty GRID like 1.3.3, keeps the portrait-field offsets of its GPU self-test and adds the 262 144 pile to it, and excludes the LAB faults from the new ?gpufault=state0|state1 path."
 }
+lifecycle: "GRN-LR-32": {
+	"subject-ref": "Labs clarity: requirements.cue GRN-REQ-43 0.0.4, GRN-REQ-44 0.0.2, GRN-REQ-51 0.0.5, GRN-REQ-52 0.0.2, GRN-REQ-53 0.0.2, GRN-REQ-56 0.0.1, GRN-REQ-57 0.0.1; acceptance.cue GRN-AC-41, GRN-AC-42, GRN-AC-43, GRN-AC-44, GRN-AC-46, GRN-AC-50, GRN-AC-51, GRN-AC-56, GRN-AC-57 and the run index."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-31"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["OWNER", "ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-103", "GRN-IN-104", "GRN-IN-105", "GRN-IN-106", "GRN-IN-107", "GRN-IN-108", "GRN-IN-109"]
+	"evidence-refs": ["trace.json#grn_labs_clarity_run14"]
+	"recorded-at": "2026-12-02T07:20:00Z"
+	"reason": "After release 1.4.0+1.5.0 the OWNER found the Outbreak SCENARIOS and Colonies MODELS unclear: no visible HOUSEHOLDS, no hint what to do, a result that did not say what happened, MODELS that never stopped and ran too fast. The OWNER named the strains Snake, Hare and Mongoose, asked for icons on cells only at big zoom, Eden to stop at 90 %, and approved the staging build for production (07:09:36Z)."
+}

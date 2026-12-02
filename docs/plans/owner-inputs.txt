@@ -197,3 +197,18 @@ GRN-IN-100 2026-12-01T20:06:38Z "preset 262144 grains in the center drops only 4
 GRN-IN-101 2026-12-01T21:00:37Z "i tested iskra
   looks good, but a bit difficult to play".
 GRN-IN-102 2026-12-01T21:02:13Z "i give my ok for big release to prod after you will fix all know issues".
+GRN-IN-103 2026-12-02T06:36:11Z "1. rollout all changes to prod 2. make iskra game a bit easier, i can stop disease now 3. fix the problem shown on the
+  screenshot - no grid, not clear how to play" (screenshot: Outbreak Threshold); 06:36:33Z "make разбор искра более понятным"; 06:40:18Z "this
+  screen is also unclear , and similar to previous one. looks like they affected by the same problem" (screenshot: Outbreak Act early).
+GRN-IN-104 2026-12-02T06:42:05Z "this is finale screen for the previous screenshot" (Act early result, 0 stars, bet right); 06:43:28Z "it does not
+  make it more clear what was this game about and what happened. what does it mean дистанцирование не включалось".
+GRN-IN-105 2026-12-02T06:44:54Z "improve this too" (Colonies DLA); 06:45:07Z "it still counting steps, how it stops?"; 06:46:11Z "also explain the
+  meaning of this scenario - what does this model show and how it can be used"; 06:46:48Z "the same explanations required for all models";
+  06:50:18Z "what black cells mean in «Камень-ножницы-бумага». why it is called «Камень-ножницы-бумага» - explain this on the screen".
+GRN-IN-106 2026-12-02T06:48:33Z "reduce speed of камень ножницы бумага еще в 3 раза"; 06:49:14Z "add speed control to this games"; 06:56:15Z
+  "also reduce start speed in 12 times and add speed control" (Colonies Eden).
+GRN-IN-107 2026-12-02T06:52:37Z "Надо им дать характеристики - Красный - Змея ; Синий - Заяц; Желтый - Мангуст ?"; 06:54:47Z "okay, than add these
+  animals icons - if possible both to the top bar and contur on the tales"; 06:55:23Z "on cells they should be visible only after big zoom".
+GRN-IN-108 2026-12-02T06:56:28Z "and add stop"; 06:56:35Z "auto stop"; 06:56:58Z "auto stop when 90%" (Colonies Eden).
+GRN-IN-109 2026-12-02T06:46:59Z "when these coming soon will be ready?"; 06:47:13Z "yes" to starting Blackout, Swarm and Wildfire after the current
+  fixes; 07:09:36Z "OK" to the staging Labs clarity build going to production.
