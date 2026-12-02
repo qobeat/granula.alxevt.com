@@ -6,7 +6,7 @@ Writer: the PM. A derived view: change project-tasks.txt first, then regenerate 
 SECTION 01: FILE METADATA
 Tag: GRN-CURRENT-TASKS
   file-id: GRN-CURRENT-TASKS
-  file-version: 0.0.14
+  file-version: 0.0.16
   project-id: GRN
   file-purpose: Show the GRN TASKS not yet done or failed, with their holder, blocker and wait time.
   file-type: CURRENT_TASKS
@@ -41,11 +41,11 @@ Tag: GRN-T-29
 Tag: GRN-T-30
   state: done
 Tag: GRN-T-32
-  state: null
+  state: in progress
 Tag: GRN-T-33
-  state: null
+  state: in progress
 Tag: GRN-T-34
-  state: null
+  state: in progress
 Tag: GRN-T-35
   state: null
 Tag: GRN-T-36
@@ -79,10 +79,26 @@ Tag: GRN-T-63
 Tag: GRN-T-65
   state: in progress
 Tag: GRN-T-67
-  state: in progress
+  state: done
 Tag: GRN-T-68
-  state: in progress
+  state: done
 Tag: GRN-T-69
+  state: done
+Tag: GRN-T-70
+  state: in progress
+Tag: GRN-T-71
+  state: in progress
+Tag: GRN-T-72
+  state: in progress
+Tag: GRN-T-73
+  state: in progress
+Tag: GRN-T-74
+  state: in progress
+Tag: GRN-T-75
+  state: in progress
+Tag: GRN-T-76
+  state: in progress
+Tag: GRN-T-77
   state: in progress
 Tag: GRN-T-66
   state: done
@@ -104,6 +120,54 @@ Tag: GRN-T-69
   pr: "-"
   type: IMPLEMENTATION
   who-work: "DEVELOPER: GRN-T-69/work-1"
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
+  wait-time: UNKNOWN
+Tag: GRN-T-70
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "DEVELOPER: GRN-T-70/work-1"
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
+  wait-time: UNKNOWN
+Tag: GRN-T-71
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "DEVELOPER: GRN-T-71/work-1"
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
+  wait-time: UNKNOWN
+Tag: GRN-T-72
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "DEVELOPER: GRN-T-72/work-1"
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
+  wait-time: UNKNOWN
+Tag: GRN-T-73
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "DEVELOPER: GRN-T-73/work-1"
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
+  wait-time: UNKNOWN
+Tag: GRN-T-74
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "DEVELOPER: GRN-T-74/work-1"
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
+  wait-time: UNKNOWN
+Tag: GRN-T-75
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "DEVELOPER: GRN-T-75/work-1"
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
+  wait-time: UNKNOWN
+Tag: GRN-T-76
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "DEVELOPER: GRN-T-76/work-1"
+  thread: Opus-High - TH-1 - gameplay-labs, release-1-5
+  wait-time: UNKNOWN
+Tag: GRN-T-77
+  pr: "-"
+  type: IMPLEMENTATION
+  who-work: "DEVELOPER: GRN-T-77/work-1"
   thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-22
@@ -151,19 +215,19 @@ Tag: GRN-T-30
 Tag: GRN-T-32
   pr: "-"
   type: IMPLEMENTATION
-  who-work: "DEVELOPER: not dispatched"
+  who-work: "DEVELOPER: GRN-T-32/work-1"
   thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-33
   pr: "-"
   type: IMPLEMENTATION
-  who-work: "DEVELOPER: not dispatched"
+  who-work: "DEVELOPER: GRN-T-33/work-1"
   thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-34
   pr: "-"
   type: IMPLEMENTATION
-  who-work: "DEVELOPER: not dispatched"
+  who-work: "DEVELOPER: GRN-T-34/work-1"
   thread: Opus-High - TH-1 - gameplay-labs, release-1-5
   wait-time: UNKNOWN
 Tag: GRN-T-35

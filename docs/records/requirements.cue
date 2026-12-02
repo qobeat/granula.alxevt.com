@@ -210,8 +210,8 @@ requirements: "GRN-REQ-16": {
 	"iso-rationale":          "ISO/IEC 25010 operability."
 }
 requirements: "GRN-REQ-17": {
-	slug: "pan-controls", "parent-id": "GRN-O1", criticality: "MEDIUM", revision: "0.0.7", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-18"
-	statement:                "Type: Function. Gist: pan. Must: Shift+wheel, a horizontal wheel, Shift-drag, two-finger drag and a drag in pan mode move the camera, also at zoom 1.05, where a two-finger drag on a phone in portrait moves the GRID up and down; a two-finger drag and pan mode add no GRAINS (OWNER GRN-IN-93)."
+	slug: "pan-controls", "parent-id": "GRN-O1", criticality: "MEDIUM", revision: "0.0.8", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-34"
+	statement:                "Type: Function. Gist: pan. Must: Shift+wheel, a horizontal wheel, Shift-drag, Ctrl-drag or Cmd-drag (OWNER GRN-IN-111), two-finger drag and a drag in pan mode move the camera, also at zoom 1.05, where a two-finger drag on a phone in portrait moves the GRID up and down; a two-finger drag and pan mode add no GRAINS (OWNER GRN-IN-93)."
 	"goal-rationale":         "A zoomed view must reach every part of the GRID, and a phone user moves the page with two fingers as on other sites."
 	"iso-rationale":          "ISO/IEC 25010 operability."
 }
@@ -261,8 +261,8 @@ requirements: "GRN-REQ-29": {
 	"iso-rationale":          "ISO/IEC 25010 functional completeness."
 }
 requirements: "GRN-REQ-30": {
-	slug: "manna-spread", "parent-id": "GRN-O1", criticality: "MEDIUM", revision: "0.0.6", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-12"
-	statement:                "Type: Function. Gist: Manna spread. Must: With Manna chosen, the Rule menu shows the chips 2 and 3; under spread S a CELL with at least S GRAINS topples by sending 1 GRAIN to each of S random neighbours, GRAINS are conserved, and the dock label adds the spread when it is 3 (OWNER GRN-IN-32)."
+	slug: "manna-spread", "parent-id": "GRN-O1", criticality: "MEDIUM", revision: "0.0.7", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-34"
+	statement:                "Type: Function. Gist: Manna spread. Must: With Manna chosen, the Rule menu shows a Cell capacity section with the chips 1 and 2 (spread 2 and 3) and never the word разброс; under spread S a CELL with at least S GRAINS topples by sending 1 GRAIN to each of S random neighbours, GRAINS are conserved, and the dock label adds the capacity 2 when the spread is 3. The BTW 4 item reads Cell capacity: 3 grains · a 4th grain spills one each to the 4 neighbours (OWNER GRN-IN-32, GRN-IN-125)."
 	"goal-rationale":         "The OWNER asked that other TOPPLE RULES get their own controls; the spread changes the stochastic pattern."
 	"iso-rationale":          "ISO/IEC 25010 functional completeness."
 }
@@ -275,14 +275,14 @@ requirements: "GRN-REQ-40": {
 	"iso-rationale":          "ISO/IEC 25010 operability and recoverability."
 }
 requirements: "GRN-REQ-41": {
-	slug: "scenario-flow", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
-	statement:                "Type: Function. Gist: SCENARIO flow. Must: A SCENARIO runs as brief (the problem, how to play, Start), bet (one question with 2 or 3 answers; choosing one starts play), play, result (0 to 3 stars, the outcome the MODEL measured, the score and the bet marked right or wrong; Debrief and Replay) and debrief (what happened, why, where it is real with a link to its source, what the MODEL leaves out; Replay and Next, where Next of the last SCENARIO opens the LAB SANDBOX). Replay rebuilds the SCENARIO world and returns to play with the same bet (OWNER GRN-IN-40)."
-	"goal-rationale":         "A bet before play and a sourced debrief after it turn a run into a lesson about a real problem."
+	slug: "scenario-flow", "parent-id": "GRN-O4", criticality: "MEDIUM", revision: "0.0.2", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-34"
+	statement:                "Type: Function. Gist: SCENARIO flow. Must: A SCENARIO runs as brief (the problem, the goal, Start and Rules), play, result (0 to 3 stars, the outcome the MODEL measured, the score; Debrief and Replay) and debrief (what happened, why, where it is real with a link to its source; Replay and Next, where Next of the last SCENARIO opens the LAB SANDBOX). Start goes straight to play: no LAB asks for a bet. Replay rebuilds the SCENARIO world and returns to play (OWNER GRN-IN-40, GRN-IN-116)."
+	"goal-rationale":         "A sourced debrief after play turns a run into a lesson about a real problem; the OWNER found the bet confusing and asked to remove it."
 	"iso-rationale":          "ISO/IEC 25010 functional appropriateness and learnability."
 }
 requirements: "GRN-REQ-42": {
-	slug: "outbreak-rule", "parent-id": "GRN-O4", criticality: "HIGH", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-20"
-	statement:                "Type: Function. Gist: Outbreak MODEL. Must: Each Outbreak day updates every HOUSEHOLD at once: a healthy HOUSEHOLD becomes infected when at least one of its 4 infected neighbours passes the infection, each with probability beta drawn from a hash of the GRID position, the step seed and the direction; an infected HOUSEHOLD recovers after D days infected; a quarantined HOUSEHOLD neither infects nor is infected and turns healthy after 14 days; vaccinated and recovered HOUSEHOLDS never change. The same SCENARIO, actions and timing give the same days (OWNER GRN-IN-36, GRN-IN-40)."
+	slug: "outbreak-rule", "parent-id": "GRN-O4", criticality: "HIGH", revision: "0.0.2", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-34"
+	statement:                "Type: Function. Gist: Outbreak MODEL. Must: Each Outbreak day updates every HOUSEHOLD at once: a healthy HOUSEHOLD becomes infected when at least one of its 4 infected neighbours passes the infection, each with probability beta drawn from a hash of the GRID position, the step seed and the direction; an infected HOUSEHOLD recovers after D days infected; a quarantined HOUSEHOLD is an infected one that infects nobody, keeps its days infected and recovers after D of them; vaccinated and recovered HOUSEHOLDS never change. The same SCENARIO, actions and timing give the same days (OWNER GRN-IN-36, GRN-IN-40, GRN-IN-122)."
 	"goal-rationale":         "A seeded, lattice SIR MODEL is the smallest one that shows chains of infection, thresholds and walls."
 	"iso-rationale":          "ISO/IEC 25010 functional correctness."
 }
@@ -372,6 +372,18 @@ requirements: "GRN-REQ-57": {
 	statement:                "Type: Function. Gist: LAB speed. Must: Every running LAB except One spark shows a Speed button that steps through x1, x2, x4, x1/4 and x1/2 and multiplies the steps a second of the SCENARIO or MODEL (OWNER GRN-IN-106)."
 	"goal-rationale":         "The OWNER found the MODELS too fast to follow and asked for a speed control."
 	"iso-rationale":          "ISO/IEC 25010 operability."
+}
+requirements: "GRN-REQ-58": {
+	slug: "game-labs", "parent-id": "GRN-O4", criticality: "HIGH", revision: "0.0.3", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-34"
+	statement:                "Type: Function. Gist: Wildfire, Blackout and Swarm LABS. Must: The Labs menu lists Wildfire, Blackout and Swarm with 2 SCENARIOS each and a Sandbox, and no LAB as coming. Wildfire runs a forest fire after Drossel-Schwabl with tree age and weather: a year is 100 steps (spring, summer, autumn, winter); trees grow on bare ground except in winter; from mid-spring to the end of summer trees older than 150 steps are dry, the rest green; a burning CELL sets a neighbour alight with 90 % (dry tree, town) or 8 % (green tree); snow divides the chance by 10 and rain (a few showers a year) by 4 and ends dryness; the wind (direction and speed 0 to 4, new every 25 steps, shown in the LAB bar with the season and weather) multiplies the chance downwind by 1 + speed/2 and throws sparks over water, firebreak or bare ground narrower than its speed; lightning strikes dry trees only and is ringed on the field; rivers stop fire; the Air drop tool puts out and wets a 9 by 9 square 15 steps after the call and can be called every 60 steps. Firebreaks (wind up to 2) gives 70 firebreak CELLS to drag before an 800-step season and scores the share of the town left; Burns and air drops (a river 2 CELLS wide) gives 30 burns of an 11 by 11 square and the Air drop during a 1 500-step season and scores the largest fire (stars at 1 000, 1 200, 1 350). The legend lists only what the SCENARIO has. Blackout runs the BTW sandpile as a loaded network (a node with 4 units fails and passes one to each neighbour): Shed load gives 20 sheds of a 5 by 5 square during 1 500 units of load; Spare capacity gives 9 relief nodes that absorb load before the run; both score the largest cascade. Swarm holds one robot a CELL: a robot that enters a beacon takes its direction for 5 moves (2, 3, 5, 8 or 12 in the Sandbox, by the Beacon button) or until a wall or robot stops it; a robot with no direction moves at random relative to its heading, ahead, left, right or back with 40, 25, 25, 10 %, or 0, 25, 25, 50 % when the CELL ahead is blocked, blocked choices dropping out; a tap places a beacon pointing east and further taps turn it and remove it, a drag lays a row and a drag from a beacon erases one. Deliver needs 290 of 300 robots at the target past hazards and scores the beacons (stars at 13, 18, 30 of 40); Cover needs 90 % of a building visited within 180 steps and scores the beacons (stars at 2, 4, 8 of 20). Each SCENARIO has a short start card and Rules (GRN-REQ-59) with What it is, The model, What to do, The end, Stars, Tools and Colours, a result with its score, star rules and a tip, and a debrief with What happened, Why, How to win, Where it is real with a source, and What the model leaves out; each Sandbox has every tool of its LAB and no end; the Speed control applies (OWNER GRN-IN-40, GRN-IN-109, GRN-IN-116, GRN-IN-117, GRN-IN-118, GRN-IN-123, GRN-IN-124)."
+	"goal-rationale":         "The OWNER approved the four-Lab gameplay proposal and asked to build Blackout, Swarm and Wildfire after the clarity fixes."
+	"iso-rationale":          "ISO/IEC 25010 functional completeness and appropriateness recognizability."
+}
+requirements: "GRN-REQ-59": {
+	slug: "lab-rules", "parent-id": "GRN-O4", criticality: "HIGH", revision: "0.0.2", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-34"
+	statement:                "Type: Function. Gist: rules at any time. Must: The Labs menu is one list with no group headers, every item named LAB: item (Swarm: Deliver, Outbreak: Sandbox); the LAB bar has a Rules link that opens the full rules of the SCENARIO, MODEL or Sandbox on screen at any time (what it is, the model, what to do, the end, the stars, the tools, the colours) and holds the MODEL until Got it or the link closes them; every start card shows only the first two sentences of the brief, the goal and a pointer to Rules, with Start and Rules buttons. In Swarm a press on a beacon followed by a drag erases every beacon on the way and gives its budget back. No LAB has a bet. Every result shows the stars and a verdict (Goal not reached, A result: 1 star, Good: 2 stars, Excellent: 3 stars), what happened, a meter whose ticks are the star thresholds, and one next step: below 3 stars a concrete fix (in Swarm Deliver the CELL where one robot following the beacons from the source would stop, ringed on the field; below 3 stars after a pass, the beacons used against the 3-star limit), at 3 stars a pointer to the Debrief or the next SCENARIO; Replay is the main button below 3 stars. Every debrief shows You did it or What happened, Why, How to do better only below 3 stars, In real life with a source; Hint and What the model leaves out move to Rules The Outbreak Sandbox runs 10/3 days a second at x1, has Pause, pauses by itself when no HOUSEHOLD is infected or 90 % have been ill (the LAB bar says which), shows the colour legend in the second line, explains the chart (red: infected now scaled to its peak; grey: share ever infected) on hover and in Rules, and its Vaccinate and Quarantine reach every CELL a mouse drag passes; Quarantine acts on infected HOUSEHOLDS only (OWNER GRN-IN-110, GRN-IN-112, GRN-IN-113, GRN-IN-114, GRN-IN-115, GRN-IN-119, GRN-IN-120, GRN-IN-121, GRN-IN-122)."
+	"goal-rationale":         "The OWNER found the long start cards hard to use and the group headers redundant, wanted the rules reachable during play, and had to remove beacons one tap at a time."
+	"iso-rationale":          "ISO/IEC 25010 learnability and operability."
 }
 requirements: "GRN-REQ-54": {
 	slug: "clear-field", "parent-id": "GRN-O1", criticality: "MEDIUM", revision: "0.0.1", "lifecycle-record-ref": "docs/records/lifecycle.cue GRN-LR-23"
@@ -469,7 +481,7 @@ capabilities: "labs": {
 	"objective-id": "GRN-O4", "target-actors": ["visitor"], surface: "https://HOSTNAME"
 	"intended-outcome": "A visitor tests a strategy against a real-life problem in a MODEL and learns why it worked or failed."
 	conditions:         "As simulation; storage optional."
-	"requirement-refs": ["GRN-REQ-40", "GRN-REQ-41", "GRN-REQ-42", "GRN-REQ-43", "GRN-REQ-44", "GRN-REQ-45", "GRN-REQ-46", "GRN-REQ-47", "GRN-REQ-50", "GRN-REQ-51", "GRN-REQ-52", "GRN-REQ-53", "GRN-REQ-55", "GRN-REQ-56", "GRN-REQ-57"]
+	"requirement-refs": ["GRN-REQ-40", "GRN-REQ-41", "GRN-REQ-42", "GRN-REQ-43", "GRN-REQ-44", "GRN-REQ-45", "GRN-REQ-46", "GRN-REQ-47", "GRN-REQ-50", "GRN-REQ-51", "GRN-REQ-52", "GRN-REQ-53", "GRN-REQ-55", "GRN-REQ-56", "GRN-REQ-57", "GRN-REQ-58", "GRN-REQ-59"]
 	"realization-refs": ["GRN-COMP-01"]
 }
 
