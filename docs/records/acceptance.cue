@@ -380,7 +380,7 @@ let RUN12 = [for n in list.Concat([REQ_O1, REQ_O2, REQ_15_O1]) if n != "07" && n
 // Run-16 (TH-1): the LAB criteria (REQ_O4, REQ_15_O4) and GRN-AC-54 on the game LABS candidate f0be370 (checks.cue run-16, GRN-LR-33); GRN-ACC-04 reads run-16.
 // Run-14 (TH-1): every driver criterion on the Labs clarity candidate 39ac041 (checks.cue run-14, GRN-LR-32); AC-07 and AC-08 keep their deploy checks.
 let RUN14 = [for n in list.Concat([REQ_O1, REQ_O2, REQ_15_O1]) if n != "07" && n != "08" {n}]
-// Run-19 (TH-1): the LAB criteria on the Hold the river candidate 5621792 (checks.cue run-19, GRN-LR-34); GRN-ACC-04 reads run-19.
+// Run-20 (TH-1): the LAB criteria on the Hold the river candidate 5621792 (checks.cue run-20, GRN-LR-34); GRN-ACC-04 reads run-20.
 // Run-18 (TH-1): the LAB criteria, GRN-AC-17 and GRN-AC-30 on the Labs feedback candidate 379af9b (checks.cue run-18, GRN-LR-34); GRN-ACC-04 read run-18.
 let RUN18 = ["17", "30"]
 let RUN = {for n in list.Concat([REQ_O1, REQ_O2, REQ_15_O1]) {"\(n)": [if list.Contains(RUN18, n) {"run-18"}, if list.Contains(RUN14, n) {"run-14"}, if list.Contains(RUN12, n) {"run-12"}, if list.Contains(RUN11, n) {"run-11"}, if list.Contains(RUN9, n) {"run-9"}, if list.Contains(RUN8, n) {"run-8"}, if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
@@ -416,9 +416,9 @@ acceptanceIndex: "GRN-ACC-03": {
 acceptanceIndex: "GRN-ACC-04": {
 	"capability-ref": "labs"
 	"candidate-ref":  "qobeat/granula.alxevt.com@5621792d6ca0b0074a02f0b0bb01548546006d12"
-	"check-refs": [for n in list.Concat([REQ_O4, REQ_15_O4]) {"GRN-AC-\(n)/run-19"}]
+	"check-refs": [for n in list.Concat([REQ_O4, REQ_15_O4]) {"GRN-AC-\(n)/run-20"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-19 on 5621792 (Hold the river, OWNER GRN-IN-126, on top of the Labs feedback round in production via PR #19, main 4e6b3cf); staging build 17a3831 success; not yet in production; VALIDATION GRN-VAL-AC01 of the LABS not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-20 on 5621792 (Hold the river, OWNER GRN-IN-126, on top of the Labs feedback round in production via PR #19, main 4e6b3cf); staging build 17a3831 success; not yet in production; VALIDATION GRN-VAL-AC01 of the LABS not recorded."
 	"criteria-refs": list.Concat([[for n in list.Concat([REQ_O4, REQ_15_O4]) {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 

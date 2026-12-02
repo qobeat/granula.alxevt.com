@@ -909,13 +909,13 @@
    "time-source": "container clock (UTC)"
   },
   {
-   "id": "grn_lab_hold_run19",
+   "id": "grn_lab_hold_run20",
    "start": "2026-12-02T12:05:00Z",
    "type": "VERIFICATION",
    "actor": "DEV-LEAD",
    "action": "Ran run.js (GRN-AC-40 to 47, 56 to 61) and run-1.5.0.js (GRN-AC-50 to 53, 55) on candidate 5621792 (GRN-LR-34, OWNER GRN-IN-126); GRN-AC-58 now plays Hold the river: 8 burns along the west bank and one air drop keep the far bank, no action burns it.",
    "criterion": "GRN-AC-40 to 47, 50 to 53, 55 to 61",
-   "result": "19 criteria PASS (checks.cue run-19); staging 17a3831 Workers Builds: granula-staging success",
+   "result": "19 criteria PASS (checks.cue run-20); staging 17a3831 Workers Builds: granula-staging success",
    "status": "PASS",
    "fail-state-info": "",
    "time-source": "container clock (UTC)"
