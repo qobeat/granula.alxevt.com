@@ -4608,10 +4608,10 @@
             float ring = cellPx > 8.0 ? step(0.30, max(d.x, d.y)) : 1.0;
             col = mix(col, vec3(1.0, 0.82, 0.3), ring * (0.75 + 0.25 * sin(u_time * 5.0)));
           }
-          // A gap of about one pixel between HOUSEHOLDS once a cell is 9 px wide; from 4 px a darker one-pixel grid line,
-          // so each HOUSEHOLD reads as a square (OWNER GRN-IN-103); none below 4 px, so no moire
+          // A gap of about one pixel between HOUSEHOLDS once a cell is 9 px wide; from 3 px a darker one-pixel grid line,
+          // so each HOUSEHOLD reads as a square (OWNER GRN-IN-103); none below 3 px, so no moire
           float gap = cellPx >= 9.0 ? min(0.1, 0.6 / cellPx) : 0.0;
-          if (u_plain == 0 && cellPx >= 4.0 && cellPx < 9.0 && min(l.x, l.y) * cellPx < 1.0) col *= 0.7;
+          if (u_plain == 0 && cellPx >= 3.0 && cellPx < 9.0 && min(l.x, l.y) * cellPx < 1.0) col *= 0.7;
           float inside = step(max(d.x, d.y), 0.5 - gap);
           fragColor = vec4(mix(u_bg, col, inside), 1.0);
         }
