@@ -1852,9 +1852,9 @@
       // App State
       // ------------------------------------------------------------
       const RULES = [
-        { id: 0, short: 'BTW 4', name: T('Абелева куча (BTW 4)', 'Abelian sandpile (BTW 4)'), desc: T('Вместимость клетки: 3 зерна · классика из видео', 'Cell capacity: 3 grains · the classic') },
+        { id: 0, short: 'BTW 4', name: T('Абелева куча (BTW 4)', 'Abelian sandpile (BTW 4)'), desc: T('Вместимость клетки: 3 зерна · 4-е зерно рассыпается по одному на 4 соседей', 'Cell capacity: 3 grains · a 4th grain spills one each to the 4 neighbours') },
         { id: 1, short: T('BTW Гекс', 'BTW Hex'), name: T('Гексагональная (6)', 'Hexagonal (6)'), desc: T('Вместимость клетки: 5 зёрен · шестиугольные соты', 'Cell capacity: 5 grains · honeycomb') },
-        { id: 2, short: T('Манна', 'Manna'), name: T('Стохастическая (Манна)', 'Stochastic (Manna)'), desc: T('Вместимость клетки: 1 зерно (разброс 2) или 2 (разброс 3) · случайные соседи', 'Cell capacity: 1 grain (spread 2) or 2 (spread 3) · random neighbours') },
+        { id: 2, short: T('Манна', 'Manna'), name: T('Стохастическая (Манна)', 'Stochastic (Manna)'), desc: T('Вместимость клетки: 1 или 2 зерна · случайные соседи', 'Cell capacity: 1 or 2 grains · random neighbours') },
         { id: 3, short: T('Молния', 'Lightning'), name: T('Молния · направленный каскад', 'Lightning · directed cascade'), desc: T('Вместимость клетки: 1 зерно · каскад в выбранную сторону', 'Cell capacity: 1 grain · cascades the chosen way') }
       ];
 
@@ -1871,8 +1871,9 @@
       // RULE_SETTINGS: the settings each rule offers in the rule menu, keyed by rule id. Each setting names its state
       // field, title and options; runSimSteps passes the fields to the shaders. A model with parameters adds an entry here.
       const RULE_SETTINGS = {
-        2: [{ key: 'mannaSpread', id: 'rule-spread', title: T('Разброс: соседей на обрушение', 'Spread: neighbours per toppling'),
-          options: MANNA_SPREADS.map((v) => ({ value: v, label: String(v), name: T(`${v} соседа`, `${v} neighbours`) })) }],
+        2: [{ key: 'mannaSpread', id: 'rule-spread', title: T('Вместимость клетки', 'Cell capacity'),
+          // The buttons name the capacity, 1 or 2 grains; the value stays the number of neighbours a toppling feeds (OWNER GRN-IN-125)
+          options: MANNA_SPREADS.map((v) => ({ value: v, label: String(v - 1), name: T(v === 2 ? '1 зерно: обрушение отдаёт 2 зерна двум случайным соседям' : '2 зерна: обрушение отдаёт 3 зерна трём случайным соседям', v === 2 ? '1 grain: a toppling gives 2 grains to 2 random neighbours' : '2 grains: a toppling gives 3 grains to 3 random neighbours') })) }],
         3: [{ key: 'directedDir', id: 'rule-dir', title: T('Направление каскада', 'Cascade direction'),
           options: DIRECTED_DIRS.map((d, i) => ({ value: i, label: d.arrow, name: d.name })) }]
       };
@@ -1885,14 +1886,15 @@
       function ruleLabel(id) {
         const r = RULES[id];
         if (id === 3) return `${r.short} ${DIRECTED_DIRS[state.directedDir].arrow}`;
-        if (id === 2 && state.mannaSpread !== 2) return `${r.short} ${state.mannaSpread}`;
+        // Manna names its cell capacity, 1 or 2 grains, as the rule menu does (OWNER GRN-IN-125)
+        if (id === 2 && state.mannaSpread !== 2) return `${r.short} ${state.mannaSpread - 1}`;
         return r.short;
       }
       // The rule label a preset switches to, with its setting (for the preset menu)
       function ruleLabelFor(pr) {
         const r = RULES[pr.rule];
         if (pr.rule === 3) return `${r.short} ${DIRECTED_DIRS[pr.directedDir || 0].arrow}`;
-        if (pr.rule === 2 && pr.mannaSpread === 3) return `${r.short} 3`;
+        if (pr.rule === 2 && pr.mannaSpread === 3) return `${r.short} 2`;
         return r.short;
       }
       function updateRuleLabel() {
@@ -4662,7 +4664,7 @@
         uniform vec2 u_cam;
         uniform float u_zoom;
         uniform float u_time;
-        uniform vec3 u_col[6];
+        uniform vec3 u_col[8];
         uniform vec3 u_bg;
         uniform int u_plain;
         uniform int u_front;
@@ -4685,7 +4687,7 @@
           vec2 cf = gridUV * gridF;
           ivec2 c = clamp(ivec2(floor(cf)), ivec2(0), ivec2(u_gridSize - 1));
           vec2 l = fract(cf);
-          uint s = min(texelFetch(u_state, c, 0).r & 15u, 5u);
+          uint s = min(texelFetch(u_state, c, 0).r & 15u, 7u);
           if (s == 5u) {
             fragColor = vec4(u_bg * 0.8, 1.0);
             return;
@@ -5545,7 +5547,7 @@
         gl.uniform1f(gl.getUniformLocation(epiDispProg, 'u_time'), timeSec);
         const bioOn = labRuntime.labId === 'colonies' && bio.model;
         const gmOn = gmIsLab(labRuntime.labId) && gm.sc;
-        gl.uniform3fv(gl.getUniformLocation(epiDispProg, 'u_col'), gmOn ? gmColRgb[gm.sc.kind] : bioOn ? bioColRgb[bio.model.kind === 'rps' ? 'rps' : 'grow'] : epiColRgb);
+        gl.uniform3fv(gl.getUniformLocation(epiDispProg, 'u_col'), gmOn ? gmColRgb[gm.sc.kind === 'fire' && gm.w ? (gm.w.snow ? 'fireSnow' : gm.w.rain > 0 ? 'fireRain' : 'fire') : gm.sc.kind] : bioOn ? bioColRgb[bio.model.kind === 'rps' ? 'rps' : 'grow'] : epiColRgb);
         gl.uniform1i(gl.getUniformLocation(epiDispProg, 'u_plain'), bioOn || gmOn ? 1 : 0);
         gl.uniform1i(gl.getUniformLocation(epiDispProg, 'u_front'), labFrontOn() ? 1 : 0);
         const bg = PALETTES[state.paletteId].tierRgb;
@@ -6299,36 +6301,75 @@
       }
       const GM_N4X = [1, 0, -1, 0], GM_N4Y = [0, 1, 0, -1];
 
-      // Wildfire: Drossel-Schwabl forest fire on a lattice. 0 empty, 1 tree, 2 fire, 3 town, 4 firebreak.
-      // Fire burns out in 1 step and spreads to the 4 neighbours; trees grow on empty ground with p; lightning hits a tree with f.
+      // Wildfire: a forest fire on a lattice after Drossel-Schwabl, with tree age, seasons, rain, wind, rivers and water planes
+      // (OWNER GRN-IN-123, GRN-IN-124). g: 0 bare ground, 1 tree, 2 fire, 3 town, 4 firebreak, 7 water; age: steps since a tree grew.
+      // A year is FIRE_YEAR steps: spring, summer, autumn, winter. From late spring to the end of summer trees older than `old` are dry.
+      // A burning CELL sets a neighbour alight with pGreen (green tree) or pDry (dry tree, town); snow (winter) and rain multiply that,
+      // a wind of speed s helps the fire downwind and carries sparks over a gap (water, firebreak, bare ground) narrower than s CELLS.
+      // Lightning hits dry trees only. A fire burns out in 1 step; trees grow on bare ground except in winter.
+      const FIRE_YEAR = 100, FIRE_PLANE_DELAY = 15, FIRE_PLANE_COOL = 60, FIRE_PLANE_R = 4, FIRE_WET = 30;
+      function fireSeason(step) { const t = step % FIRE_YEAR; return { season: Math.floor(t / 25), dry: t >= 12 && t < 50, snow: t >= 75 }; }
       function fireNew(sc) {
         const W = sc.w, H = sc.h, rnd = gmRng(sc.seed);
-        const g = new Uint8Array(W * H);
-        for (let i = 0; i < g.length; i++) g[i] = rnd() < sc.density ? 1 : 0;
+        const g = new Uint8Array(W * H), age = new Uint16Array(W * H);
+        for (let i = 0; i < g.length; i++) if (rnd() < sc.density) { g[i] = 1; age[i] = Math.floor(rnd() * 400); }
+        if (sc.river) for (const [x0, rw] of sc.river) for (let y = 0; y < H; y++) { const xs = x0 + Math.round(3 * Math.sin(y / 9)); for (let x = xs; x < xs + rw; x++) if (x >= 0 && x < W) g[y * W + x] = 7; }
         if (sc.town) { const t = sc.town; for (let y = t.y0; y < t.y0 + t.h; y++) for (let x = t.x0; x < t.x0 + t.w; x++) g[y * W + x] = 3; }
         let town = 0; for (let i = 0; i < g.length; i++) if (g[i] === 3) town++;
-        return { tame: {}, W, H, g, rnd, step: 0, p: sc.p, f: sc.f, town0: town, townLost: 0, burning: 0, largest: 0, burned: 0, fires: 0, coverSum: 0, coverN: 0, fid: new Int32Array(W * H), size: [0], burnR: sc.burnR || 5 };
+        const w = { tame: {}, strikes: [], drops: [], planeReady: 0, wet: new Uint8Array(W * H), W, H, g, age, rnd, step: 0, p: sc.p, f: sc.f, old: sc.old || 150,
+          pGreen: sc.pGreen ?? 0.08, pDry: sc.pDry ?? 0.9, snowK: sc.snowK ?? 0.1, wetK: sc.wetK ?? 0.25, rain: 0, rainP: sc.rainP ?? 0.03,
+          wind: 0, windDir: 0, windMax: sc.windMax ?? 4, season: 0, dryNow: false, snow: false,
+          town0: town, townLost: 0, burning: 0, largest: 0, burned: 0, fires: 0, coverSum: 0, coverN: 0, fid: new Int32Array(W * H), size: [0], burnR: sc.burnR || 5 };
+        fireWeather(w);
+        return w;
       }
+      // Season, rain and wind for the coming step
+      function fireWeather(w) {
+        const se = fireSeason(w.step);
+        if (w.rain > 0) w.rain--; else if (!se.snow && w.rnd() < w.rainP) w.rain = 6 + Math.floor(w.rnd() * 7);
+        if (w.step % 25 === 0) { w.windDir = Math.floor(w.rnd() * 4); w.wind = Math.floor(w.rnd() * (w.windMax + 1)); }
+        w.season = se.season; w.snow = se.snow; w.dryNow = se.dry && !w.rain;
+      }
+      function fireDry(w, i) { return w.g[i] === 1 && w.dryNow && w.age[i] >= w.old; }
       function fireStep(w) {
-        const { W, H, g, rnd } = w;
+        const { W, H, g, age, wet, rnd } = w;
+        const k = w.snow ? w.snowK : w.rain > 0 ? w.wetK : 1;
+        const wdx = GM_N4X[w.windDir], wdy = GM_N4Y[w.windDir], gap = (v) => v === 0 || v === 4 || v === 7;
         const nx = new Uint8Array(g.length), fid = w.fid, nf = new Int32Array(g.length), size = w.size;
         let burning = 0, newBurn = 0, trees = 0;
         // Each fire has an id; a CELL caught by a neighbour joins that fire, so the largest fire is the most CELLS one ignition burned
         for (let y = 0; y < H; y++) {
           for (let x = 0; x < W; x++) {
             const i = y * W + x, v = g[i];
-            if (v === 2) { nx[i] = 0; continue; }
-            if (v === 4) { nx[i] = 4; continue; }
+            if (wet[i]) wet[i]--;
+            if (v === 2) { nx[i] = 0; age[i] = 0; continue; }
+            if (v === 4 || v === 7) { nx[i] = v; continue; }
             if (v === 1 || v === 3) {
+              const dry = v === 3 || (w.dryNow && age[i] >= w.old);
+              const pc = (dry ? w.pDry : w.pGreen) * k * (wet[i] ? 0.1 : 1);
               let hot = 0;
-              for (let k = 0; k < 4; k++) { const xx = x + GM_N4X[k], yy = y + GM_N4Y[k]; if (xx >= 0 && yy >= 0 && xx < W && yy < H && g[yy * W + xx] === 2) { hot = fid[yy * W + xx]; break; } }
+              for (let d = 0; d < 4; d++) {
+                const xx = x + GM_N4X[d], yy = y + GM_N4Y[d];
+                if (xx < 0 || yy < 0 || xx >= W || yy >= H || g[yy * W + xx] !== 2) continue;
+                // a fire upwind of this CELL pushes harder
+                const boost = GM_N4X[d] === -wdx && GM_N4Y[d] === -wdy ? 1 + 0.5 * w.wind : 1;
+                if (rnd() < Math.min(1, pc * boost)) { hot = fid[yy * W + xx]; break; }
+              }
+              // Sparks: a wind of speed s carries fire over a gap narrower than s CELLS
+              if (!hot && w.wind >= 2) {
+                for (let j = 1; j < w.wind; j++) {
+                  const xx = x - wdx * j, yy = y - wdy * j;
+                  if (xx < 0 || yy < 0 || xx >= W || yy >= H || !gap(g[yy * W + xx])) break;
+                  const bx = xx - wdx, by = yy - wdy;
+                  if (bx >= 0 && by >= 0 && bx < W && by < H && g[by * W + bx] === 2 && rnd() < pc * 0.5) { hot = fid[by * W + bx]; break; }
+                }
+              }
               if (hot) { nx[i] = 2; nf[i] = hot; size[hot]++; if (size[hot] > w.largest && hot > 0 && !w.tame[hot]) w.largest = size[hot]; burning++; newBurn++; if (v === 3) w.townLost++; continue; }
-              if (v === 1 && rnd() < w.f) { nx[i] = 2; nf[i] = size.length; size.push(1); burning++; newBurn++; w.fires++; continue; }
-              nx[i] = v; if (v === 1) trees++;
+              if (v === 1 && dry && rnd() < w.f) { nx[i] = 2; nf[i] = size.length; size.push(1); burning++; newBurn++; w.fires++; w.strikes.push({ i, s: w.step }); continue; }
+              nx[i] = v; if (v === 1) { trees++; if (age[i] < 65535) age[i]++; }
               continue;
             }
-            nx[i] = rnd() < w.p ? 1 : 0;
-            if (nx[i] === 1) trees++;
+            if (!w.snow && rnd() < w.p) { nx[i] = 1; age[i] = 0; trees++; } else nx[i] = 0;
           }
         }
         w.g = nx;
@@ -6338,23 +6379,34 @@
         w.trees = trees;
         w.coverSum += trees / (W * H); w.coverN++;
         w.step++;
+        // A plane drops its water FIRE_PLANE_DELAY steps after the call: fire in the square goes out and the square stays wet
+        for (const d of w.drops) if (d.at === w.step) {
+          for (let yy = d.y - FIRE_PLANE_R; yy <= d.y + FIRE_PLANE_R; yy++) for (let xx = d.x - FIRE_PLANE_R; xx <= d.x + FIRE_PLANE_R; xx++) {
+            if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+            const q = yy * W + xx; if (nx[q] === 2) nx[q] = 1; wet[q] = FIRE_WET;
+          }
+        }
+        if (w.drops.length && w.drops[0].at <= w.step) w.drops = w.drops.filter((d) => d.at > w.step);
+        if (w.strikes.length && w.step - w.strikes[0].s > 40) w.strikes = w.strikes.filter((q) => w.step - q.s <= 40);
+        fireWeather(w);
       }
-      // Tools: break (a CELL becomes firebreak), burn (a controlled burn clears the trees of a 7 by 7 square), ignite, suppress (r 2)
+      // Tools: break (a CELL becomes firebreak), burn (a controlled burn clears the trees of a square), ignite, suppress (r 2),
+      // plane (water on a 9 by 9 square FIRE_PLANE_DELAY steps after the call, one call every FIRE_PLANE_COOL steps)
       function fireTool(w, tool, x, y) {
         const { W, H, g } = w;
         const at = (xx, yy) => (xx >= 0 && yy >= 0 && xx < W && yy < H ? yy * W + xx : -1);
-        if (tool === 'break') { const i = at(x, y); if (i < 0 || g[i] === 3 || g[i] === 4) return false; g[i] = 4; return true; }
+        if (tool === 'break') { const i = at(x, y); if (i < 0 || g[i] === 3 || g[i] === 4 || g[i] === 7) return false; g[i] = 4; return true; }
         if (tool === 'ignite') { const i = at(x, y); if (i < 0 || g[i] !== 1) return false; g[i] = 2; w.fid[i] = w.size.length; w.size.push(1); w.fires++; return true; }
+        if (tool === 'plane') { if (w.step < w.planeReady || at(x, y) < 0) return false; w.drops.push({ x, y, at: w.step + FIRE_PLANE_DELAY }); w.planeReady = w.step + FIRE_PLANE_COOL; return true; }
         const r = tool === 'burn' ? w.burnR : 2;
         let n = 0;
         for (let yy = y - r; yy <= y + r; yy++) for (let xx = x - r; xx <= x + r; xx++) {
           const i = at(xx, yy); if (i < 0) continue;
-          if (tool === 'burn' && g[i] === 1) { g[i] = 0; n++; }
+          if (tool === 'burn' && g[i] === 1) { g[i] = 0; w.age[i] = 0; n++; }
           if (tool === 'suppress' && g[i] === 2) { g[i] = 1; n++; }
         }
         return n > 0;
       }
-
       // Blackout: the BTW sandpile read as a loaded network. 0..3 load units, 4 a relief CELL (a sink); outside the region is a sink too.
       function gridNew(sc) {
         const W = sc.w, H = sc.h, rnd = gmRng(sc.seed);
@@ -6500,7 +6552,9 @@
         stig: { title: 'Stigmergy. Wikipedia', url: 'https://en.wikipedia.org/wiki/Stigmergy' }
       };
       const GM_COLORS = {
-        fire: ['#3a2a1e', '#2f8f3f', '#ff7a1a', '#9fb3c8', '#c9a26b', '#0d1117'],
+        fire: ['#3a2a1e', '#2f8f3f', '#ff7a1a', '#9fb3c8', '#c9a26b', '#0d1117', '#c8a83c', '#2f74c8'],
+        fireSnow: ['#d4dbe4', '#2b6b47', '#ff7a1a', '#9fb3c8', '#c9a26b', '#0d1117', '#2b6b47', '#a9c9e8'],
+        fireRain: ['#26252c', '#2a7a45', '#ff7a1a', '#8aa0b6', '#b0905e', '#0d1117', '#2a7a45', '#2f74c8'],
         grid: ['#123047', '#1d6fa5', '#38b6e0', '#ffd166', '#ff4d4d', '#0d1117'],
         swarm: ['#1b2230', '#2d3b4f', '#7ee081', '#f2b441', '#5b6573', '#0d1117']
       };
@@ -6558,6 +6612,7 @@
         break: { name: T('Просека', 'Firebreak'), tip: T('Просека: проведите по лесу; здесь деревья больше не растут и огонь не проходит.', 'Firebreak: drag across the forest; trees no longer grow there and fire cannot pass.') },
         burn: { name: T('Пал', 'Controlled burn'), tip: T('Контролируемый пал: нажмите на лес; деревья в квадрате 11 на 11 сгорают без риска, и там пожару нечем гореть, пока лес не вырастет.', 'Controlled burn: tap the forest; the trees of an 11 by 11 square burn safely, leaving a wildfire nothing to burn there until the forest regrows.') },
         ignite: { name: T('Молния', 'Lightning'), tip: T('Молния: нажмите на дерево, чтобы поджечь его.', 'Lightning: tap a tree to set it on fire.') },
+        plane: { name: T('Авиация', 'Air drop'), tip: T('Авиация: нажмите на место; через 15 шагов самолёт сбросит воду на квадрат 9 на 9: огонь там гаснет, а лес 30 шагов почти не горит. Следующий вызов — не раньше чем через 60 шагов.', 'Air drop: tap a place; 15 steps later a plane drops water on a 9 by 9 square: the fire there goes out and the forest hardly burns for 30 steps. The next call takes 60 steps.') },
         suppress: { name: T('Тушить', 'Suppress'), tip: T('Тушить: нажмите на огонь; огонь в квадрате 5 на 5 гаснет.', 'Suppress: tap the fire; fire in a 5 by 5 square goes out.') },
         shed: { name: T('Сброс', 'Shed load'), tip: T('Сброс нагрузки: нажмите на сеть; вся нагрузка квадрата 5 на 5 отключается.', 'Shed load: tap the network; all load of a 5 by 5 square is switched off.') },
         relief: { name: T('Резерв', 'Relief'), tip: T('Резерв: нажмите на узел; он забирает любую нагрузку и сам не отказывает.', 'Relief: tap a node; it takes any load and never fails itself.') },
@@ -6568,34 +6623,34 @@
       };
       const GM_SCENARIOS = [
         {
-          meterMax: 100, id: 'wf1', lab: 'wildfire', kind: 'fire', w: 80, h: 80, seed: 1, density: 0.55, p: 0.01, f: 0.00002, town: { x0: 66, y0: 66, w: 14, h: 14 },
-          steps: 800, rate: 10, pre: true, tools: [{ id: 'break', budget: 40 }],
-          name: T('Просеки', 'Firebreaks'), short: T('40 клеток просеки, чтобы спасти посёлок', '40 CELLS of firebreak to save a town'),
-          brief: T('Посёлок в углу леса. В лес бьют молнии, деревья горят и вырастают снова. До начала сезона вы можете прорубить 40 клеток просеки.', 'A town sits in the corner of a forest. Lightning strikes the forest; trees burn and grow back. Before the season you can cut 40 CELLS of firebreak.'),
-          howto: T('Проведите пальцем по лесу, чтобы прорубить просеку, затем нажмите «Запуск». Сезон длится 800 шагов.', 'Drag across the forest to cut a firebreak, then press Run. The season lasts 800 steps.'),
-          colors: T('Зелёный — деревья, оранжевый — огонь, тёмное — земля, серо-голубой — посёлок, песочный — просека.', 'Green is trees, orange is fire, dark is bare ground, grey-blue is the town, sand is firebreak.'),
+          meterMax: 100, id: 'wf1', lab: 'wildfire', kind: 'fire', w: 80, h: 80, seed: 3, density: 0.55, p: 0.01, f: 0.00006, windMax: 2, town: { x0: 66, y0: 66, w: 14, h: 14 },
+          steps: 800, rate: 10, pre: true, tools: [{ id: 'break', budget: 70 }],
+          name: T('Просеки', 'Firebreaks'), short: T('70 клеток просеки, чтобы спасти посёлок', '70 CELLS of firebreak to save a town'),
+          brief: T('Посёлок в углу леса. Летом старые деревья сохнут, молнии поджигают их, а ветер силой до 2 переносит искры через полосу в 1 клетку. До начала сезона вы можете прорубить 70 клеток просеки.', 'A town sits in the corner of a forest. In summer old trees dry out, lightning sets them alight, and a wind of up to 2 carries sparks over a strip 1 CELL wide. Before the season you can cut 70 CELLS of firebreak.'),
+          howto: T('Проведите пальцем по лесу, чтобы прорубить просеку, затем нажмите «Запуск». Сезон длится 800 шагов, это 8 лет.', 'Drag across the forest to cut a firebreak, then press Run. The season lasts 800 steps, 8 years.'),
+          colors: T('Зелёный — живой лес, жёлто-коричневый — сухой лес, оранжевый — огонь, тёмное — голая земля или гарь, серо-голубой — посёлок, песочный — просека, жёлтое кольцо — удар молнии. Зимой земля белая от снега, в дождь темнеет.', 'Green is live forest, yellow-brown dry forest, orange fire, dark bare or burnt ground, grey-blue the town, sand a firebreak, a yellow ring a lightning strike. In winter the ground is white with snow, in rain it darkens.'),
           bet: { q: T('Где 40 клеток просеки спасут посёлок?', 'Where do 40 CELLS of firebreak save the town?'), options: [T('Вокруг посёлка, вплотную', 'Around the town, close to it'), T('Посреди леса', 'Across the middle of the forest')], answer: 0 },
-          why: T('Огонь идёт только от дерева к дереву. Сплошная полоса без деревьев вокруг посёлка обрывает любой путь к нему. 40 клеток посреди леса задевают лишь часть пожаров, а остальные обходят их.', 'Fire passes only from tree to tree. An unbroken strip without trees around the town cuts every path to it. 40 CELLS in the middle of the forest touch only some fires, and the others go round.'),
-          tip: T('Проведите одну сплошную линию вокруг посёлка: по верхней и по левой стороне, в 1–2 клетках от домов.', 'Draw one unbroken line around the town: along its top and its left side, 1 to 2 CELLS from the houses.'),
+          why: T('Огонь идёт от дерева к дереву, а ветер перебрасывает искры через полосу уже своей силы. Просека в 2 клетки вокруг посёлка держит ветер силой 2, а в 1 клетку — нет: искры перелетают её.', 'Fire passes from tree to tree, and the wind throws sparks over a strip narrower than its speed. A firebreak 2 CELLS wide around the town holds a wind of 2; one CELL wide does not: sparks fly over it.'),
+          tip: T('Проведите две соседние линии вокруг посёлка: по верхней и по левой стороне, в 1–2 клетках от домов. Одной линии мало: ветер перебросит искры.', 'Draw two lines side by side around the town: along its top and its left side, 1 to 2 CELLS from the houses. One line is not enough: the wind throws sparks over it.'),
           real: T('Минерализованные полосы и просеки вокруг посёлков — обязательная мера пожарной безопасности в лесах России, Канады и Австралии.', 'Mineral strips and firebreaks around settlements are a required fire safety measure in the forests of Russia, Canada and Australia.'),
-          limits: T('Здесь огонь не перепрыгивает через просеку; настоящий ветер переносит искры на сотни метров.', 'Here fire never jumps a break; real wind carries embers hundreds of metres.'),
+          limits: T('Здесь ветер меняется раз в четверть года и не сильнее 2; настоящий ветер переносит искры на сотни метров.', 'Here the wind changes every quarter of a year and blows at 2 at most; real wind carries embers hundreds of metres.'),
           source: 'breaks',
           score: (w) => Math.round(100 * (1 - w.townLost / Math.max(1, w.town0))), stars: [100, 75, 40], better: 'high'
         },
         {
-          meterMax: 50000, id: 'wf2', lab: 'wildfire', kind: 'fire', w: 96, h: 96, seed: 3, density: 0.4, p: 0.015, f: 0.000002, burnR: 5,
-          steps: 1500, rate: 12, pre: false, tools: [{ id: 'burn', budget: 30 }],
-          name: T('Контролируемый пал', 'Controlled burns'), short: T('Мелкие палы против большого пожара', 'Small burns against one large fire'),
-          brief: T('Молнии бьют редко, и лес успевает разрастись в сплошной массив. Когда он загорится, сгорит почти всё. У вас 30 контролируемых палов: каждый безопасно выжигает квадрат 11 на 11.', 'Lightning is rare, so the forest grows into one solid mass. When it catches fire, almost all of it burns. You have 30 controlled burns: each safely clears an 11 by 11 square.'),
-          howto: T('Модель уже идёт. Нажимайте на густой лес, чтобы выжечь в нём квадрат. Цель — чтобы самый большой пожар за 1 500 шагов был как можно меньше.', 'The model is running. Tap dense forest to burn a square in it. The goal is the smallest largest fire over 1,500 steps.'),
-          colors: T('Зелёный — деревья, оранжевый — огонь, тёмное — земля.', 'Green is trees, orange is fire, dark is bare ground.'),
+          meterMax: 2000, id: 'wf2', lab: 'wildfire', kind: 'fire', w: 96, h: 96, seed: 3, density: 0.4, p: 0.015, f: 0.00002, burnR: 5, river: [[60, 2]],
+          steps: 1500, rate: 12, pre: false, tools: [{ id: 'burn', budget: 30 }, { id: 'plane' }],
+          name: T('Пал и авиация', 'Burns and air drops'), short: T('Сделать самый большой пожар за 15 лет как можно меньше', 'Keep the largest fire of 15 years as small as you can'),
+          brief: T('Лес с рекой живёт 15 лет: летом старые деревья сохнут и в них бьют молнии, зимой снег, весной и осенью дожди, ветер меняется. У вас 30 контролируемых палов, а самолёт с водой можно вызывать раз в 60 шагов.', 'A forest with a river lives for 15 years: in summer old trees dry out and lightning strikes them, winter brings snow, spring and autumn rain, and the wind changes. You have 30 controlled burns, and a water plane can be called every 60 steps.'),
+          howto: T('Модель уже идёт. «Пал» выжигает квадрат 11 на 11 старого леса заранее; «Авиация» через 15 шагов тушит квадрат 9 на 9 — ставьте её перед фронтом огня. Цель — чтобы самый большой пожар за 1 500 шагов был как можно меньше.', 'The model is running. Burn clears an 11 by 11 square of old forest in advance; Air drop puts out a 9 by 9 square 15 steps later: aim it ahead of the fire front. The goal is the smallest largest fire over 1,500 steps.'),
+          colors: T('Зелёный — живой лес, жёлто-коричневый — сухой лес, оранжевый — огонь, тёмное — голая земля или гарь, синий — река, жёлтое кольцо — удар молнии, голубой пунктир — сюда летит самолёт. Зимой земля белая от снега, в дождь темнеет.', 'Green is live forest, yellow-brown dry forest, orange fire, dark bare or burnt ground, blue the river, a yellow ring a lightning strike, a dashed blue square where a plane is heading. In winter the ground is white with snow, in rain it darkens.'),
           bet: { q: T('Что лучше защищает лес от большого пожара?', 'What protects the forest from a large fire best?'), options: [T('Не трогать лес', 'Leave the forest alone'), T('Выжигать понемногу заранее', 'Burn a little in advance')], answer: 1 },
-          why: T('Большой пожар нужен сплошной массив деревьев. Палы режут лес на куски, разделённые пустыми полосами, и молния сжигает только один кусок. Много маленьких выбранных потерь заменяют одну большую.', 'A large fire needs a solid mass of trees. Burns cut the forest into pieces separated by empty strips, so lightning burns only one piece. Many small chosen losses replace one large one.'),
-          tip: T('Ставьте палы рядами через лес, где деревья гуще всего, и обновляйте их, пока лес не зарос.', 'Place burns in rows across the forest where the trees are densest, and renew them before the forest grows back.'),
+          why: T('Большим пожар становится только в сухом старом лесу летом. Пал заменяет старый лес молодым зелёным, который почти не горит, а самолёт гасит фронт, пока пожар мал. Река держит огонь, пока ветер слабее её ширины.', 'A fire grows large only in dry old forest in summer. A burn replaces old forest with young green trees that hardly burn, and a plane puts the front out while the fire is small. The river holds fire while the wind is weaker than its width.'),
+          tip: T('Жгите весной и осенью самые старые массивы, а летом держите самолёт наготове: вызывайте его, как только увидите кольцо молнии.', 'Burn the oldest stands in spring and autumn, and keep the plane ready in summer: call it as soon as you see a lightning ring.'),
           real: T('Предписанные палы применяют в США, Австралии и Африке, чтобы убрать горючий материал; в модели Дросселя — Швабля чем реже возгорания, тем крупнее пожары.', 'Prescribed burns are used in the USA, Australia and Africa to remove fuel; in the Drossel-Schwabl model the rarer the ignitions, the larger the fires.'),
-          limits: T('Настоящий пал может выйти из-под контроля и зависит от погоды; здесь он всегда безопасен.', 'A real burn can escape and depends on the weather; here it is always safe.'),
+          limits: T('Настоящий пал может выйти из-под контроля, а самолёт не всегда долетает вовремя; здесь пал всегда безопасен, а вода всегда точна.', 'A real burn can escape and a plane does not always arrive in time; here a burn is always safe and the water always lands on target.'),
           source: 'ds',
-          score: (w) => w.largest, stars: [12000, 25000, 40000], better: 'low'
+          score: (w) => w.largest, stars: [1000, 1200, 1350], better: 'low'
         },
         {
           meterMax: 4800, id: 'bo1', lab: 'blackout', kind: 'grid', w: 48, h: 48, seed: 1, warm: 6000, steps: 1500, rate: 15, pre: false, tools: [{ id: 'shed', budget: 20 }],
@@ -6655,8 +6710,8 @@
         }
       ];
       const GM_SANDBOX = {
-        wildfire: { id: 'wf-sandbox', lab: 'wildfire', kind: 'fire', w: 96, h: 96, seed: 9, density: 0.5, p: 0.01, f: 0.00002, burnR: 5, rate: 10, steps: Infinity, sandbox: true,
-          tools: [{ id: 'ignite' }, { id: 'break' }, { id: 'burn' }, { id: 'suppress' }] },
+        wildfire: { id: 'wf-sandbox', lab: 'wildfire', kind: 'fire', w: 96, h: 96, seed: 9, density: 0.5, p: 0.01, f: 0.00006, burnR: 5, river: [[46, 2]], rate: 10, steps: Infinity, sandbox: true,
+          tools: [{ id: 'ignite' }, { id: 'break' }, { id: 'burn' }, { id: 'suppress' }, { id: 'plane' }] },
         blackout: { id: 'bo-sandbox', lab: 'blackout', kind: 'grid', w: 48, h: 48, seed: 9, warm: 6000, rate: 15, steps: Infinity, sandbox: true,
           tools: [{ id: 'drop' }, { id: 'shed' }, { id: 'relief' }] },
         swarm: { id: 'sw-sandbox', lab: 'swarm', kind: 'swarm', w: 36, h: 20, map: SWARM_MAP_DELIVER, units: 1e9, rate: 1, speed: 12, steps: Infinity, sandbox: true,
@@ -6685,7 +6740,7 @@
       function gmCells() {
         const w = gm.w, sc = gm.sc, out = new Uint32Array(w.W * w.H);
         for (let i = 0; i < out.length; i++) {
-          if (sc.kind === 'fire') out[i] = w.g[i];
+          if (sc.kind === 'fire') out[i] = fireDry(w, i) ? 6 : w.g[i];
           else if (sc.kind === 'grid') out[i] = w.g[i] === 255 ? 5 : w.flash[i] ? 4 : w.g[i];
           else out[i] = w.wall[i] ? 4 : w.tgt[i] ? 3 : w.n[i] ? 2 : w.visited[i] ? 1 : 0;
         }
@@ -6923,7 +6978,7 @@
             const usable = sc.sandbox || !sc.pre || setup || t.id === 'burn' || t.id === 'shed';
             if (!usable) return;
             html += labBtn(`gm-tool-${t.id}`, `lab-tool${gm.tool === t.id ? ' selected' : ''}`,
-              `<span>${esc(GM_TOOLS[t.id].name)}${left === Infinity ? '' : ` · <b>${left}</b>`}</span>`, [GM_TOOLS[t.id].tip, { fire: 'GRN-AC-58', grid: 'GRN-AC-59', swarm: 'GRN-AC-60' }[sc.kind]], ` data-gm-tool="${t.id}"`);
+              `<span>${esc(GM_TOOLS[t.id].name)}${t.id === 'plane' ? ` · <b id="gm-plane-cd">${gm.w.step >= gm.w.planeReady ? L('готова', 'ready') : L(`через ${gm.w.planeReady - gm.w.step}`, `in ${gm.w.planeReady - gm.w.step}`)}</b>` : left === Infinity ? '' : ` · <b>${left}</b>`}</span>`, [GM_TOOLS[t.id].tip, { fire: 'GRN-AC-58', grid: 'GRN-AC-59', swarm: 'GRN-AC-60' }[sc.kind]], ` data-gm-tool="${t.id}"`);
           });
           if (setup) html += labBtn('gm-run', 'primary', L('Запуск', 'Run'), LAB_TIP.run);
           else {
@@ -6955,8 +7010,14 @@
         const stat = document.getElementById('lab-stat');
         if (sc.kind === 'fire') {
           let trees = 0; for (let i = 0; i < w.g.length; i++) if (w.g[i] === 1) trees++;
-          stat.textContent = L(`Лес ${pct(trees / w.g.length)}`, `Forest ${pct(trees / w.g.length)}`) + (w.town0 ? L(` · Посёлок ${Math.round(100 * (1 - w.townLost / w.town0))} %`, ` · Town ${Math.round(100 * (1 - w.townLost / w.town0))} %`) : '') +
+          const season = [L('весна', 'spring'), L('лето', 'summer'), L('осень', 'autumn'), L('зима', 'winter')][w.season];
+          const weather = w.snow ? L('снег', 'snow') : w.rain > 0 ? L('дождь', 'rain') : w.dryNow ? L('сухо', 'dry') : '';
+          const wind = w.wind ? `${L('ветер', 'wind')} ${'→↓←↑'[w.windDir]} ${w.wind}` : L('штиль', 'calm');
+          stat.textContent = `${season[0].toUpperCase()}${season.slice(1)}${weather ? ', ' + weather : ''}, ${wind} · ` + L(`Лес ${pct(trees / w.g.length)}`, `Forest ${pct(trees / w.g.length)}`) +
+            (w.town0 ? L(` · Посёлок ${Math.round(100 * (1 - w.townLost / w.town0))} %`, ` · Town ${Math.round(100 * (1 - w.townLost / w.town0))} %`) : '') +
             L(` · Крупнейший пожар ${gmFmt(w.largest)}`, ` · Largest fire ${gmFmt(w.largest)}`);
+          const cd = document.getElementById('gm-plane-cd');
+          if (cd) cd.textContent = w.step >= w.planeReady ? L('готова', 'ready') : L(`через ${w.planeReady - w.step}`, `in ${w.planeReady - w.step}`);
         } else if (sc.kind === 'grid') {
           stat.textContent = L(`Последний каскад ${gmFmt(w.last)} · Крупнейший ${gmFmt(w.largest)}`, `Last cascade ${gmFmt(w.last)} · Largest ${gmFmt(w.largest)}`);
         } else if (sc.id === 'sw2') {
@@ -6968,8 +7029,10 @@
         legend.hidden = labRuntime.phase !== 'gm-play';
         if (!legend.hidden) {
           const col = GM_COLORS[sc.kind];
-          const dot = (k, t) => `<span class="bio-dot" style="background:${col[k]}"></span>${t}<span class="hud-sep"></span>`;
-          const keys = sc.kind === 'fire' ? [[1, L('лес', 'forest')], [2, L('огонь', 'fire')], [4, L('просека', 'firebreak')]].concat(w.town0 ? [[3, L('посёлок', 'town')]] : [])
+          const dot = (k, t) => `<span class="bio-dot" style="${k < 0 ? 'background:transparent;box-shadow:inset 0 0 0 2px #ffe066' : `background:${col[k]}`}"></span>${t}<span class="hud-sep"></span>`;
+          const has = (id) => sc.tools.some((t) => t.id === id);
+          const keys = sc.kind === 'fire' ? [[1, L('зелёный лес', 'green forest')], [6, L('сухой лес', 'dry forest')], [2, L('огонь', 'fire')], [0, L('земля, гарь', 'bare or burnt ground')]]
+            .concat(sc.river ? [[7, L('река', 'river')]] : [], has('break') ? [[4, L('просека', 'firebreak')]] : [], w.town0 ? [[3, L('посёлок', 'town')]] : [], [[-1, L('кольцо — молния', 'ring: lightning')]])
             : sc.kind === 'grid' ? [[3, L('на грани', 'on the edge')], [4, L('отказ', 'failure')]] : [[2, L('роботы', 'robots')], [3, L('цель', 'target')], [1, L('посещено', 'visited')]];
           const setup = sc.pre && !labRuntime.running && !sc.sandbox;
           const left = sc.tools.filter((t) => t.budget !== undefined && (!sc.pre || setup)).map((t) => `${GM_TOOLS[t.id].name}: ${gmLeft(t.id)}`).join(', ');
@@ -6981,7 +7044,7 @@
       // Overlay marks the display states cannot carry: relief nodes, the swarm source, hazards and beacon arrows
       function gmDrawOverlay(ctx, rect, cellPx, dpr) {
         const sc = gm.sc, w = gm.w, r = labRuntime.region;
-        if (!sc || !w || sc.kind === 'fire' || cellPx < 5) return false;
+        if (!sc || !w || (sc.kind === 'fire' ? !(w.strikes.length || w.drops.length) : cellPx < 5)) return false;
         const markOn = gm.mark >= 0 && (labRuntime.phase === 'gm-result' || labRuntime.phase === 'gm-debrief' || (labRuntime.phase === 'gm-play' && !labRuntime.running));
         const minDim = Math.min(rect.width, rect.height), ax = rect.width / minDim, ay = rect.height / minDim;
         const pos = (x, y) => {
@@ -6993,6 +7056,19 @@
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.lineWidth = Math.max(1, c * 0.1);
         ctx.lineCap = 'round';
+        if (sc.kind === 'fire') {
+          // A yellow ring that widens and fades where lightning struck in the last 40 steps; a dashed blue square where a plane will drop water
+          ctx.lineWidth = Math.max(2, c * 0.25);
+          for (const q of w.strikes) {
+            const age = w.step - q.s, x = q.i % w.W, y = (q.i - x) / w.W, [px, py] = pos(x, y);
+            ctx.strokeStyle = `rgba(255, 224, 102, ${Math.max(0, 1 - age / 40).toFixed(3)})`;
+            ctx.beginPath(); ctx.arc(px + c / 2, py + c / 2, c * (1.5 + age * 0.15), 0, Math.PI * 2); ctx.stroke();
+          }
+          ctx.strokeStyle = '#7fc4ff'; ctx.setLineDash([c * 0.6, c * 0.4]);
+          for (const d of w.drops) { const [px, py] = pos(d.x - FIRE_PLANE_R, d.y - FIRE_PLANE_R); ctx.strokeRect(px, py, c * (2 * FIRE_PLANE_R + 1), c * (2 * FIRE_PLANE_R + 1)); }
+          ctx.setLineDash([]);
+          return true;
+        }
         for (let y = 0; y < w.H; y++) {
           for (let x = 0; x < w.W; x++) {
             const i = y * w.W + x;
@@ -7025,7 +7101,7 @@
         const w = gm.w, sc = gm.sc;
         if (!w) return null;
         const base = { mark: gm.mark, scenarioId: sc.id, kind: sc.kind, phase: labRuntime.phase, running: labRuntime.running, paused: gm.paused, step: w.step, tool: gm.tool, used: { ...gm.used }, result: gm.result, region: labRuntime.region };
-        if (sc.kind === 'fire') return { ...base, townLost: w.townLost, town0: w.town0, largest: w.largest, fires: w.fires };
+        if (sc.kind === 'fire') return { ...base, townLost: w.townLost, town0: w.town0, largest: w.largest, fires: w.fires, season: w.season, snow: w.snow, rain: w.rain, dryNow: w.dryNow, wind: w.wind, windDir: w.windDir, drops: w.drops.length, planeReady: w.planeReady, wet: w.wet.reduce((a, b) => a + (b ? 1 : 0), 0) };
         if (sc.kind === 'grid') return { ...base, largest: w.largest, last: w.last, big: w.big, shed: w.shed, served: w.served };
         return { ...base, delivered: w.delivered, lost: w.lost, released: w.released, covered: w.covered, open: w.open, cover90: w.cover90, beacons: Array.from(w.beacon).filter((d) => d >= 0).length, moves: w.beaconMoves };
       }
@@ -7065,8 +7141,8 @@
         }
       };
       const GM_RULES = {
-        fire: T('Каждый шаг на пустой земле с малой вероятностью вырастает дерево, а молния изредка поджигает дерево. Огонь переходит на соседние деревья слева, справа, сверху и снизу и за один шаг сгорает, оставляя пустую землю. Через просеку огонь не проходит.',
-          'Each step a tree may grow on bare ground and lightning now and then sets a tree on fire. Fire spreads to the neighbouring trees left, right, above and below and burns out in one step, leaving bare ground. Fire cannot cross a firebreak.'),
+        fire: T('Год — 100 шагов: весна, лето, осень и зима по 25. На голой земле вырастают деревья, кроме зимы. С середины весны до конца лета деревья старше 150 шагов сухие (жёлто-коричневые); остальные зелёные. Огонь за шаг сгорает и переходит на соседей слева, справа, сверху и снизу: сухое дерево загорается с шансом 90 %, зелёное 8 %. Молния бьёт только в сухие деревья. Зимой снег делит шансы на 10, в дождь (несколько раз в год, 6–12 шагов) — на 4, и лес не сухой. Ветер (стрелка и сила 0–4 в верхней панели) меняется раз в 25 шагов: огню по ветру легче в 1 + сила/2 раза, а искры перелетают реку, просеку или голую землю, если полоса уже силы ветра. Через реку и просеку огонь сам не идёт.',
+          'A year is 100 steps: spring, summer, autumn and winter, 25 each. Trees grow on bare ground except in winter. From mid-spring to the end of summer trees older than 150 steps are dry (yellow-brown); the rest are green. Fire burns out in one step and passes to the neighbours left, right, above and below: a dry tree catches with a 90 % chance, a green one with 8 %. Lightning strikes dry trees only. Snow in winter divides the chances by 10, rain (a few times a year, 6 to 12 steps) by 4, and nothing is dry in rain. The wind (arrow and speed 0 to 4 in the top bar) changes every 25 steps: fire downwind catches 1 + speed/2 times as easily, and sparks fly over a river, firebreak or bare ground narrower than the wind speed. Fire does not cross a river or a firebreak by itself.'),
         grid: T('Каждый шаг 1 единица нагрузки приходит в случайный узел сети. Узел с 4 единицами отказывает: отдаёт по 1 единице четырём соседям, и они могут отказать тоже — это каскад. Нагрузка, ушедшая за край сети или в резерв, исчезает. Размер каскада — число отказов от одной единицы.',
           'Each step 1 unit of load arrives at a random node. A node with 4 units fails: it passes 1 unit to each of its 4 neighbours, which may fail too; that is a cascade. Load that leaves the edge of the network or enters a relief node is gone. The size of a cascade is the number of failures one unit causes.'),
         swarm: T('В клетке помещается один робот. Робот, вошедший в маяк, идёт в сторону его стрелки заданное число ходов (5 в сценариях; в Песочнице меняется кнопкой «Маяк» внизу) или пока не упрётся в стену или другого робота. Без направления робот ходит случайно относительно своего курса: прямо 40 %, налево 25 %, направо 25 %, назад 10 %. Если клетка впереди занята стеной или роботом: прямо 0 %, налево 25 %, направо 25 %, назад 50 %. Занятые направления выпадают, их доля делится между остальными. Случайность одна и та же при каждом запуске сценария. Цель забирает роботов, опасная клетка их уничтожает.',
@@ -7492,7 +7568,7 @@
         '#recenter-btn': [T('Вернуть всё поле в центр (клавиши 0 или Home).', 'Bring the whole field back to the centre (0 or Home key).'), 'GRN-AC-18'],
         '#lang-toggle-btn': [T('Переключить язык интерфейса.', 'Switch the interface language.'), 'GRN-AC-06'],
         '#sound-toggle-btn': [T('Звук зёрен и лавин: вкл или выкл.', 'Sound of grains and avalanches: on or off.'), 'GRN-AC-24'],
-        '#btn-rule': [T('Правило обрушения клетки: BTW 4 отдаёт по зерну 4 соседям, Гекс — 6, Манна — 2 или 3 случайным (разброс), Молния — двум соседям в выбранную сторону.', 'How a full cell topples: BTW 4 gives a grain to each of 4 neighbours, Hex to 6, Manna to 2 or 3 random ones (spread), Lightning to 2 neighbours the chosen way.'), 'GRN-AC-09, GRN-AC-29, GRN-AC-30'],
+        '#btn-rule': [T('Правило обрушения клетки: BTW 4 отдаёт по зерну 4 соседям, Гекс — 6, Манна — 2 или 3 случайным (вместимость 1 или 2 зерна), Молния — двум соседям в выбранную сторону.', 'How a full cell topples: BTW 4 gives a grain to each of 4 neighbours, Hex to 6, Manna to 2 or 3 random ones (capacity 1 or 2 grains), Lightning to 2 neighbours the chosen way.'), 'GRN-AC-09, GRN-AC-29, GRN-AC-30'],
         '#btn-material': [T('Палитра: 5 цветовых схем, клавиша C — следующая. Чем светлее клетка, тем больше в ней зёрен.', 'Palette: 5 colour schemes, the C key picks the next. The lighter a cell, the more grains it holds.'), 'GRN-AC-19'],
         '#btn-drop': [T('Сколько зёрен падает за касание: тап от 1 до 65 536, ведение и удержание от 1 до 128. Выбранное число, нажатое ещё раз, выключает это касание. Клавиша G перебирает 1–128.', 'Grains per touch: tap 1 to 65,536, drag and hold 1 to 128. Clicking the selected amount again turns that touch off. The G key cycles 1 to 128.'), 'GRN-AC-11, GRN-AC-12, GRN-AC-13, GRN-AC-14'],
         '#drop-row-tap': [T('Тап: 1–128 в первом ряду, 256–65 536 во втором. Клавиша G перебирает 1–128.', 'Tap: 1 to 128 in the first row, 256 to 65,536 in the second. The G key cycles 1 to 128.'), 'GRN-AC-11, GRN-AC-12'],
