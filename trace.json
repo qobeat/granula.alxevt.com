@@ -859,6 +859,18 @@
    "status": "PASS",
    "fail-state-info": "",
    "time-source": "container clock"
+  },
+  {
+   "id": "grn_prod_check_pr10",
+   "start": "2026-12-01T23:27:00Z",
+   "type": "VERIFICATION",
+   "actor": "DEV-LEAD",
+   "action": "Merged release PR #10 (head e5edd4a, staged e612ee8 with the same tree) to main as e7416d1 by squash after the OWNER approval GRN-IN-102 and the 21:34:52Z ask; read the check runs of e7416d1. TASKS GRN-T-22, 24, 26 to 30, 42, 43, 53, 55 to 57 and 66 done; GOAL TH-1-G3 CLOSE.",
+   "criterion": "GRN-AC-08",
+   "result": "Workers Builds: granula success at 2026-12-01T23:28:00Z; main tree equals e5edd4a",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "GitHub check runs"
   }
  ]
 }

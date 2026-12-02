@@ -1401,3 +1401,11 @@ checks: "GRN-AC-55/run-12": {
 	"observed-result": "plain: GPU, LAB CPU, Colonies lag-2 equality 56 %, Outbreak day 50 I 548 R 1843; labgpu: GPU, LAB GPU, Colonies lag-2 equality 58 %, Outbreak day 55 I 559 R 2260; labgpu&gpufault=lab0: CPU, LAB CPU, Colonies lag-2 equality 57 %, Outbreak day 46 I 437 R 1415; labgpu&gpufault=lab1: CPU, LAB CPU, Colonies lag-2 equality 57 %, Outbreak day 48 I 384 R 1090", status: "PASS", "FailStatusInfo": ""
 	"observed-at": "2026-12-01T23:21:00Z", "recorded-at": "2026-12-01T23:30:00Z", "evidence-refs": ["trace.json#grn_release15_run12"]
 }
+
+// Run-12 production check (TH-1): release PR #10 merged to main.
+checks: "GRN-AC-08/run-12": {
+	"check-ref": "GRN-AC-08", "criterion-ref": "GRN-AC-08", "target-ref": "Workers Builds: granula", "target-revision": "e7416d158466fedfb16c5a2db970dd2e2e0d2f26"
+	"method-ref": "docs/records/acceptance.cue GRN-AC-08 action", "input-refs": ["GitHub check runs of main HEAD e7416d1"], "expected-result-ref": "docs/records/acceptance.cue GRN-AC-08 expected-result"
+	"observed-result": "Workers Builds: granula completed with conclusion success at 2026-12-01T23:28:00Z for main e7416d1 (PR #10, release 1.4.0+1.5.0 with patches 1.3.1 to 1.3.3).", status: "PASS", "FailStatusInfo": ""
+	"observed-at": "2026-12-01T23:28:00Z", "recorded-at": "2026-12-01T23:40:00Z", "evidence-refs": ["trace.json#grn_prod_check_pr10"]
+}

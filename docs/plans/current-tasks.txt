@@ -27,19 +27,19 @@ Tag: GRN-CURRENT-SRC-01
 SECTION 04: ROWS
 Common: FailStatusInfo "".
 Tag: GRN-T-22
-  state: in progress
+  state: done
 Tag: GRN-T-24
-  state: in progress
+  state: done
 Tag: GRN-T-26
-  state: in progress
+  state: done
 Tag: GRN-T-27
-  state: in progress
+  state: done
 Tag: GRN-T-28
-  state: in progress
+  state: done
 Tag: GRN-T-29
-  state: null
+  state: done
 Tag: GRN-T-30
-  state: null
+  state: done
 Tag: GRN-T-32
   state: null
 Tag: GRN-T-33
@@ -53,21 +53,21 @@ Tag: GRN-T-36
 Tag: GRN-T-41
   state: in progress
 Tag: GRN-T-42
-  state: null
+  state: done
 Tag: GRN-T-43
-  state: null
+  state: done
 Tag: GRN-T-47
   state: null
 Tag: GRN-T-52
   state: in progress
 Tag: GRN-T-53
-  state: null
+  state: done
 Tag: GRN-T-55
-  state: in progress
+  state: done
 Tag: GRN-T-56
-  state: in progress
+  state: done
 Tag: GRN-T-57
-  state: in progress
+  state: done
 Tag: GRN-T-60
   state: done
 Tag: GRN-T-61
@@ -79,7 +79,7 @@ Tag: GRN-T-63
 Tag: GRN-T-65
   state: in progress
 Tag: GRN-T-66
-  state: in progress
+  state: done
 
 SECTION 05: ASSIGNMENTS
 Tag: GRN-T-22

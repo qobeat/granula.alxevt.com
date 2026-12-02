@@ -214,10 +214,10 @@ Tag: GRN-T-21
   activity-id: ACT-04
   intent-id: GRN-IN-35 "Please redesign game mode accordingly"; GRN-IN-36 "Do research how to make the app more useful for real life scenarios"
 Tag: GRN-T-22
-  endtime: ""
-  state: in progress
+  endtime: 2026-12-01
+  state: done
   directive: Build the Labs foundation and the Outbreak Lab; THREAD TH-1; staged (PR #10); production after release 1.4.0 (OWNER OK GRN-IN-55).
-  actual-outcome: ""
+  actual-outcome: In production with release 1.4.0+1.5.0 (PR #10, main e7416d1, Workers Builds: granula success 23:28:00Z; GRN-AC-08/run-12).
   FailStatusInfo: ""
   activity-id: ACT-04
   intent-id: GRN-IN-40
@@ -230,10 +230,10 @@ Tag: GRN-T-23
   activity-id: ACT-05
   intent-id: GRN-IN-31 "when ready push to staging and then to prod"
 Tag: GRN-T-24
-  endtime: ""
-  state: in progress
+  endtime: 2026-12-01
+  state: done
   directive: Add per-rule settings to the Rule menu: Directed direction ↘ ↙ ↖ ↗ and Manna spread 2 or 3, through one settings registry.
-  actual-outcome: ""
+  actual-outcome: In production with release 1.4.0+1.5.0 (PR #10, main e7416d1, Workers Builds: granula success 23:28:00Z; GRN-AC-08/run-12).
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-32 "There should be control to set Лавина direction , other modes may also have own controls"
@@ -247,45 +247,45 @@ Tag: GRN-T-25
   activity-id: ACT-06
   intent-id: GRN-IN-38 "Create report template for this and use it to report project activity"
 Tag: GRN-T-26
-  endtime: ""
-  state: in progress
+  endtime: 2026-12-01
+  state: done
   directive: Rebuild the drop menu as Tap, Drag and Hold rows with hints; Tap gets 2 rows of 6 equal chips; a second click turns a touch off;
     no Off chip, no + sign, no exact-amount input or slider; chips aligned left.
-  actual-outcome: ""
+  actual-outcome: In production with release 1.4.0+1.5.0 (PR #10, main e7416d1, Workers Builds: granula success 23:28:00Z; GRN-AC-08/run-12).
   FailStatusInfo: ""
   activity-id: ACT-05
   intent-id: GRN-IN-41 to GRN-IN-46
 Tag: GRN-T-27
-  endtime: ""
-  state: in progress
+  endtime: 2026-12-01
+  state: done
   directive: Balance the palettes and show 4 swatches; open each balloon with a bold area code that titles its menu; balloons for every
     top-bar part. The in-place language switch and the one-control layout moved to GRN-T-50 and GRN-T-51 (OWNER GRN-IN-75).
-  actual-outcome: ""
+  actual-outcome: In production with release 1.4.0+1.5.0 (PR #10, main e7416d1, Workers Builds: granula success 23:28:00Z; GRN-AC-08/run-12).
   FailStatusInfo: ""
   activity-id: ACT-05
   intent-id: GRN-IN-47, GRN-IN-48, GRN-IN-53
 Tag: GRN-T-28
-  endtime: ""
-  state: in progress
+  endtime: 2026-12-01
+  state: done
   directive: Research sandpile presets that show a known pattern or a real-life case; link each preset to a rule that it sets.
     Presets right of Rules moved to GRN-T-51 (OWNER GRN-IN-76).
-  actual-outcome: ""
+  actual-outcome: In production with release 1.4.0+1.5.0 (PR #10, main e7416d1, Workers Builds: granula success 23:28:00Z; GRN-AC-08/run-12).
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-51 "Presets should also be linked to Rules and change Rules on selection"
 Tag: GRN-T-29
-  endtime: ""
-  state: null
+  endtime: 2026-12-01
+  state: done
   directive: Add the cyclic rock-paper-scissors rule (three E. coli strains, Kerr et al. 2002) with presets, on the Labs cell engine.
-  actual-outcome: ""
+  actual-outcome: In production with release 1.4.0+1.5.0 (PR #10, main e7416d1, Workers Builds: granula success 23:28:00Z; GRN-AC-08/run-12).
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-52 "are there evolution presets + rules combod showing bacteria ,  virus or other  species behavior"
 Tag: GRN-T-30
-  endtime: ""
-  state: null
+  endtime: 2026-12-01
+  state: done
   directive: Add colony-growth rules, Eden and diffusion-limited aggregation, with presets, on the Labs cell engine.
-  actual-outcome: ""
+  actual-outcome: In production with release 1.4.0+1.5.0 (PR #10, main e7416d1, Workers Builds: granula success 23:28:00Z; GRN-AC-08/run-12).
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-52
@@ -354,18 +354,18 @@ Tag: GRN-T-41
   activity-id: ACT-06
   intent-id: GRN-IN-67 to GRN-IN-70
 Tag: GRN-T-42
-  endtime: ""
-  state: null
+  endtime: 2026-12-01
+  state: done
   directive: Add a GRID size control: 256, 512, 1024, 2048 and a portrait rectangle for phones, capped by the GPU MAX_TEXTURE_SIZE and performance; a change resets to the current preset.
-  actual-outcome: ""
+  actual-outcome: In production with release 1.4.0+1.5.0 (PR #10, main e7416d1, Workers Builds: granula success 23:28:00Z; GRN-AC-08/run-12).
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-62, GRN-IN-64
 Tag: GRN-T-43
-  endtime: ""
-  state: null
+  endtime: 2026-12-01
+  state: done
   directive: Show the percentage of occupied CELLS (at least 1 GRAIN) beside the GRAIN total of the top bar.
-  actual-outcome: ""
+  actual-outcome: In production with release 1.4.0+1.5.0 (PR #10, main e7416d1, Workers Builds: granula success 23:28:00Z; GRN-AC-08/run-12).
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-63
@@ -452,26 +452,26 @@ Tag: GRN-T-54
   activity-id: ACT-01
   intent-id: GRN-IN-79
 Tag: GRN-T-55
-  endtime: ""
-  state: in progress
+  endtime: 2026-12-01
+  state: done
   directive: Calm the Colonies flask: stop or slow it when one strain is left, say who won and why, and explain what a blink means (THREAD TH-1).
-  actual-outcome: ""
+  actual-outcome: In production with release 1.4.0+1.5.0 (PR #10, main e7416d1, Workers Builds: granula success 23:28:00Z; GRN-AC-08/run-12).
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-80, GRN-IN-82
 Tag: GRN-T-56
-  endtime: ""
-  state: in progress
+  endtime: 2026-12-01
+  state: done
   directive: Make the LAB controls and models work on iPad WebKit (DuckDuckGo, Safari) as on Windows (THREAD TH-1).
-  actual-outcome: ""
+  actual-outcome: In production with release 1.4.0+1.5.0 (PR #10, main e7416d1, Workers Builds: granula success 23:28:00Z; GRN-AC-08/run-12).
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-80, GRN-IN-81
 Tag: GRN-T-57
-  endtime: ""
-  state: in progress
+  endtime: 2026-12-01
+  state: done
   directive: Add a Clear control that resets the field to an empty board and keeps the rule (THREAD TH-1).
-  actual-outcome: ""
+  actual-outcome: In production with release 1.4.0+1.5.0 (PR #10, main e7416d1, Workers Builds: granula success 23:28:00Z; GRN-AC-08/run-12).
   FailStatusInfo: ""
   activity-id: ACT-05
   intent-id: GRN-IN-80
@@ -550,20 +550,20 @@ Tag: GRN-T-65
   activity-id: ACT-01
   intent-id: GRN-IN-98, GRN-IN-100
 Tag: GRN-T-66
-  endtime: ""
-  state: in progress
+  endtime: 2026-12-01
+  state: done
   directive: Make the One spark SCENARIO easier: outline the households the infection reaches tomorrow, a 6 s day, and a clock that
     starts with the first dose (THREAD TH-1).
-  actual-outcome: ""
+  actual-outcome: In production with release 1.4.0+1.5.0 (PR #10, main e7416d1, Workers Builds: granula success 23:28:00Z; GRN-AC-08/run-12).
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-101
 Tag: GRN-T-53
-  endtime: ""
-  state: null
+  endtime: 2026-12-01
+  state: done
   directive: Release 1.4.0 + 1.5.0 on top of patch 1.3.1: GRN-T-24, GRN-T-26 to GRN-T-30, GRN-T-42, GRN-T-43, GRN-T-55 to GRN-T-57, GRN-T-60,
     GRN-T-61, GRN-T-63 and GRN-T-66, through staging (THREAD TH-1).
-  actual-outcome: ""
+  actual-outcome: In production with release 1.4.0+1.5.0 (PR #10, main e7416d1, Workers Builds: granula success 23:28:00Z; GRN-AC-08/run-12).
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-75, GRN-IN-78, GRN-IN-102
