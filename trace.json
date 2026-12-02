@@ -871,6 +871,18 @@
    "status": "PASS",
    "fail-state-info": "",
    "time-source": "GitHub check runs"
+  },
+  {
+   "id": "grn_labs_clarity_run14",
+   "start": "2026-12-02T07:10:00Z",
+   "type": "VERIFICATION",
+   "actor": "DEV-LEAD",
+   "action": "Ran run-1.5.0.js and run.js on the Labs clarity candidate 39ac041 (GRN-LR-32, OWNER GRN-IN-103 to GRN-IN-109): the full run crashed the browser after GRN-AC-49 (2048 field), so GRN-AC-49, GRN-AC-50 to 54 and GRN-AC-55 were repeated in groups; run.js gained GRN-AC-56 (Speed) and GRN-AC-57 (clarity, endings, icons, grid).",
+   "criterion": "GRN-AC-01 to 06, 09 to 31, 40 to 57",
+   "result": "47 criteria PASS (checks.cue run-14); staging build 5b15555 Workers Builds: granula-staging success 2026-12-02T07:06:15Z",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "container clock (UTC)"
   }
  ]
 }
