@@ -3703,6 +3703,8 @@
           openLabSandbox();
         } else if (action === 'bio-model') {
           openBioModel(id);
+        } else if (action === 'gm-scenario') {
+          openGameScenario(id);
         }
         closeMenu();
       });
@@ -4710,9 +4712,9 @@
       const LAB_LIST = [
         { id: 'outbreak', ready: true, name: T('Эпидемия', 'Outbreak'), desc: T('Контроль эпидемии: прививки, карантин, дистанцирование', 'Epidemic control: vaccines, quarantine, distancing') },
         { id: 'colonies', ready: true, name: T('Колонии', 'Colonies'), desc: T('Бактерии: штаммы-соперники и рост колоний', 'Bacteria: rival strains and colony growth') },
-        { id: 'blackout', ready: false, name: T('Блэкаут', 'Blackout'), desc: T('Каскадные отказы в сети — скоро', 'Cascading failures in a network: coming next') },
-        { id: 'swarm', ready: false, name: T('Рой', 'Swarm'), desc: T('Управление роем без лидера — скоро', 'Steering a swarm with no leader: coming') },
-        { id: 'wildfire', ready: false, name: T('Пожар', 'Wildfire'), desc: T('Профилактика против тушения — скоро', 'Prevention against suppression: coming') }
+        { id: 'blackout', ready: true, name: T('Блэкаут', 'Blackout'), desc: T('Каскадные отказы в сети', 'Cascading failures in a network') },
+        { id: 'swarm', ready: true, name: T('Рой', 'Swarm'), desc: T('Управление роем без лидера', 'Steering a swarm with no leader') },
+        { id: 'wildfire', ready: true, name: T('Пожар', 'Wildfire'), desc: T('Профилактика против тушения', 'Prevention against suppression') }
       ];
 
       localize(OUTBREAK_SCENARIOS, LAB_LIST);
@@ -5017,6 +5019,7 @@
       // Brief, bet, result and debrief cards (GRN-REQ-41)
       function renderLabCard() {
         if (labRuntime.labId === 'colonies') { renderBioCard(); return; }
+        if (gmIsLab(labRuntime.labId)) { renderGameCard(); return; }
         const sc = labRuntime.sc;
         const ph = labRuntime.phase;
         const show = labRuntime.open && sc && sc.mode !== 'sandbox' && ['brief', 'bet', 'result', 'debrief'].includes(ph);
@@ -5100,6 +5103,7 @@
       function renderLabDock() {
         if (!labRuntime.open) { labDock.innerHTML = ''; return; }
         if (labRuntime.labId === 'colonies') { renderBioDock(); return; }
+        if (gmIsLab(labRuntime.labId)) { renderGameDock(); return; }
         const sc = labRuntime.sc;
         const ph = labRuntime.phase;
         let html = '';
@@ -5155,6 +5159,7 @@
       function updateLabTop() {
         if (!labRuntime.open) return;
         if (labRuntime.labId === 'colonies') { updateBioTop(); return; }
+        if (gmIsLab(labRuntime.labId)) { updateGameTop(); return; }
         const sc = labRuntime.sc;
         // While a SCENARIO plays, the second line of the LAB bar keeps its how-to, so a visitor who closed the brief knows the next move (GRN-REQ-46)
         const hint = document.getElementById('lab-legend');
@@ -5224,6 +5229,8 @@
         gameRuntime.aval = null;
         bio.model = null;
         bio.dla = null;
+        gm.sc = null;
+        gm.w = null;
         Object.assign(labRuntime, { open: false, sc: null, scenarioId: null, labId: null, phase: null, running: false, snapshot: null, region: null, history: [] });
         document.body.classList.remove('lab-mode');
         closeMenu();
@@ -5300,6 +5307,7 @@
       // A tap or drag on the field applies the selected tool to one HOUSEHOLD (GRN-REQ-43, GRN-REQ-45)
       function labPointer(clientX, clientY, kind) {
         if (labRuntime.labId === 'colonies') { bioPointer(clientX, clientY, kind); return; }
+        if (gmIsLab(labRuntime.labId)) { gmPointer(clientX, clientY, kind); return; }
         const sc = labRuntime.sc;
         const ph = labRuntime.phase;
         if (!sc || (ph !== 'play' && ph !== 'sandbox')) return;
@@ -5356,6 +5364,7 @@
       // Continuous modes advance at the SCENARIO rate in days per second
       function labFrame(now) {
         if (labRuntime.labId === 'colonies') { bioFrame(now); return; }
+        if (gmIsLab(labRuntime.labId)) { gmFrame(now); return; }
         const sc = labRuntime.sc;
         if (sc && sc.mode === 'turn') { labTurnClock(now); return; }
         if (!sc || !labRuntime.running) { labRuntime.lastTs = now; return; }
@@ -5417,8 +5426,9 @@
         gl.uniform1f(gl.getUniformLocation(epiDispProg, 'u_zoom'), state.zoom);
         gl.uniform1f(gl.getUniformLocation(epiDispProg, 'u_time'), timeSec);
         const bioOn = labRuntime.labId === 'colonies' && bio.model;
-        gl.uniform3fv(gl.getUniformLocation(epiDispProg, 'u_col'), bioOn ? bioColRgb[bio.model.kind === 'rps' ? 'rps' : 'grow'] : epiColRgb);
-        gl.uniform1i(gl.getUniformLocation(epiDispProg, 'u_plain'), bioOn ? 1 : 0);
+        const gmOn = gmIsLab(labRuntime.labId) && gm.sc;
+        gl.uniform3fv(gl.getUniformLocation(epiDispProg, 'u_col'), gmOn ? gmColRgb[gm.sc.kind] : bioOn ? bioColRgb[bio.model.kind === 'rps' ? 'rps' : 'grow'] : epiColRgb);
+        gl.uniform1i(gl.getUniformLocation(epiDispProg, 'u_plain'), bioOn || gmOn ? 1 : 0);
         gl.uniform1i(gl.getUniformLocation(epiDispProg, 'u_front'), labFrontOn() ? 1 : 0);
         const bg = PALETTES[state.paletteId].tierRgb;
         gl.uniform3f(gl.getUniformLocation(epiDispProg, 'u_bg'), bg[0] * 0.7, bg[1] * 0.7, bg[2] * 0.7);
@@ -5435,6 +5445,17 @@
               html += `<button class="pop-item lab-scenario-item" data-action="bio-model" data-id="${m.id}" type="button">
                 <div class="pop-item-main"><span class="pop-item-name">${esc(m.name)}</span><span class="pop-item-desc">${esc(m.short)}</span></div></button>`;
             });
+            return;
+          }
+          if (gmIsLab(lab.id) && lab.ready) {
+            html += `<div class="lab-menu-head"><span class="pop-item-name">${esc(lab.name)}</span><span class="pop-item-desc">${esc(lab.desc)}</span></div>`;
+            GM_SCENARIOS.filter((sc) => sc.lab === lab.id).forEach((sc, i) => {
+              const stars = labProgress.stars[sc.id] || 0;
+              html += `<button class="pop-item lab-scenario-item" data-action="gm-scenario" data-id="${sc.id}" type="button">
+                <div class="pop-item-main"><span class="pop-item-name">${i + 1}. ${esc(sc.name)}</span><span class="pop-item-desc">${esc(sc.short)}</span></div>
+                <span class="lab-menu-stars" data-stars="${stars}">${starText(stars)}</span></button>`;
+            });
+            html += `<button class="pop-item" data-action="gm-scenario" data-id="${GM_SANDBOX[lab.id].id}" type="button"><div class="pop-item-main"><span class="pop-item-name">${L('Песочница', 'Sandbox')}</span><span class="pop-item-desc">${L('Все инструменты без ограничений', 'Every tool, no limits')}</span></div></button>`;
             return;
           }
           if (!lab.ready) {
@@ -5481,6 +5502,7 @@
         if (b.id === 'lab-exit') { exitLab(); return; }
         if (b.id === 'lab-menu') { openMenu('labs'); return; }
         if (labRuntime.labId === 'colonies') { bioDockClick(b); return; }
+        if (gmIsLab(labRuntime.labId)) { gmDockClick(b); return; }
         if (b.id === 'lab-skip-day') { if (!labRuntime.advancing) labAdvanceTurn(); return; }
         if (b.id === 'lab-run') { labRun(); return; }
         if (b.id === 'lab-scatter') { labScatter(); return; }
@@ -5515,6 +5537,7 @@
         if (b.id === 'bio-start') { labSetPhase('bio'); return; }
         if (b.id === 'bio-again') { bioBuildWorld(bio.model); bio.paused = false; bio.winner = 0; labSetPhase('bio'); return; }
         if (b.id === 'bio-models') { openMenu('labs'); return; }
+        if (gmIsLab(labRuntime.labId) && gmCardClick(b)) return;
         if (b.id === 'lab-start') labSetPhase('bet');
         else if (b.classList.contains('lab-bet-option')) { labRuntime.bet = parseInt(b.dataset.i, 10); labStartPlay(); }
         else if (b.id === 'lab-debrief') labSetPhase('debrief');
@@ -6035,6 +6058,15 @@
         const rect = canvas.getBoundingClientRect();
         const minDim = Math.min(rect.width, rect.height);
         const cellPx = (minDim * state.zoom) / GRID_SIZE;
+        if (labRuntime.open && gmIsLab(labRuntime.labId) && gm.sc) {
+          const dpr = window.devicePixelRatio || 1;
+          const W = Math.round(rect.width * dpr), H = Math.round(rect.height * dpr);
+          if (bioIconCanvas.width !== W || bioIconCanvas.height !== H) { bioIconCanvas.width = W; bioIconCanvas.height = H; }
+          bioIconCtx.setTransform(1, 0, 0, 1, 0, 0);
+          bioIconCtx.clearRect(0, 0, W, H);
+          bioIconsDrawn = gmDrawOverlay(bioIconCtx, rect, cellPx, dpr);
+          return;
+        }
         const on = labRuntime.open && m && m.kind === 'rps' && cellPx >= BIO_ICON_MIN_PX;
         if (!on) {
           if (bioIconsDrawn) { bioIconCtx.clearRect(0, 0, bioIconCanvas.width, bioIconCanvas.height); bioIconsDrawn = false; }
@@ -6158,6 +6190,723 @@
         bio.multi = false;
         bioMeasure();
         updateBioTop();
+      }
+
+      // ---- Game LAB MODELS: pure functions on a W by H world, shared by the page and the tuning replica ----
+      function gmRng(seed) {
+        let a = seed >>> 0;
+        return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      }
+      const GM_N4X = [1, 0, -1, 0], GM_N4Y = [0, 1, 0, -1];
+
+      // Wildfire: Drossel-Schwabl forest fire on a lattice. 0 empty, 1 tree, 2 fire, 3 town, 4 firebreak.
+      // Fire burns out in 1 step and spreads to the 4 neighbours; trees grow on empty ground with p; lightning hits a tree with f.
+      function fireNew(sc) {
+        const W = sc.w, H = sc.h, rnd = gmRng(sc.seed);
+        const g = new Uint8Array(W * H);
+        for (let i = 0; i < g.length; i++) g[i] = rnd() < sc.density ? 1 : 0;
+        if (sc.town) { const t = sc.town; for (let y = t.y0; y < t.y0 + t.h; y++) for (let x = t.x0; x < t.x0 + t.w; x++) g[y * W + x] = 3; }
+        let town = 0; for (let i = 0; i < g.length; i++) if (g[i] === 3) town++;
+        return { tame: {}, W, H, g, rnd, step: 0, p: sc.p, f: sc.f, town0: town, townLost: 0, burning: 0, largest: 0, burned: 0, fires: 0, coverSum: 0, coverN: 0, fid: new Int32Array(W * H), size: [0], burnR: sc.burnR || 5 };
+      }
+      function fireStep(w) {
+        const { W, H, g, rnd } = w;
+        const nx = new Uint8Array(g.length), fid = w.fid, nf = new Int32Array(g.length), size = w.size;
+        let burning = 0, newBurn = 0, trees = 0;
+        // Each fire has an id; a CELL caught by a neighbour joins that fire, so the largest fire is the most CELLS one ignition burned
+        for (let y = 0; y < H; y++) {
+          for (let x = 0; x < W; x++) {
+            const i = y * W + x, v = g[i];
+            if (v === 2) { nx[i] = 0; continue; }
+            if (v === 4) { nx[i] = 4; continue; }
+            if (v === 1 || v === 3) {
+              let hot = 0;
+              for (let k = 0; k < 4; k++) { const xx = x + GM_N4X[k], yy = y + GM_N4Y[k]; if (xx >= 0 && yy >= 0 && xx < W && yy < H && g[yy * W + xx] === 2) { hot = fid[yy * W + xx]; break; } }
+              if (hot) { nx[i] = 2; nf[i] = hot; size[hot]++; if (size[hot] > w.largest && hot > 0 && !w.tame[hot]) w.largest = size[hot]; burning++; newBurn++; if (v === 3) w.townLost++; continue; }
+              if (v === 1 && rnd() < w.f) { nx[i] = 2; nf[i] = size.length; size.push(1); burning++; newBurn++; w.fires++; continue; }
+              nx[i] = v; if (v === 1) trees++;
+              continue;
+            }
+            nx[i] = rnd() < w.p ? 1 : 0;
+            if (nx[i] === 1) trees++;
+          }
+        }
+        w.g = nx;
+        w.fid = nf;
+        w.burned += newBurn;
+        w.burning = burning;
+        w.trees = trees;
+        w.coverSum += trees / (W * H); w.coverN++;
+        w.step++;
+      }
+      // Tools: break (a CELL becomes firebreak), burn (a controlled burn clears the trees of a 7 by 7 square), ignite, suppress (r 2)
+      function fireTool(w, tool, x, y) {
+        const { W, H, g } = w;
+        const at = (xx, yy) => (xx >= 0 && yy >= 0 && xx < W && yy < H ? yy * W + xx : -1);
+        if (tool === 'break') { const i = at(x, y); if (i < 0 || g[i] === 3 || g[i] === 4) return false; g[i] = 4; return true; }
+        if (tool === 'ignite') { const i = at(x, y); if (i < 0 || g[i] !== 1) return false; g[i] = 2; w.fid[i] = w.size.length; w.size.push(1); w.fires++; return true; }
+        const r = tool === 'burn' ? w.burnR : 2;
+        let n = 0;
+        for (let yy = y - r; yy <= y + r; yy++) for (let xx = x - r; xx <= x + r; xx++) {
+          const i = at(xx, yy); if (i < 0) continue;
+          if (tool === 'burn' && g[i] === 1) { g[i] = 0; n++; }
+          if (tool === 'suppress' && g[i] === 2) { g[i] = 1; n++; }
+        }
+        return n > 0;
+      }
+
+      // Blackout: the BTW sandpile read as a loaded network. 0..3 load units, 4 a relief CELL (a sink); outside the region is a sink too.
+      function gridNew(sc) {
+        const W = sc.w, H = sc.h, rnd = gmRng(sc.seed);
+        const g = new Uint8Array(W * H);
+        for (let i = 0; i < g.length; i++) g[i] = Math.floor(rnd() * 4);
+        const w = { W, H, g, rnd, step: 0, flash: new Uint8Array(W * H), last: 0, largest: 0, served: 0, shed: 0, big: 0, sizes: [] };
+        gridRelax(w, -1);
+        w.flash.fill(0);
+        // Warm up to the critical state, so the first cascades already follow its power law
+        for (let k = 0; k < (sc.warm || 0); k++) gridDrop(w, true);
+        w.largest = 0; w.big = 0; w.sizes = []; w.served = 0; w.step = 0; w.flash.fill(0);
+        return w;
+      }
+      function gridRelax(w, start) {
+        const { W, H, g, flash } = w;
+        const stack = [];
+        if (start >= 0) stack.push(start); else for (let i = 0; i < g.length; i++) if (g[i] >= 4 && g[i] !== 255) stack.push(i);
+        let topples = 0;
+        while (stack.length) {
+          const i = stack.pop();
+          if (g[i] < 4 || g[i] === 255) continue;
+          const x = i % W, y = (i - x) / W;
+          g[i] -= 4; topples++; flash[i] = 6;
+          for (let k = 0; k < 4; k++) {
+            const xx = x + GM_N4X[k], yy = y + GM_N4Y[k];
+            if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+            const j = yy * W + xx;
+            if (g[j] === 255) continue;
+            g[j]++;
+            if (g[j] >= 4) stack.push(j);
+          }
+          if (g[i] >= 4) stack.push(i);
+        }
+        return topples;
+      }
+      // One unit of load arrives at a random working CELL; the cascade it starts is measured in topplings
+      function gridDrop(w, warm, at) {
+        const { g } = w;
+        let i = at;
+        if (i === undefined) { do { i = Math.floor(w.rnd() * g.length); } while (g[i] === 255); }
+        if (g[i] === 255) return 0;
+        for (let k = 0; k < w.flash.length; k++) if (w.flash[k]) w.flash[k]--;
+        g[i]++;
+        const s = g[i] >= 4 ? gridRelax(w, i) : 0;
+        if (!warm) {
+          w.served++;
+          w.last = s;
+          if (s > w.largest) w.largest = s;
+          if (s >= 100) w.big++;
+          w.step++;
+        }
+        return s;
+      }
+      // Tools: shed (remove all load in a 5 by 5 square, counted as shed), relief (a sink CELL), drop (add one unit at the CELL)
+      function gridTool(w, tool, x, y) {
+        const { W, H, g } = w;
+        if (x < 0 || y < 0 || x >= W || y >= H) return false;
+        const i = y * W + x;
+        if (tool === 'relief') { if (g[i] === 255) return false; g[i] = 255; return true; }
+        if (tool === 'drop') { gridDrop(w, false, i); return true; }
+        let n = 0;
+        for (let yy = y - 2; yy <= y + 2; yy++) for (let xx = x - 2; xx <= x + 2; xx++) {
+          if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+          const j = yy * W + xx; if (g[j] !== 255) { n += g[j]; g[j] = 0; }
+        }
+        w.shed += n;
+        return true;
+      }
+
+      // Swarm: units on a map, moved by a rotor-router. Each CELL sends at most 1 unit a step: towards its beacon if it has one,
+      // else to its exits in turn (east, south, west, north), skipping walls. A target absorbs units, a hazard destroys them.
+      // map chars: '#' wall, 'S' source, 'T' target, 'x' hazard, '.' floor
+      function swarmNew(sc) {
+        const W = sc.w, H = sc.h;
+        const wall = new Uint8Array(W * H), haz = new Uint8Array(W * H), tgt = new Uint8Array(W * H);
+        let src = -1;
+        sc.map.forEach((row, y) => { for (let x = 0; x < W; x++) { const c = row[x] || '#', i = y * W + x; if (c === '#') wall[i] = 1; else if (c === 'x') haz[i] = 1; else if (c === 'T') tgt[i] = 1; else if (c === 'S') src = i; } });
+        let open = 0; for (let i = 0; i < W * H; i++) if (!wall[i]) open++;
+        return { W, H, wall, haz, tgt, src, n: new Uint16Array(W * H), rotor: new Uint8Array(W * H), beacon: new Int8Array(W * H).fill(-1), visited: new Uint8Array(W * H),
+          step: 0, released: 0, total: sc.units, rate: sc.rate, delivered: 0, lost: 0, open, covered: 0, cover90: -1 };
+      }
+      function swarmStep(w) {
+        const { W, H, wall, haz, tgt, n, rotor, beacon, visited } = w;
+        for (let k = 0; k < w.rate && w.released < w.total; k++) { n[w.src]++; w.released++; }
+        const move = new Int32Array(W * H).fill(-1);
+        for (let i = 0; i < W * H; i++) {
+          if (!n[i]) continue;
+          const x = i % W, y = (i - x) / W;
+          let d = beacon[i];
+          // A beacon that points into a wall or off the map is ignored, so the CELL falls back to its rotor
+          if (d >= 0) { const bx = x + GM_N4X[d], by = y + GM_N4Y[d]; if (bx < 0 || by < 0 || bx >= W || by >= H || wall[by * W + bx]) d = -1; }
+          if (d < 0) {
+            for (let t = 0; t < 4; t++) {
+              const dd = (rotor[i] + t) % 4, xx = x + GM_N4X[dd], yy = y + GM_N4Y[dd];
+              if (xx >= 0 && yy >= 0 && xx < W && yy < H && !wall[yy * W + xx]) { d = dd; rotor[i] = (dd + 1) % 4; break; }
+            }
+          }
+          if (d < 0) continue;
+          const xx = x + GM_N4X[d], yy = y + GM_N4Y[d];
+          if (xx < 0 || yy < 0 || xx >= W || yy >= H || wall[yy * W + xx]) continue;
+          move[i] = yy * W + xx;
+        }
+        for (let i = 0; i < W * H; i++) if (move[i] >= 0) { n[i]--; n[move[i]]++; }
+        for (let i = 0; i < W * H; i++) {
+          if (!n[i]) continue;
+          if (tgt[i]) { w.delivered += n[i]; n[i] = 0; }
+          else if (haz[i]) { w.lost += n[i]; n[i] = 0; }
+          if (!visited[i] && !wall[i]) { visited[i] = 1; w.covered++; }
+        }
+        if (!visited[w.src]) { visited[w.src] = 1; w.covered++; }
+        w.step++;
+        if (w.cover90 < 0 && w.covered >= 0.9 * w.open) w.cover90 = w.step;
+      }
+      function swarmUnits(w) { let s = 0; for (let i = 0; i < w.n.length; i++) s += w.n[i]; return s; }
+      // Tools: beacon (each tap turns it east, south, west, north, then removes it), wall (toggle), hazard (toggle)
+      function swarmTool(w, tool, x, y) {
+        const { W, H } = w;
+        if (x < 0 || y < 0 || x >= W || y >= H) return false;
+        const i = y * W + x;
+        if (w.wall[i] && tool !== 'wall') return false;
+        if (i === w.src || w.tgt[i]) return false;
+        if (tool === 'beacon') { w.beacon[i] = w.beacon[i] >= 3 ? -1 : w.beacon[i] + 1; return true; }
+        if (tool === 'wall') { if (w.n[i]) return false; w.wall[i] = w.wall[i] ? 0 : 1; w.beacon[i] = -1; w.open += w.wall[i] ? -1 : 1; return true; }
+        if (tool === 'hazard') { w.haz[i] = w.haz[i] ? 0 : 1; return true; }
+        return false;
+      }
+
+
+      // ---------- Game LABS: Wildfire, Blackout and Swarm (OWNER GRN-IN-40, GRN-IN-109; GRN-T-32 to GRN-T-34) ----------
+      // Each LAB runs its MODEL on the CPU over a region of the GRID, writes its states 0 to 5 into the GRID and shows them with the LAB display.
+      // A SCENARIO runs as brief, bet, play, result and debrief, like the Outbreak SCENARIOS; the sandbox of each LAB has every tool and no limit.
+      const GM_SOURCES = {
+        ds: { title: 'Drossel, Schwabl. Self-organized critical forest-fire model. Phys. Rev. Lett. 69, 1629 (1992)', url: 'https://doi.org/10.1103/PhysRevLett.69.1629' },
+        breaks: { title: 'Firebreak. Wikipedia', url: 'https://en.wikipedia.org/wiki/Firebreak' },
+        btw: { title: 'Bak, Tang, Wiesenfeld. Self-organized criticality. Phys. Rev. Lett. 59, 381 (1987)', url: 'https://doi.org/10.1103/PhysRevLett.59.381' },
+        grid: { title: 'Brummitt, D\'Souza, Leicht. Suppressing cascades of load in interdependent networks. PNAS 109, E680 (2012)', url: 'https://doi.org/10.1073/pnas.1110586109' },
+        rotor: { title: 'Rotor-router model. Wikipedia', url: 'https://en.wikipedia.org/wiki/Rotor-router_model' },
+        stig: { title: 'Stigmergy. Wikipedia', url: 'https://en.wikipedia.org/wiki/Stigmergy' }
+      };
+      const GM_COLORS = {
+        fire: ['#3a2a1e', '#2f8f3f', '#ff7a1a', '#9fb3c8', '#c9a26b', '#0d1117'],
+        grid: ['#123047', '#1d6fa5', '#38b6e0', '#ffd166', '#ff4d4d', '#0d1117'],
+        swarm: ['#1b2230', '#2d3b4f', '#7ee081', '#f2b441', '#5b6573', '#0d1117']
+      };
+      const gmColRgb = {};
+      Object.keys(GM_COLORS).forEach((k) => { gmColRgb[k] = new Float32Array([].concat(...GM_COLORS[k].map(hexToRgb01))); });
+      const SWARM_MAP_DELIVER = [
+        '####################################',
+        '#................#.................#',
+        '#.....................xxxxxxxx.....#',
+        '#................#.................#',
+        '#................#.................#',
+        '#................#.................#',
+        '#................#.................#',
+        '#................#.................#',
+        '#................#.................#',
+        '#S...............#................T#',
+        '#................#.................#',
+        '#................#.................#',
+        '#................#.................#',
+        '#................#.................#',
+        '#................#.................#',
+        '#................#.................#',
+        '#................#.................#',
+        '#.....................xxxxxxxx.....#',
+        '#................#.................#',
+        '####################################'
+      ];
+      const SWARM_MAP_COVER = [
+        '########################################',
+        '#.........#..................#.........#',
+        '#.........#..................#.........#',
+        '#.........#..................#.........#',
+        '#.........#..................#.........#',
+        '#.........#..................#.........#',
+        '#..............................#########',
+        '#.........#..................#.........#',
+        '#.........#..................#.........#',
+        '######.####.......S..........#.........#',
+        '#.........#..................#.........#',
+        '#.........#..................#.........#',
+        '#.........#..................#.........#',
+        '#.........#..........................###',
+        '#.........#..................#.........#',
+        '#.........####################.........#',
+        '#......................................#',
+        '#......................................#',
+        '########################################'
+      ];
+      const GM_LABS = [
+        { id: 'wildfire', kind: 'fire', name: T('Пожар', 'Wildfire'), desc: T('Профилактика против тушения', 'Prevention against suppression') },
+        { id: 'blackout', kind: 'grid', name: T('Блэкаут', 'Blackout'), desc: T('Каскадные отказы в сети', 'Cascading failures in a network') },
+        { id: 'swarm', kind: 'swarm', name: T('Рой', 'Swarm'), desc: T('Управление роем без лидера', 'Steering a swarm with no leader') }
+      ];
+      const GM_TOOLS = {
+        break: { name: T('Просека', 'Firebreak'), tip: T('Просека: проведите по лесу; здесь деревья больше не растут и огонь не проходит.', 'Firebreak: drag across the forest; trees no longer grow there and fire cannot pass.') },
+        burn: { name: T('Пал', 'Controlled burn'), tip: T('Контролируемый пал: нажмите на лес; деревья в квадрате 11 на 11 сгорают без риска, и там пожару нечем гореть, пока лес не вырастет.', 'Controlled burn: tap the forest; the trees of an 11 by 11 square burn safely, leaving a wildfire nothing to burn there until the forest regrows.') },
+        ignite: { name: T('Молния', 'Lightning'), tip: T('Молния: нажмите на дерево, чтобы поджечь его.', 'Lightning: tap a tree to set it on fire.') },
+        suppress: { name: T('Тушить', 'Suppress'), tip: T('Тушить: нажмите на огонь; огонь в квадрате 5 на 5 гаснет.', 'Suppress: tap the fire; fire in a 5 by 5 square goes out.') },
+        shed: { name: T('Сброс', 'Shed load'), tip: T('Сброс нагрузки: нажмите на сеть; вся нагрузка квадрата 5 на 5 отключается.', 'Shed load: tap the network; all load of a 5 by 5 square is switched off.') },
+        relief: { name: T('Резерв', 'Relief'), tip: T('Резерв: нажмите на узел; он забирает любую нагрузку и сам не отказывает.', 'Relief: tap a node; it takes any load and never fails itself.') },
+        drop: { name: T('Нагрузка', 'Load'), tip: T('Нагрузка: нажмите на узел, чтобы добавить ему 1 единицу.', 'Load: tap a node to add 1 unit to it.') },
+        beacon: { name: T('Маяки', 'Beacons'), tip: T('Маяки: проведите путь от источника к цели; каждая клетка пути отправляет роботов туда, куда вы вели. Нажатие на маяк убирает его.', 'Beacons: drag a path from the source to the target; each CELL of the path sends robots the way you dragged. A tap on a beacon removes it.') },
+        wall: { name: T('Стена', 'Wall'), tip: T('Стена: нажмите на клетку, чтобы поставить или убрать стену.', 'Wall: tap a CELL to place or remove a wall.') },
+        hazard: { name: T('Опасность', 'Hazard'), tip: T('Опасность: нажмите на клетку; робот, попавший сюда, гибнет.', 'Hazard: tap a CELL; a robot that steps here is destroyed.') }
+      };
+      const GM_SCENARIOS = [
+        {
+          id: 'wf1', lab: 'wildfire', kind: 'fire', w: 80, h: 80, seed: 1, density: 0.55, p: 0.01, f: 0.00002, town: { x0: 66, y0: 66, w: 14, h: 14 },
+          steps: 800, rate: 10, pre: true, tools: [{ id: 'break', budget: 40 }],
+          name: T('Просеки', 'Firebreaks'), short: T('40 клеток просеки, чтобы спасти посёлок', '40 CELLS of firebreak to save a town'),
+          brief: T('Посёлок в углу леса. В лес бьют молнии, деревья горят и вырастают снова. До начала сезона вы можете прорубить 40 клеток просеки.', 'A town sits in the corner of a forest. Lightning strikes the forest; trees burn and grow back. Before the season you can cut 40 CELLS of firebreak.'),
+          howto: T('Проведите пальцем по лесу, чтобы прорубить просеку, затем нажмите «Запуск». Сезон длится 800 шагов.', 'Drag across the forest to cut a firebreak, then press Run. The season lasts 800 steps.'),
+          colors: T('Зелёный — деревья, оранжевый — огонь, тёмное — земля, серо-голубой — посёлок, песочный — просека.', 'Green is trees, orange is fire, dark is bare ground, grey-blue is the town, sand is firebreak.'),
+          bet: { q: T('Где 40 клеток просеки спасут посёлок?', 'Where do 40 CELLS of firebreak save the town?'), options: [T('Вокруг посёлка, вплотную', 'Around the town, close to it'), T('Посреди леса', 'Across the middle of the forest')], answer: 0 },
+          why: T('Огонь идёт только от дерева к дереву. Сплошная полоса без деревьев вокруг посёлка обрывает любой путь к нему. 40 клеток посреди леса задевают лишь часть пожаров, а остальные обходят их.', 'Fire passes only from tree to tree. An unbroken strip without trees around the town cuts every path to it. 40 CELLS in the middle of the forest touch only some fires, and the others go round.'),
+          tip: T('Проведите одну сплошную линию вокруг посёлка: по верхней и по левой стороне, в 1–2 клетках от домов.', 'Draw one unbroken line around the town: along its top and its left side, 1 to 2 CELLS from the houses.'),
+          real: T('Минерализованные полосы и просеки вокруг посёлков — обязательная мера пожарной безопасности в лесах России, Канады и Австралии.', 'Mineral strips and firebreaks around settlements are a required fire safety measure in the forests of Russia, Canada and Australia.'),
+          limits: T('Здесь огонь не перепрыгивает через просеку; настоящий ветер переносит искры на сотни метров.', 'Here fire never jumps a break; real wind carries embers hundreds of metres.'),
+          source: 'breaks',
+          score: (w) => Math.round(100 * (1 - w.townLost / Math.max(1, w.town0))), stars: [100, 75, 40], better: 'high'
+        },
+        {
+          id: 'wf2', lab: 'wildfire', kind: 'fire', w: 96, h: 96, seed: 3, density: 0.4, p: 0.015, f: 0.000002, burnR: 5,
+          steps: 1500, rate: 12, pre: false, tools: [{ id: 'burn', budget: 30 }],
+          name: T('Контролируемый пал', 'Controlled burns'), short: T('Мелкие палы против большого пожара', 'Small burns against one large fire'),
+          brief: T('Молнии бьют редко, и лес успевает разрастись в сплошной массив. Когда он загорится, сгорит почти всё. У вас 30 контролируемых палов: каждый безопасно выжигает квадрат 11 на 11.', 'Lightning is rare, so the forest grows into one solid mass. When it catches fire, almost all of it burns. You have 30 controlled burns: each safely clears an 11 by 11 square.'),
+          howto: T('Модель уже идёт. Нажимайте на густой лес, чтобы выжечь в нём квадрат. Цель — чтобы самый большой пожар за 1 500 шагов был как можно меньше.', 'The model is running. Tap dense forest to burn a square in it. The goal is the smallest largest fire over 1,500 steps.'),
+          colors: T('Зелёный — деревья, оранжевый — огонь, тёмное — земля.', 'Green is trees, orange is fire, dark is bare ground.'),
+          bet: { q: T('Что лучше защищает лес от большого пожара?', 'What protects the forest from a large fire best?'), options: [T('Не трогать лес', 'Leave the forest alone'), T('Выжигать понемногу заранее', 'Burn a little in advance')], answer: 1 },
+          why: T('Большой пожар нужен сплошной массив деревьев. Палы режут лес на куски, разделённые пустыми полосами, и молния сжигает только один кусок. Много маленьких выбранных потерь заменяют одну большую.', 'A large fire needs a solid mass of trees. Burns cut the forest into pieces separated by empty strips, so lightning burns only one piece. Many small chosen losses replace one large one.'),
+          tip: T('Ставьте палы рядами через лес, где деревья гуще всего, и обновляйте их, пока лес не зарос.', 'Place burns in rows across the forest where the trees are densest, and renew them before the forest grows back.'),
+          real: T('Предписанные палы применяют в США, Австралии и Африке, чтобы убрать горючий материал; в модели Дросселя — Швабля чем реже возгорания, тем крупнее пожары.', 'Prescribed burns are used in the USA, Australia and Africa to remove fuel; in the Drossel-Schwabl model the rarer the ignitions, the larger the fires.'),
+          limits: T('Настоящий пал может выйти из-под контроля и зависит от погоды; здесь он всегда безопасен.', 'A real burn can escape and depends on the weather; here it is always safe.'),
+          source: 'ds',
+          score: (w) => w.largest, stars: [12000, 25000, 40000], better: 'low'
+        },
+        {
+          id: 'bo1', lab: 'blackout', kind: 'grid', w: 48, h: 48, seed: 1, warm: 6000, steps: 1500, rate: 15, pre: false, tools: [{ id: 'shed', budget: 20 }],
+          name: T('Сброс нагрузки', 'Shed load'), short: T('20 отключений против крупного каскада', '20 switch-offs against a large cascade'),
+          brief: T('Сеть из 2 304 узлов работает на пределе. Нагрузка приходит в случайные узлы. Узел с 4 единицами отказывает и отдаёт их четырём соседям, и отказ может пойти каскадом. У вас 20 отключений: каждое снимает нагрузку квадрата 5 на 5.', 'A network of 2,304 nodes runs at its limit. Load arrives at random nodes. A node with 4 units fails and passes them to its 4 neighbours, and the failure can cascade. You have 20 switch-offs: each removes the load of a 5 by 5 square.'),
+          howto: T('Модель уже идёт. Жёлтые узлы в шаге от отказа. Нажимайте на скопления жёлтого, чтобы снять нагрузку. Цель — самый маленький крупнейший каскад за 1 500 единиц нагрузки.', 'The model is running. Yellow nodes are one unit from failing. Tap clusters of yellow to shed load. The goal is the smallest largest cascade over 1,500 units of load.'),
+          colors: T('Тёмно-синий — 0 единиц, синий — 1, голубой — 2, жёлтый — 3 (на грани), красный — узел только что отказал.', 'Dark blue is 0 units, blue 1, light blue 2, yellow 3 (on the edge), red a node that just failed.'),
+          bet: { q: T('Можно ли предсказать, какая единица нагрузки вызовет большой каскад?', 'Can you tell which unit of load will start a large cascade?'), options: [T('Да', 'Yes'), T('Нет, но видно, где риск', 'No, but you can see where the risk is')], answer: 1 },
+          why: T('Сеть сама держится у предела: каскады любых размеров, и предсказать, какой будет большим, нельзя. Но большие каскады идут по связным скоплениям узлов на грани. Снимая нагрузку там заранее, вы разрываете эти скопления, и каскады остаются маленькими.', 'The network keeps itself at the limit: cascades of every size, and none can be called in advance. But large cascades run through connected clusters of nodes on the edge. Shedding load there early breaks those clusters, so cascades stay small.'),
+          tip: T('Не ждите красного: снимайте нагрузку там, где жёлтого больше всего, равномерно за всё время.', 'Do not wait for red: shed where yellow is densest, spread over the whole run.'),
+          real: T('Так энергосистемы проводят плановые отключения и обслуживание, чтобы не допустить блэкаута вроде северо-востока США в 2003 году.', 'Power systems use planned load shedding and maintenance this way, to avoid a blackout like the US Northeast in 2003.'),
+          limits: T('В настоящей сети у узлов разная мощность, а связи — не решётка.', 'In a real grid nodes differ in capacity and the links are not a lattice.'),
+          source: 'btw',
+          score: (w) => w.largest, stars: [2000, 3000, 3800], better: 'low'
+        },
+        {
+          id: 'bo2', lab: 'blackout', kind: 'grid', w: 48, h: 48, seed: 1, warm: 6000, steps: 1500, rate: 15, pre: true, tools: [{ id: 'relief', budget: 9 }],
+          name: T('Запас мощности', 'Spare capacity'), short: T('9 резервных узлов до бури нагрузки', '9 relief nodes before a storm of load'),
+          brief: T('Та же сеть на пределе. До начала вы можете поставить 9 резервных узлов: они принимают любую нагрузку и никогда не отказывают. Затем придёт 1 500 единиц нагрузки.', 'The same network at its limit. Before the start you can place 9 relief nodes: they take any load and never fail. Then 1,500 units of load arrive.'),
+          howto: T('Нажмите на 9 узлов, чтобы сделать их резервными, затем «Запуск». Цель — самый маленький крупнейший каскад.', 'Tap 9 nodes to make them relief nodes, then press Run. The goal is the smallest largest cascade.'),
+          colors: T('Тёмно-синий — 0 единиц, синий — 1, голубой — 2, жёлтый — 3 (на грани), красный — отказ, кружок — резерв.', 'Dark blue is 0 units, blue 1, light blue 2, yellow 3 (on the edge), red a failure, a ring is a relief node.'),
+          bet: { q: T('Где 9 резервов помогут больше?', 'Where do 9 relief nodes help most?'), options: [T('Рядом друг с другом', 'Next to each other'), T('Ровной сеткой по всей сети', 'In an even grid across the network'), T('У края', 'At the edge')], answer: 1 },
+          why: T('Каскад гаснет, когда нагрузка уходит за край сети или в резерв. У края выход уже есть, а в середине каскаду некуда сбросить нагрузку, и он растёт. Резервы, разбросанные сеткой, дают каждому участку близкий выход; кучка резервов защищает лишь одно место.', 'A cascade dies when the load leaves past the edge or into a relief node. The edge already has an exit; in the middle a cascade has nowhere to dump load and grows. Relief nodes in an even grid give every part a near exit; a cluster protects only one spot.'),
+          tip: T('Поставьте резервы сеткой 3 на 3 через всю сеть, примерно в 12 узлах друг от друга.', 'Place the relief nodes as a 3 by 3 grid across the network, about 12 nodes apart.'),
+          real: T('Где держать резерв мощности, решают при планировании энергосистем: распределённые накопители и подстанции гасят каскады лучше одной большой станции.', 'Where to keep spare capacity is decided in power system planning: distributed storage and substations stop cascades better than one large plant.'),
+          limits: T('Здесь резерв бесконечен; настоящий накопитель когда-нибудь заполняется.', 'Here a relief node never fills; real storage does.'),
+          source: 'grid',
+          score: (w) => w.largest, stars: [1500, 2500, 3500], better: 'low'
+        },
+        {
+          id: 'sw1', lab: 'swarm', kind: 'swarm', w: 36, h: 20, map: SWARM_MAP_DELIVER, units: 300, rate: 1, steps: 700, speed: 12, pre: true, tools: [{ id: 'beacon', budget: 60 }],
+          name: T('Доставка', 'Deliver'), short: T('300 роботов к цели, без потерь', '300 robots to the target, with no losses'),
+          brief: T('Из источника слева выходят 300 роботов, по одному за шаг. Каждая клетка отправляет по одному роботу за шаг к следующему выходу по кругу: восток, юг, запад, север. Цель справа за стеной с двумя проходами, у проходов — опасные зоны, где роботы гибнут. У вас 60 маяков.', 'A source on the left releases 300 robots, one a step. Each CELL sends one robot a step to its next exit in turn: east, south, west, north. The target is on the right beyond a wall with two passages; past them lie hazards where robots are destroyed. You have 60 beacons.'),
+          howto: T('Проведите пальцем путь из источника к цели: маяки поведут роботов туда, куда вы вели. Затем «Запуск». На 700 шагов.', 'Drag a path from the source to the target: the beacons lead robots the way you dragged. Then press Run. 700 steps.'),
+          colors: T('Тёмное — пол, светлее — где роботы уже были, зелёный — роботы, жёлтый — цель, серый — стена, красный крест — опасность, белый круг — источник, стрелки — маяки.', 'Dark is floor, lighter where robots have been, green is robots, yellow the target, grey a wall, a red cross a hazard, a white ring the source, arrows are beacons.'),
+          bet: { q: T('Сколько роботов дойдёт без маяков?', 'How many robots arrive with no beacons?'), options: [T('Почти все', 'Almost all'), T('Единицы', 'A handful')], answer: 1 },
+          why: T('Без маяков каждый робот блуждает: правило по кругу обходит всё поле, но медленно, и часть роботов попадает в опасные зоны. Непрерывная линия маяков превращает блуждание в поток: роботы идут друг за другом, и поток ограничен только одной клеткой в шаг.', 'With no beacons each robot wanders: the turn-taking rule covers the whole map, but slowly, and some robots walk into hazards. An unbroken line of beacons turns the wandering into a stream: robots follow one another, limited only by one CELL a step.'),
+          tip: T('Путь должен быть непрерывным: от источника вниз, через нижний проход, над опасной зоной и к цели. Один разрыв — и роботы снова блуждают.', 'The path must be unbroken: from the source down, through the lower passage, above the hazard and on to the target. One gap and the robots wander again.'),
+          real: T('Так управляют складскими роботами и роями дронов: не каждым роботом, а метками в среде. Муравьи делают то же феромонными тропами.', 'Warehouse robots and drone swarms are steered this way: not each robot, but marks in the environment. Ants do the same with pheromone trails.'),
+          limits: T('Настоящие роботы видят соседей и могут сталкиваться; здесь клетка просто пропускает одного за шаг.', 'Real robots sense neighbours and can collide; here a CELL simply passes one a step.'),
+          source: 'stig',
+          score: (w) => w.delivered, stars: [290, 200, 100], better: 'high'
+        },
+        {
+          id: 'sw2', lab: 'swarm', kind: 'swarm', w: 40, h: 19, map: SWARM_MAP_COVER, units: 4000, rate: 2, steps: 900, speed: 15, pre: true, tools: [{ id: 'beacon', budget: 20 }],
+          name: T('Покрыть', 'Cover'), short: T('Обойти 90 % здания как можно быстрее', 'Reach 90 % of a building as fast as you can'),
+          brief: T('Рой должен обойти здание из нескольких комнат: например, найти пострадавших. Источник в центре выпускает по 2 робота за шаг. У вас 20 маяков, чтобы направить их.', 'The swarm must reach every room of a building, for example to find survivors. The source in the centre releases 2 robots a step. You have 20 beacons to steer them.'),
+          howto: T('Можно провести маяки или сразу нажать «Запуск». Цель — чтобы роботы побывали в 90 % клеток как можно раньше.', 'Drag beacons or press Run straight away. The goal is for robots to visit 90 % of the CELLS as early as possible.'),
+          colors: T('Тёмное — ещё не посещено, светлее — посещено, зелёный — роботы, серый — стена, белый круг — источник, стрелки — маяки.', 'Dark is not yet visited, lighter is visited, green is robots, grey a wall, a white ring the source, arrows are beacons.'),
+          bet: { q: T('Ускорят ли маяки обход здания?', 'Do beacons speed up covering the building?'), options: [T('Сильно', 'A lot'), T('Почти нет', 'Hardly at all')], answer: 1 },
+          why: T('Правило «по кругу» само по себе равномерно распределяет роботов: каждая клетка отправляет их во все стороны по очереди, и рой растекается, как вода. Маяк гонит роботов в одну сторону и отнимает их у остальных. Помочь можно лишь в дальнем узком проходе.', 'The turn-taking rule alone spreads robots evenly: each CELL sends them every way in turn, and the swarm flows out like water. A beacon pushes robots one way and takes them from everywhere else. Only a far narrow passage gains from one.'),
+          tip: T('Направьте короткую линию маяков к дальнему узкому проходу, а остальное оставьте правилу.', 'Point a short line of beacons at the far narrow passage and leave the rest to the rule.'),
+          real: T('Правило «по кругу» (rotor-router) изучают как детерминированную замену случайного блуждания; на нём строят обход территорий роботами-уборщиками и разведчиками.', 'The turn-taking rule (rotor-router) is studied as a deterministic stand-in for a random walk; cleaning and search robots use it to cover an area.'),
+          limits: T('Здесь роботов бесконечно много и они не устают; настоящий рой ограничен батареями.', 'Here robots never run out or tire; a real swarm is limited by batteries.'),
+          source: 'rotor',
+          score: (w) => (w.cover90 < 0 ? 9999 : w.cover90), stars: [440, 470, 700], better: 'low'
+        }
+      ];
+      const GM_SANDBOX = {
+        wildfire: { id: 'wf-sandbox', lab: 'wildfire', kind: 'fire', w: 96, h: 96, seed: 9, density: 0.5, p: 0.01, f: 0.00002, burnR: 5, rate: 10, steps: Infinity, sandbox: true,
+          tools: [{ id: 'ignite' }, { id: 'break' }, { id: 'burn' }, { id: 'suppress' }] },
+        blackout: { id: 'bo-sandbox', lab: 'blackout', kind: 'grid', w: 48, h: 48, seed: 9, warm: 6000, rate: 15, steps: Infinity, sandbox: true,
+          tools: [{ id: 'drop' }, { id: 'shed' }, { id: 'relief' }] },
+        swarm: { id: 'sw-sandbox', lab: 'swarm', kind: 'swarm', w: 36, h: 20, map: SWARM_MAP_DELIVER, units: 1e9, rate: 1, speed: 12, steps: Infinity, sandbox: true,
+          tools: [{ id: 'beacon' }, { id: 'wall' }, { id: 'hazard' }] }
+      };
+      localize(GM_LABS, GM_TOOLS, GM_SCENARIOS);
+      const gm = { sc: null, w: null, acc: 0, lastTs: 0, paused: false, tool: null, used: {}, last: null, bet: -1, result: null };
+
+      function gmIsLab(id) { return GM_LABS.some((l) => l.id === id); }
+      function gmLab() { return GM_LABS.find((l) => l.id === labRuntime.labId); }
+      function gmNew(sc) {
+        if (sc.kind === 'fire') return fireNew(sc);
+        if (sc.kind === 'grid') return gridNew(sc);
+        return swarmNew(sc);
+      }
+      function gmStep() {
+        const w = gm.w, sc = gm.sc;
+        if (sc.kind === 'fire') fireStep(w);
+        else if (sc.kind === 'grid') gridDrop(w, false);
+        else swarmStep(w);
+      }
+      // The display state 0 to 5 of each CELL of the region
+      function gmCells() {
+        const w = gm.w, sc = gm.sc, out = new Uint32Array(w.W * w.H);
+        for (let i = 0; i < out.length; i++) {
+          if (sc.kind === 'fire') out[i] = w.g[i];
+          else if (sc.kind === 'grid') out[i] = w.g[i] === 255 ? 5 : w.flash[i] ? 4 : w.g[i];
+          else out[i] = w.wall[i] ? 4 : w.tgt[i] ? 3 : w.n[i] ? 2 : w.visited[i] ? 1 : 0;
+        }
+        return out;
+      }
+      // MODEL row 0 is the top row on screen, so north is up; the GRID counts its rows from the bottom
+      function gmDraw() {
+        const r = labRuntime.region, c = gmCells(), out = new Uint32Array(c.length);
+        for (let y = 0; y < r.h; y++) out.set(c.subarray(y * r.w, (y + 1) * r.w), (r.h - 1 - y) * r.w);
+        writeCells(r.x0, r.y0, r.w, r.h, out);
+      }
+      function gmBuild(sc) {
+        const G = GRID_SIZE;
+        const w = Math.min(sc.w, G), h = Math.min(sc.h, G);
+        const x0 = (G - w) >> 1, y0 = (G - h) >> 1;
+        const arr = new Uint32Array(G * G).fill(5);
+        labRuntime.region = { x0, y0, w, h };
+        uploadGrid(arr);
+        clearOdometer();
+        gm.sc = sc;
+        gm.w = gmNew(sc);
+        gm.used = {};
+        gm.tool = sc.tools[0].id;
+        gm.acc = 0;
+        gm.lastTs = 0;
+        gm.paused = false;
+        gm.last = null;
+        gm.result = null;
+        labRuntime.running = !sc.pre;
+        gmDraw();
+      }
+      function openGameScenario(id) {
+        const sc = GM_SCENARIOS.find((s) => s.id === id) || Object.values(GM_SANDBOX).find((s) => s.id === id);
+        if (!sc) return;
+        enterLab();
+        Object.assign(labRuntime, { labId: sc.lab, sc, scenarioId: sc.id, history: [] });
+        gm.bet = -1;
+        gmBuild(sc);
+        labFitCamera();
+        if (sc.sandbox) { labRuntime.running = true; labSetPhase('gm-play'); } else { labRuntime.running = false; labSetPhase('gm-brief'); }
+      }
+      function gmLeft(tool) {
+        const t = gm.sc.tools.find((x) => x.id === tool);
+        return !t || t.budget === undefined ? Infinity : t.budget - (gm.used[tool] || 0);
+      }
+      function gmApply(tool, x, y) {
+        const w = gm.w;
+        if (gmLeft(tool) <= 0) return false;
+        let ok;
+        if (gm.sc.kind === 'fire') ok = fireTool(w, tool, x, y);
+        else if (gm.sc.kind === 'grid') ok = gridTool(w, tool, x, y);
+        else ok = swarmTool(w, tool, x, y);
+        if (ok) gm.used[tool] = (gm.used[tool] || 0) + 1;
+        return ok;
+      }
+      // Beacons follow the drag: each CELL points to the next CELL of the path; a tap on a beacon removes it
+      function gmPointer(clientX, clientY, kind) {
+        const sc = gm.sc;
+        if (!sc || labRuntime.phase !== 'gm-play' || !gm.w) return;
+        if (sc.pre && labRuntime.running && !sc.sandbox && gm.tool !== 'burn' && gm.tool !== 'shed') return;
+        const { cx, cy } = screenToGrid(clientX, clientY);
+        const r = labRuntime.region;
+        const x = cx - r.x0, y = r.h - 1 - (cy - r.y0);
+        if (x < 0 || y < 0 || x >= r.w || y >= r.h) { gm.last = null; return; }
+        const w = gm.w, i = y * w.W + x;
+        if (gm.tool === 'beacon') {
+          if (kind === 'down') {
+            if (w.beacon[i] >= 0) { w.beacon[i] = -1; gm.used.beacon = Math.max(0, (gm.used.beacon || 0) - 1); gm.last = null; gmDraw(); updateLabTop(); renderLabDock(); return; }
+            gm.last = { x, y };
+            return;
+          }
+          if (kind !== 'move' || !gm.last || (gm.last.x === x && gm.last.y === y)) return;
+          // Walk from the last CELL to this one, one step at a time, so a fast drag leaves no gap
+          let px = gm.last.x, py = gm.last.y;
+          while (px !== x || py !== y) {
+            const d = Math.abs(x - px) >= Math.abs(y - py) ? (x > px ? 0 : 2) : (y > py ? 1 : 3);
+            const pi = py * w.W + px;
+            if (w.beacon[pi] < 0 && !w.wall[pi] && pi !== w.src && !w.tgt[pi]) { if (gmLeft('beacon') <= 0) break; gm.used.beacon = (gm.used.beacon || 0) + 1; }
+            if (!w.wall[pi] && pi !== w.src && !w.tgt[pi]) w.beacon[pi] = d;
+            else if (pi === w.src) w.beacon[pi] = d;
+            px += GM_N4X[d]; py += GM_N4Y[d];
+          }
+          gm.last = { x, y };
+        } else {
+          const drag = gm.tool === 'break';
+          if (kind === 'move' && !drag) return;
+          if (kind === 'move' && gm.last && gm.last.x === x && gm.last.y === y) return;
+          gm.last = { x, y };
+          if (!gmApply(gm.tool, x, y)) return;
+        }
+        gmDraw();
+        updateLabTop();
+        renderLabDock();
+      }
+      function gmFrame(now) {
+        const sc = gm.sc;
+        if (!sc || labRuntime.phase !== 'gm-play' || !labRuntime.running || gm.paused) { gm.lastTs = now; return; }
+        const dt = gm.lastTs ? Math.min(0.25, (now - gm.lastTs) / 1000) : 0;
+        gm.lastTs = now;
+        gm.acc += dt * (sc.speed || sc.rate) * labSpeed;
+        let n = Math.min(40, Math.floor(gm.acc));
+        gm.acc -= n;
+        if (n <= 0) return;
+        while (n-- > 0 && !gmOver()) gmStep();
+        gmDraw();
+        updateLabTop();
+        if (gmOver()) gmFinish();
+      }
+      function gmOver() {
+        const w = gm.w, sc = gm.sc;
+        if (sc.sandbox) return false;
+        if (w.step >= sc.steps) return true;
+        if (sc.kind === 'swarm' && sc.id === 'sw1' && w.released >= w.total && w.delivered + w.lost >= w.total) return true;
+        if (sc.kind === 'swarm' && sc.id === 'sw2' && w.cover90 >= 0) return true;
+        return false;
+      }
+      function gmRun() {
+        labRuntime.running = true;
+        gm.lastTs = 0;
+        renderLabDock();
+        updateLabTop();
+      }
+      function gmStars(sc, v) {
+        const s = sc.stars;
+        if (sc.better === 'high') return v >= s[0] ? 3 : v >= s[1] ? 2 : v >= s[2] ? 1 : 0;
+        return v <= s[0] ? 3 : v <= s[1] ? 2 : v <= s[2] ? 1 : 0;
+      }
+      function gmFinish() {
+        const sc = gm.sc;
+        labRuntime.running = false;
+        const v = sc.score(gm.w);
+        const stars = gmStars(sc, v);
+        gm.result = { value: v, stars, betRight: gm.bet === sc.bet.answer, step: gm.w.step };
+        if (stars > (labProgress.stars[sc.id] || 0)) labProgress.stars[sc.id] = stars;
+        saveLabProgress();
+        labSetPhase('gm-result');
+      }
+      function gmFmt(n) { return Math.round(n).toLocaleString(uiLocale()); }
+      function gmResultLines() {
+        const sc = gm.sc, w = gm.w, v = gm.result.value, s = sc.stars;
+        const out = [];
+        if (sc.id === 'wf1') {
+          out.push(L(`Посёлок уцелел на ${v} %. Пожаров от молний: ${w.fires}; крупнейший сжёг ${gmFmt(w.largest)} клеток.`, `${v} % of the town survived. Lightning fires: ${w.fires}; the largest burned ${gmFmt(w.largest)} CELLS.`));
+          out.push(L(`Звёзды: 3 — посёлок цел полностью, 2 — от ${s[1]} %, 1 — от ${s[2]} %.`, `Stars: 3 when the whole town survives, 2 from ${s[1]} %, 1 from ${s[2]} %.`));
+        } else if (sc.id === 'wf2') {
+          out.push(L(`Крупнейший пожар сжёг ${gmFmt(v)} клеток. Палов использовано: ${gm.used.burn || 0} из 30.`, `The largest fire burned ${gmFmt(v)} CELLS. Burns used: ${gm.used.burn || 0} of 30.`));
+          out.push(L(`Звёзды: 3 — не больше ${gmFmt(s[0])}, 2 — не больше ${gmFmt(s[1])}, 1 — не больше ${gmFmt(s[2])}.`, `Stars: 3 at most ${gmFmt(s[0])}, 2 at most ${gmFmt(s[1])}, 1 at most ${gmFmt(s[2])}.`));
+        } else if (sc.kind === 'grid') {
+          out.push(L(`Крупнейший каскад: ${gmFmt(v)} отказов. Каскадов от 100 отказов: ${w.big}.`, `The largest cascade: ${gmFmt(v)} failures. Cascades of 100 failures or more: ${w.big}.`) + (sc.id === 'bo1' ? L(` Отключено нагрузки: ${gmFmt(w.shed)} единиц.`, ` Load shed: ${gmFmt(w.shed)} units.`) : ''));
+          out.push(L(`Звёзды: 3 — не больше ${gmFmt(s[0])}, 2 — не больше ${gmFmt(s[1])}, 1 — не больше ${gmFmt(s[2])}.`, `Stars: 3 at most ${gmFmt(s[0])}, 2 at most ${gmFmt(s[1])}, 1 at most ${gmFmt(s[2])}.`));
+        } else if (sc.id === 'sw1') {
+          out.push(L(`Доставлено ${w.delivered} из ${w.total}, погибло ${w.lost}, за ${w.step} шагов.`, `${w.delivered} of ${w.total} delivered, ${w.lost} lost, in ${w.step} steps.`));
+          out.push(L(`Звёзды: 3 — от ${s[0]}, 2 — от ${s[1]}, 1 — от ${s[2]} доставленных.`, `Stars: 3 from ${s[0]}, 2 from ${s[1]}, 1 from ${s[2]} delivered.`));
+        } else {
+          out.push(w.cover90 < 0 ? L(`За ${w.step} шагов рой не обошёл 90 % здания.`, `In ${w.step} steps the swarm did not reach 90 % of the building.`) : L(`Рой обошёл 90 % здания за ${w.cover90} шагов.`, `The swarm reached 90 % of the building in ${w.cover90} steps.`));
+          out.push(L(`Звёзды: 3 — не дольше ${s[0]} шагов, 2 — ${s[1]}, 1 — ${s[2]}.`, `Stars: 3 within ${s[0]} steps, 2 within ${s[1]}, 1 within ${s[2]}.`));
+        }
+        if (gm.result.stars < 3) out.push(L('Совет: ', 'Tip: ') + sc.tip);
+        return out;
+      }
+      function renderGameCard() {
+        const sc = gm.sc, ph = labRuntime.phase, lab = gmLab();
+        const show = labRuntime.open && sc && !sc.sandbox && ['gm-brief', 'gm-bet', 'gm-result', 'gm-debrief'].includes(ph);
+        labCard.classList.toggle('open', !!show);
+        labCard.setAttribute('aria-hidden', show ? 'false' : 'true');
+        if (!show) return;
+        const list = GM_SCENARIOS.filter((s) => s.lab === sc.lab);
+        const idx = list.indexOf(sc) + 1;
+        let kicker = `${lab.name} · ${idx}/${list.length}`, body = '', actions = '';
+        if (ph === 'gm-brief') {
+          body = `<p><b>${L('Что это', 'What it is')}.</b> ${esc(sc.brief)}</p><p class="lab-howto"><b>${L('Что делать', 'What to do')}.</b> ${esc(sc.howto)}</p>` +
+            `<p><b>${L('Цвета', 'Colours')}.</b> ${esc(sc.colors)}</p>`;
+          actions = `<button id="gm-start" class="lab-btn primary" type="button">${L('Начать', 'Start')}</button>`;
+        } else if (ph === 'gm-bet') {
+          kicker += ` · ${L('Прогноз', 'Your bet')}`;
+          body = `<p>${esc(sc.bet.q)}</p>`;
+          actions = sc.bet.options.map((o, i) => `<button class="lab-btn gm-bet-option" data-i="${i}" type="button">${esc(o)}</button>`).join('');
+        } else if (ph === 'gm-result') {
+          const r = gm.result;
+          kicker += ` · ${L('Итог', 'Result')}`;
+          body = `<div class="lab-stars" aria-label="${r.stars} ${L('из 3', 'of 3')}">${starText(r.stars)}</div>` + gmResultLines().map((t) => `<p>${esc(t)}</p>`).join('') +
+            `<p class="lab-bet-line">${L('Ваш прогноз до игры', 'Your bet before playing')}: ${esc(sc.bet.options[gm.bet] || '—')} — ${r.betRight ? L('верно', 'right') : L('неверно', 'wrong')}. ${L('Прогноз не влияет на звёзды.', 'The bet does not change the stars.')}</p>`;
+          actions = `<button id="gm-debrief" class="lab-btn primary" type="button">${L('Разбор', 'Debrief')}</button><button id="gm-replay" class="lab-btn" type="button">${L('Ещё раз', 'Replay')}</button>`;
+        } else {
+          kicker += ` · ${L('Разбор', 'Debrief')}`;
+          const src = GM_SOURCES[sc.source];
+          body = `<p><b>${L('Что произошло', 'What happened')}.</b> ${esc(gmResultLines()[0])}</p><p><b>${L('Почему', 'Why')}.</b> ${esc(sc.why)}</p>` +
+            `<p><b>${L('Как выиграть', 'How to win')}.</b> ${esc(sc.tip)}</p>` +
+            `<p><b>${L('Где это в жизни', 'Where it is real')}.</b> ${esc(sc.real)} <a class="lab-source" href="${src.url}" target="_blank" rel="noopener noreferrer">${esc(src.title)}</a></p>` +
+            `<p><b>${L('Чего нет в модели', 'What the model leaves out')}.</b> ${esc(sc.limits)}</p>`;
+          const next = list[idx];
+          actions = `<button id="gm-replay" class="lab-btn" type="button">${L('Ещё раз', 'Replay')}</button>` +
+            `<button id="gm-next" class="lab-btn primary" type="button">${next ? L('Дальше: ', 'Next: ') + esc(next.name) : L('Песочница', 'Sandbox')}</button>`;
+        }
+        labCard.innerHTML = `<div class="lab-card-kicker">${esc(kicker)}</div><div class="lab-card-title">${esc(sc.name)}</div>` +
+          `<div class="lab-card-body">${body}</div><div class="lab-card-actions">${actions}</div>`;
+      }
+      function gmCardClick(b) {
+        const sc = gm.sc;
+        if (b.id === 'gm-start') { labSetPhase('gm-bet'); return true; }
+        if (b.classList.contains('gm-bet-option')) { gm.bet = parseInt(b.dataset.i, 10); labRuntime.running = !sc.pre; labSetPhase('gm-play'); return true; }
+        if (b.id === 'gm-debrief') { labSetPhase('gm-debrief'); return true; }
+        if (b.id === 'gm-replay') { gmBuild(sc); labSetPhase('gm-play'); return true; }
+        if (b.id === 'gm-next') {
+          const list = GM_SCENARIOS.filter((s) => s.lab === sc.lab);
+          const next = list[list.indexOf(sc) + 1];
+          openGameScenario(next ? next.id : GM_SANDBOX[sc.lab].id);
+          return true;
+        }
+        return false;
+      }
+      function renderGameDock() {
+        const sc = gm.sc;
+        let html = '';
+        if (labRuntime.phase === 'gm-play' && sc) {
+          const setup = sc.pre && !labRuntime.running;
+          sc.tools.forEach((t) => {
+            const left = gmLeft(t.id);
+            const usable = sc.sandbox || !sc.pre || setup || t.id === 'burn' || t.id === 'shed';
+            if (!usable) return;
+            html += labBtn(`gm-tool-${t.id}`, `lab-tool${gm.tool === t.id ? ' selected' : ''}`,
+              `<span>${esc(GM_TOOLS[t.id].name)}${left === Infinity ? '' : ` · <b>${left}</b>`}</span>`, [GM_TOOLS[t.id].tip, { fire: 'GRN-AC-58', grid: 'GRN-AC-59', swarm: 'GRN-AC-60' }[sc.kind]], ` data-gm-tool="${t.id}"`);
+          });
+          if (setup) html += labBtn('gm-run', 'primary', L('Запуск', 'Run'), LAB_TIP.run);
+          else {
+            html += labBtn('gm-pause', gm.paused ? 'active' : '', gm.paused ? L('Дальше', 'Resume') : L('Стоп', 'Stop'), BIO_TIP.pause);
+            html += labSpeedBtn();
+          }
+          html += labBtn('gm-reset', '', L('Заново', 'Reset'), BIO_TIP.reset);
+        }
+        html += labBtn('lab-menu', '', `${ICON.menu}<span class="btn-label-hide-xs">${L('Сценарии', 'Scenarios')}</span>`, LAB_TIP.menu, ' data-menu="labs"');
+        html += labBtn('lab-exit', 'lab-exit', `${ICON.exit}<span class="btn-label-hide-xs">${L('Выйти', 'Exit')}</span>`, LAB_TIP.exit);
+        labDock.innerHTML = html;
+      }
+      function gmDockClick(b) {
+        if (b.dataset.gmTool) { if (state.openMenu) closeMenu(); gm.tool = b.dataset.gmTool; renderGameDock(); return true; }
+        if (b.id === 'gm-run') { gmRun(); return true; }
+        if (b.id === 'gm-pause') { gm.paused = !gm.paused; gm.lastTs = 0; renderGameDock(); return true; }
+        if (b.id === 'gm-reset') { closeMenu(); gmBuild(gm.sc); if (gm.sc.sandbox) labRuntime.running = true; labSetPhase('gm-play'); return true; }
+        if (b.id === 'lab-speed') { labSpeedNext(); return true; }
+        return false;
+      }
+      // LAB bar: the SCENARIO, the step and what it measures, with a colour legend and the live how-to in the second line
+      function updateGameTop() {
+        const sc = gm.sc, w = gm.w, lab = gmLab();
+        if (!sc || !w) return;
+        document.getElementById('lab-title').textContent = `${lab.name} · ${sc.sandbox ? L('Песочница', 'Sandbox') : sc.name}`;
+        document.getElementById('lab-day').textContent = `${L('Шаг', 'Step')} ${gmFmt(w.step)}${sc.steps === Infinity ? '' : ' / ' + gmFmt(sc.steps)}`;
+        const stat = document.getElementById('lab-stat');
+        if (sc.kind === 'fire') {
+          let trees = 0; for (let i = 0; i < w.g.length; i++) if (w.g[i] === 1) trees++;
+          stat.textContent = L(`Лес ${pct(trees / w.g.length)}`, `Forest ${pct(trees / w.g.length)}`) + (w.town0 ? L(` · Посёлок ${Math.round(100 * (1 - w.townLost / w.town0))} %`, ` · Town ${Math.round(100 * (1 - w.townLost / w.town0))} %`) : '') +
+            L(` · Крупнейший пожар ${gmFmt(w.largest)}`, ` · Largest fire ${gmFmt(w.largest)}`);
+        } else if (sc.kind === 'grid') {
+          stat.textContent = L(`Последний каскад ${gmFmt(w.last)} · Крупнейший ${gmFmt(w.largest)}`, `Last cascade ${gmFmt(w.last)} · Largest ${gmFmt(w.largest)}`);
+        } else if (sc.id === 'sw2') {
+          stat.textContent = L(`Обойдено ${pct(w.covered / w.open)} · Роботов ${gmFmt(swarmUnits(w))}`, `Covered ${pct(w.covered / w.open)} · Robots ${gmFmt(swarmUnits(w))}`);
+        } else {
+          stat.textContent = L(`Доставлено ${w.delivered}${w.total < 1e8 ? ' / ' + w.total : ''} · Погибло ${w.lost}`, `Delivered ${w.delivered}${w.total < 1e8 ? ' / ' + w.total : ''} · Lost ${w.lost}`);
+        }
+        const legend = document.getElementById('lab-legend');
+        legend.hidden = labRuntime.phase !== 'gm-play';
+        if (!legend.hidden) {
+          const col = GM_COLORS[sc.kind];
+          const dot = (k, t) => `<span class="bio-dot" style="background:${col[k]}"></span>${t}<span class="hud-sep"></span>`;
+          const keys = sc.kind === 'fire' ? [[1, L('лес', 'forest')], [2, L('огонь', 'fire')], [4, L('просека', 'firebreak')]].concat(w.town0 ? [[3, L('посёлок', 'town')]] : [])
+            : sc.kind === 'grid' ? [[3, L('на грани', 'on the edge')], [4, L('отказ', 'failure')]] : [[2, L('роботы', 'robots')], [3, L('цель', 'target')], [1, L('посещено', 'visited')]];
+          const setup = sc.pre && !labRuntime.running && !sc.sandbox;
+          const left = sc.tools.filter((t) => t.budget !== undefined && (!sc.pre || setup)).map((t) => `${GM_TOOLS[t.id].name}: ${gmLeft(t.id)}`).join(', ');
+          const live = setup ? L(`Подготовка. ${left}. Затем «Запуск».`, `Setup. ${left}. Then press Run.`) : sc.sandbox ? L('Песочница: любые инструменты без ограничений.', 'Sandbox: every tool, no limits.') : (left ? left : '');
+          legend.innerHTML = keys.map(([k, t]) => dot(k, t)).join('') + esc(live);
+        }
+        labChart.hidden = true;
+      }
+      // Overlay marks the display states cannot carry: relief nodes, the swarm source, hazards and beacon arrows
+      function gmDrawOverlay(ctx, rect, cellPx, dpr) {
+        const sc = gm.sc, w = gm.w, r = labRuntime.region;
+        if (!sc || !w || sc.kind === 'fire' || cellPx < 5) return false;
+        const minDim = Math.min(rect.width, rect.height), ax = rect.width / minDim, ay = rect.height / minDim;
+        const pos = (x, y) => {
+          const u = (((r.x0 + x) / GRID_SIZE - state.camX) * state.zoom) / ax + 0.5;
+          const t = 1 - ((((r.y0 + r.h - y) / GRID_SIZE) - state.camY) * state.zoom) / ay - 0.5;
+          return [u * rect.width * dpr, t * rect.height * dpr];
+        };
+        const c = cellPx * dpr;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.lineWidth = Math.max(1, c * 0.1);
+        ctx.lineCap = 'round';
+        for (let y = 0; y < w.H; y++) {
+          for (let x = 0; x < w.W; x++) {
+            const i = y * w.W + x;
+            const [px, py] = pos(x, y);
+            if (sc.kind === 'grid') {
+              if (w.g[i] !== 255) continue;
+              ctx.strokeStyle = '#7ee0a0';
+              ctx.beginPath(); ctx.arc(px + c / 2, py + c / 2, c * 0.32, 0, Math.PI * 2); ctx.stroke();
+              continue;
+            }
+            if (i === w.src) { ctx.strokeStyle = '#ffffff'; ctx.beginPath(); ctx.arc(px + c / 2, py + c / 2, c * 0.36, 0, Math.PI * 2); ctx.stroke(); }
+            if (w.haz[i]) { ctx.strokeStyle = '#ff5b4f'; ctx.beginPath(); ctx.moveTo(px + c * 0.25, py + c * 0.25); ctx.lineTo(px + c * 0.75, py + c * 0.75); ctx.moveTo(px + c * 0.75, py + c * 0.25); ctx.lineTo(px + c * 0.25, py + c * 0.75); ctx.stroke(); }
+            const d = w.beacon[i];
+            if (d >= 0) {
+              const cx = px + c / 2, cy = py + c / 2, dx = GM_N4X[d], dy = GM_N4Y[d];
+              ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+              ctx.beginPath();
+              ctx.moveTo(cx - dx * c * 0.3, cy - dy * c * 0.3); ctx.lineTo(cx + dx * c * 0.3, cy + dy * c * 0.3);
+              ctx.lineTo(cx + dx * c * 0.3 - (dx + dy) * c * 0.15, cy + dy * c * 0.3 - (dy - dx) * c * 0.15);
+              ctx.moveTo(cx + dx * c * 0.3, cy + dy * c * 0.3);
+              ctx.lineTo(cx + dx * c * 0.3 - (dx - dy) * c * 0.15, cy + dy * c * 0.3 - (dy + dx) * c * 0.15);
+              ctx.stroke();
+            }
+          }
+        }
+        return true;
+      }
+      function gmStateForTest() {
+        const w = gm.w, sc = gm.sc;
+        if (!w) return null;
+        const base = { scenarioId: sc.id, kind: sc.kind, phase: labRuntime.phase, running: labRuntime.running, paused: gm.paused, step: w.step, tool: gm.tool, used: { ...gm.used }, result: gm.result, region: labRuntime.region };
+        if (sc.kind === 'fire') return { ...base, townLost: w.townLost, town0: w.town0, largest: w.largest, fires: w.fires };
+        if (sc.kind === 'grid') return { ...base, largest: w.largest, last: w.last, big: w.big, shed: w.shed, served: w.served };
+        return { ...base, delivered: w.delivered, lost: w.lost, released: w.released, covered: w.covered, open: w.open, cover90: w.cover90, beacons: Array.from(w.beacon).filter((d) => d >= 0).length };
+      }
+      function gmRunSteps(n) {
+        for (let k = 0; k < n && !gmOver(); k++) gmStep();
+        gmDraw();
+        updateLabTop();
+        if (gmOver() && labRuntime.phase === 'gm-play') gmFinish();
+        return gm.w.step;
       }
 
       function bioStateForTest() {
@@ -6551,6 +7300,15 @@
           },
           labClock(on) { labClockOn = !!on; return labClockOn; },
           bio() { return bioStateForTest(); },
+          gm() { return gmStateForTest(); },
+          gmRun(n) { return gmRunSteps(n || 1); },
+          gmTool(tool, x, y) { const ok = gmApply(tool, x, y); gmDraw(); renderLabDock(); updateLabTop(); return ok; },
+          gmOpen(id) { openGameScenario(id); },
+          // MODEL coordinates of a game LAB: row 0 is the top row on screen
+          gmCellToClient(x, y) {
+            const r = labRuntime.region;
+            return r ? gridToScreen((r.x0 + x + 0.5) / GRID_SIZE, (r.y0 + r.h - 1 - y + 0.5) / GRID_SIZE) : null;
+          },
           bioRun(steps) { return bioRun(steps || 1); },
           labProgress() {
             return JSON.parse(JSON.stringify(labProgress));
