@@ -7,7 +7,7 @@ Terminal tasks stay registered. current-tasks.txt is the derived view of the TAS
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-TASKS
   file-id: GRN-PROJECT-TASKS
-  file-version: 0.0.18
+  file-version: 0.0.19
   project-id: GRN
   file-purpose: Own all GRN activities and tasks, open and terminal.
   file-type: PROJECT_TASKS
@@ -656,6 +656,15 @@ Tag: GRN-T-77
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-125
+Tag: GRN-T-78
+  endtime: ""
+  state: in progress
+  directive: Rework the Wildfire SCENARIO "Пал и авиация" into "Hold the river": a drought, a fire front from the west and an east wind of 3
+    to 4 that throws sparks over the river; 8 burns and the air drop keep the far bank; score the share of the far bank that burns (THREAD TH-1).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-04
+  intent-id: GRN-IN-126
 Tag: GRN-T-53
   endtime: 2026-12-01
   state: done

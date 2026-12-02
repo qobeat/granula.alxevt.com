@@ -245,3 +245,5 @@ GRN-IN-124 2026-12-02T10:34:21Z "alsi add rain that slow down fire"; 10:36:16Z "
   button to call aviation that will drop water on the fire after some time and there button can't be clicjed too ofter".
 GRN-IN-125 2026-12-02T10:43:07Z "rename 2> 1 3>2 and remove разброс" (screenshot: the rule menu, Manna); 10:44:12Z "замени классика из видео на более
   понятно короткое объяснение"; 10:44:49Z "mouse move works with shift, it is enough" (Ctrl + drag pan, GRN-IN-111).
+GRN-IN-126 2026-12-02T11:51:50Z "yes", answering the coordinator: "А по «Пал и авиация» ты согласен сделать цель «не дать огню перейти реку»?"
+  (the SCENARIO's stars depended on luck); 11:51:27Z "ok" to merge the records PR #20.
