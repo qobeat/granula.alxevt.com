@@ -1153,6 +1153,7 @@
       gap: 6px;
       font-size: 12px;
       opacity: 0.9;
+      pointer-events: none;
     }
     .lab-legend[hidden],
     #lab-chart[hidden] {
@@ -3537,6 +3538,7 @@
           lastPinchDist = 0;
           lastPinchMid = null;
         }
+        const wasPending = pendingTouch && pendingTouch.pointerId === e.pointerId;
         if (pendingTouch && pendingTouch.pointerId === e.pointerId) {
           const pt = pendingTouch;
           cancelPendingTouch();
@@ -3548,6 +3550,10 @@
               dropGrainsAt(cx, cy, tapAmount(), true, 'tap');
             }
           }
+        }
+        // The end of a press reaches a game LAB, so a tap and a drag on a beacon differ (OWNER GRN-IN-117)
+        if (labRuntime.open && !isCancel && !wasPinchGesture && !isDraggingPan && activePointers.size === 0) {
+          if (wasPending) gmPointerUpSoon(e.clientX, e.clientY); else labPointer(e.clientX, e.clientY, 'up');
         }
         if (activePointers.size === 0) {
           state.pouring = false;
@@ -4573,8 +4579,7 @@
       // ------------------------------------------------------------
       // HOUSEHOLD states of the Outbreak LAB (GRN-REQ-42): bits 0..3 state, bits 8..15 age (I) or days left (Q)
       const EPI = { S: 0, I: 1, R: 2, V: 3, Q: 4, X: 5 };
-      const EPI_QUARANTINE_DAYS = 14;
-      const EPI_SIM_FS = `#version 300 es
+            const EPI_SIM_FS = `#version 300 es
         precision highp float;
         precision highp int;
         precision highp usampler2D;
@@ -4617,7 +4622,8 @@
             uint a = age + 1u;
             nv = a >= u_days ? 2u : (1u | (a << 8u));
           } else if (s == 4u) {
-            nv = age <= 1u ? 0u : (4u | ((age - 1u) << 8u));
+            uint a = age + 1u;
+            nv = a >= u_days ? 2u : (4u | (a << 8u));
           }
           outColor = uvec4(nv, 0u, 0u, 1u);
           outOdo = uvec4(texelFetch(u_odo, p, 0).r + inf, 0u, 0u, 1u);
@@ -4795,7 +4801,7 @@
           source: 'whn'
         }
       ];
-      const OUTBREAK_SANDBOX = { id: 'sandbox', w: 128, h: 128, seed: 9, beta: 0.2, days: 5, mode: 'sandbox', rate: 10, sparks: [[64, 64]] };
+      const OUTBREAK_SANDBOX = { id: 'sandbox', w: 128, h: 128, seed: 9, beta: 0.2, days: 5, mode: 'sandbox', rate: 10 / 3, sparks: [[64, 64]] };
       const LAB_LIST = [
         { id: 'outbreak', ready: true, name: T('Эпидемия', 'Outbreak'), desc: T('Контроль эпидемии: прививки, карантин, дистанцирование', 'Epidemic control: vaccines, quarantine, distancing') },
         { id: 'colonies', ready: true, name: T('Колонии', 'Colonies'), desc: T('Бактерии: штаммы-соперники и рост колоний', 'Bacteria: rival strains and colony growth') },
@@ -4811,7 +4817,7 @@
         region: null, step: 0, day: 0, acc: 0, lastTs: 0, tool: 'vaccinate', bet: null, result: null,
         dosesToday: 0, dosesLeft: 0, level: 0, distOn: false, distLeft: 0, distUsed: 0, distStart: -1,
         counts: { S: 0, I: 0, R: 0, V: 0, Q: 0, X: 0 }, infections: 0, sparked: 0, households: 0, escaped: false,
-        history: [], lastCell: -1, advancing: false,
+        history: [], lastCell: -1, ended: false, past90: false, advancing: false,
         params: { beta: 0.2, days: 5, dist: 0 }
       });
 
@@ -4895,7 +4901,8 @@
               const a = age + 1;
               nv = a >= days ? 2 : (1 | (a << 8));
             } else if (s === 4) {
-              nv = age <= 1 ? 0 : (4 | ((age - 1) << 8));
+              const a = age + 1;
+              nv = a >= days ? 2 : (4 | (a << 8));
             }
             nx[y * W + x] = nv;
           }
@@ -5131,7 +5138,7 @@
         } else if (ph === 'debrief') {
           kicker += ` · ${L('Разбор', 'Debrief')}`;
           const v = labRuntime.result, lines = labResultLines();
-          body = labDebriefHTML({ stars: v.stars, main: lines[0], why: sc.why, next: labOutbreakNext(sc, v, lines), real: sc.real, src: LAB_SOURCES[sc.source], bet: labBetDebrief(sc.bet, labRuntime.bet) });
+          body = labDebriefHTML({ stars: v.stars, main: lines[0], why: sc.why, next: labOutbreakNext(sc, v, lines), real: sc.real, src: LAB_SOURCES[sc.source], bet: '' });
           const next = OUTBREAK_SCENARIOS[idx];
           actions = labDebriefActions(v.stars, 'lab-replay', 'lab-next', next ? L('Дальше: ', 'Next: ') + next.name : L('Песочница', 'Sandbox'));
         }
@@ -5144,7 +5151,7 @@
         menu: [T('Выбрать другой сценарий или песочницу.', 'Choose another scenario or the sandbox.'), 'GRN-AC-40'],
         vaccinate: [T('Привить дом: нажмите на зелёный дом. Привитый дом не заболеет.', 'Vaccinate: tap a green household. A vaccinated household cannot be infected.'), 'GRN-AC-43'],
         spark: [T('Заразить дом: нажмите на зелёный дом.', 'Infect: tap a green household.'), 'GRN-AC-45'],
-        quarantine: [T('Карантин: проведите по домам; 14 дней они не заражаются и не заражают.', 'Quarantine: drag over households; for 14 days they cannot be infected or infect.'), 'GRN-AC-43'],
+        quarantine: [T('Карантин: только для больных (красных) домов. Дом на карантине никого не заражает, доболевает и выходит переболевшим. На здоровые дома не действует: их защищает «Привить».', 'Quarantine: for infected (red) households only. A quarantined household infects nobody, finishes its illness and comes out recovered. It does nothing to healthy households: Vaccinate protects those.'), 'GRN-AC-43'],
         skip: [T('Начать следующий день сейчас; оставшиеся дозы сгорают. Число — секунды до следующего дня.', 'Start the next day now; the doses left are lost. The number counts the seconds to the next day.'), 'GRN-AC-43'],
         run: [T('Запустить вспышку.', 'Run the outbreak.'), 'GRN-AC-44'],
         scatter: [T('Раздать оставшиеся дозы наугад.', 'Give the remaining doses at random.'), 'GRN-AC-44'],
@@ -5210,6 +5217,7 @@
               const label = { spark: L('Заразить', 'Infect'), vaccinate: L('Привить', 'Vaccinate'), quarantine: L('Карантин', 'Quarantine') }[t];
               html += labBtn(`lab-tool-${t}`, `lab-tool${labRuntime.tool === t ? ' selected' : ''}`, `${ICON[t]}<span class="btn-label-hide-xs">${label}</span>`, LAB_TIP[t], ` data-tool="${t}"`);
             });
+            html += labBtn('lab-pause', labRuntime.running ? '' : 'active', labRuntime.running ? L('Пауза', 'Pause') : L('Дальше', 'Resume'), [L('Пауза останавливает дни; «Дальше» продолжает. Инструменты работают и на паузе.', 'Pause stops the days; Resume goes on. The tools work while paused.'), 'GRN-AC-44']);
             html += labBtn('lab-settings', '', L('Параметры', 'Settings'), LAB_TIP.settings);
             html += labBtn('lab-reset', '', L('Заново', 'Reset'), LAB_TIP.reset);
           }
@@ -5245,17 +5253,19 @@
         const sc = labRuntime.sc;
         // While a SCENARIO plays, the second line of the LAB bar keeps its how-to, so a visitor who closed the brief knows the next move (GRN-REQ-46)
         const hint = document.getElementById('lab-legend');
-        const showHint = labRuntime.phase === 'play' && !!sc.howto;
+        const showHint = (labRuntime.phase === 'play' && !!sc.howto) || sc.mode === 'sandbox';
         hint.hidden = !showHint;
-        if (showHint) hint.textContent = labHowto(sc);
+        if (showHint) hint.textContent = sc.mode === 'sandbox' ? L('Клетка — дом. ', 'A CELL is a household. ') + OUTBREAK_RULES.colors : labHowto(sc);
         labChart.hidden = false;
+        labChart.title = OUTBREAK_RULES.chart;
         const c = labRuntime.counts;
         const hh = Math.max(1, labRuntime.households);
         document.getElementById('lab-title').textContent = `${L('Эпидемия', 'Outbreak')} · ${sc.mode === 'sandbox' ? L('Песочница', 'Sandbox') : sc.name}`;
         document.getElementById('lab-day').textContent = `${L('День', 'Day')} ${labRuntime.day}`;
         const lost = hh - c.S - c.V - c.Q;
         document.getElementById('lab-stat').textContent =
-          `${L('Больны', 'Infected')} ${c.I.toLocaleString(uiLocale())} · ${L('Не болели', 'Never infected')} ${pct((hh - lost) / hh)}`;
+          `${L('Больны', 'Infected')} ${c.I.toLocaleString(uiLocale())} · ${L('Не болели', 'Never infected')} ${pct((hh - lost) / hh)}` +
+          (labRuntime.ended === 'over' ? ` · ${L('Эпидемия закончилась', 'The epidemic is over')}` : labRuntime.ended === 'ninety' ? ` · ${L('Переболели 90 % домов', '90 % of households have been ill')}` : '');
         drawLabChart();
       }
 
@@ -5328,7 +5338,7 @@
         Object.assign(labRuntime, {
           labId: 'outbreak', sc, scenarioId: sc.id, running: false, step: 0, day: 0, acc: 0, lastTs: 0, result: null,
           dosesToday: sc.dosesPerDay || 0, dosesLeft: sc.doses || 0, level: 0, distOn: false, distLeft: sc.budget || 0,
-          distUsed: 0, distStart: -1, escaped: false, history: [], lastCell: -1, advancing: false, dayClock: 0, clockStarted: false,
+          distUsed: 0, distStart: -1, escaped: false, history: [], lastCell: -1, ended: false, past90: false, advancing: false, dayClock: 0, clockStarted: false,
           tool: sc.mode === 'sandbox' ? (labRuntime.tool || 'spark') : 'vaccinate'
         });
         labBuildWorld(sc);
@@ -5389,7 +5399,14 @@
       }
 
       // A tap or drag on the field applies the selected tool to one HOUSEHOLD (GRN-REQ-43, GRN-REQ-45)
+      // Vaccinate protects a healthy household; Quarantine isolates an infected one, which keeps its days of illness (OWNER GRN-IN-122)
+      function labSandboxPaint(x, y) {
+        const v = labCellRead(x, y), st = v & 15;
+        if (labRuntime.tool === 'vaccinate' && st === EPI.S) labCellWrite(x, y, EPI.V);
+        else if (labRuntime.tool === 'quarantine' && st === EPI.I) labCellWrite(x, y, EPI.Q | (v & ~15));
+      }
       function labPointer(clientX, clientY, kind) {
+        if (kind === 'up') { if (gmIsLab(labRuntime.labId)) gmPointer(clientX, clientY, kind); return; }
         if (labRuntime.labId === 'colonies') { bioPointer(clientX, clientY, kind); return; }
         if (gmIsLab(labRuntime.labId)) { gmPointer(clientX, clientY, kind); return; }
         const sc = labRuntime.sc;
@@ -5400,10 +5417,19 @@
         if (!labInRegion(cx, cy)) return;
         const key = cy * GRID_SIZE + cx;
         if (kind === 'move' && key === labRuntime.lastCell) return;
+        // A fast mouse drag skips CELLS between two events: the Sandbox tools reach every CELL on the way (OWNER GRN-IN-119)
+        if (kind === 'move' && sc.mode === 'sandbox' && labRuntime.lastCell >= 0 && labRuntime.tool !== 'spark') {
+          let px = labRuntime.lastCell % GRID_SIZE, py = (labRuntime.lastCell - px) / GRID_SIZE;
+          while (px !== cx || py !== cy) {
+            if (Math.abs(cx - px) >= Math.abs(cy - py)) px += Math.sign(cx - px); else py += Math.sign(cy - py);
+            if ((px !== cx || py !== cy) && labInRegion(px, py)) labSandboxPaint(px, py);
+          }
+        }
         labRuntime.lastCell = key;
         const v = labCellRead(cx, cy);
-        if ((v & 15) !== EPI.S) return;
         const tool = sc.mode === 'sandbox' ? labRuntime.tool : 'vaccinate';
+        if (sc.mode === 'sandbox' && tool !== 'spark') { labSandboxPaint(cx, cy); labMeasure(); updateLabTop(); return; }
+        if ((v & 15) !== EPI.S) return;
         if (sc.mode === 'turn') {
           if (!labRuntime.running || labRuntime.dosesToday <= 0 || labRuntime.advancing) return;
           labCellWrite(cx, cy, EPI.V);
@@ -5418,9 +5444,8 @@
           labCellWrite(cx, cy, EPI.V);
           labRuntime.dosesLeft--;
         } else if (sc.mode === 'sandbox') {
-          if (tool === 'spark') { if (kind === 'move') return; labCellWrite(cx, cy, EPI.I); labRuntime.sparked++; }
-          else if (tool === 'vaccinate') labCellWrite(cx, cy, EPI.V);
-          else labCellWrite(cx, cy, EPI.Q | (EPI_QUARANTINE_DAYS << 8));
+          if (tool === 'spark') { if (kind === 'move') return; labCellWrite(cx, cy, EPI.I); labRuntime.sparked++; if (labRuntime.ended) { if (labRuntime.ended === 'ninety') labRuntime.past90 = true; labRuntime.ended = false; labRuntime.running = true; renderLabDock(); } }
+
         } else {
           return;
         }
@@ -5463,7 +5488,9 @@
           labStepDay();
           if (sc.mode !== 'sandbox') { labMeasure(); labRecordDay(); if (labRuntime.counts.I === 0) break; }
         }
-        if (sc.mode === 'sandbox') { labMeasure(); labRecordDay(); }
+        if (sc.mode === 'sandbox') {
+          labMeasure(); labRecordDay(); labSandboxCheck();
+        }
         const dl = document.getElementById('lab-dist-left');
         if (dl) dl.textContent = labRuntime.distLeft;
         if (sc.mode === 'timing' && !labRuntime.distOn && labRuntime.phase === 'play') {
@@ -5475,6 +5502,11 @@
       }
 
       // Test hook helper: run a continuous SCENARIO to its end without waiting for frames
+      // The Sandbox pauses itself once no household is infected or 90 % have been ill, instead of counting empty days (OWNER GRN-IN-119, GRN-IN-121)
+      function labSandboxCheck() {
+        const c = labRuntime.counts, hh = Math.max(1, labRuntime.households), ill = hh - c.S - c.V - c.Q;
+        if (c.I === 0 || (ill >= 0.9 * hh && !labRuntime.past90)) { labRuntime.running = false; labRuntime.ended = c.I === 0 ? 'over' : 'ninety'; renderLabDock(); }
+      }
       function labRunDays(maxDays) {
         const sc = labRuntime.sc;
         if (!sc) return -1;
@@ -5488,7 +5520,8 @@
           labMeasure();
           labRecordDay();
           n++;
-          if (sc.mode !== 'sandbox' && labRuntime.counts.I === 0) { labFinish(); break; }
+          if (sc.mode === 'sandbox') labSandboxCheck();
+          else if (labRuntime.counts.I === 0) { labFinish(); break; }
         }
         updateLabTop();
         return labRuntime.day;
@@ -5581,7 +5614,8 @@
         if (b.id === 'lab-run') { labRun(); return; }
         if (b.id === 'lab-scatter') { labScatter(); return; }
         if (b.id === 'lab-settings') { openLabSettings(); return; }
-        if (b.id === 'lab-reset') { closeMenu(); labReset(sc); labRuntime.running = true; labSetPhase('sandbox'); return; }
+        if (b.id === 'lab-reset') { closeMenu(); labReset(sc); labRuntime.running = true; labRuntime.ended = false; labSetPhase('sandbox'); return; }
+        if (b.id === 'lab-pause') { if (labRuntime.ended === 'ninety') labRuntime.past90 = true; labRuntime.running = !labRuntime.running; labRuntime.ended = false; labRuntime.lastTs = 0; renderLabDock(); return; }
         if (b.id === 'lab-speed') { labSpeedNext(); return; }
         if (b.id === 'lab-distancing') {
           if (labRuntime.distLeft > 0) labRuntime.distOn = !labRuntime.distOn;
@@ -5614,7 +5648,7 @@
         if (b.id === 'bio-again') { bioBuildWorld(bio.model); bio.paused = false; bio.winner = 0; labSetPhase('bio'); return; }
         if (b.id === 'bio-models') { openMenu('labs'); return; }
         if (gmIsLab(labRuntime.labId) && gmCardClick(b)) return;
-        if (b.id === 'lab-start') labSetPhase('bet');
+        if (b.id === 'lab-start') { labRuntime.bet = null; labStartPlay(); }
         else if (b.classList.contains('lab-bet-option')) { labRuntime.bet = parseInt(b.dataset.i, 10); labStartPlay(); }
         else if (b.id === 'lab-debrief') labSetPhase('debrief');
         else if (b.id === 'lab-replay') { labReset(sc); labStartPlay(); }
@@ -6390,51 +6424,56 @@
         return true;
       }
 
-      // Swarm: units on a map, moved by a rotor-router. Each CELL sends at most 1 unit a step: towards its beacon if it has one,
-      // else to its exits in turn (east, south, west, north), skipping walls. A target absorbs units, a hazard destroys them.
+      // Swarm: robots on a map, one robot a CELL. A robot that enters a beacon takes its direction and keeps it for beaconMoves moves,
+      // until a wall or another robot stops it (OWNER GRN-IN-117). Otherwise each move is random relative to the robot's heading
+      // (OWNER GRN-IN-118): ahead, left, right, back with SWARM_FREE weights, or SWARM_CLASH weights when the CELL ahead is blocked;
+      // a blocked choice is left out and the rest share its weight. A target absorbs robots, a hazard destroys them.
       // map chars: '#' wall, 'S' source, 'T' target, 'x' hazard, '.' floor
+      const SWARM_FREE = [40, 25, 25, 10], SWARM_CLASH = [0, 25, 25, 50];
       function swarmNew(sc) {
         const W = sc.w, H = sc.h;
         const wall = new Uint8Array(W * H), haz = new Uint8Array(W * H), tgt = new Uint8Array(W * H);
         let src = -1;
         sc.map.forEach((row, y) => { for (let x = 0; x < W; x++) { const c = row[x] || '#', i = y * W + x; if (c === '#') wall[i] = 1; else if (c === 'x') haz[i] = 1; else if (c === 'T') tgt[i] = 1; else if (c === 'S') src = i; } });
         let open = 0; for (let i = 0; i < W * H; i++) if (!wall[i]) open++;
-        return { W, H, wall, haz, tgt, src, n: new Uint16Array(W * H), rotor: new Uint8Array(W * H), beacon: new Int8Array(W * H).fill(-1), visited: new Uint8Array(W * H),
+        return { W, H, wall, haz, tgt, src, n: new Uint8Array(W * H), beacon: new Int8Array(W * H).fill(-1), visited: new Uint8Array(W * H),
+          robots: [], beaconMoves: sc.beaconMoves || 5, rnd: gmRng(sc.seed || 11),
           step: 0, released: 0, total: sc.units, rate: sc.rate, delivered: 0, lost: 0, open, covered: 0, cover90: -1 };
       }
       function swarmStep(w) {
-        const { W, H, wall, haz, tgt, n, rotor, beacon, visited } = w;
-        for (let k = 0; k < w.rate && w.released < w.total; k++) { n[w.src]++; w.released++; }
-        const move = new Int32Array(W * H).fill(-1);
-        for (let i = 0; i < W * H; i++) {
-          if (!n[i]) continue;
-          const x = i % W, y = (i - x) / W;
-          let d = beacon[i];
-          // A beacon that points into a wall or off the map is ignored, so the CELL falls back to its rotor
-          if (d >= 0) { const bx = x + GM_N4X[d], by = y + GM_N4Y[d]; if (bx < 0 || by < 0 || bx >= W || by >= H || wall[by * W + bx]) d = -1; }
+        const { W, H, wall, haz, tgt, n, beacon, visited } = w;
+        const free = (x, y, d) => { const xx = x + GM_N4X[d], yy = y + GM_N4Y[d]; return xx >= 0 && yy >= 0 && xx < W && yy < H && !wall[yy * W + xx] && !n[yy * W + xx]; };
+        const enter = (r) => { const d = beacon[r.i]; if (d >= 0) { r.h = d; r.left = w.beaconMoves; } };
+        // Oldest robots move first, so a stream moves as one
+        for (const r of w.robots) {
+          const x = r.i % W, y = (r.i - x) / W;
+          let d = -1;
+          if (r.left > 0) { if (free(x, y, r.h)) { d = r.h; r.left--; } else r.left = 0; }
           if (d < 0) {
-            for (let t = 0; t < 4; t++) {
-              const dd = (rotor[i] + t) % 4, xx = x + GM_N4X[dd], yy = y + GM_N4Y[dd];
-              if (xx >= 0 && yy >= 0 && xx < W && yy < H && !wall[yy * W + xx]) { d = dd; rotor[i] = (dd + 1) % 4; break; }
-            }
+            // turns relative to the heading: ahead, left, right, back
+            const dirs = [r.h, (r.h + 3) % 4, (r.h + 1) % 4, (r.h + 2) % 4];
+            const wt = free(x, y, r.h) ? SWARM_FREE : SWARM_CLASH;
+            let sum = 0; const ok = dirs.map((dd, k) => { const v = free(x, y, dd) ? wt[k] : 0; sum += v; return v; });
+            if (sum > 0) { let u = w.rnd() * sum; for (let k = 0; k < 4; k++) { u -= ok[k]; if (ok[k] > 0 && u < 0) { d = dirs[k]; break; } } }
           }
           if (d < 0) continue;
-          const xx = x + GM_N4X[d], yy = y + GM_N4Y[d];
-          if (xx < 0 || yy < 0 || xx >= W || yy >= H || wall[yy * W + xx]) continue;
-          move[i] = yy * W + xx;
+          const to = r.i + GM_N4X[d] + GM_N4Y[d] * W;
+          n[r.i] = 0; n[to] = 1; r.i = to; r.h = d;
+          enter(r);
+          if (tgt[to]) { w.delivered++; n[to] = 0; r.gone = true; }
+          else if (haz[to]) { w.lost++; n[to] = 0; r.gone = true; }
+          if (!visited[to]) { visited[to] = 1; w.covered++; }
         }
-        for (let i = 0; i < W * H; i++) if (move[i] >= 0) { n[i]--; n[move[i]]++; }
-        for (let i = 0; i < W * H; i++) {
-          if (!n[i]) continue;
-          if (tgt[i]) { w.delivered += n[i]; n[i] = 0; }
-          else if (haz[i]) { w.lost += n[i]; n[i] = 0; }
-          if (!visited[i] && !wall[i]) { visited[i] = 1; w.covered++; }
+        if (w.robots.some((r) => r.gone)) w.robots = w.robots.filter((r) => !r.gone);
+        for (let k = 0; k < w.rate && w.released < w.total && !n[w.src]; k++) {
+          const r = { i: w.src, h: Math.floor(w.rnd() * 4), left: 0 };
+          n[w.src] = 1; w.released++; enter(r); w.robots.push(r);
         }
         if (!visited[w.src]) { visited[w.src] = 1; w.covered++; }
         w.step++;
         if (w.cover90 < 0 && w.covered >= 0.9 * w.open) w.cover90 = w.step;
       }
-      function swarmUnits(w) { let s = 0; for (let i = 0; i < w.n.length; i++) s += w.n[i]; return s; }
+      function swarmUnits(w) { return w.robots.length; }
       // Tools: beacon (each tap turns it east, south, west, north, then removes it), wall (toggle), hazard (toggle)
       function swarmTool(w, tool, x, y) {
         const { W, H } = w;
@@ -6457,7 +6496,7 @@
         breaks: { title: 'Firebreak. Wikipedia', url: 'https://en.wikipedia.org/wiki/Firebreak' },
         btw: { title: 'Bak, Tang, Wiesenfeld. Self-organized criticality. Phys. Rev. Lett. 59, 381 (1987)', url: 'https://doi.org/10.1103/PhysRevLett.59.381' },
         grid: { title: 'Brummitt, D\'Souza, Leicht. Suppressing cascades of load in interdependent networks. PNAS 109, E680 (2012)', url: 'https://doi.org/10.1073/pnas.1110586109' },
-        rotor: { title: 'Rotor-router model. Wikipedia', url: 'https://en.wikipedia.org/wiki/Rotor-router_model' },
+        crw: { title: 'Codling, Plank, Benhamou. Random walk models in biology. J. R. Soc. Interface 5, 813 (2008)', url: 'https://doi.org/10.1098/rsif.2008.0014' },
         stig: { title: 'Stigmergy. Wikipedia', url: 'https://en.wikipedia.org/wiki/Stigmergy' }
       };
       const GM_COLORS = {
@@ -6523,7 +6562,7 @@
         shed: { name: T('Сброс', 'Shed load'), tip: T('Сброс нагрузки: нажмите на сеть; вся нагрузка квадрата 5 на 5 отключается.', 'Shed load: tap the network; all load of a 5 by 5 square is switched off.') },
         relief: { name: T('Резерв', 'Relief'), tip: T('Резерв: нажмите на узел; он забирает любую нагрузку и сам не отказывает.', 'Relief: tap a node; it takes any load and never fails itself.') },
         drop: { name: T('Нагрузка', 'Load'), tip: T('Нагрузка: нажмите на узел, чтобы добавить ему 1 единицу.', 'Load: tap a node to add 1 unit to it.') },
-        beacon: { name: T('Маяки', 'Beacons'), tip: T('Маяки: проведите путь от источника к цели; каждая клетка пути отправляет роботов туда, куда вы вели. Нажмите на маяк и ведите: маяки на пути стираются.', 'Beacons: drag a path from the source to the target; each CELL of the path sends robots the way you dragged. Press on a beacon and drag to erase the beacons on the way.') },
+        beacon: { name: T('Маяки', 'Beacons'), tip: T('Маяки: нажатие ставит маяк, следующие нажатия поворачивают его и убирают. Робот, вошедший в маяк, идёт в его сторону несколько ходов. Проведите пальцем, чтобы поставить ряд маяков; начните на маяке, чтобы стереть ряд.', 'Beacons: a tap places a beacon, more taps turn it and then remove it. A robot that enters a beacon goes its way for a few moves. Drag to lay a row of beacons; start on a beacon to erase a row.') },
         wall: { name: T('Стена', 'Wall'), tip: T('Стена: нажмите на клетку, чтобы поставить или убрать стену.', 'Wall: tap a CELL to place or remove a wall.') },
         hazard: { name: T('Опасность', 'Hazard'), tip: T('Опасность: нажмите на клетку; робот, попавший сюда, гибнет.', 'Hazard: tap a CELL; a robot that steps here is destroyed.') }
       };
@@ -6587,32 +6626,32 @@
           score: (w) => w.largest, stars: [1500, 2500, 3500], better: 'low'
         },
         {
-          meterMax: 300, id: 'sw1', lab: 'swarm', kind: 'swarm', w: 36, h: 20, map: SWARM_MAP_DELIVER, units: 300, rate: 1, steps: 700, speed: 12, pre: true, tools: [{ id: 'beacon', budget: 60 }],
-          name: T('Доставка', 'Deliver'), short: T('300 роботов к цели, без потерь', '300 robots to the target, with no losses'),
-          brief: T('Из источника слева выходят 300 роботов, по одному за шаг. Каждая клетка отправляет по одному роботу за шаг к следующему выходу по кругу: восток, юг, запад, север. Цель справа за стеной с двумя проходами, у проходов — опасные зоны, где роботы гибнут. У вас 60 маяков.', 'A source on the left releases 300 robots, one a step. Each CELL sends one robot a step to its next exit in turn: east, south, west, north. The target is on the right beyond a wall with two passages; past them lie hazards where robots are destroyed. You have 60 beacons.'),
-          howto: T('Проведите пальцем путь из источника к цели: маяки поведут роботов туда, куда вы вели. Затем «Запуск». На 700 шагов.', 'Drag a path from the source to the target: the beacons lead robots the way you dragged. Then press Run. 700 steps.'),
+          meterMax: 40, need: 290, id: 'sw1', lab: 'swarm', kind: 'swarm', w: 36, h: 20, map: SWARM_MAP_DELIVER, units: 300, rate: 1, steps: 700, speed: 12, pre: true, tools: [{ id: 'beacon', budget: 40 }],
+          name: T('Доставка', 'Deliver'), short: T('Доставить 290 из 300 роботов как можно меньшим числом маяков', 'Deliver 290 of 300 robots with as few beacons as you can'),
+          brief: T('Из источника слева выходят 300 роботов, по одному за шаг. Без маяков робот бродит случайно: чаще идёт прямо, реже сворачивает или поворачивает назад. Цель справа за стеной с двумя проходами, у проходов — опасные зоны, где роботы гибнут. Доставьте хотя бы 290 роботов и потратьте как можно меньше маяков (их 40).', 'A source on the left releases 300 robots, one a step. With no beacon a robot wanders at random: mostly straight on, less often turning or going back. The target is on the right beyond a wall with two passages; past them lie hazards where robots are destroyed. Deliver at least 290 robots with as few of your 40 beacons as you can.'),
+          howto: T('Проведите пальцем путь из источника к цели: маяки поведут роботов туда, куда вы вели. Робот, вошедший в маяк, идёт в его сторону 5 ходов или до стены или другого робота. Нажатие ставит маяк, следующие нажатия поворачивают его. Ставьте маяки на поворотах и через каждые 5 клеток прямого пути, затем «Запуск». На 700 шагов.', 'Drag a path from the source to the target: the beacons lead robots the way you dragged. A robot that enters a beacon goes its way for 5 moves or until a wall or another robot stops it. A tap places a beacon, more taps turn it. Place beacons at the turns and every 5 CELLS of a straight run, then press Run. 700 steps.'),
           colors: T('Тёмное — пол, светлее — где роботы уже были, зелёный — роботы, жёлтый — цель, серый — стена, красный крест — опасность, белый круг — источник, стрелки — маяки.', 'Dark is floor, lighter where robots have been, green is robots, yellow the target, grey a wall, a red cross a hazard, a white ring the source, arrows are beacons.'),
           bet: { q: T('Сколько роботов дойдёт без маяков?', 'How many robots arrive with no beacons?'), options: [T('Почти все', 'Almost all'), T('Единицы', 'A handful')], answer: 1 },
-          why: T('Без маяков каждый робот блуждает: правило по кругу обходит всё поле, но медленно, и часть роботов попадает в опасные зоны. Непрерывная линия маяков превращает блуждание в поток: роботы идут друг за другом, и поток ограничен только одной клеткой в шаг.', 'With no beacons each robot wanders: the turn-taking rule covers the whole map, but slowly, and some robots walk into hazards. An unbroken line of beacons turns the wandering into a stream: robots follow one another, limited only by one CELL a step.'),
-          tip: T('Путь должен быть непрерывным: от источника вниз, через нижний проход, над опасной зоной и к цели. Один разрыв — и роботы снова блуждают.', 'The path must be unbroken: from the source down, through the lower passage, above the hazard and on to the target. One gap and the robots wander again.'),
+          why: T('Без маяков каждый робот блуждает случайно: до цели доходят единицы, а многие попадают в опасные зоны. Цепочка маяков, где каждый следующий стоит там, куда робот приходит через 5 ходов, превращает блуждание в поток: роботы идут друг за другом и ни разу не выбирают путь сами.', 'With no beacons each robot wanders at random: only a handful reach the target and many walk into hazards. A chain of beacons, each one where a robot arrives after 5 moves, turns the wandering into a stream: robots follow one another and never choose a way themselves.'),
+          tip: T('Первый маяк — на самом источнике. Дальше ставьте по маяку на каждом повороте и через каждые 5 клеток прямой: робот проходит 5 клеток и ждёт следующий маяк. Так хватает 13 маяков.', 'Put the first beacon on the source itself. Then place one at every turn and every 5 CELLS of a straight run: a robot covers 5 CELLS and needs the next beacon. 13 beacons are enough.'),
           real: T('Так управляют складскими роботами и роями дронов: не каждым роботом, а метками в среде. Муравьи делают то же феромонными тропами.', 'Warehouse robots and drone swarms are steered this way: not each robot, but marks in the environment. Ants do the same with pheromone trails.'),
-          limits: T('Настоящие роботы видят соседей и могут сталкиваться; здесь клетка просто пропускает одного за шаг.', 'Real robots sense neighbours and can collide; here a CELL simply passes one a step.'),
+          limits: T('Настоящие роботы видят соседей и обходят их; здесь робот, упёршийся в другого, просто выбирает новое направление.', 'Real robots sense neighbours and steer around them; here a robot that bumps into another simply picks a new direction.'),
           source: 'stig',
-          score: (w) => w.delivered, stars: [290, 200, 100], better: 'high'
+          score: (w) => (w.delivered >= 290 ? gmBeacons(w) : 9999), stars: [13, 18, 30], better: 'low'
         },
         {
-          meterMax: 900, id: 'sw2', lab: 'swarm', kind: 'swarm', w: 40, h: 19, map: SWARM_MAP_COVER, units: 4000, rate: 2, steps: 900, speed: 15, pre: true, tools: [{ id: 'beacon', budget: 20 }],
-          name: T('Покрыть', 'Cover'), short: T('Обойти 90 % здания как можно быстрее', 'Reach 90 % of a building as fast as you can'),
-          brief: T('Рой должен обойти здание из нескольких комнат: например, найти пострадавших. Источник в центре выпускает по 2 робота за шаг. У вас 20 маяков, чтобы направить их.', 'The swarm must reach every room of a building, for example to find survivors. The source in the centre releases 2 robots a step. You have 20 beacons to steer them.'),
-          howto: T('Можно провести маяки или сразу нажать «Запуск». Цель — чтобы роботы побывали в 90 % клеток как можно раньше.', 'Drag beacons or press Run straight away. The goal is for robots to visit 90 % of the CELLS as early as possible.'),
+          meterMax: 10, id: 'sw2', lab: 'swarm', kind: 'swarm', w: 40, h: 19, map: SWARM_MAP_COVER, units: 4000, rate: 2, steps: 180, speed: 15, pre: true, tools: [{ id: 'beacon', budget: 20 }],
+          name: T('Покрыть', 'Cover'), short: T('Обойти 90 % здания за 180 шагов как можно меньшим числом маяков', 'Reach 90 % of a building in 180 steps with as few beacons as you can'),
+          brief: T('Рой должен обойти здание из нескольких комнат: например, найти пострадавших. Источник в центре выпускает по 2 робота за шаг. Без маяков рой не успевает за 180 шагов. Успейте, потратив как можно меньше из 20 маяков.', 'The swarm must reach every room of a building, for example to find survivors. The source in the centre releases 2 robots a step. With no beacons the swarm is too slow for 180 steps. Make it in time with as few of your 20 beacons as you can.'),
+          howto: T('Нажатием поставьте несколько маяков (следующие нажатия поворачивают маяк), затем «Запуск». Роботы должны побывать в 90 % клеток за 180 шагов; чем меньше маяков, тем больше звёзд.', 'Tap to place a few beacons (more taps turn a beacon), then press Run. Robots must visit 90 % of the CELLS within 180 steps; the fewer beacons, the more stars.'),
           colors: T('Тёмное — ещё не посещено, светлее — посещено, зелёный — роботы, серый — стена, белый круг — источник, стрелки — маяки.', 'Dark is not yet visited, lighter is visited, green is robots, grey a wall, a white ring the source, arrows are beacons.'),
           bet: { q: T('Ускорят ли маяки обход здания?', 'Do beacons speed up covering the building?'), options: [T('Сильно', 'A lot'), T('Почти нет', 'Hardly at all')], answer: 1 },
-          why: T('Правило «по кругу» само по себе равномерно распределяет роботов: каждая клетка отправляет их во все стороны по очереди, и рой растекается, как вода. Маяк гонит роботов в одну сторону и отнимает их у остальных. Помочь можно лишь в дальнем узком проходе.', 'The turn-taking rule alone spreads robots evenly: each CELL sends them every way in turn, and the swarm flows out like water. A beacon pushes robots one way and takes them from everywhere else. Only a far narrow passage gains from one.'),
-          tip: T('Направьте короткую линию маяков к дальнему узкому проходу, а остальное оставьте правилу.', 'Point a short line of beacons at the far narrow passage and leave the rest to the rule.'),
-          real: T('Правило «по кругу» (rotor-router) изучают как детерминированную замену случайного блуждания; на нём строят обход территорий роботами-уборщиками и разведчиками.', 'The turn-taking rule (rotor-router) is studied as a deterministic stand-in for a random walk; cleaning and search robots use it to cover an area.'),
+          why: T('Случайные блуждания сами растекаются по зданию, но медленнее всего рой доходит до дальних комнат за узкими дверями. Пара маяков, направленных туда, отдаёт этим комнатам поток роботов, а остальное здание рой обойдёт сам. Блуждание случайно, поэтому одни и те же маяки в другом месте могут дать заметно другой результат: пробуйте.', 'Random walks spread through the building by themselves, but the far rooms behind narrow doors fill last. A couple of beacons aimed there send those rooms a stream of robots, and the swarm covers the rest by itself. The walk is random, so the same beacons a little elsewhere can give a quite different result: experiment.'),
+          tip: T('Хватает 2 маяков: на источнике — на запад, через 5 клеток — вниз, к нижнему коридору. Бывает, хватает и одного. Каждый лишний маяк отнимает звёзды.', '2 beacons are enough: on the source pointing west, and 5 CELLS on pointing down, towards the lower corridor. Sometimes one is enough. Every extra beacon costs stars.'),
+          real: T('Случайное блуждание с инерцией (чаще прямо, реже назад) описывает поиск у муравьёв и бактерий; на нём строят обход территорий роботами-уборщиками и разведчиками.', 'A random walk with persistence (mostly straight, rarely back) describes how ants and bacteria search; cleaning and search robots use it to cover an area.'),
           limits: T('Здесь роботов бесконечно много и они не устают; настоящий рой ограничен батареями.', 'Here robots never run out or tire; a real swarm is limited by batteries.'),
-          source: 'rotor',
-          score: (w) => (w.cover90 < 0 ? 9999 : w.cover90), stars: [440, 470, 700], better: 'low'
+          source: 'crw',
+          score: (w) => (w.cover90 < 0 ? 9999 : gmBeacons(w)), stars: [2, 4, 8], better: 'low'
         }
       ];
       const GM_SANDBOX = {
@@ -6624,14 +6663,17 @@
           tools: [{ id: 'beacon' }, { id: 'wall' }, { id: 'hazard' }] }
       };
       localize(GM_LABS, GM_TOOLS, GM_SCENARIOS);
-      const gm = { sc: null, w: null, acc: 0, lastTs: 0, paused: false, tool: null, used: {}, last: null, bet: -1, result: null };
+      const gm = { sc: null, w: null, acc: 0, lastTs: 0, paused: false, tool: null, used: {}, last: null, bet: -1, result: null, beaconMoves: 5 };
+      const GM_BEACON_MOVES = [2, 3, 5, 8, 12];
 
+      function gmBeacons(w) { let n = 0; for (let i = 0; i < w.beacon.length; i++) if (w.beacon[i] >= 0) n++; return n; }
       function gmIsLab(id) { return GM_LABS.some((l) => l.id === id); }
       function gmLab() { return GM_LABS.find((l) => l.id === labRuntime.labId); }
       function gmNew(sc) {
         if (sc.kind === 'fire') return fireNew(sc);
         if (sc.kind === 'grid') return gridNew(sc);
-        return swarmNew(sc);
+        // The Sandbox takes the moves of a beacon from its dock button (OWNER GRN-IN-117)
+        return swarmNew(sc.sandbox ? { ...sc, beaconMoves: gm.beaconMoves } : sc);
       }
       function gmStep() {
         const w = gm.w, sc = gm.sc;
@@ -6701,6 +6743,8 @@
         return ok;
       }
       // Beacons follow the drag: each CELL points to the next CELL of the path; a tap on a beacon removes it
+      // A touch tap reaches the LAB as 'down' when the finger lifts, so its 'up' follows right after
+      function gmPointerUpSoon(cx, cy) { if (gmIsLab(labRuntime.labId)) gmPointer(cx, cy, 'up'); }
       function gmPointer(clientX, clientY, kind) {
         const sc = gm.sc;
         if (!sc || labRuntime.phase !== 'gm-play' || !gm.w) return;
@@ -6711,40 +6755,39 @@
         if (x < 0 || y < 0 || x >= r.w || y >= r.h) { gm.last = null; return; }
         const w = gm.w, i = y * w.W + x;
         if (gm.tool === 'beacon') {
-          // A press on a beacon starts erasing: the drag then removes every beacon it passes (OWNER GRN-IN-112)
-          const unset = (j) => { if (w.beacon[j] >= 0 && j !== w.src) { w.beacon[j] = -1; gm.used.beacon = Math.max(0, (gm.used.beacon || 0) - 1); } else if (j === w.src) w.beacon[j] = -1; };
-          if (kind === 'down') {
-            gm.erase = w.beacon[i] >= 0;
-            gm.last = { x, y };
-            if (!gm.erase) return;
-            unset(i);
-            gmDraw(); updateLabTop(); renderLabDock();
+          // A tap places a beacon pointing east and turns it south, west, north, then removes it; a drag lays a path of beacons;
+          // a drag that starts on a beacon erases the beacons on the way (OWNER GRN-IN-112, GRN-IN-117). gm.used.beacon is the beacons on the field.
+          const budget = (sc.tools.find((t) => t.id === 'beacon') || {}).budget;
+          const room = () => budget === undefined || gmBeacons(w) < budget;
+          const can = (j) => !w.wall[j] && !w.tgt[j];
+          const sync = () => { gm.used.beacon = gmBeacons(w); gmDraw(); updateLabTop(); renderLabDock(); };
+          if (kind === 'down') { gm.last = { x, y }; gm.erase = w.beacon[i] >= 0; gm.moved = false; return; }
+          if (kind === 'up') {
+            const tap = gm.last && !gm.moved && gm.last.x === x && gm.last.y === y;
+            gm.last = null;
+            if (!tap || !can(i)) return;
+            if (w.beacon[i] >= 0) w.beacon[i] = w.beacon[i] >= 3 ? -1 : w.beacon[i] + 1;
+            else if (room()) w.beacon[i] = 0;
+            sync();
             return;
           }
           if (kind !== 'move' || !gm.last || (gm.last.x === x && gm.last.y === y)) return;
-          if (gm.erase) {
-            let ex = gm.last.x, ey = gm.last.y;
-            while (ex !== x || ey !== y) {
-              const d = Math.abs(x - ex) >= Math.abs(y - ey) ? (x > ex ? 0 : 2) : (y > ey ? 1 : 3);
-              ex += GM_N4X[d]; ey += GM_N4Y[d];
-              unset(ey * w.W + ex);
-            }
-            gm.last = { x, y };
-            gmDraw(); updateLabTop(); renderLabDock();
-            return;
-          }
+          gm.moved = true;
           // Walk from the last CELL to this one, one step at a time, so a fast drag leaves no gap
           let px = gm.last.x, py = gm.last.y;
           while (px !== x || py !== y) {
             const d = Math.abs(x - px) >= Math.abs(y - py) ? (x > px ? 0 : 2) : (y > py ? 1 : 3);
             const pi = py * w.W + px;
-            if (w.beacon[pi] < 0 && !w.wall[pi] && pi !== w.src && !w.tgt[pi]) { if (gmLeft('beacon') <= 0) break; gm.used.beacon = (gm.used.beacon || 0) + 1; }
-            if (!w.wall[pi] && pi !== w.src && !w.tgt[pi]) w.beacon[pi] = d;
-            else if (pi === w.src) w.beacon[pi] = d;
+            if (gm.erase) w.beacon[pi] = -1;
+            else if (can(pi) && (w.beacon[pi] >= 0 || room())) w.beacon[pi] = d;
             px += GM_N4X[d]; py += GM_N4Y[d];
           }
+          if (gm.erase) w.beacon[y * w.W + x] = -1;
           gm.last = { x, y };
+          sync();
+          return;
         } else {
+          if (kind === 'up') return;
           const drag = gm.tool === 'break';
           if (kind === 'move' && !drag) return;
           if (kind === 'move' && gm.last && gm.last.x === x && gm.last.y === y) return;
@@ -6812,11 +6855,17 @@
           out.push(L(`Крупнейший каскад: ${gmFmt(v)} отказов. Каскадов от 100 отказов: ${w.big}.`, `The largest cascade: ${gmFmt(v)} failures. Cascades of 100 failures or more: ${w.big}.`) + (sc.id === 'bo1' ? L(` Отключено нагрузки: ${gmFmt(w.shed)} единиц.`, ` Load shed: ${gmFmt(w.shed)} units.`) : ''));
           out.push(L(`Звёзды: 3 — не больше ${gmFmt(s[0])}, 2 — не больше ${gmFmt(s[1])}, 1 — не больше ${gmFmt(s[2])}.`, `Stars: 3 at most ${gmFmt(s[0])}, 2 at most ${gmFmt(s[1])}, 1 at most ${gmFmt(s[2])}.`));
         } else if (sc.id === 'sw1') {
-          out.push(L(`Доставлено ${w.delivered} из ${w.total}, погибло ${w.lost}, за ${w.step} шагов.`, `${w.delivered} of ${w.total} delivered, ${w.lost} lost, in ${w.step} steps.`));
-          out.push(L(`Звёзды: 3 — от ${s[0]}, 2 — от ${s[1]}, 1 — от ${s[2]} доставленных.`, `Stars: 3 from ${s[0]}, 2 from ${s[1]}, 1 from ${s[2]} delivered.`));
+          const b = gmBeacons(w);
+          out.push(w.delivered >= sc.need
+            ? L(`Доставлено ${w.delivered} из ${w.total} с ${b} маяками.`, `${w.delivered} of ${w.total} delivered with ${b} beacons.`)
+            : L(`Доставлено только ${w.delivered} из ${w.total}, нужно ${sc.need}. Маяков: ${b}.`, `Only ${w.delivered} of ${w.total} delivered; ${sc.need} are needed. Beacons: ${b}.`));
+          out.push(L(`Звёзды при доставке от ${sc.need}: 3 — не больше ${s[0]} маяков, 2 — не больше ${s[1]}, 1 — не больше ${s[2]}.`, `Stars once ${sc.need} arrive: 3 with at most ${s[0]} beacons, 2 at most ${s[1]}, 1 at most ${s[2]}.`));
         } else {
-          out.push(w.cover90 < 0 ? L(`За ${w.step} шагов рой не обошёл 90 % здания.`, `In ${w.step} steps the swarm did not reach 90 % of the building.`) : L(`Рой обошёл 90 % здания за ${w.cover90} шагов.`, `The swarm reached 90 % of the building in ${w.cover90} steps.`));
-          out.push(L(`Звёзды: 3 — не дольше ${s[0]} шагов, 2 — ${s[1]}, 1 — ${s[2]}.`, `Stars: 3 within ${s[0]} steps, 2 within ${s[1]}, 1 within ${s[2]}.`));
+          const b = gmBeacons(w);
+          out.push(w.cover90 < 0
+            ? L(`За ${w.step} шагов рой обошёл ${pct(w.covered / w.open)} здания, нужно 90 %. Маяков: ${b}.`, `In ${w.step} steps the swarm reached ${pct(w.covered / w.open)} of the building; 90 % is needed. Beacons: ${b}.`)
+            : L(`Рой обошёл 90 % здания за ${w.cover90} шагов с ${b} маяками.`, `The swarm reached 90 % of the building in ${w.cover90} steps with ${b} beacons.`));
+          out.push(L(`Звёзды, если успели: 3 — не больше ${s[0]} маяков, 2 — не больше ${s[1]}, 1 — не больше ${s[2]}.`, `Stars when in time: 3 with at most ${s[0]} beacons, 2 at most ${s[1]}, 1 at most ${s[2]}.`));
         }
         if (gm.result.stars < 3) out.push(L('Совет: ', 'Tip: ') + sc.tip);
         return out;
@@ -6843,7 +6892,7 @@
           actions = labResultActions(r.stars, 'gm-debrief', 'gm-replay');
         } else {
           kicker += ` · ${L('Разбор', 'Debrief')}`;
-          body = labDebriefHTML({ stars: gm.result.stars, main: gmResultLines()[0], why: sc.why, next: gmNextStep(), real: sc.real, src: GM_SOURCES[sc.source], bet: labBetDebrief(sc.bet, gm.bet) });
+          body = labDebriefHTML({ stars: gm.result.stars, main: gmResultLines()[0], why: sc.why, next: gmNextStep(), real: sc.real, src: GM_SOURCES[sc.source], bet: '' });
           const next = list[idx];
           actions = labDebriefActions(gm.result.stars, 'gm-replay', 'gm-next', next ? L('Дальше: ', 'Next: ') + next.name : L('Песочница', 'Sandbox'));
         }
@@ -6852,7 +6901,7 @@
       }
       function gmCardClick(b) {
         const sc = gm.sc;
-        if (b.id === 'gm-start') { labSetPhase('gm-bet'); return true; }
+        if (b.id === 'gm-start') { gm.bet = -1; labRuntime.running = !sc.pre; labSetPhase('gm-play'); return true; }
         if (b.classList.contains('gm-bet-option')) { gm.bet = parseInt(b.dataset.i, 10); labRuntime.running = !sc.pre; labSetPhase('gm-play'); return true; }
         if (b.id === 'gm-debrief') { labSetPhase('gm-debrief'); return true; }
         if (b.id === 'gm-replay') { gmBuild(sc); labSetPhase('gm-play'); return true; }
@@ -6882,6 +6931,7 @@
             html += labSpeedBtn();
           }
           html += labBtn('gm-reset', '', L('Заново', 'Reset'), BIO_TIP.reset);
+          if (sc.sandbox && sc.kind === 'swarm') html += labBtn('gm-moves', '', L(`Маяк: ${gm.beaconMoves} ход.`, `Beacon: ${gm.beaconMoves} moves`), [L('Сколько ходов робот идёт в сторону маяка. Нажатие меняет: 2, 3, 5, 8, 12.', 'How many moves a robot goes the way of a beacon. A tap changes it: 2, 3, 5, 8, 12.'), 'GRN-AC-60']);
         }
         html += labBtn('lab-menu', '', `${ICON.menu}<span class="btn-label-hide-xs">${L('Сценарии', 'Scenarios')}</span>`, LAB_TIP.menu, ' data-menu="labs"');
         html += labBtn('lab-exit', 'lab-exit', `${ICON.exit}<span class="btn-label-hide-xs">${L('Выйти', 'Exit')}</span>`, LAB_TIP.exit);
@@ -6892,6 +6942,7 @@
         if (b.id === 'gm-run') { gmRun(); return true; }
         if (b.id === 'gm-pause') { gm.paused = !gm.paused; gm.lastTs = 0; renderGameDock(); return true; }
         if (b.id === 'gm-reset') { closeMenu(); gmBuild(gm.sc); if (gm.sc.sandbox) labRuntime.running = true; labSetPhase('gm-play'); return true; }
+        if (b.id === 'gm-moves') { gm.beaconMoves = GM_BEACON_MOVES[(GM_BEACON_MOVES.indexOf(gm.beaconMoves) + 1) % GM_BEACON_MOVES.length]; if (gm.w) gm.w.beaconMoves = gm.beaconMoves; renderGameDock(); return true; }
         if (b.id === 'lab-speed') { labSpeedNext(); return true; }
         return false;
       }
@@ -6909,9 +6960,9 @@
         } else if (sc.kind === 'grid') {
           stat.textContent = L(`Последний каскад ${gmFmt(w.last)} · Крупнейший ${gmFmt(w.largest)}`, `Last cascade ${gmFmt(w.last)} · Largest ${gmFmt(w.largest)}`);
         } else if (sc.id === 'sw2') {
-          stat.textContent = L(`Обойдено ${pct(w.covered / w.open)} · Роботов ${gmFmt(swarmUnits(w))}`, `Covered ${pct(w.covered / w.open)} · Robots ${gmFmt(swarmUnits(w))}`);
+          stat.textContent = L(`Обойдено ${pct(w.covered / w.open)} · Маяков ${gmBeacons(w)}`, `Covered ${pct(w.covered / w.open)} · Beacons ${gmBeacons(w)}`);
         } else {
-          stat.textContent = L(`Доставлено ${w.delivered}${w.total < 1e8 ? ' / ' + w.total : ''} · Погибло ${w.lost}`, `Delivered ${w.delivered}${w.total < 1e8 ? ' / ' + w.total : ''} · Lost ${w.lost}`);
+          stat.textContent = L(`Доставлено ${w.delivered}${w.total < 1e8 ? ' / ' + w.total : ''} · Погибло ${w.lost} · Маяков ${gmBeacons(w)}`, `Delivered ${w.delivered}${w.total < 1e8 ? ' / ' + w.total : ''} · Lost ${w.lost} · Beacons ${gmBeacons(w)}`);
         }
         const legend = document.getElementById('lab-legend');
         legend.hidden = labRuntime.phase !== 'gm-play';
@@ -6976,7 +7027,7 @@
         const base = { mark: gm.mark, scenarioId: sc.id, kind: sc.kind, phase: labRuntime.phase, running: labRuntime.running, paused: gm.paused, step: w.step, tool: gm.tool, used: { ...gm.used }, result: gm.result, region: labRuntime.region };
         if (sc.kind === 'fire') return { ...base, townLost: w.townLost, town0: w.town0, largest: w.largest, fires: w.fires };
         if (sc.kind === 'grid') return { ...base, largest: w.largest, last: w.last, big: w.big, shed: w.shed, served: w.served };
-        return { ...base, delivered: w.delivered, lost: w.lost, released: w.released, covered: w.covered, open: w.open, cover90: w.cover90, beacons: Array.from(w.beacon).filter((d) => d >= 0).length };
+        return { ...base, delivered: w.delivered, lost: w.lost, released: w.released, covered: w.covered, open: w.open, cover90: w.cover90, beacons: Array.from(w.beacon).filter((d) => d >= 0).length, moves: w.beaconMoves };
       }
       function gmRunSteps(n) {
         for (let k = 0; k < n && !gmOver(); k++) gmStep();
@@ -6991,9 +7042,11 @@
       const OUTBREAK_RULES = {
         spread: T('Посёлок — сетка домов. Каждый день больной дом заражает здоровых соседей слева, справа, сверху и снизу, а потом выздоравливает и больше не болеет. Привитый дом не болеет и не заражает.',
           'The town is a grid of households. Each day an infected household infects its healthy neighbours left, right, above and below, then recovers and cannot fall ill again. A vaccinated household neither falls ill nor infects.'),
-        colors: T('Зелёный — здоровый дом, красный — больной, серый — переболевший, синий — привитый, жёлтый — на карантине.', 'Green is a healthy household, red an infected one, grey a recovered one, blue a vaccinated one, yellow a quarantined one.'),
-        sandbox: T('Выберите инструмент внизу и нажимайте на дома: «Заразить», «Привить» или «Карантин» (14 дней дом не заражается и не заражает). В «Параметрах» меняются передача за день, дни болезни и дистанцирование. Конца и звёзд нет; «Заново» начинает с одного больного дома.',
-          'Pick a tool below and tap households: Infect, Vaccinate or Quarantine (for 14 days a household neither catches nor passes the infection). Settings change the transmission a day, the days infected and distancing. There is no end and no stars; Reset starts again with one infected household.'),
+        colors: T('Зелёный — здоровый дом, красный — больной, серый — переболевший, синий — привитый, жёлтый — больной на карантине.', 'Green is a healthy household, red an infected one, grey a recovered one, blue a vaccinated one, yellow an infected one in quarantine.'),
+        chart: T('График справа вверху: красная линия — сколько домов больны сейчас (в масштабе своего пика), серая — какая доля домов уже переболела, от 0 до 100 %. Слева начало, справа сегодня.',
+          'The chart at the top right: the red line is the households infected now (scaled to its own peak), the grey one the share of households ever infected, 0 to 100 %. The left is the start, the right is today.'),
+        sandbox: T('Выберите инструмент внизу и нажимайте на дома: «Заразить» (здоровый дом заболевает), «Привить» (здоровый дом больше не заболеет) или «Карантин» (больной дом изолирован: никого не заражает, доболевает и выходит переболевшим; на здоровые дома не действует). В «Параметрах» меняются передача за день, дни болезни и дистанцирование. Звёзд нет. Дни идут со скоростью кнопки «Скорость»; «Пауза» их останавливает. Песочница сама встаёт на паузу, когда больных не осталось или переболели 90 % домов; заражение нового дома запускает её снова. «Заново» начинает с одного больного дома.',
+          'Pick a tool below and tap households: Infect (a healthy household falls ill), Vaccinate (a healthy household can no longer fall ill) or Quarantine (an infected household is isolated: it infects nobody, finishes its illness and comes out recovered; it does nothing to healthy households). Settings change the transmission a day, the days infected and distancing. There are no stars. Days pass at the pace of the Speed button; Pause stops them. The Sandbox pauses itself once no household is infected or 90 % of households have been ill; infecting a household starts it again. Reset starts again with one infected household.'),
         ob1: {
           ends: T('Игра кончается, когда больных не осталось или вспышка дошла до края посёлка.', 'The game ends when no household is infected or when the outbreak reaches the edge of the town.'),
           stars: T('Звёзды есть, только если вспышка остановлена внутри посёлка: 3 — потеряно не больше 30 домов, 2 — не больше 60, 1 — больше 60.', 'Stars come only when the outbreak is stopped inside the town: 3 when at most 30 households are lost, 2 at most 60, 1 more than 60.')
@@ -7016,8 +7069,8 @@
           'Each step a tree may grow on bare ground and lightning now and then sets a tree on fire. Fire spreads to the neighbouring trees left, right, above and below and burns out in one step, leaving bare ground. Fire cannot cross a firebreak.'),
         grid: T('Каждый шаг 1 единица нагрузки приходит в случайный узел сети. Узел с 4 единицами отказывает: отдаёт по 1 единице четырём соседям, и они могут отказать тоже — это каскад. Нагрузка, ушедшая за край сети или в резерв, исчезает. Размер каскада — число отказов от одной единицы.',
           'Each step 1 unit of load arrives at a random node. A node with 4 units fails: it passes 1 unit to each of its 4 neighbours, which may fail too; that is a cascade. Load that leaves the edge of the network or enters a relief node is gone. The size of a cascade is the number of failures one unit causes.'),
-        swarm: T('Каждый шаг каждая клетка отправляет одного робота дальше: по стрелке маяка, если он есть, иначе к следующему выходу по кругу (восток, юг, запад, север), пропуская стены. Цель забирает роботов, опасная клетка их уничтожает.',
-          'Each step every CELL sends one robot on: along its beacon arrow if it has one, otherwise to its next exit in turn (east, south, west, north), skipping walls. The target takes robots in; a hazard destroys them.'),
+        swarm: T('В клетке помещается один робот. Робот, вошедший в маяк, идёт в сторону его стрелки заданное число ходов (5 в сценариях; в Песочнице меняется кнопкой «Маяк» внизу) или пока не упрётся в стену или другого робота. Без направления робот ходит случайно относительно своего курса: прямо 40 %, налево 25 %, направо 25 %, назад 10 %. Если клетка впереди занята стеной или роботом: прямо 0 %, налево 25 %, направо 25 %, назад 50 %. Занятые направления выпадают, их доля делится между остальными. Случайность одна и та же при каждом запуске сценария. Цель забирает роботов, опасная клетка их уничтожает.',
+          'A CELL holds one robot. A robot that enters a beacon goes the way of its arrow for a set number of moves (5 in the SCENARIOS; in the Sandbox the Beacon button below changes it) or until a wall or another robot stops it. With no direction a robot moves at random relative to its heading: ahead 40 %, left 25 %, right 25 %, back 10 %. If the CELL ahead holds a wall or a robot: ahead 0 %, left 25 %, right 25 %, back 50 %. Blocked directions drop out and the others share their weight. The randomness is the same on every run of a SCENARIO. The target takes robots in; a hazard destroys them.'),
         sandbox: T('Песочница: все инструменты без ограничений, конца и звёзд нет. «Стоп» ставит модель на паузу, «Заново» начинает сначала.', 'Sandbox: every tool with no limit, no end and no stars. Stop pauses the model, Reset starts again.')
       };
       localize(OUTBREAK_RULES, GM_RULES);
@@ -7041,8 +7094,8 @@
         if (sc.id === 'wf1') return L('Счёт — доля посёлка, которая уцелела. Звёзды: 3 — весь посёлок, 2 — от 75 %, 1 — от 40 %.', 'Score: the share of the town that survives. Stars: 3 for the whole town, 2 from 75 %, 1 from 40 %.');
         if (sc.id === 'wf2') return L(`Счёт — число клеток, сгоревших в самом большом пожаре сезона. Звёзды: 3 — не больше ${s[0]}, 2 — не больше ${s[1]}, 1 — не больше ${s[2]}.`, `Score: the CELLS burned by the largest fire of the season. Stars: 3 at most ${s[0]}, 2 at most ${s[1]}, 1 at most ${s[2]}.`);
         if (sc.kind === 'grid') return L(`Счёт — число отказов в самом большом каскаде. Звёзды: 3 — не больше ${s[0]}, 2 — не больше ${s[1]}, 1 — не больше ${s[2]}.`, `Score: the failures of the largest cascade. Stars: 3 at most ${s[0]}, 2 at most ${s[1]}, 1 at most ${s[2]}.`);
-        if (sc.id === 'sw1') return L(`Счёт — число доставленных роботов. Звёзды: 3 — от ${s[0]}, 2 — от ${s[1]}, 1 — от ${s[2]}.`, `Score: the robots delivered. Stars: 3 from ${s[0]}, 2 from ${s[1]}, 1 from ${s[2]}.`);
-        return L(`Счёт — шаг, на котором роботы побывали в 90 % клеток. Звёзды: 3 — не позже ${s[0]}, 2 — не позже ${s[1]}, 1 — не позже ${s[2]}.`, `Score: the step at which robots have visited 90 % of the CELLS. Stars: 3 by step ${s[0]}, 2 by ${s[1]}, 1 by ${s[2]}.`);
+        if (sc.id === 'sw1') return L(`Условие: доставить хотя бы ${sc.need} роботов. Счёт — число маяков на поле. Звёзды: 3 — не больше ${s[0]}, 2 — не больше ${s[1]}, 1 — не больше ${s[2]}; без условия звёзд нет.`, `To pass, deliver at least ${sc.need} robots. Score: the beacons on the field. Stars: 3 at most ${s[0]}, 2 at most ${s[1]}, 1 at most ${s[2]}; no stars without the pass.`);
+        return L(`Условие: роботы побывали в 90 % клеток за ${sc.steps} шагов. Счёт — число маяков на поле. Звёзды: 3 — не больше ${s[0]}, 2 — не больше ${s[1]}, 1 — не больше ${s[2]}; без условия звёзд нет.`, `To pass, robots visit 90 % of the CELLS within ${sc.steps} steps. Score: the beacons on the field. Stars: 3 at most ${s[0]}, 2 at most ${s[1]}, 1 at most ${s[2]}; no stars without the pass.`);
       }
       function gmEndRule(sc) {
         let t = L(`Игра длится ${gmFmt(sc.steps)} шагов`, `The game lasts ${gmFmt(sc.steps)} steps`);
@@ -7085,7 +7138,6 @@
           out.push([L('Инструменты', 'Tools'), sc.tools.map((t) => `<b>${esc(GM_TOOLS[t.id].name)}</b>${t.budget !== undefined ? ` (${t.budget})` : ''} — ${esc(GM_TOOLS[t.id].tip.replace(/^[^:]+:\s*/, ''))}` +
             (sc.pre && !sc.sandbox ? L(' Только до «Запуска».', ' Only before Run.') : '')).join('<br>')]);
           P(L('Цвета', 'Colours'), (sc.colors || kindSc.colors));
-          if (!sc.sandbox) P(L('Прогноз', 'The bet'), L('Перед игрой вы отвечаете на вопрос о модели. Ответ разбирается в «Разборе» и не влияет на звёзды.', 'Before playing you answer a question about the model. The Debrief goes through it; it does not change the stars.'));
           return out;
         }
         const sc = labRuntime.sc;
@@ -7101,9 +7153,9 @@
           P(L('Звёзды', 'Stars'), R.stars);
           if (sc.tip) P(L('Подсказка', 'Hint'), sc.tip);
           P(L('Чего нет в модели', 'What the model leaves out'), sc.limits);
-          P(L('Прогноз', 'The bet'), L('Перед игрой вы отвечаете на вопрос о модели. Ответ разбирается в «Разборе» и не влияет на звёзды.', 'Before playing you answer a question about the model. The Debrief goes through it; it does not change the stars.'));
         }
         P(L('Цвета', 'Colours'), OUTBREAK_RULES.colors);
+        P(L('График', 'The chart'), OUTBREAK_RULES.chart);
         return out;
       }
       function labRulesTitle() {
@@ -7203,29 +7255,33 @@
         return labResultHTML({ stars: v.stars, main: lines[0], meter: labOutbreakMeter(sc, v), next });
       }
       // Swarm Deliver: follow the beacons from the source and name the first place the path fails; the field marks it with a ring
+      // Follows one robot from the source along the beacons, as the MODEL moves it with no other robot in the way (OWNER GRN-IN-117)
       function gmSwarmDiag(w) {
-        const seen = new Set();
+        const seen = new Set(), N = w.beaconMoves;
         let i = w.src;
-        if (w.beacon[i] < 0) return { cell: i, text: L('У источника нет маяка: путь должен начинаться прямо с белого круга (кольцо на поле). Без этого роботы расходятся во все стороны и до пути не доходят.', 'The source has no beacon: the path must start right at the white ring (marked on the field). Without it robots spread in every direction and never reach the path.') };
+        if (w.beacon[i] < 0) return { cell: i, text: L('У источника нет маяка: цепочка должна начинаться прямо с белого круга (кольцо на поле). Без этого роботы расходятся во все стороны.', 'The source has no beacon: the chain must start right at the white ring (marked on the field). Without it robots spread in every direction.') };
+        let d = w.beacon[i], left = N;
+        seen.add(i);
         for (;;) {
-          if (seen.has(i)) return { cell: i, text: L('Путь замыкается в круг (кольцо на поле): роботы ходят по нему без конца. Перерисуйте этот участок к цели.', 'The path loops back on itself (ring on the field): robots circle it for ever. Redraw this part towards the target.') };
-          seen.add(i);
-          const d = w.beacon[i];
-          if (d < 0) return { cell: i, text: L('Путь обрывается здесь (кольцо на поле): дальше маяков нет, и роботы снова блуждают. Продолжите путь от этой клетки до жёлтой цели.', 'The path breaks here (ring on the field): there are no beacons further on, so robots wander again. Carry the path on from this CELL to the yellow target.') };
           const x = i % w.W, y = (i - x) / w.W, nx = x + GM_N4X[d], ny = y + GM_N4Y[d];
-          if (nx < 0 || ny < 0 || nx >= w.W || ny >= w.H || w.wall[ny * w.W + nx]) return { cell: i, text: L('Стрелка здесь смотрит в стену (кольцо на поле): поверните путь в проход.', 'The arrow here points into a wall (ring on the field): turn the path into the passage.') };
-          const j = ny * w.W + nx;
-          if (w.haz[j]) return { cell: j, text: L('Путь ведёт в опасную зону (кольцо на поле): роботы на ней гибнут. Обведите её стороной.', 'The path leads into a hazard (ring on the field): robots die there. Route it round.') };
-          if (w.tgt[j]) return null;
-          i = j;
+          if (left === 0) return { cell: i, text: L(`Цепочка обрывается здесь (кольцо на поле): робот прошёл ${N} ходов от маяка, а следующего маяка нет, и он снова блуждает. Поставьте маяк в этой клетке.`, `The chain breaks here (ring on the field): a robot has gone ${N} moves from a beacon and finds no next one, so it wanders again. Place a beacon on this CELL.`) };
+          if (nx < 0 || ny < 0 || nx >= w.W || ny >= w.H || w.wall[ny * w.W + nx]) return { cell: i, text: L('Здесь робот упирается в стену, а маяка нет (кольцо на поле): поставьте в этой клетке маяк, повёрнутый в проход.', 'Here a robot runs into a wall and finds no beacon (ring on the field): place a beacon on this CELL turned towards the passage.') };
+          i = ny * w.W + nx; left--;
+          if (w.haz[i]) return { cell: i, text: L('Цепочка ведёт в опасную зону (кольцо на поле): роботы на ней гибнут. Обведите её стороной.', 'The chain leads into a hazard (ring on the field): robots die there. Route it round.') };
+          if (w.tgt[i]) return null;
+          if (w.beacon[i] >= 0) {
+            if (seen.has(i)) return { cell: i, text: L('Цепочка замыкается в круг (кольцо на поле): роботы ходят по нему без конца. Поверните этот маяк к цели.', 'The chain loops back on itself (ring on the field): robots circle it for ever. Turn this beacon towards the target.') };
+            seen.add(i); d = w.beacon[i]; left = N;
+          }
         }
       }
       function gmNextStep() {
         const sc = gm.sc, w = gm.w, r = gm.result;
         gm.mark = -1;
         if (r.stars === 3) return LAB_DONE_NEXT;
-        const diag = sc.id === 'sw1' ? gmSwarmDiag(w) : null;
+        const diag = sc.id === 'sw1' && w.delivered < sc.need ? gmSwarmDiag(w) : null;
         if (diag) { gm.mark = diag.cell; return diag.text; }
+        if (sc.kind === 'swarm' && r.value !== 9999) return L(`Условие выполнено, но маяков ${gmBeacons(w)}; для 3 звёзд нужно не больше ${sc.stars[0]}. `, `You passed, but with ${gmBeacons(w)} beacons; 3 stars need at most ${sc.stars[0]}. `) + sc.tip;
         const used = sc.tools.filter((t) => t.budget !== undefined).map((t) => L(`Использовано: ${GM_TOOLS[t.id].name} — ${gm.used[t.id] || 0} из ${t.budget}.`, `Used: ${GM_TOOLS[t.id].name}, ${gm.used[t.id] || 0} of ${t.budget}.`)).join(' ');
         return `${used} ${sc.tip}`.trim();
       }
@@ -7234,6 +7290,7 @@
         const lines = gmResultLines();
         const next = gmNextStep();
         const fmt = sc.id === 'wf1' ? (n) => `${n} %` : gmFmt;
+        // Swarm: a run that misses the pass condition shows an empty meter
         return labResultHTML({ stars: r.stars, main: lines[0], meter: labMeterHTML(r.value === 9999 ? null : r.value, sc.stars, sc.better, sc.meterMax, fmt), next });
       }
 
@@ -7247,7 +7304,7 @@
         return {
           open: r.open, labId: r.labId, scenarioId: r.scenarioId, phase: r.phase, running: r.running, day: r.day,
           region: r.region, tool: r.tool, dayClock: r.dayClock || 0, clockStarted: !!r.clockStarted, front: labFrontOn(), labCpu: labCpu(), dosesToday: r.dosesToday, dosesLeft: r.dosesLeft, level: r.level,
-          distOn: r.distOn, distLeft: r.distLeft, distUsed: r.distUsed, distStart: r.distStart, counts: r.counts,
+          ended: r.ended, distOn: r.distOn, distLeft: r.distLeft, distUsed: r.distUsed, distStart: r.distStart, counts: r.counts,
           households: r.households, infections: r.infections, escaped: r.escaped, bet: r.bet, result: r.result,
           historyLength: r.history.length, params: r.params, beta: r.sc ? labBeta() : null
         };
