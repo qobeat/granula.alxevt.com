@@ -55,6 +55,15 @@
       cursor: crosshair;
     }
 
+    #bio-icons {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .bio-icon { width: 14px; height: 14px; vertical-align: -3px; margin-right: 3px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
     #gl-canvas.pan-mode {
       cursor: grab;
     }
@@ -1417,6 +1426,7 @@
 </head>
 <body>
   <canvas id="gl-canvas"></canvas>
+  <canvas id="bio-icons" aria-hidden="true"></canvas>
 
   <div class="hud-top">
     <!-- One top control holds every board stat (OWNER GRN-IN-27, GRN-IN-84): field status, zoom, cell inspector, drop counter, game progress -->
@@ -4598,8 +4608,10 @@
             float ring = cellPx > 8.0 ? step(0.30, max(d.x, d.y)) : 1.0;
             col = mix(col, vec3(1.0, 0.82, 0.3), ring * (0.75 + 0.25 * sin(u_time * 5.0)));
           }
-          // A gap of about one pixel between HOUSEHOLDS once a cell is 9 px wide; none below that, so no moire
+          // A gap of about one pixel between HOUSEHOLDS once a cell is 9 px wide; from 4 px a darker one-pixel grid line,
+          // so each HOUSEHOLD reads as a square (OWNER GRN-IN-103); none below 4 px, so no moire
           float gap = cellPx >= 9.0 ? min(0.1, 0.6 / cellPx) : 0.0;
+          if (u_plain == 0 && cellPx >= 4.0 && cellPx < 9.0 && min(l.x, l.y) * cellPx < 1.0) col *= 0.7;
           float inside = step(max(d.x, d.y), 0.5 - gap);
           fragColor = vec4(mix(u_bg, col, inside), 1.0);
         }
@@ -4633,16 +4645,18 @@
       // Numbers were tuned on a replica of EPI_SIM_FS (trace.json grn_labs_tuning).
       const OUTBREAK_SCENARIOS = [
         {
-          id: 'ob1', w: 41, h: 41, seed: 1, beta: 1, days: 1, mode: 'turn', dosesPerDay: 2, dayMs: 6000, sparks: [[20, 20]],
+          id: 'ob1', w: 51, h: 51, seed: 1, beta: 1, days: 1, mode: 'turn', dosesPerDay: 2, dayMs: 8000, sparks: [[25, 25]],
           name: T('Одна искра', 'One spark'),
           short: T('2 дозы в день против одной искры', '2 doses a day against one spark'),
-          brief: T('Вы — санитарный врач посёлка из 1 681 дома. В центре заболел один дом. Каждый день (6 секунд) вы прививаете 2 дома, затем болезнь переходит на всех незащищённых соседей больных домов, а больные выздоравливают. Остановите вспышку, пока она не дошла до края посёлка.',
-            'You are the health officer of a town of 1,681 households. One household in the centre is infected. Each day (6 seconds) you vaccinate 2 households; then the infection passes to every unprotected neighbour of an infected household, and the infected recover. Stop the outbreak before it reaches the edge of the town.'),
-          howto: T('Жёлтая рамка — дома, которые заболеют завтра. Прививайте 2 из них в день, сначала с одной стороны. Часы пойдут после первой дозы: 6 секунд на день.',
-            'A yellow frame marks the households infected tomorrow. Vaccinate 2 of them a day, one side first. The clock starts with your first dose: 6 seconds a day.'),
+          brief: T('Вы — санитарный врач посёлка из 2 601 дома. В центре заболел один дом. Каждый день (8 секунд) вы прививаете 2 дома, затем болезнь переходит на всех непривитых соседей больных домов, а больные выздоравливают. Остановите вспышку, пока она не дошла до края посёлка.',
+            'You are the health officer of a town of 2,601 households. One household in the centre is infected. Each day (8 seconds) you vaccinate 2 households; then the infection passes to every unvaccinated neighbour of an infected household, and the infected recover. Stop the outbreak before it reaches the edge of the town.'),
+          howto: T('Жёлтая рамка — дома, которые заболеют завтра. Стройте из прививок одну сплошную стену вдоль рамки, начиная с одной стороны. Часы пойдут после первой дозы: 8 секунд на день.',
+            'A yellow frame marks the households infected tomorrow. Build one unbroken wall of vaccinations along the frame, starting on one side. The clock starts with your first dose: 8 seconds a day.'),
           bet: { q: T('Хватит ли 2 доз в день, чтобы остановить одну искру?', 'Are 2 doses a day enough to stop one spark?'), options: [T('Да', 'Yes'), T('Нет', 'No')], answer: 0 },
-          why: T('За день вспышка продвигается только на один дом. Две дозы в день позволяют строить стену быстрее, чем растёт фронт; одной дозы в день не хватает.',
-            'Each day the outbreak moves only one household further. Two doses a day build a wall faster than the front grows; one dose a day does not.'),
+          why: T('Каждый день болезнь делает шаг на один дом во все четыре стороны, и её граница становится длиннее. Привитый дом не болеет и не передаёт болезнь дальше. Две дозы в день, поставленные рядом, удлиняют стену быстрее, чем растёт граница с этой стороны; стена загибается вокруг вспышки, и кольцо замыкается. Дозы, разбросанные по одной, оставляют щели, и болезнь обходит их.',
+            'Each day the infection steps one household in all four directions, so its border grows longer. A vaccinated household neither falls ill nor passes the infection on. Two doses a day placed side by side extend a wall faster than the border grows on that side; the wall bends around the outbreak until the ring closes. Doses scattered one by one leave gaps, and the infection walks around them.'),
+          tip: T('Выберите одну сторону, например верх. Каждый день прививайте 2 дома в жёлтой рамке рядом с концом стены, чтобы она росла без щелей. Не гонитесь за домами, которые заболеют уже завтра, если их не закрыть: важнее длинная стена без дыр.',
+            'Pick one side, for example the top. Each day vaccinate 2 framed households next to the end of your wall, so it grows with no gaps. Do not chase households you cannot close off in time: one long wall with no holes matters more.'),
           real: T('Это задача о пожарных из теории графов, её применяют и к вакцинации: на бесконечной квадратной сетке 2 защиты за ход сдерживают один очаг, а 1 — нет.',
             'This is the firefighter problem of graph theory, also used for vaccination: on an endless square grid 2 protections a turn can contain a single source and 1 cannot.'),
           limits: T('В жизни заражение при контакте не гарантировано, а люди встречают не только 4 соседей.', 'Real infection is not certain on every contact, and people meet more than their 4 neighbours.'),
@@ -4654,7 +4668,7 @@
           short: T('Сколько дистанцирования достаточно', 'How much distancing is enough'),
           brief: T('В городе из 9 216 домов пять заражённых домов. Больной дом заражает каждого здорового соседа с шансом 20 % в день и болеет 5 дней. До начала вспышки выберите уровень дистанцирования: он снижает этот шанс. Каждые 10 % дистанцирования стоят 4 очка.',
             'A town of 9,216 households has five infected households. An infected household infects each healthy neighbour with a 20 % chance a day and stays infected for 5 days. Before the outbreak runs, choose a level of distancing, which lowers that chance. Each 10 % of distancing costs 4 points.'),
-          howto: T('Выберите уровень внизу и нажмите «Запуск».', 'Choose a level below and press Run.'),
+          howto: T('Каждый квадрат — дом. Выберите уровень дистанцирования внизу и нажмите «Запуск»: вспышка пойдёт сама, а вы увидите, затухнет она или пересечёт город.', 'Each square is a household. Choose a distancing level below and press Run: the outbreak then runs by itself, and you see whether it dies out or crosses the town.'),
           bet: { q: T('Какой наименьший уровень дистанцирования спасёт большинство домов?', 'What is the least distancing that saves most households?'), options: ['20 %', '50 %', '80 %'], answer: 1 },
           why: T('Каждый больной дом передаёт болезнь с некоторым шансом. Ниже критического значения цепочки затухают сами, выше — соединяются и пересекают город. Около порога малое изменение решает всё, а сверх порога дистанцирование почти ничего не добавляет.',
             'Each infected household passes the infection on with some chance. Below a critical value the chains die out on their own; above it they join up and cross the town. Near the threshold a small change decides everything, and distancing beyond it adds almost nothing.'),
@@ -4669,7 +4683,7 @@
           short: T('8 доз до вспышки', '8 doses before the outbreak'),
           brief: T('Город разделён рекой на два района, их соединяют два моста. Скоро болезнь придёт в западный район, неизвестно куда. У вас 8 доз; привейте 8 домов до начала вспышки.',
             'A river splits the town into two districts joined by two bridges. Soon the infection will arrive somewhere in the western district. You have 8 doses; vaccinate 8 households before the outbreak starts.'),
-          howto: T('Нажмите на дома, чтобы привить их, затем «Запуск». «Наугад» раздаст оставшиеся дозы случайно.', 'Tap households to vaccinate them, then press Run. Scatter gives the remaining doses at random.'),
+          howto: T('Каждый квадрат — дом. Нажмите на 8 домов, чтобы привить их, затем «Запуск»: болезнь появится в западном районе и пойдёт сама. «Наугад» раздаст оставшиеся дозы случайно.', 'Each square is a household. Tap 8 households to vaccinate them, then press Run: the infection appears in the western district and spreads by itself. Scatter gives the remaining doses at random.'),
           bet: { q: T('Где 8 доз защитят больше домов?', 'Where do 8 doses protect more households?'), options: [T('Разбросать по городу', 'Spread across the town'), T('Там, где районы соединяются', 'Where the districts meet')], answer: 1 },
           why: T('Районы соприкасаются только на мостах. Привитые дома на обоих мостах перекрывают все пути, и болезнь не переходит реку; дозы, разбросанные по городу, оставляют пути открытыми. Стена с одной дырой — не стена.',
             'The districts touch only at the bridges. Vaccinated households across both bridges cut every path, so the outbreak cannot cross; doses spread across the town leave the paths open. A wall with one gap is no wall.'),
@@ -4683,7 +4697,7 @@
           short: T('20 дней сильного дистанцирования', '20 days of strong distancing'),
           brief: T('В городе четыре заражённых дома. У вас 20 дней сильного дистанцирования: оно снижает передачу в 10 раз, пока включено. Каждый день стоит пол-очка. Когда больных не останется, вспышка закончится.',
             'A town has four infected households. You have 20 days of strong distancing, which cuts transmission tenfold while it is on. Each day used costs half a point. The outbreak ends when no infected household remains.'),
-          howto: T('Нажмите «Запуск». Кнопка «Дистанцирование» включает и выключает меры; бюджет расходуется, пока они включены.', 'Press Run. The Distancing button switches the measure on and off; the budget drains while it is on.'),
+          howto: T('Каждый квадрат — дом, красные — больные. Нажмите «Запуск»: болезнь пойдёт сама. Кнопка «Дистанцирование» снижает передачу в 10 раз, пока включена; у вас 20 дней мер.', 'Each square is a household; red ones are infected. Press Run: the outbreak then spreads by itself. The Distancing button cuts transmission tenfold while it is on; you have 20 days of it.'),
           bet: { q: T('Когда лучше начать 20 дней дистанцирования?', 'When should the 20 days of distancing start?'), options: [T('Сразу', 'At once'), T('Когда рост станет заметен', 'When cases clearly rise'), T('На пике', 'At the peak')], answer: 0 },
           why: T('Дистанцирование работает, обрывая цепочки заражений. Включённое рано, оно за несколько дней обрывает несколько цепочек; включённое поздно, должно оборвать многие, длится дольше, и часть цепочек уходит. Выключенное, пока остались больные, оно даёт вспышке вернуться.',
             'Distancing works by breaking chains of infection. Started early it breaks a few chains in a few days; started late it must break many, takes longer, and some escape. Switched off while infected households remain, it lets the outbreak return.'),
@@ -4936,7 +4950,7 @@
       }
 
       function labStars(sc, v) {
-        if (sc.id === 'ob1') return v.escaped || v.I > 0 ? 0 : v.lost <= 24 ? 3 : v.lost <= 50 ? 2 : 1;
+        if (sc.id === 'ob1') return v.escaped || v.I > 0 ? 0 : v.lost <= 30 ? 3 : v.lost <= 60 ? 2 : 1;
         if (sc.id === 'ob2') return v.score >= 78 ? 3 : v.score >= 70 ? 2 : v.score >= 50 ? 1 : 0;
         if (sc.id === 'ob3') return v.saved >= 0.5 ? 3 : v.saved >= 0.25 ? 2 : v.saved >= 0.05 ? 1 : 0;
         return v.score >= 96 ? 3 : v.score >= 90 ? 2 : v.score >= 50 ? 1 : 0;
@@ -4966,20 +4980,35 @@
       function pct(x) { return (Math.round(x * 1000) / 10).toLocaleString(uiLocale()) + ' %'; }
       function starText(n) { return '★'.repeat(n) + '☆'.repeat(3 - n); }
 
+      // The result names the outcome, how the score is made, what each star needs, and one next step (OWNER GRN-IN-104)
       function labResultLines() {
         const sc = labRuntime.sc, v = labRuntime.result;
         if (sc.id === 'ob1') {
-          if (v.escaped) return [L(`Вспышка дошла до края посёлка на ${v.days}-й день.`, `The outbreak reached the edge of the town on day ${v.days}.`)];
+          if (v.escaped) return [L(`Вспышка дошла до края посёлка на ${v.days}-й день: в стене осталась щель.`, `The outbreak reached the edge of the town on day ${v.days}: the wall had a gap.`),
+            L('Звёзды даются, только если вспышка остановлена. 3 звезды: не больше 30 потерянных домов; 2 звезды: не больше 60.', 'Stars come only when the outbreak is stopped. 3 stars: at most 30 households lost; 2 stars: at most 60.'),
+            L('Совет: стройте одну стену без щелей вдоль жёлтой рамки, начиная с одной стороны. Подробнее — в «Разборе».', 'Tip: build one wall with no gaps along the yellow frame, starting on one side. See the Debrief.')];
           return [L(`Вспышка остановлена на ${v.days}-й день. Потеряно домов: ${v.lost}.`, `Outbreak stopped on day ${v.days}. Households lost: ${v.lost}.`),
-            L('3 звезды: не больше 24 потерь; 2 звезды: не больше 50.', '3 stars: at most 24 lost; 2 stars: at most 50.')];
+            L('3 звезды: не больше 30 потерь; 2 звезды: не больше 60.', '3 stars: at most 30 lost; 2 stars: at most 60.')];
         }
-        if (sc.id === 'ob2') return [L(`Дистанцирование ${labRuntime.level} %: никогда не болели ${pct(v.saved)} домов за ${v.days} дн.`, `Distancing ${labRuntime.level} %: ${pct(v.saved)} of households were never infected, in ${v.days} days.`),
-          L(`Очки: ${Math.round(100 * v.saved)} за спасённых минус ${Math.round(0.4 * labRuntime.level)} за дистанцирование = ${v.score}.`, `Score: ${Math.round(100 * v.saved)} for households saved minus ${Math.round(0.4 * labRuntime.level)} for distancing = ${v.score}.`)];
-        if (sc.id === 'ob3') return [L(`Никогда не болели ${pct(v.saved)} домов.`, `${pct(v.saved)} of households were never infected.`),
-          L('3 звезды: не меньше 50 %.', '3 stars: at least 50 %.')];
+        if (sc.id === 'ob2') {
+          const out = [L(`Дистанцирование ${labRuntime.level} %: никогда не болели ${pct(v.saved)} домов за ${v.days} дн.`, `Distancing ${labRuntime.level} %: ${pct(v.saved)} of households were never infected, in ${v.days} days.`),
+            L(`Очки: ${Math.round(100 * v.saved)} за не болевшие дома минус ${Math.round(0.4 * labRuntime.level)} за дистанцирование = ${v.score}. Звёзды: 3 от 78 очков, 2 от 70, 1 от 50.`, `Score: ${Math.round(100 * v.saved)} for households never infected minus ${Math.round(0.4 * labRuntime.level)} for distancing = ${v.score}. Stars: 3 from 78 points, 2 from 70, 1 from 50.`)];
+          if (v.stars < 3) out.push(v.saved < 0.5 ? L('Совет: вспышка прошла город — возьмите уровень выше.', 'Tip: the outbreak crossed the town; choose a higher level.') : L('Совет: вспышка затухла, но меры стоили дорого — найдите наименьший уровень, при котором она ещё затухает.', 'Tip: the outbreak died out but the distancing cost a lot; find the lowest level at which it still dies out.'));
+          return out;
+        }
+        if (sc.id === 'ob3') {
+          const out = [L(`Никогда не болели ${pct(v.saved)} домов.`, `${pct(v.saved)} of households were never infected.`),
+            L('Звёзды: 3 от 50 % не болевших, 2 от 25 %, 1 от 5 %.', 'Stars: 3 from 50 % never infected, 2 from 25 %, 1 from 5 %.')];
+          if (v.stars < 3) out.push(L('Совет: подумайте, где районы соединяются, и перекройте все пути.', 'Tip: think where the districts meet and close every path.'));
+          return out;
+        }
         const started = labRuntime.distStart < 0 ? L('не включалось', 'was never used') : L(`началось на ${labRuntime.distStart}-й день и длилось ${labRuntime.distUsed} дн.`, `started on day ${labRuntime.distStart} and lasted ${labRuntime.distUsed} days`);
-        return [L(`Дистанцирование ${started}. Никогда не болели ${pct(v.saved)} домов.`, `Distancing ${started}. ${pct(v.saved)} of households were never infected.`),
-          L(`Очки: ${Math.round(100 * v.saved)} минус ${labRuntime.distUsed / 2} за дни мер = ${v.score}.`, `Score: ${Math.round(100 * v.saved)} minus ${labRuntime.distUsed / 2} for the days used = ${v.score}.`)];
+        const out = [L(`Дистанцирование ${started}. Никогда не болели ${pct(v.saved)} домов.`, `Distancing ${started}. ${pct(v.saved)} of households were never infected.`),
+          L(`Очки: ${Math.round(100 * v.saved)} за не болевшие дома минус ${labRuntime.distUsed / 2} за дни мер = ${v.score}. Звёзды: 3 от 96 очков, 2 от 90, 1 от 50.`, `Score: ${Math.round(100 * v.saved)} for households never infected minus ${labRuntime.distUsed / 2} for the days used = ${v.score}. Stars: 3 from 96 points, 2 from 90, 1 from 50.`)];
+        if (v.stars < 3) out.push(labRuntime.distStart < 0
+          ? L('Совет: нажмите «Ещё раз» и включите «Дистанцирование» в первый же день.', 'Tip: press Replay and switch Distancing on on the first day.')
+          : L('Совет: включайте меры раньше и не выключайте, пока остались больные.', 'Tip: switch distancing on earlier and keep it on while any household is infected.'));
+        return out;
       }
 
       function esc(s) { return String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch])); }
@@ -5009,7 +5038,7 @@
           kicker += ` · ${L('Итог', 'Result')}`;
           body = `<div class="lab-stars" aria-label="${v.stars} ${L('из 3', 'of 3')}">${starText(v.stars)}</div>` +
             labResultLines().map((t) => `<p>${esc(t)}</p>`).join('') +
-            `<p class="lab-bet-line">${L('Ваша ставка', 'Your bet')}: ${esc(sc.bet.options[labRuntime.bet] || '—')} — ${v.betRight ? L('верно', 'right') : L('неверно', 'wrong')}.</p>`;
+            `<p class="lab-bet-line">${L('Ваш прогноз до игры', 'Your bet before playing')}: ${esc(sc.bet.options[labRuntime.bet] || '—')} — ${v.betRight ? L('верно', 'right') : L('неверно', 'wrong')}. ${L('Прогноз не влияет на звёзды.', 'The bet does not change the stars.')}</p>`;
           actions = `<button id="lab-debrief" class="lab-btn primary" type="button">${L('Разбор', 'Debrief')}</button>` +
             `<button id="lab-replay" class="lab-btn" type="button">${L('Ещё раз', 'Replay')}</button>`;
         } else if (ph === 'debrief') {
@@ -5017,6 +5046,7 @@
           const src = LAB_SOURCES[sc.source];
           body = `<p><b>${L('Что произошло', 'What happened')}.</b> ${esc(labResultLines()[0])}</p>` +
             `<p><b>${L('Почему', 'Why')}.</b> ${esc(sc.why)}</p>` +
+            (sc.tip ? `<p><b>${L('Как выиграть', 'How to win')}.</b> ${esc(sc.tip)}</p>` : '') +
             `<p><b>${L('Где это в жизни', 'Where it is real')}.</b> ${esc(sc.real)} <a class="lab-source" href="${src.url}" target="_blank" rel="noopener noreferrer">${esc(src.title)}</a></p>` +
             `<p><b>${L('Чего нет в модели', 'What the model leaves out')}.</b> ${esc(sc.limits)}</p>`;
           const next = OUTBREAK_SCENARIOS[idx];
@@ -5037,6 +5067,7 @@
         run: [T('Запустить вспышку.', 'Run the outbreak.'), 'GRN-AC-44'],
         scatter: [T('Раздать оставшиеся дозы наугад.', 'Give the remaining doses at random.'), 'GRN-AC-44'],
         level: [T('Уровень дистанцирования: на сколько процентов снижается передача.', 'Distancing level: how many percent transmission drops.'), 'GRN-AC-44'],
+        speed: [T('Скорость модели: ¼, ½, 1, 2 или 4 раза от обычной. Нажмите, чтобы переключить.', 'Model speed: ¼, ½, 1, 2 or 4 times normal. Tap to switch.'), 'GRN-AC-56'],
         dist: [T('Дистанцирование: вкл или выкл. Бюджет расходуется, пока оно включено.', 'Distancing: on or off. The budget drains while it is on.'), 'GRN-AC-43'],
         settings: [T('Параметры модели: передача, дни болезни, дистанцирование.', 'Model settings: transmission, days infected, distancing.'), 'GRN-AC-45'],
         reset: [T('Начать заново: все дома здоровы, один больной в центре.', 'Start again: every household healthy, one infected in the centre.'), 'GRN-AC-45']
@@ -5051,6 +5082,18 @@
       };
       function labBtn(id, cls, label, tip, extra) {
         return `<button ${id ? `id="${id}" ` : ''}class="dock-btn lab-btn-dock ${cls || ''}" type="button"${tip ? tipAttr(tip[0], tip[1]) : ''}${extra || ''}>${label}</button>`;
+      }
+
+      // Speed of every running LAB, one tap per step through LAB_SPEEDS (OWNER GRN-IN-106)
+      const LAB_SPEEDS = [0.25, 0.5, 1, 2, 4];
+      let labSpeed = 1;
+      function labSpeedBtn() {
+        const t = labSpeed < 1 ? (labSpeed === 0.5 ? '½' : '¼') : String(labSpeed);
+        return labBtn('lab-speed', '', `<span>${L('Скорость', 'Speed')} <b>×${t}</b></span>`, LAB_TIP.speed);
+      }
+      function labSpeedNext() {
+        labSpeed = LAB_SPEEDS[(LAB_SPEEDS.indexOf(labSpeed) + 1) % LAB_SPEEDS.length];
+        renderLabDock();
       }
 
       // The LAB dock replaces the SANDBOX dock while a LAB is open (GRN-REQ-40, GRN-REQ-43)
@@ -5087,10 +5130,25 @@
             html += labBtn('lab-settings', '', L('Параметры', 'Settings'), LAB_TIP.settings);
             html += labBtn('lab-reset', '', L('Заново', 'Reset'), LAB_TIP.reset);
           }
+          if (sc.mode !== 'turn') html += labSpeedBtn();
         }
         html += labBtn('lab-menu', '', `${ICON.menu}<span class="btn-label-hide-xs">${L('Сценарии', 'Scenarios')}</span>`, LAB_TIP.menu, ' data-menu="labs"');
         html += labBtn('lab-exit', 'lab-exit', `${ICON.exit}<span class="btn-label-hide-xs">${L('Выйти', 'Exit')}</span>`, LAB_TIP.exit);
         labDock.innerHTML = html;
+      }
+
+      // Threshold: the how-to names the chosen level and the infection chance it gives, so a level press shows its effect (OWNER GRN-IN-103)
+      function labHowto(sc) {
+        if (sc.mode === 'timing' && (labRuntime.running || labRuntime.day > 0)) {
+          const I = labRuntime.counts.I;
+          if (labRuntime.distOn) return L(`Меры включены: осталось ${labRuntime.distLeft} дн. Больных: ${I}. Выключите их, когда больных не останется.`, `Distancing is on: ${labRuntime.distLeft} days left. Infected: ${I}. Switch it off once none are left.`);
+          return L(`Меры выключены, осталось ${labRuntime.distLeft} дн. Больных: ${I}. Включите «Дистанцирование», пока вспышка мала.`, `Distancing is off, ${labRuntime.distLeft} days left. Infected: ${I}. Switch Distancing on while the outbreak is small.`);
+        }
+        if (sc.mode !== 'level') return sc.howto;
+        const chance = Math.round(100 * labBeta() * 10) / 10;
+        const lv = L(`Дистанцирование ${labRuntime.level} %: больной дом заражает соседа с шансом ${chance} % в день.`, `Distancing ${labRuntime.level} %: an infected household infects a neighbour with a ${chance} % chance a day.`);
+        if (labRuntime.running || labRuntime.day > 0) return lv + ' ' + L('Смотрите: затухнет или пересечёт город?', 'Watch: does it die out or cross the town?');
+        return lv + ' ' + sc.howto;
       }
 
       // The LAB bar takes the place of the top bar (GRN-REQ-28, GRN-REQ-46)
@@ -5102,7 +5160,7 @@
         const hint = document.getElementById('lab-legend');
         const showHint = labRuntime.phase === 'play' && !!sc.howto;
         hint.hidden = !showHint;
-        if (showHint) hint.textContent = sc.howto;
+        if (showHint) hint.textContent = labHowto(sc);
         labChart.hidden = false;
         const c = labRuntime.counts;
         const hh = Math.max(1, labRuntime.households);
@@ -5303,7 +5361,7 @@
         if (!sc || !labRuntime.running) { labRuntime.lastTs = now; return; }
         const dt = labRuntime.lastTs ? Math.min(0.25, (now - labRuntime.lastTs) / 1000) : 0;
         labRuntime.lastTs = now;
-        labRuntime.acc += dt * (sc.rate || 10);
+        labRuntime.acc += dt * (sc.rate || 10) * labSpeed;
         let n = Math.min(12, Math.floor(labRuntime.acc));
         labRuntime.acc -= n;
         if (n <= 0) return;
@@ -5365,6 +5423,7 @@
         const bg = PALETTES[state.paletteId].tierRgb;
         gl.uniform3f(gl.getUniformLocation(epiDispProg, 'u_bg'), bg[0] * 0.7, bg[1] * 0.7, bg[2] * 0.7);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        drawBioIcons();
       }
 
       function renderLabsMenuHTML() {
@@ -5427,15 +5486,18 @@
         if (b.id === 'lab-scatter') { labScatter(); return; }
         if (b.id === 'lab-settings') { openLabSettings(); return; }
         if (b.id === 'lab-reset') { closeMenu(); labReset(sc); labRuntime.running = true; labSetPhase('sandbox'); return; }
+        if (b.id === 'lab-speed') { labSpeedNext(); return; }
         if (b.id === 'lab-distancing') {
           if (labRuntime.distLeft > 0) labRuntime.distOn = !labRuntime.distOn;
           renderLabDock();
+          updateLabTop();
           return;
         }
         if (b.classList.contains('lab-level')) {
           if (labRuntime.running || labRuntime.day > 0) return;
           labRuntime.level = parseInt(b.dataset.level, 10);
           renderLabDock();
+          updateLabTop();
           return;
         }
         if (b.dataset.tool) {
@@ -5566,42 +5628,58 @@
       };
       // The MODELS of the Colonies LAB; w and h are the dish in CELLS, rate the steps a second
       const BIO_MODELS = [
-        { id: 'rps-plate', kind: 'rps', mixed: false, w: 256, h: 256, seed: 21, rate: 6, src: 'kerr',
+        { id: 'rps-plate', kind: 'rps', mixed: false, w: 256, h: 256, seed: 21, rate: 2, src: 'kerr',
           name: T('Камень-ножницы-бумага: чашка', 'Rock-paper-scissors: plate'),
           short: T('Три штамма E. coli соседствуют на агаре', 'Three E. coli strains side by side on agar'),
-          brief: T('Три штамма кишечной палочки играют в камень-ножницы-бумагу. Красный выделяет яд колицин и убивает синего. Синий растёт быстрее жёлтого. Жёлтый устойчив к яду и обгоняет красного. На чашке каждый растёт только рядом с собой.',
-            'Three E. coli strains play rock-paper-scissors. Red makes the toxin colicin and kills blue. Blue grows faster than yellow. Yellow resists the toxin and outgrows red. On a plate each strain grows only next to itself.'),
+          brief: T('Три штамма кишечной палочки играют в камень-ножницы-бумагу. Чтобы их было легко различать, у них есть характеры. Красная змея выделяет яд колицин и убивает синего зайца. Заяц плодится быстрее жёлтого мангуста. Мангуст не боится яда и вытесняет змею. Это как в игре «камень-ножницы-бумага»: каждый бьёт одного и проигрывает другому, сильнейшего нет. На чашке каждый растёт только рядом с собой.',
+            'Three E. coli strains play rock-paper-scissors. To tell them apart, each has a character. The red Snake makes the toxin colicin and kills the blue Hare. The Hare breeds faster than the yellow Mongoose. The Mongoose resists the toxin and pushes the Snake out. As in the game rock-paper-scissors, each beats one and loses to another, and none is strongest. On a plate each strain grows only next to itself.'),
           howto: T('Смотрите, как пятна гоняются друг за другом. Нажмите на чашку, чтобы посеять выбранный штамм. Затем откройте «Колбу» и сравните.',
             'Watch the patches chase each other. Tap the dish to seed the chosen strain. Then open Flask and compare.'),
           lesson: T('На чашке все три штамма живут долго: каждый прячется от врага в своих пятнах. Так и в опыте Керра 2002 года.',
-            'On a plate all three strains last: each hides from its enemy in its own patches. So it was in the 2002 experiment of Kerr and colleagues.') },
-        { id: 'rps-flask', kind: 'rps', mixed: true, w: 256, h: 256, seed: 21, rate: 6, src: 'kerr',
+            'On a plate all three strains last: each hides from its enemy in its own patches. So it was in the 2002 experiment of Kerr and colleagues.'),
+          colors: T('Красный — змея, синий — заяц, жёлтый — мангуст; при большом приближении на клетках видны их значки. Чёрное — пустой агар: здесь клетка умерла, и место займёт тот сосед, который успеет первым.', 'Red is the Snake, blue the Hare, yellow the Mongoose; zoom in far to see their icons on the cells. Black is empty agar: a cell died here, and the neighbour that gets there first takes the spot.'),
+          ends: T('Модель идёт 300 шагов (2,5 минуты) и показывает, сколько штаммов выжило.', 'The model runs 300 steps (2.5 minutes) and shows how many strains survived.'),
+          real: T('Так объясняют, почему в почве, кишечнике и на коралловых рифах уживаются виды, которые побеждают друг друга по кругу: соседство и медленное перемешивание сохраняют разнообразие. Это учитывают при охране природы и в работе с микробиомом.',
+            'This explains why species that beat each other in a circle live together in soil, the gut and coral reefs: local neighbourhoods and slow mixing keep diversity. Conservation and microbiome work take it into account.') },
+        { id: 'rps-flask', kind: 'rps', mixed: true, w: 256, h: 256, seed: 21, rate: 2, src: 'kerr',
           name: T('Камень-ножницы-бумага: колба', 'Rock-paper-scissors: flask'),
           short: T('Те же штаммы в перемешанной колбе', 'The same strains in a shaken flask'),
-          brief: T('Те же три штамма, но колбу всё время встряхивают: потомок попадает в любое место. Убежать от врага негде.',
-            'The same three strains, but the flask is shaken all the time: offspring land anywhere. There is nowhere to hide from an enemy.'),
+          brief: T('Те же три штамма — змея, заяц и мангуст, но колбу всё время встряхивают: потомок попадает в любое место. Убежать от врага негде.',
+            'The same three strains, Snake, Hare and Mongoose, but the flask is shaken all the time: offspring land anywhere. There is nowhere to hide from an enemy.'),
           howto: T('Следите за долями в верхней строке. Через несколько сотен шагов останется один цвет.',
             'Watch the shares in the top bar. After a few hundred steps one colour is left.'),
-          lesson: T('В колбе разнообразие гибнет: красный убивает синих, затем жёлтый вытесняет красного. Перемешивание губит то, что сохраняет соседство.',
-            'In the flask diversity dies: red kills blue, then yellow pushes red out. Mixing destroys what local neighbourhoods keep.') },
-        { id: 'eden', kind: 'eden', w: 256, h: 256, seed: 5, rate: 30, grow: 0.25, src: 'eden',
+          lesson: T('В колбе разнообразие гибнет: змея убивает зайцев, затем мангуст вытесняет змею. Перемешивание губит то, что сохраняет соседство.',
+            'In the flask diversity dies: the Snake kills the Hares, then the Mongoose pushes the Snake out. Mixing destroys what local neighbourhoods keep.'),
+          colors: T('Красный — змея, синий — заяц, жёлтый — мангуст. Чёрное — пустое место после умершей клетки.', 'Red is the Snake, blue the Hare, yellow the Mongoose. Black is a free spot left by a dead cell.'),
+          ends: T('Модель останавливается, когда остаётся один штамм.', 'The model stops when one strain is left.'),
+          real: T('Перемешивание губит разнообразие: так в промышленных биореакторах и при частом приёме антибиотиков выживает один штамм. Отсюда идея сохранять у микробов «своё место».',
+            'Mixing kills diversity: in industrial bioreactors and under frequent antibiotics one strain takes over. Hence the idea of keeping microbes a place of their own.') },
+        { id: 'eden', kind: 'eden', w: 256, h: 256, seed: 5, rate: 2.5, grow: 0.25, src: 'eden',
           name: T('Колония Идена', 'Eden colony'),
           short: T('Клетки делятся на краю колонии', 'Cells divide at the colony edge'),
           brief: T('Колония растёт делением на краю: свободное место рядом с колонией занимает новая клетка. Еды вдоволь.',
             'The colony grows by division at its edge: a free spot next to the colony gets a new cell. Food is plentiful.'),
-          howto: T('Светлая кайма — край, где идёт рост. Нажмите на чашку, чтобы посадить ещё одну клетку.',
-            'The light rim is the edge where growth happens. Tap the dish to plant one more cell.'),
+          howto: T('Смотрите, как растёт пятно. Нажмите на чашку, чтобы посадить ещё одну клетку и вырастить вторую колонию.',
+            'Watch the patch grow. Tap the dish to plant one more cell and grow a second colony.'),
           lesson: T('Колония почти круглая и сплошная, но край у неё шероховатый. Так растут бактерии на богатом агаре.',
-            'The colony is nearly round and solid, but its edge is rough. Bacteria grow this way on rich agar.') },
+            'The colony is nearly round and solid, but its edge is rough. Bacteria grow this way on rich agar.'),
+          colors: T('Светло-зелёный — край колонии, где клетки делятся; тёмно-зелёный — клетки внутри; тёмное — пустой агар.', 'Light green is the colony edge, where cells divide; dark green is cells inside; dark is empty agar.'),
+          ends: T('Модель останавливается, когда колония занимает 90 % чашки.', 'The model stops when the colony covers 90 % of the dish.'),
+          real: T('Так растут колонии бактерий и опухоли на ранней стадии, а шероховатость края изучают в физике роста поверхностей. По скорости роста колонии на чашке судят о здоровье культуры и действии антибиотика.',
+            'Bacterial colonies and early tumours grow this way, and the rough edge is studied in the physics of growing surfaces. How fast a colony spreads on a dish tells how healthy a culture is and how well an antibiotic works.') },
         { id: 'dla', kind: 'dla', w: 192, h: 192, seed: 9, rate: 60000, src: 'dla',
           name: T('Ветвистая колония (DLA)', 'Branching colony (DLA)'),
           short: T('Еда приходит издалека и прилипает к кончикам', 'Food diffuses in and sticks to the tips'),
           brief: T('На бедном агаре еда приходит медленно, случайными блужданиями. Частица прилипает к колонии там, где первой её коснётся.',
             'On poor agar food arrives slowly, by random walks. A particle sticks to the colony where it first touches it.'),
-          howto: T('Смотрите, как растут ветви. Нажмите на чашку, чтобы посадить второе зерно колонии.',
-            'Watch the branches grow. Tap the dish to plant a second seed of the colony.'),
+          howto: T('Смотрите, как растут ветви. Нажмите на чашку, чтобы посадить второе зерно колонии: ветви начнут расти и от него.',
+            'Watch the branches grow. Tap the dish to plant a second seed: branches start growing from it too.'),
           lesson: T('Кончики ветвей ловят еду раньше впадин, поэтому колония ветвится. Так растёт Bacillus subtilis на бедном агаре.',
-            'Branch tips catch food before the gaps do, so the colony branches. Bacillus subtilis grows this way on poor agar.') }
+            'Branch tips catch food before the gaps do, so the colony branches. Bacillus subtilis grows this way on poor agar.'),
+          colors: T('Жёлто-зелёный — только что прилипшие частицы (кончики, где идёт рост); зелёный — старая часть колонии; тёмное — агар.', 'Yellow-green is particles that just stuck (the tips where growth happens); green is the older colony; dark is agar.'),
+          ends: T('Модель останавливается, когда ветви доходят до края чашки.', 'The model stops when the branches reach the edge of the dish.'),
+          real: T('Та же модель описывает рост кристаллов и снежинок, медные «деревья» при электролизе, молнии и пробой в изоляторах, разводы при вытеснении нефти водой. Её используют, чтобы предсказывать форму таких структур и подбирать условия, при которых они не ветвятся.',
+            'The same model describes crystal and snowflake growth, copper trees in electrolysis, lightning and breakdown in insulators, and fingers when water pushes oil out of rock. It is used to predict such shapes and to choose conditions in which they do not branch.') }
       ];
       localize(BIO_MODELS);
       const BIO_TIP = {
@@ -5800,10 +5878,11 @@
         const dt = bio.lastTs ? Math.min(0.25, (now - bio.lastTs) / 1000) : 0;
         bio.lastTs = now;
         if (m.kind === 'dla') {
-          bioDlaWalk(Math.floor(m.rate * dt));
+          bioDlaWalk(Math.floor(m.rate * dt * labSpeed));
           bio.step++;
+          if (bioDlaFull()) { bioMeasure(); updateBioTop(); bioEnd(); return; }
         } else {
-          bio.acc += dt * m.rate;
+          bio.acc += dt * m.rate * labSpeed;
           let n = Math.min(8, Math.floor(bio.acc));
           bio.acc -= n;
           if (n <= 0) return;
@@ -5812,10 +5891,24 @@
         if (bio.step % 4 === 0) { bioMeasure(); updateBioTop(); bioCheckWinner(); }
       }
 
+      // Every MODEL ends, so the step counter never runs on with nothing happening (OWNER GRN-IN-105):
+      // DLA at the edge of the dish, Eden at 90 % of the dish (OWNER GRN-IN-108), the plate after BIO_PLATE_STEPS, the flask when one strain is left
+      const BIO_PLATE_STEPS = 300;
+      const BIO_EDEN_FULL = 0.9;
+      function bioDlaFull() { const d = bio.dla; return !!d && d.rMax + 6 >= Math.min(d.w, d.h) / 2 - 3; }
+      function bioEnd() {
+        bio.winner = 0;
+        bio.paused = true;
+        labSetPhase('bio-done');
+      }
+
       // When one strain is left the run stops and the card names the winner, so the flask does not churn on as noise
       function bioCheckWinner() {
         const m = bio.model;
-        if (!m || m.kind !== 'rps' || labRuntime.phase !== 'bio') return;
+        if (!m || labRuntime.phase !== 'bio') return;
+        if (m.kind === 'dla') { if (bioDlaFull()) bioEnd(); return; }
+        if (m.kind === 'eden') { const r = labRuntime.region; if ((bio.counts[1] + bio.counts[2]) >= BIO_EDEN_FULL * r.w * r.h) bioEnd(); return; }
+        if (!m.mixed && !bio.paused && bio.step >= BIO_PLATE_STEPS && bio.multi) { bioEnd(); return; }
         const alive = [1, 2, 3].filter((k) => bio.counts[k] > 0);
         // A dish the visitor seeded with 1 strain after Clear is not a result; the stop needs 2 or more strains first
         if (alive.length > 1) bio.multi = true;
@@ -5891,15 +5984,20 @@
         const dot = (k) => `<span class="bio-dot" style="background:${BIO_COLORS.rps[k]}"></span>`;
         const names = bioStrainNames();
         if (m.kind === 'rps') {
-          stat.innerHTML = [1, 2, 3].map((k) => `<span class="bio-share">${dot(k)}${names[k]} ${bioPct(c[k])}</span>`).join('');
+          stat.innerHTML = [1, 2, 3].map((k) => `<span class="bio-share" style="color:${BIO_COLORS.rps[k]}">${bioIconSvg(k)}<span style="color:var(--text, #e6edf3)">${names[k]} ${bioPct(c[k])}</span></span>`).join('');
           // Legend: colour, strain and the strain it beats (Kerr et al. 2002)
-          legend.innerHTML = `${dot(1)}${L('Красный травит синего', 'Red poisons Blue')}<span class="hud-sep"></span>` +
-            `${dot(2)}${L('синий обгоняет жёлтого', 'Blue outgrows Yellow')}<span class="hud-sep"></span>` +
-            `${dot(3)}${L('жёлтый не боится яда и обгоняет красного', 'Yellow resists the poison and outgrows Red')}`;
+          legend.innerHTML = `${dot(1)}${bioIconSvg(1)}${L('Змея травит зайца', 'Snake poisons Hare')}<span class="hud-sep"></span>` +
+            `${dot(2)}${bioIconSvg(2)}${L('заяц плодится быстрее мангуста', 'Hare outbreeds Mongoose')}<span class="hud-sep"></span>` +
+            `${dot(3)}${bioIconSvg(3)}${L('мангуст не боится яда и побеждает змею', 'Mongoose resists the venom and beats Snake')}<span class="hud-sep"></span>` +
+            `<span class="bio-dot" style="background:#000;box-shadow:0 0 0 1px #8b949e"></span>${L('пусто', 'empty')}`;
         } else {
           stat.textContent = `${L('Клеток', 'Cells')} ${(c[1] + c[2]).toLocaleString(uiLocale())}`;
+          const g = (k) => `<span class="bio-dot" style="background:${BIO_COLORS.grow[k]}"></span>`;
+          legend.innerHTML = m.kind === 'dla'
+            ? `${g(1)}${L('кончики: сюда только что прилипла еда', 'tips: food just stuck here')}<span class="hud-sep"></span>${g(2)}${L('старая часть колонии', 'older colony')}<span class="hud-sep"></span>${L('остановится у края чашки', 'stops at the edge of the dish')}`
+            : `${g(1)}${L('край: здесь клетки делятся', 'edge: cells divide here')}<span class="hud-sep"></span>${g(2)}${L('клетки внутри', 'cells inside')}<span class="hud-sep"></span>${L('остановится на 90 % чашки', 'stops at 90 % of the dish')}`;
         }
-        legend.hidden = m.kind !== 'rps';
+        legend.hidden = false;
         labChart.hidden = m.kind !== 'rps';
         const ctx = labChart.getContext('2d');
         const W = labChart.width, H = labChart.height;
@@ -5919,8 +6017,64 @@
         }
       }
 
+      // Snake, Hare and Mongoose outlines in a 24 by 24 box (OWNER GRN-IN-107): the top bar, the dock and, at big zoom, every cell
+      const BIO_ICON_PATHS = {
+        1: 'M3 19c3 0 4-3 7-3s3 3 6 3 5-3 3-6-6-1-7-4 1-5 5-5M17 4.5h.01M20 4l2-1',
+        2: 'M9.5 11C8 7 8 2 9.5 2s2 4 1.8 8.5M14.5 11c1.5-4 1.5-9 0-9s-2 4-1.8 8.5M12 21c-3.5 0-5-2-5-5s2.2-5 5-5 5 2 5 5-1.5 5-5 5zM10.5 15.5h.01M13.5 15.5h.01',
+        3: 'M2 20c2 0 3-2 4-4M6 16c2-4 6-5 10-4l4-3 2 1-2 2.5c0 2-2 3.5-5 3.5H8M9 16v4M15 15.5v4.5M19.5 10.5h.01'
+      };
+      const bioIconPath2d = {};
+      function bioIconSvg(k) { return `<svg class="bio-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${BIO_ICON_PATHS[k]}"/></svg>`; }
+      const bioIconCanvas = document.getElementById('bio-icons');
+      const bioIconCtx = bioIconCanvas.getContext('2d');
+      let bioIconsDrawn = false;
+      // Icons only once a cell is 28 CSS px wide, so the plate keeps its plain look until a visitor zooms in far (OWNER GRN-IN-107)
+      const BIO_ICON_MIN_PX = 28;
+      function drawBioIcons() {
+        const m = bio.model;
+        const rect = canvas.getBoundingClientRect();
+        const minDim = Math.min(rect.width, rect.height);
+        const cellPx = (minDim * state.zoom) / GRID_SIZE;
+        const on = labRuntime.open && m && m.kind === 'rps' && cellPx >= BIO_ICON_MIN_PX;
+        if (!on) {
+          if (bioIconsDrawn) { bioIconCtx.clearRect(0, 0, bioIconCanvas.width, bioIconCanvas.height); bioIconsDrawn = false; }
+          return;
+        }
+        const dpr = window.devicePixelRatio || 1;
+        const W = Math.round(rect.width * dpr), H = Math.round(rect.height * dpr);
+        if (bioIconCanvas.width !== W || bioIconCanvas.height !== H) { bioIconCanvas.width = W; bioIconCanvas.height = H; }
+        bioIconCtx.setTransform(1, 0, 0, 1, 0, 0);
+        bioIconCtx.clearRect(0, 0, W, H);
+        bioIconsDrawn = true;
+        const r = labRuntime.region;
+        const a = screenToGrid(rect.left, rect.top + rect.height), b = screenToGrid(rect.left + rect.width, rect.top);
+        const x0 = Math.max(r.x0, a.cx), y0 = Math.max(r.y0, a.cy);
+        const x1 = Math.min(r.x0 + r.w - 1, b.cx), y1 = Math.min(r.y0 + r.h - 1, b.cy);
+        if (x1 < x0 || y1 < y0) return;
+        const w = x1 - x0 + 1, h = y1 - y0 + 1;
+        const buf = !bioGpu() && bio.cpu ? null : labReadRegion(x0, y0, w, h);
+        const ax = rect.width / minDim, ay = rect.height / minDim;
+        const sc = (cellPx * 0.72) / 24;
+        bioIconCtx.lineWidth = 1.8;
+        bioIconCtx.lineCap = 'round';
+        bioIconCtx.lineJoin = 'round';
+        bioIconCtx.strokeStyle = 'rgba(0, 0, 0, 0.6)';
+        for (let y = y0; y <= y1; y++) {
+          for (let x = x0; x <= x1; x++) {
+            const v = (buf ? buf[(y - y0) * w + (x - x0)] : bio.cpu[(y - r.y0) * r.w + (x - r.x0)]) & 15;
+            if (v < 1 || v > 3) continue;
+            const p = bioIconPath2d[v] || (bioIconPath2d[v] = new Path2D(BIO_ICON_PATHS[v]));
+            const u = ((x / GRID_SIZE - state.camX) * state.zoom) / ax + 0.5;
+            const t = 1 - (((y + 1) / GRID_SIZE - state.camY) * state.zoom) / ay - 0.5;
+            const px = (u * rect.width + cellPx * 0.14) * dpr, py = (t * rect.height + cellPx * 0.14) * dpr;
+            bioIconCtx.setTransform(sc * dpr, 0, 0, sc * dpr, px, py);
+            bioIconCtx.stroke(p);
+          }
+        }
+      }
+
       function bioStrainNames() {
-        return { 1: L('Красный', 'Red'), 2: L('Синий', 'Blue'), 3: L('Жёлтый', 'Yellow') };
+        return { 1: L('Змея', 'Snake'), 2: L('Заяц', 'Hare'), 3: L('Мангуст', 'Mongoose') };
       }
 
       function renderBioCard() {
@@ -5930,9 +6084,15 @@
         labCard.setAttribute('aria-hidden', show ? 'false' : 'true');
         if (!show) return;
         if (labRuntime.phase === 'bio-done') {
-          const names = { 1: L('красный', 'red'), 2: L('синий', 'blue'), 3: L('жёлтый', 'yellow') }; // lower case inside the sentence
+          const names = { 1: L('красная змея', 'red snake'), 2: L('синий заяц', 'blue hare'), 3: L('жёлтый мангуст', 'yellow mongoose') }; // lower case inside the sentence
+          let what;
+          if (m.kind === 'rps' && bio.winner) what = `${L('Остался один штамм', 'One strain is left')}: <b>${names[bio.winner]}</b>, ${L('шаг', 'step')} ${bio.step}.`;
+          else if (m.kind === 'rps') what = L(`Шагов: ${bio.step}. Выжили штаммы: ${[1, 2, 3].filter((k) => bio.counts[k] > 0).map((k) => names[k]).join(', ')}.`, `After ${bio.step} steps these strains are alive: ${[1, 2, 3].filter((k) => bio.counts[k] > 0).map((k) => names[k]).join(', ')}.`);
+          else if (m.kind === 'eden') what = L(`Колония заняла ${bioPct(bio.counts[1] + bio.counts[2])} чашки. Шагов: ${bio.step}; клеток: ${(bio.counts[1] + bio.counts[2]).toLocaleString(uiLocale())}.`, `The colony covers ${bioPct(bio.counts[1] + bio.counts[2])} of the dish. Steps: ${bio.step}; cells: ${(bio.counts[1] + bio.counts[2]).toLocaleString(uiLocale())}.`);
+          else what = L(`Колония дошла до края чашки. Шагов: ${bio.step}; клеток: ${(bio.counts[1] + bio.counts[2]).toLocaleString(uiLocale())} (${bioPct(bio.counts[1] + bio.counts[2])} чашки).`, `The colony reached the edge of the dish in ${bio.step} steps: ${(bio.counts[1] + bio.counts[2]).toLocaleString(uiLocale())} cells, ${bioPct(bio.counts[1] + bio.counts[2])} of the dish.`);
           labCard.innerHTML = `<div class="lab-card-kicker">${L('Колонии', 'Colonies')} · ${L('Итог', 'Result')}</div><div class="lab-card-title">${esc(m.name)}</div>` +
-            `<div class="lab-card-body"><p>${L('Остался один штамм', 'One strain is left')}: <b>${names[bio.winner]}</b>, ${L('шаг', 'step')} ${bio.step}.</p><p>${esc(m.lesson)}</p></div>` +
+            `<div class="lab-card-body"><p><b>${L('Что произошло', 'What happened')}.</b> ${what}</p><p><b>${L('Почему', 'Why')}.</b> ${esc(m.lesson)}</p>` +
+            `<p><b>${L('Где это в жизни', 'Where it is real')}.</b> ${esc(m.real)}</p></div>` +
             `<div class="lab-card-actions"><button id="bio-again" class="lab-btn primary" type="button">${L('Ещё раз', 'Again')}</button>` +
             `<button id="bio-models" class="lab-btn" type="button">${L('Модели', 'Models')}</button></div>`;
           return;
@@ -5940,8 +6100,12 @@
         const s = BIO_SOURCES[m.src];
         const extra = m.kind === 'dla' ? BIO_SOURCES.bacillus : null;
         const link = (x) => `<a class="lab-source" href="${x.url}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`;
-        const body = `<p>${esc(m.brief)}</p><p class="lab-howto">${esc(m.howto)}</p>` +
+        // One layout for every MODEL: what it is, how to use it, the colours, how it ends, what it shows, where it is real (OWNER GRN-IN-105)
+        const body = `<p><b>${L('Что это', 'What it is')}.</b> ${esc(m.brief)}</p>` +
+          `<p class="lab-howto"><b>${L('Что делать', 'What to do')}.</b> ${esc(m.howto)} ${esc(m.ends)}</p>` +
+          `<p><b>${L('Цвета', 'Colours')}.</b> ${esc(m.colors)}</p>` +
           `<p><b>${L('Что вы увидите', 'What you will see')}.</b> ${esc(m.lesson)}</p>` +
+          `<p><b>${L('Где это в жизни', 'Where it is real')}.</b> ${esc(m.real)}</p>` +
           `<p>${link(s)}${extra ? '<br>' + link(extra) : ''}</p>`;
         labCard.innerHTML = `<div class="lab-card-kicker">${L('Колонии', 'Colonies')}</div><div class="lab-card-title">${esc(m.name)}</div>` +
           `<div class="lab-card-body">${body}</div><div class="lab-card-actions"><button id="bio-start" class="lab-btn primary" type="button">${L('Смотреть', 'Watch')}</button></div>`;
@@ -5952,12 +6116,13 @@
         let html = '';
         if (labRuntime.phase === 'bio') {
           if (m.kind === 'rps') {
-            [[BIO.C, L('Красный', 'Red')], [BIO.S, L('Синий', 'Blue')], [BIO.R, L('Жёлтый', 'Yellow')]].forEach(([s, label]) => {
+            [[BIO.C, L('Змея', 'Snake')], [BIO.S, L('Заяц', 'Hare')], [BIO.R, L('Мангуст', 'Mongoose')]].forEach(([s, label]) => {
               html += labBtn(`bio-strain-${s}`, `lab-tool${bio.strain === s ? ' selected' : ''}`,
-                `<span class="bio-dot" style="background:${BIO_COLORS.rps[s]}"></span><span class="btn-label-hide-xs">${label}</span>`, BIO_TIP.seed, ` data-strain="${s}"`);
+                `<span style="color:${BIO_COLORS.rps[s]}">${bioIconSvg(s)}</span><span class="btn-label-hide-xs">${label}</span>`, BIO_TIP.seed, ` data-strain="${s}"`);
             });
           }
           html += labBtn('bio-pause', bio.paused ? 'active' : '', bio.paused ? L('Дальше', 'Resume') : L('Стоп', 'Stop'), BIO_TIP.pause);
+          html += labSpeedBtn();
           html += labBtn('bio-reset', '', L('Заново', 'Reset'), BIO_TIP.reset);
           html += labBtn('bio-clear', '', L('Очистить', 'Clear'), BIO_TIP.clear);
         }
@@ -5974,6 +6139,7 @@
           renderBioDock();
           return true;
         }
+        if (b.id === 'lab-speed') { labSpeedNext(); return true; }
         if (b.id === 'bio-pause') { bio.paused = !bio.paused; bio.lastTs = 0; renderBioDock(); return true; }
         if (b.id === 'bio-reset') { closeMenu(); bioBuildWorld(bio.model); updateBioTop(); return true; }
         if (b.id === 'bio-clear') { closeMenu(); bioClear(); return true; }
