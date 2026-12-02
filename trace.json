@@ -895,6 +895,18 @@
    "status": "PASS",
    "fail-state-info": "",
    "time-source": "container clock (UTC)"
+  },
+  {
+   "id": "grn_lab_rules_run18",
+   "start": "2026-12-02T10:55:00Z",
+   "type": "VERIFICATION",
+   "actor": "DEV-LEAD",
+   "action": "Ran run.js (GRN-AC-17, 40 to 47, 56 to 61), run-1.5.0.js (GRN-AC-30, 50 to 53) and run-1.5.0.js GRN-AC-55 alone on the Labs feedback candidate 379af9b (GRN-LR-34, OWNER GRN-IN-110 to GRN-IN-125); the drivers dropped the bet, gained GRN-AC-61, and re-tuned GRN-AC-45 (Outbreak Sandbox), GRN-AC-58 (Wildfire v2), GRN-AC-60 (Swarm beacons) and GRN-AC-30 (label Manna 2).",
+   "criterion": "GRN-AC-17, 30, 40 to 47, 50 to 53, 55 to 61",
+   "result": "21 criteria PASS (checks.cue run-18); staging builds d299f10 and 28b9795 Workers Builds: granula-staging success",
+   "status": "PASS",
+   "fail-state-info": "",
+   "time-source": "container clock (UTC)"
   }
  ]
 }

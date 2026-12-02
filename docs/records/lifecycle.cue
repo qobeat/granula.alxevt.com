@@ -444,3 +444,16 @@ lifecycle: "GRN-LR-33": {
 	"recorded-at": "2026-12-02T10:30:00Z"
 	"reason": "The OWNER approved the four-Lab gameplay proposal (GRN-IN-40) and answered yes to building Blackout, Swarm and Wildfire after the clarity fixes (GRN-IN-109). The three LABS replace the coming items of the Labs menu; production waits for the OWNER's check on staging."
 }
+lifecycle: "GRN-LR-34": {
+	"subject-ref": "LAB rules and results, Swarm beacons, Outbreak Sandbox, Wildfire weather, Manna labels: requirements.cue GRN-REQ-59 0.0.2, GRN-REQ-58 0.0.3, GRN-REQ-41 0.0.2, GRN-REQ-42 0.0.2, GRN-REQ-30 0.0.7, GRN-REQ-17 0.0.8; acceptance.cue GRN-AC-30, GRN-AC-41, GRN-AC-45, GRN-AC-50, GRN-AC-57, GRN-AC-58, GRN-AC-59, GRN-AC-60, GRN-AC-61 and the run index."
+	"subject-revision": "the revision named per subject in subject-ref"
+	"previous-record-ref": "GRN-LR-33"
+	"previous-state": "PROPOSED"
+	"requested-state": "PROPOSED"
+	"recorded-state": "PROPOSED"
+	"deciding-actor-refs": ["OWNER", "ARCHITECT"]
+	"decision-source-refs": ["GRN-IN-110", "GRN-IN-111", "GRN-IN-112", "GRN-IN-113", "GRN-IN-114", "GRN-IN-115", "GRN-IN-116", "GRN-IN-117", "GRN-IN-118", "GRN-IN-119", "GRN-IN-120", "GRN-IN-121", "GRN-IN-122", "GRN-IN-123", "GRN-IN-124", "GRN-IN-125"]
+	"evidence-refs": ["trace.json#grn_lab_rules_run18"]
+	"recorded-at": "2026-12-02T10:40:00Z"
+	"reason": "On staging the OWNER asked for a flat Labs menu, Rules reachable at any time with short start cards, Ctrl-drag panning, erasing beacons by drag, a clearer result, a debrief that follows the outcome, and found the bet unexplained and its verdict read as failure after a win; then asked to drop the bet, score Swarm by fewest beacons with beacon headings and random free moves, slow and pause the Outbreak Sandbox with quarantine for the sick, rebuild Wildfire with tree age, seasons, rain, wind, rivers and air drops, and relabel the Manna chips."
+}
