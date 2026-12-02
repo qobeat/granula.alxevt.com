@@ -7,7 +7,7 @@ Terminal tasks stay registered. current-tasks.txt is the derived view of the TAS
 SECTION 01: FILE METADATA
 Tag: GRN-PROJECT-TASKS
   file-id: GRN-PROJECT-TASKS
-  file-version: 0.0.15
+  file-version: 0.0.16
   project-id: GRN
   file-purpose: Own all GRN activities and tasks, open and terminal.
   file-type: PROJECT_TASKS
@@ -304,7 +304,7 @@ Tag: GRN-T-32
   actual-outcome: ""
   FailStatusInfo: ""
   activity-id: ACT-04
-  intent-id: GRN-IN-40
+  intent-id: GRN-IN-40, GRN-IN-109
 Tag: GRN-T-33
   endtime: ""
   state: null
@@ -312,7 +312,7 @@ Tag: GRN-T-33
   actual-outcome: ""
   FailStatusInfo: ""
   activity-id: ACT-04
-  intent-id: GRN-IN-40
+  intent-id: GRN-IN-40, GRN-IN-109
 Tag: GRN-T-34
   endtime: ""
   state: null
@@ -320,7 +320,7 @@ Tag: GRN-T-34
   actual-outcome: ""
   FailStatusInfo: ""
   activity-id: ACT-04
-  intent-id: GRN-IN-40
+  intent-id: GRN-IN-40, GRN-IN-109
 Tag: GRN-T-35
   endtime: ""
   state: null
@@ -558,6 +558,33 @@ Tag: GRN-T-66
   FailStatusInfo: ""
   activity-id: ACT-01
   intent-id: GRN-IN-101
+Tag: GRN-T-67
+  endtime: ""
+  state: in progress
+  directive: Make the Outbreak SCENARIOS clear and One spark easier: grid lines between HOUSEHOLDS, live how-to lines for Threshold and Act
+    early, results that name the score, the star rules and a tip, a 51 by 51 One spark town with 8 s days and a How to win debrief (THREAD TH-1).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-04
+  intent-id: GRN-IN-103, GRN-IN-104
+Tag: GRN-T-68
+  endtime: ""
+  state: in progress
+  directive: Explain every Colonies MODEL on screen (what it is, what to do, colours, what you see, where it is real), end every MODEL (DLA at
+    the edge, Eden at 90 %, the plate after 300 steps), and name the strains Snake, Hare and Mongoose with icons (THREAD TH-1).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-04
+  intent-id: GRN-IN-105, GRN-IN-107, GRN-IN-108
+Tag: GRN-T-69
+  endtime: ""
+  state: in progress
+  directive: Slow rock-paper-scissors to 2 steps a second and Eden to 2.5, and add a Speed control from x1/4 to x4 to every running LAB
+    (THREAD TH-1).
+  actual-outcome: ""
+  FailStatusInfo: ""
+  activity-id: ACT-04
+  intent-id: GRN-IN-106
 Tag: GRN-T-53
   endtime: 2026-12-01
   state: done

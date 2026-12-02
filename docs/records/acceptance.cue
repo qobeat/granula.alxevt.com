@@ -227,23 +227,23 @@ criteria: "GRN-AC-41": {
 	"owner-ref": "GRN-REQ-41", "source-refs": ["GRN-REQ-41", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
 	inputs: ["SCENARIO One spark", "the 8-day plan of GRN-AC-44"]
 	action:            "Open One spark; read #lab-card; click Start; read the card; click the bet Yes; read lab(); play the plan; read the card; click Debrief; read the card and the a.lab-source href; click Next."
-	"expected-result": "PASS when the brief has Start, the bet shows 2 answers, lab().phase is play with bet 0 after the choice, the result shows 3 stars and Your bet: Yes, right, the debrief has the 4 parts What happened, Why, Where it is real with a link to arxiv.org/abs/1005.1694 and What the model leaves out, and Next opens Threshold at its brief. FAIL otherwise."
+	"expected-result": "PASS when the brief has Start, the bet shows 2 answers, lab().phase is play with bet 0 after the choice, the result shows 3 stars and Your bet before playing: Yes, right. The bet does not change the stars., the debrief has the 5 parts What happened, Why, How to win, Where it is real with a link to arxiv.org/abs/1005.1694 and What the model leaves out, and Next opens Threshold at its brief. FAIL otherwise."
 }
 criteria: "GRN-AC-42": {
 	"owner-ref": "GRN-REQ-42", "source-refs": ["GRN-REQ-42", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
 	inputs: ["SCENARIO Threshold at 0 %", "SCENARIO One spark with no DOSES"]
 	action:            "Open Threshold, bet, keep 0 %; in one page evaluation click #lab-run, then 6 times read labCell(44, 50), labCell(45, 50) and call labRun(1). Open One spark, bet, click Skip day 3 times and read lab().counts."
-	"expected-result": "PASS when at day 0 labCell(44, 50) is state 1 (infected) with age 0 and labCell(45, 50) state 0 (healthy); labCell(44, 50) stays state 1 for days 1 to 4 with age equal to the day and is state 2 (recovered) at day 5; One spark with no DOSES reads I 12, R 13 and S 1656 after 3 days. FAIL otherwise."
+	"expected-result": "PASS when at day 0 labCell(44, 50) is state 1 (infected) with age 0 and labCell(45, 50) state 0 (healthy); labCell(44, 50) stays state 1 for days 1 to 4 with age equal to the day and is state 2 (recovered) at day 5; One spark with no DOSES reads I 12, R 13 and S 2576 after 3 days. FAIL otherwise."
 }
 criteria: "GRN-AC-43": {
 	"owner-ref": "GRN-REQ-43", "source-refs": ["GRN-REQ-43", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
 	inputs: ["SCENARIOS One spark, Too few doses, Threshold, Act early"]
-	action:            "One spark: read lab().front and clockStarted; tap HOUSEHOLD (19,20), read lab().dosesToday, tap (20,19), wait 400 ms, read lab().day and dosesToday; tap (20,20); tap (5,5), call labClock(true), read #lab-clock, wait until lab().day is 2 (at most 9 s), read dosesToday and dayClock, call labClock(false). Too few doses: tap 9 healthy HOUSEHOLDS, read dosesLeft and counts.V; click Scatter. Threshold: choose 50 %, read lab().beta. Act early: click Distancing, read distOn and beta."
-	"expected-result": "PASS when One spark reads front true and clockStarted false before the first DOSE, then dosesToday 1, then day 1 with dosesToday 2, and the tap on the recovered centre (20,20) changes no count, #lab-clock reads 6 and day 2 starts by itself with dosesToday 2 and dayClock below 1000; Too few doses reads dosesLeft 0 and V 8 after 9 taps and Scatter changes nothing; Threshold beta is 0.1; Act early reads distOn true and beta 0.02 within 1e-9. FAIL otherwise."
+	action:            "One spark: read lab().front and clockStarted; tap HOUSEHOLD (24,25), read lab().dosesToday, tap (25,24), wait 400 ms, read lab().day and dosesToday; tap (25,25); tap (5,5), call labClock(true), read #lab-clock, wait until lab().day is 2 (at most 11 s), read dosesToday and dayClock, call labClock(false). Too few doses: tap 9 healthy HOUSEHOLDS, read dosesLeft and counts.V; click Scatter. Threshold: choose 50 %, read lab().beta and #lab-legend. Act early: click Distancing, read distOn and beta."
+	"expected-result": "PASS when One spark reads front true and clockStarted false before the first DOSE, then dosesToday 1, then day 1 with dosesToday 2, and the tap on the recovered centre (25,25) changes no count, #lab-clock reads 8 and day 2 starts by itself with dosesToday 2 and dayClock below 1000; Too few doses reads dosesLeft 0 and V 8 after 9 taps and Scatter changes nothing; Threshold beta is 0.1 and #lab-legend starts with Distancing 50 %: an infected household infects a neighbour with a 10 % chance a day.; Act early reads distOn true and beta 0.02 within 1e-9. FAIL otherwise."
 }
 criteria: "GRN-AC-44": {
 	"owner-ref": "GRN-REQ-44", "source-refs": ["GRN-REQ-44", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
-	inputs: ["One spark plan by day: (19,20) (20,19); (19,21) (20,22); (21,18) (22,19); (21,23) (23,19); (24,19) (25,20); (22,24) (23,23); (24,23) (26,21); (25,23) (26,22)", "Threshold level 50 %; Too few doses DOSES at (47,14), (47,15), (47,16), (47,46), (47,47), (47,48); Act early Distancing on before Run"]
+	inputs: ["One spark plan by day: (24,25) (25,24); (24,26) (25,27); (26,23) (27,24); (26,28) (28,24); (29,24) (30,25); (27,29) (28,28); (29,28) (31,26); (30,28) (31,27)", "Threshold level 50 %; Too few doses DOSES at (47,14), (47,15), (47,16), (47,46), (47,47), (47,48); Act early Distancing on before Run"]
 	action:            "Play each SCENARIO with its input (bet the recorded answer); for continuous SCENARIOS click Run and call labRun(3000); read lab().result after each."
 	"expected-result": "PASS when One spark gives lost 18, 8 days and 3 stars; Threshold saved 0.988 (plus or minus 0.001) in 79 days, score 79, 3 stars; Too few doses saved 0.509 (plus or minus 0.001) in 118 days, 3 stars; Act early saved 0.9996 in 5 days, 5 days used, score 97, 3 stars. FAIL otherwise."
 }
@@ -257,7 +257,7 @@ criteria: "GRN-AC-46": {
 	"owner-ref": "GRN-REQ-46", "source-refs": ["GRN-REQ-46", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
 	inputs: ["SCENARIO Act early with Distancing off", "viewport 640x480"]
 	action:            "Open Act early, bet, click Run; wait 2 s; in one page evaluation read #lab-title, #lab-day, #lab-stat, #lab-legend, the #lab-chart pixels and lab()."
-	"expected-result": "PASS when #lab-title reads Outbreak · Act early, #lab-day reads Day N with N from 3 to 8 equal to lab().day, #lab-stat names the infected count of lab().counts.I and the share never infected, #lab-legend is shown and starts with Press Run., and #lab-chart has drawn pixels. FAIL otherwise."
+	"expected-result": "PASS when #lab-title reads Outbreak · Act early, #lab-day reads Day N with N from 3 to 8 equal to lab().day, #lab-stat names the infected count of lab().counts.I and the share never infected, #lab-legend is shown and starts with Distancing is off, 20 days left. Infected: N. with N equal to lab().counts.I, and #lab-chart has drawn pixels. FAIL otherwise."
 }
 criteria: "GRN-AC-47": {
 	"owner-ref": "GRN-REQ-47", "source-refs": ["GRN-REQ-47", "GRN-IN-40"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.lab() and labCell(x, y) read the LAB with coordinates local to its region."
@@ -281,13 +281,13 @@ criteria: "GRN-AC-50": {
 	"owner-ref": "GRN-REQ-50", "source-refs": ["GRN-REQ-50", "GRN-IN-52", "GRN-IN-80"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.bio() reads the Colonies LAB and bioRun(n) advances it n steps without frames."
 	inputs: ["Labs menu", "MODEL Eden colony"]
 	action:            "Read gridSum(); open Labs and read the bio-model items; open Eden colony and read #lab-card; click #bio-start, read bio() and the dock; click #bio-pause twice; click #lab-exit and read gridSum() and lab().open."
-	"expected-result": "PASS when the items are rps-plate, rps-flask, eden, dla; the card holds a source link and #bio-start; after Watch bio().phase is bio and the dock holds #bio-pause, #bio-reset, #bio-clear, #lab-menu and #lab-exit; Stop sets paused and Resume clears it; Exit gives gridSum() equal to its value before the LAB opened and lab().open false. FAIL otherwise."
+	"expected-result": "PASS when the items are rps-plate, rps-flask, eden, dla; the card holds a source link and #bio-start; after Watch bio().phase is bio and the dock holds #bio-pause, #lab-speed, #bio-reset, #bio-clear, #lab-menu and #lab-exit; Stop sets paused and Resume clears it; Exit gives gridSum() equal to its value before the LAB opened and lab().open false. FAIL otherwise."
 }
 criteria: "GRN-AC-51": {
 	"owner-ref": "GRN-REQ-51", "source-refs": ["GRN-REQ-51", "GRN-IN-52", "GRN-IN-80", "GRN-IN-85"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.bio() reads the Colonies LAB and bioRun(n) advances it n steps without frames."
 	inputs: ["MODEL rock-paper-scissors: plate, 600 steps", "MODEL rock-paper-scissors: flask, 400 steps", "a tap with Blue chosen"]
 	action:            "Open the plate, Watch, Stop; run bioRun(50) 12 times and read the shares of red, blue and yellow after each; read #lab-title, #lab-day, #lab-stat, #lab-legend and whether #lab-chart shows. Press Clear, choose Blue and tap the dish centre; read labCell there; run bioRun(30) and read bio().phase. Open the flask, Watch, Stop; run bioRun(400) and read the shares, bio().phase and #lab-card. Repeat with the page ?test&lang=en&cpu (CPU engine)."
-	"expected-result": "PASS when on the plate every share stays at least 2 % from step 100 to 600, the top bar reads Colonies · Rock-paper-scissors: plate, Step N and 3 shares in % with a colour dot each, the legend reads Red poisons Blue, Blue outgrows Yellow, Yellow resists the poison and outgrows Red and the chart shows, the tapped CELL is blue (state 2) and the cleared dish with 1 strain is not bio-done after 30 steps, and in the flask red and blue are 0, yellow is above 50 %, the phase is bio-done and the card reads One strain is left: yellow, on both paths. FAIL otherwise."
+	"expected-result": "PASS when on the plate every share stays at least 2 % from step 100 to 600, the top bar reads Colonies · Rock-paper-scissors: plate, Step N and 3 shares in % with an animal icon each, the legend reads Snake poisons Hare, Hare outbreeds Mongoose, Mongoose resists the venom and beats Snake and empty, and the chart shows, the tapped CELL is blue (state 2) and the cleared dish with 1 strain is not bio-done after 30 steps, and in the flask red and blue are 0, yellow is above 50 %, the phase is bio-done and the card reads One strain is left: yellow mongoose, on both paths. FAIL otherwise."
 }
 criteria: "GRN-AC-52": {
 	"owner-ref": "GRN-REQ-52", "source-refs": ["GRN-REQ-52", "GRN-IN-52"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present; __granulaTest.bio() reads the Colonies LAB and bioRun(n) advances it n steps without frames."
@@ -313,6 +313,18 @@ criteria: "GRN-AC-55": {
 	action:            "Per query on 1 page: open the plate, Watch, Stop; run bioRun(12); read the 64 by 64 CELLS from 96,96 with labCells in one read-back and keep every second (32 by 32), 4 times with bioRun(1) between and read state().engine and bio().gpu; exit; open the Outbreak LAB sandbox, tap 4 sparks at 40,40, 80,40, 40,80 and 80,80 of the region, run labRun(30) and read lab(), lab().labCpu and state().engine; exit; read #diag-panel. With gpufault=lab1 Outbreak runs first, so each LAB's guard meets a fault."
 	"expected-result": "PASS when the engine is GPU without a fault and CPU with each fault on both LABS, the LABS step on the CPU (bio().gpu false, labCpu true) except with labgpu alone, no 2 readings 2 steps apart are 90 % or more equal, #diag-panel names a GPU texture that stayed stale with a fault, Outbreak advanced 30 days with I plus R above 5, and no page error occurs. FAIL otherwise."
 }
+criteria: "GRN-AC-56": {
+	"owner-ref": "GRN-REQ-57", "source-refs": ["GRN-REQ-57", "GRN-IN-106"], condition: "Fresh context; page ?test&lang=en loaded; window.__granulaTest present."
+	inputs: ["SCENARIO Threshold", "MODEL rock-paper-scissors: plate", "SCENARIO One spark"]
+	action:            "Open Threshold with bet 1; read #lab-speed and click it, 5 times; open the plate, Watch; count the steps in 3 s; click Speed twice (x4) and count the steps in 3 s; click Speed 3 times; read #lab-speed; open One spark with bet 0 and look for #lab-speed."
+	"expected-result": "PASS when the 5 readings are Speed ×1, ×2, ×4, ×¼, ×½, the plate makes 3 to 9 steps in 3 s at x1 and at least 3 times as many at x4, Speed reads ×1 again, and One spark has no #lab-speed. FAIL otherwise."
+}
+criteria: "GRN-AC-57": {
+	"owner-ref": "GRN-REQ-56", "source-refs": ["GRN-REQ-56", "GRN-REQ-51", "GRN-REQ-52", "GRN-REQ-53", "GRN-IN-103", "GRN-IN-104", "GRN-IN-105", "GRN-IN-107", "GRN-IN-108"], condition: "Fresh context; page ?test&lang=en loaded at 640 by 480; window.__granulaTest present."
+	inputs: ["the 4 Colonies MODELS", "Eden and DLA run to their end with bioRun", "the plate run 300 steps", "Act early run without distancing", "Threshold at the fitted zoom"]
+	action:            "Open each Colonies MODEL and read #lab-card; run Eden with bioRun(20) until bio-done and read bio() and the card; run DLA with bioRun(1) until bio-done and read the card; run the plate with bioRun(300) and read the card; Again, Stop, count drawn pixels of #bio-icons, zoom in 14 wheel steps at the centre and count again, count the icons in #lab-stat; play Act early with Run and labRun(3000) and read the card; open Threshold and read the luminance range of a 24 px screenshot around HOUSEHOLD (30,30)."
+	"expected-result": "PASS when each card has What it is., What to do., Colours., What you will see. and Where it is real.; Eden ends with 90 to 97 % of the dish and the card reads The colony covers N %; DLA ends and its card reads reached the edge of the dish; the plate ends at step 300 and names red snake, blue hare and yellow mongoose alive; #bio-icons has 0 drawn pixels at the fit and more than 500 zoomed, with 3 icons in the top bar; the Act early card reads Distancing was never used, Stars: 3 from 96 points, 2 from 90, 1 from 50., Tip: press Replay and switch Distancing on on the first day. and The bet does not change the stars.; and the Threshold crop spans more than 40 levels of luminance (grid lines). FAIL otherwise."
+}
 criteria: "GRN-VAL-AC01": {
 	"owner-ref": "GRN-NEED-01", "source-refs": ["GRN-NEED-01"], method: "DEMONSTRATION"
 	condition:           "The OWNER on one phone and one desktop at https://HOSTNAME (project.cue configurationValues)."
@@ -328,7 +340,7 @@ let REQ_O2 = ["04", "21", "22", "23", "24", "25"]
 let REQ_O4 = ["40", "41", "42", "43", "44", "45", "46", "47"]
 // Release 1.5.0 criteria: field size and occupied share (simulation), Colonies LAB (labs); runs recorded in checks.cue
 let REQ_15_O1 = ["48", "49", "54"]
-let REQ_15_O4 = ["50", "51", "52", "53", "55"]
+let REQ_15_O4 = ["50", "51", "52", "53", "55", "56", "57"]
 // Run-3: every driver criterion on candidate fd27678 (product revision 0.0.5). Run-5: the criteria of RUN5 on patch 1.3.1 candidate e7924a7
 // (checks.cue run-5; run-4 on 5f3376b predates the WebKit fix); the other criteria keep their run-3 checks, since 1.3.1 changes none of the code they exercise.
 let RUN5 = ["01", "02", "04", "05", "06", "09", "10", "11", "13", "14", "15", "18", "19", "21", "22", "26", "27", "28", "31"]
@@ -341,27 +353,29 @@ let RUN9 = ["16", "17", "18", "26"]
 let RUN11 = ["02", "04", "10", "20", "22", "25", "31"]
 // Run-12 (TH-1): every driver criterion on the merged release candidate 2df7011 (checks.cue run-12); AC-07 and AC-08 keep their deploy checks.
 let RUN12 = [for n in list.Concat([REQ_O1, REQ_O2, REQ_15_O1]) if n != "07" && n != "08" {n}]
-let RUN = {for n in list.Concat([REQ_O1, REQ_O2, REQ_15_O1]) {"\(n)": [if list.Contains(RUN12, n) {"run-12"}, if list.Contains(RUN11, n) {"run-11"}, if list.Contains(RUN9, n) {"run-9"}, if list.Contains(RUN8, n) {"run-8"}, if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
+// Run-14 (TH-1): every driver criterion on the Labs clarity candidate 39ac041 (checks.cue run-14, GRN-LR-32); AC-07 and AC-08 keep their deploy checks.
+let RUN14 = [for n in list.Concat([REQ_O1, REQ_O2, REQ_15_O1]) if n != "07" && n != "08" {n}]
+let RUN = {for n in list.Concat([REQ_O1, REQ_O2, REQ_15_O1]) {"\(n)": [if list.Contains(RUN14, n) {"run-14"}, if list.Contains(RUN12, n) {"run-12"}, if list.Contains(RUN11, n) {"run-11"}, if list.Contains(RUN9, n) {"run-9"}, if list.Contains(RUN8, n) {"run-8"}, if list.Contains(RUN5, n) {"run-5"}, "run-3"][0]}}
 
 acceptanceIndex: [string]: #ACCEPTANCE_INDEX & {
 	"contract-ref":  C
 	"scope-ref":     "GRN-SCOPE-ACCEPTANCE"
 	"acceptance-refs": []
 	"activation-conditions": ["VALIDATION GRN-VAL-AC01 by the OWNER"]
-	"candidate-ref":         *"qobeat/granula.alxevt.com@2df7011367f5961646dd5365674cdbe60045f14b" | string
+	"candidate-ref":         *"qobeat/granula.alxevt.com@39ac0418fdfabc2a40d094ceba60b2673df28372" | string
 }
 acceptanceIndex: "GRN-ACC-01": {
 	"capability-ref": "simulation"
 	"check-refs": [for n in list.Concat([REQ_O1, REQ_15_O1]) {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-12 on 2df7011 (release with patch 1.3.3); VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on this release."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-14 on 39ac041 (Labs clarity on release 1.4.0+1.5.0); VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on this release."
 	"criteria-refs": list.Concat([[for n in list.Concat([REQ_O1, REQ_15_O1]) {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-02": {
 	"capability-ref": "game-layer"
 	"check-refs": [for n in REQ_O2 {"GRN-AC-\(n)/\(RUN[n])"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-12 on 2df7011 (release with patch 1.3.3); VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on this release."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-14 on 39ac041 (Labs clarity on release 1.4.0+1.5.0); VALIDATION GRN-VAL-AC01/run-2 PASS on 1.3.1, not yet run on this release."
 	"criteria-refs": list.Concat([[for n in REQ_O2 {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 acceptanceIndex: "GRN-ACC-03": {
@@ -373,10 +387,10 @@ acceptanceIndex: "GRN-ACC-03": {
 }
 acceptanceIndex: "GRN-ACC-04": {
 	"capability-ref": "labs"
-	"candidate-ref":  "qobeat/granula.alxevt.com@2df7011367f5961646dd5365674cdbe60045f14b"
-	"check-refs": [for n in list.Concat([REQ_O4, REQ_15_O4]) {"GRN-AC-\(n)/run-12"}]
+	"candidate-ref":  "qobeat/granula.alxevt.com@39ac0418fdfabc2a40d094ceba60b2673df28372"
+	"check-refs": [for n in list.Concat([REQ_O4, REQ_15_O4]) {"GRN-AC-\(n)/run-14"}]
 	readiness:          "NOT-READY"
-	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-12 on 2df7011 (LABS on the CPU; GPU with ?labgpu); VALIDATION GRN-VAL-AC01 of the LABS by the OWNER on the STAGING HOSTNAME not recorded."
+	"readiness-basis":  "VERIFICATION: check-refs PASS in checks.cue, run-14 on 39ac041 (Labs clarity; LABS on the CPU; GPU with ?labgpu); the OWNER approved the staging build for production (GRN-IN-109); VALIDATION GRN-VAL-AC01 of the LABS not recorded."
 	"criteria-refs": list.Concat([[for n in list.Concat([REQ_O4, REQ_15_O4]) {"criterion-ref": "GRN-AC-\(n)", "check-scope": "VERIFICATION"}], [{"criterion-ref": "GRN-VAL-AC01", "check-scope": "VERIFICATION-AND-VALIDATION"}]])
 }
 
